@@ -17,8 +17,8 @@ Sem dependência de global da tela, sem markup fixo exigido, sem contrato de bac
 | **SkConfirmDialog** | 151 + 152 | Confirmação/alerta baseado em Promise; tipos danger/warning/info; `onlyOk` para bloqueio; textos de botão customizáveis; clique fora fecha | core | ✅ portado (+ fecha no Escape) |
 | **SkPaginador** | 107 + 63 | "‹ anterior / X–Y de Z / próximo ›" + seletor 10/20/50/100 por página; some sozinho quando cabe em uma página; só dispara `onMudarPagina` | core | ✅ portado (+ delegação de eventos) |
 | **SkInfoCard** | 48 + 58 | Card "ícone + título + corpo"; área de ações no header; estado vazio automático via `:empty::before` | core | ✅ portado (+ `children` JSX no wrapper React) |
-| **SkCustomSelect** | 193 + 38 | Troca qualquer `<select>` por dropdown estilizado com check no item ativo; lista em `position:fixed` no `body` (nunca cortada por pai com overflow); abre para cima quando falta espaço abaixo; reentrante | core | pendente |
-| **SkDatePicker** | 582 + 312 | Calendário popup para `<input type="text">`; três modos: `DATA` (dd/mm/aaaa), `DATA_HORA` (dd/mm/aaaa hh:mm) e `HORA` (hh:mm); substitui o picker nativo do browser (que não é estilizável) | core | pendente |
+| **SkCustomSelect** | 193 + 38 | Troca qualquer `<select>` por dropdown estilizado com check no item ativo; lista em `position:fixed` no `body` (nunca cortada por pai com overflow); abre para cima quando falta espaço abaixo; reentrante | core | ✅ portado (+ teclado, + escape de HTML) |
+| **SkDatePicker** | 582 + 312 | Calendário popup para `<input type="text">`; três modos: `DATA` (dd/mm/aaaa), `DATA_HORA` (dd/mm/aaaa hh:mm) e `HORA` (hh:mm); máscara progressiva, tecla `h` = agora, e reposicionamento que foge de ancestral `overflow:hidden` | core | ✅ portado (+ idempotente, + `destruir()`, + Escape) |
 | **SkSearchModal** | 147 + 10 | Modal de pesquisa "lupa" com lista código/descrição; filtro client-side; suporta busca server-side (re-chamar `open()`/`renderData()` a cada termo) | core | pendente — ⚠️ amarra #2 |
 | **SkFiltroColuna** | 323 + 186 | Popover "Filtrar: {coluna}" ancorado no funil do cabeçalho; condição + lista de valores com contagem e busca; "Selecionar todos"; Limpar/Aplicar; fecha em clique-fora/Escape; reposiciona no scroll/resize | core | pendente |
 | **SkFiltroLateral** | 341 + 193 | Painel lateral colapsável "Filtros rápidos"; dirigido por array de config (seções × campos); tipos texto/número/lista/data/período/pesquisa; accordion de seção única; "Aplicar" fixo no topo e botões de rodapé fixos | core | pendente |
@@ -28,8 +28,8 @@ Sem dependência de global da tela, sem markup fixo exigido, sem contrato de bac
 | **SkGridToolbar** | 204 + 255 | Barra de ações estilo grid nativo: título/subtítulo, campo de pesquisa, e botões opcionais add/save/delete/duplicate/refresh/config/actions/imprimir/planoManutenção; menu "Ações" suspenso. Cada botão só renderiza se a callback for passada | core | pendente |
 | **SkFormToolbar** | 190 + 68 | Faixa de botões de formulário: CRUD + navegação entre registros (primeiro/anterior/próximo/último) + engrenagem + menu de ações. Só renderiza HTML e liga eventos — o estado é de quem usa. Reaproveita as classes `.mms-toolbar-menu*` do SkGridToolbar | core | pendente |
 | **SkCamposDinamicos** | 219 | Builder de HTML + wiring para grupos de campos dinâmicos; um widget por tipo de campo (texto/lookup/data/lista/decimal/textarea); campos de pesquisa ganham widget de lupa (código + descrição) | core | pendente — ⚠️ amarra #3 |
-| **SkTreeEstrutura** | 150 | Algoritmos puros sobre árvore em memória: montar hierarquia a partir de lista flat, ordenar irmãos, recalcular grau/sequência, localizar e mover nó. Sem DOM, sem framework — array in, array out | core | pendente — porte trivial |
-| **SkTreeResizer** | 147 | Redimensiona um painel arrastando um trilho vertical; persiste a largura em `localStorage` | core | pendente |
+| **SkTreeEstrutura** | 150 | Algoritmos puros sobre árvore em memória: montar hierarquia a partir de lista flat, ordenar irmãos, recalcular grau/sequência, localizar e mover nó. Sem DOM, sem framework — array in, array out | core | ✅ portado (11 testes unitários) |
+| **SkTreeResizer** | 147 | Redimensiona um painel arrastando um trilho vertical; persiste a largura em `localStorage`; duplo clique restaura o padrão | core | ✅ portado (+ aceita elemento, + limites configuráveis, + `destruir()`, + CSS de arrasto) |
 
 ## 2. Genéricos presos a um global da tela — exigem refactor
 
@@ -83,4 +83,4 @@ Nunca carregados por nenhum launcher. São ES modules (`export default class`, `
 | Arquivos | 54 | 14 | 68 |
 | Linhas | ~13.900 | ~1.200 | ~15.100 |
 
-Destino: **18 → core** (5 já portados), **5 → sankhya**, **8 → descartar** (3 com conceito a reaproveitar).
+Destino: **18 → core** (9 já portados), **5 → sankhya**, **8 → descartar** (3 com conceito a reaproveitar).

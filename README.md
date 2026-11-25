@@ -17,9 +17,14 @@ A origem é a pasta `vc/src/main/webapp/components/` do `modulo-manutecao-skms-a
 
 ## Estado atual (v0.1.0)
 
-Fatia vertical completa, da fonte ao consumo, com 5 componentes portados:
+**9 dos 18 componentes genéricos** portados — ondas 0 e 1 concluídas:
 
-`SkToast` · `SkTooltip` · `SkConfirmDialog` · `SkPaginador` · `SkInfoCard`
+| | |
+| --- | --- |
+| Feedback | `SkToast` · `SkTooltip` · `SkConfirmDialog` |
+| Layout | `SkInfoCard` · `SkPaginador` |
+| Formulário | `SkCustomSelect` · `SkDatePicker` |
+| Árvore | `SkTreeEstrutura` · `SkTreeResizer` |
 
 O resto do catálogo e a ordem de porte estão em [`docs/MIGRACAO.md`](docs/MIGRACAO.md).
 
@@ -30,7 +35,10 @@ npm install @sk-ui/core @sk-ui/react
 ```
 
 ```jsx
-import {SkPaginador, SkInfoCard, useSkToast, useSkConfirm, useSkTooltip} from '@sk-ui/react';
+import {
+    SkPaginador, SkInfoCard, SkSelect, SkDateInput,
+    useSkToast, useSkConfirm, useSkTooltip
+} from '@sk-ui/react';
 import '@sk-ui/core/sk-ui.css';   // uma vez, no root do app
 
 function Listagem() {
@@ -39,6 +47,8 @@ function Listagem() {
     useSkTooltip();                 // habilita data-sk-tooltip="..."
 
     const [pagina, setPagina] = useState(1);
+    const [situacao, setSituacao] = useState('A');
+    const [data, setData] = useState('');
 
     async function excluir() {
         if (await confirmar({type: 'danger', title: 'Excluir registro?'})) {
@@ -48,6 +58,12 @@ function Listagem() {
 
     return (
         <SkInfoCard icone="info" titulo="Resultados">
+            <SkSelect
+                value={situacao}
+                onChange={setSituacao}
+                options={[{valor: 'A', texto: 'Ativo'}, {valor: 'I', texto: 'Inativo'}]}
+            />
+            <SkDateInput value={data} onChange={setData} tipo="DATA" />
             <SkPaginador
                 pagina={pagina}
                 tamanhoPagina={10}
@@ -58,6 +74,10 @@ function Listagem() {
     );
 }
 ```
+
+Componentes: `SkPaginador` · `SkInfoCard` · `SkSelect` · `SkDateInput`.
+Hooks: `useSkToast` · `useSkConfirm` · `useSkTooltip` · `useSkTreeResizer`.
+A API imperativa do core é reexportada para quem precisar dela direto.
 
 ## Uso em addon Sankhya
 
@@ -82,7 +102,8 @@ npm install
 npm run build          # core (esm + cjs + iife + css + .d.ts) e react
 npm run dev:vanilla    # playground sem framework   → http://localhost:5180
 npm run dev:react      # playground React           → http://localhost:5181
-npm run test:smoke     # verifica o bundle IIFE (caminho do addon) sem browser
+npm test -w @sk-ui/core  # testes unitários (node --test, sem dependência extra)
+npm run test:smoke       # verifica o bundle IIFE (caminho do addon) sem browser
 ```
 
 Os dois playgrounds apontam para o **fonte** dos pacotes, não para `dist/`: editar um componente recarrega na hora.

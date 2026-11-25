@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useMemo, useRef} from 'react';
-import {SkToast, SkTooltip, SkConfirmDialog} from '@sk-ui/core';
+import {SkToast, SkTooltip, SkConfirmDialog, SkTreeResizer} from '@sk-ui/core';
 
 /**
  * Toast global. Nao precisa de provider: o core monta/desmonta o elemento em
@@ -51,4 +51,43 @@ export function useSkConfirm() {
     }, []);
 
     return useCallback((opts) => instancia.show(opts), [instancia]);
+}
+
+/**
+ * Painel lateral redimensionável por arrasto, com a largura persistida.
+ *
+ *   const painelRef = useRef(null);
+ *   const trilhoRef = useRef(null);
+ *   useSkTreeResizer({painelRef, trilhoRef, storageKey: 'minhaTela.largura'});
+ *   // <aside ref={painelRef}/> <div ref={trilhoRef} className="sk-tree-resizer-trilho"/>
+ *
+ * @param {Object} opts
+ * @param {import('react').RefObject<HTMLElement>} opts.painelRef
+ * @param {import('react').RefObject<HTMLElement>} opts.trilhoRef
+ * @param {string=} opts.storageKey
+ * @param {(px: number) => void=} opts.onChange
+ * @param {number=} opts.larguraPadrao
+ * @param {number=} opts.larguraMin
+ * @param {number=} opts.larguraMax
+ */
+export function useSkTreeResizer({painelRef, trilhoRef, storageKey, onChange, larguraPadrao, larguraMin, larguraMax}) {
+    const onChangeRef = useRef(onChange);
+    onChangeRef.current = onChange;
+
+    useEffect(() => {
+        if (!painelRef.current || !trilhoRef.current) {
+            return undefined;
+        }
+        const resizer = new SkTreeResizer({
+            painel: painelRef.current,
+            trilho: trilhoRef.current,
+            storageKey,
+            larguraPadrao,
+            larguraMin,
+            larguraMax,
+            onChange: (px) => onChangeRef.current?.(px)
+        });
+        resizer.iniciar();
+        return () => resizer.destruir();
+    }, [painelRef, trilhoRef, storageKey, larguraPadrao, larguraMin, larguraMax]);
 }

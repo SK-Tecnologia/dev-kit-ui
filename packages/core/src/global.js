@@ -3,7 +3,7 @@
  * ----------------------------------------------------------------------------
  * Entrypoint IIFE para o addon Sankhya (Add-on Studio HTML5, script classico
  * sem bundler). Publica EXATAMENTE os mesmos globais que o addon ja usa hoje
- * (window.SkToast, window.SkConfirmDialog, window.SkPaginador, ...), entao a
+ * (window.SkToast, window.SkConfirmDialog, window.SkDatePicker, ...), entao a
  * migracao e so trocar os <script src="components/SkX/SkX.js"> do launcher
  * .body por um unico <script src="components/sk-ui/sk-ui.global.js">, sem
  * reescrever nenhum controller.
@@ -23,6 +23,10 @@ import {
     SkConfirmDialog,
     SkPaginador,
     SkInfoCard,
+    SkCustomSelect,
+    SkDatePicker,
+    SkTreeEstrutura,
+    SkTreeResizer,
     icone,
     ICONES,
     registrarIcone,
@@ -36,6 +40,10 @@ if (typeof window !== 'undefined') {
     window.SkConfirmDialog = SkConfirmDialog;
     window.SkPaginador = SkPaginador;
     window.SkInfoCard = SkInfoCard;
+    window.SkCustomSelect = SkCustomSelect;
+    window.SkDatePicker = SkDatePicker;
+    window.SkTreeEstrutura = SkTreeEstrutura;
+    window.SkTreeResizer = SkTreeResizer;
 
     // Namespace agregado - preferir este em codigo novo; os globais soltos
     // acima existem so para compatibilidade com as telas atuais do addon.
@@ -46,6 +54,10 @@ if (typeof window !== 'undefined') {
         SkConfirmDialog,
         SkPaginador,
         SkInfoCard,
+        SkCustomSelect,
+        SkDatePicker,
+        SkTreeEstrutura,
+        SkTreeResizer,
         icones: {icone, ICONES, registrarIcone, renderizarIcones}
     };
 }

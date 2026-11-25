@@ -37,10 +37,20 @@ const noFake = () => ({
 const ctx = {};
 ctx.window = ctx;
 ctx.self = ctx;
+// Stubs do minimo que os componentes tocam no momento do load (SkCustomSelect
+// e SkTooltip registram listeners globais ao serem importados).
+ctx.addEventListener = () => {};
+ctx.removeEventListener = () => {};
+ctx.innerWidth = 1280;
+ctx.innerHeight = 800;
+ctx.requestAnimationFrame = (fn) => fn();
+ctx.getComputedStyle = () => ({overflow: 'visible', overflowX: 'visible', overflowY: 'visible'});
 ctx.document = {
     createElement: noFake,
-    body: {appendChild() {}, contains: () => false},
+    body: {appendChild() {}, contains: () => false, classList: {add() {}, remove() {}}},
+    documentElement: {clientWidth: 1280, clientHeight: 800},
     getElementById: () => null,
+    querySelector: () => null,
     querySelectorAll: () => [],
     addEventListener() {},
     removeEventListener() {}
@@ -58,8 +68,10 @@ const checar = (nome, ok) => {
 };
 
 console.log('globais publicados');
-['SkToast', 'SkTooltip', 'SkConfirmDialog', 'SkPaginador', 'SkInfoCard', 'SkUI']
-    .forEach((n) => checar('window.' + n, Boolean(ctx[n])));
+[
+    'SkToast', 'SkTooltip', 'SkConfirmDialog', 'SkPaginador', 'SkInfoCard',
+    'SkCustomSelect', 'SkDatePicker', 'SkTreeEstrutura', 'SkTreeResizer', 'SkUI'
+].forEach((n) => checar('window.' + n, Boolean(ctx[n])));
 
 console.log('namespace SkUI');
 checar('SkUI.VERSION', Boolean(ctx.SkUI?.VERSION));
@@ -74,6 +86,22 @@ checar('icone desconhecido devolve ""', icone('nao-existe') === '');
 console.log('comportamento basico');
 const p = new ctx.SkPaginador({pagina: 2, tamanhoPagina: 10, total: 137});
 checar('SkPaginador calcula 14 paginas', p._totalPaginas() === 14);
+
+const dp = new ctx.SkDatePicker();
+checar('SkDatePicker mascara data', dp.maskInput('01022026', 'DATA') === '01/02/2026');
+checar('SkDatePicker valida data real', dp.parseValue('31/02/2026', 'DATA') === null);
+// Aceita . - / ou espaco como separador, mas exige os 8 digitos (01.02.2026,
+// nao 1.2.2026) - comportamento da origem, preservado no porte.
+checar('SkDatePicker normaliza DATA_HORA', dp.parseValue('01.02.2026 0930', 'DATA_HORA') === '01/02/2026 09:30');
+checar('SkDatePicker recusa data com digitos faltando', dp.parseValue('1.2.2026', 'DATA') === null);
+
+const te = new ctx.SkTreeEstrutura();
+const raizes = te.construirArvore([
+    {codMap: 1, codMapPai: null, sequencia: 2},
+    {codMap: 2, codMapPai: null, sequencia: 1},
+    {codMap: 3, codMapPai: 2, sequencia: 1}
+]);
+checar('SkTreeEstrutura ordena e aninha', raizes.length === 2 && raizes[0].codMap === 2 && raizes[0].filhos.length === 1);
 
 if (falhas.length) {
     console.error('\n' + falhas.length + ' verificacao(oes) falharam');

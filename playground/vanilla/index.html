@@ -15,15 +15,23 @@
         }
         h1 { font-family: Poppins, sans-serif; font-size: 1.25rem; margin: 0 0 4px; }
         p.sub { margin: 0 0 28px; color: #64748b; font-size: 0.875rem; }
-        section { margin-bottom: 32px; max-width: 720px; }
+        section { margin-bottom: 32px; max-width: 760px; }
         h2 { font-family: Poppins, sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: .04em; color: #94a3b8; margin: 0 0 10px; }
-        .linha { display: flex; gap: 8px; flex-wrap: wrap; }
+        .linha { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; }
+        .campo { width: 240px; }
         .demo-btn {
             height: 36px; padding: 0 14px; border-radius: 10px; cursor: pointer;
             border: 1px solid #e2e8f0; background: #fff; font-weight: 600; font-size: .8125rem;
             font-family: Poppins, sans-serif;
         }
         .demo-btn:hover { border-color: #22c55e; color: #22c55e; }
+
+        /* Layout da demo do resizer - o painel e o trilho sao do HOST,
+           o componente so aplica largura e arrasta. */
+        .demo-split { display: flex; height: 180px; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #fff; }
+        .demo-painel { background: #f8fafc; padding: 12px; font-size: .8125rem; overflow: auto; }
+        .demo-conteudo { flex: 1; padding: 12px; font-size: .8125rem; color: #64748b; }
+        pre { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; font-size: .75rem; overflow: auto; margin: 0; }
     </style>
 </head>
 <body>
@@ -57,6 +65,57 @@
     </section>
 
     <section>
+        <h2>SkCustomSelect</h2>
+        <p class="sub" style="margin-bottom:10px">
+            O <code>&lt;select&gt;</code> original continua sendo a fonte da verdade — escolher
+            dispara <code>change</code> nele. Teclado: setas, Enter, Esc, Home/End.
+        </p>
+        <div class="linha" id="selectDemo">
+            <div class="campo">
+                <label class="sk-form-label" for="selSituacao">Situação</label>
+                <select class="sk-form-input" id="selSituacao">
+                    <option value="A">Ativo</option>
+                    <option value="I" selected>Inativo</option>
+                    <option value="R">Em reforma</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label class="sk-form-label" for="selBloqueado">Campo protegido</label>
+                <select class="sk-form-input" id="selBloqueado" disabled>
+                    <option>Somente leitura</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>SkDatePicker</h2>
+        <div class="linha">
+            <div class="campo">
+                <label class="sk-form-label" for="dtData">DATA</label>
+                <div class="sk-input-cal-wrap">
+                    <input type="text" id="dtData" placeholder="dd/mm/aaaa">
+                    <button type="button" class="sk-btn-cal" id="btnDtData"></button>
+                </div>
+            </div>
+            <div class="campo">
+                <label class="sk-form-label" for="dtDataHora">DATA_HORA</label>
+                <div class="sk-input-cal-wrap">
+                    <input type="text" id="dtDataHora" placeholder="dd/mm/aaaa hh:mm">
+                    <button type="button" class="sk-btn-cal" id="btnDtDataHora"></button>
+                </div>
+            </div>
+            <div class="campo">
+                <label class="sk-form-label" for="dtHora">HORA</label>
+                <div class="sk-input-cal-wrap">
+                    <input type="text" id="dtHora" placeholder="hh:mm">
+                    <button type="button" class="sk-btn-cal" id="btnDtHora"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
         <h2>SkInfoCard</h2>
         <div id="cardDemo"></div>
     </section>
@@ -66,8 +125,28 @@
         <div id="paginadorDemo"></div>
     </section>
 
+    <section>
+        <h2>SkTreeResizer</h2>
+        <p class="sub" style="margin-bottom:10px">Arraste o trilho; duplo clique restaura o padrão. A largura fica no localStorage.</p>
+        <div class="demo-split">
+            <div class="demo-painel" id="demoPainel">Painel redimensionável</div>
+            <div class="sk-tree-resizer-trilho" id="demoTrilho"></div>
+            <div class="demo-conteudo">Conteúdo ao lado. Largura atual: <strong id="demoLargura">—</strong></div>
+        </div>
+    </section>
+
+    <section>
+        <h2>SkTreeEstrutura</h2>
+        <p class="sub" style="margin-bottom:10px">Puro, sem DOM — saída de <code>construirArvore</code> + <code>recalcularGrauSequencia</code>:</p>
+        <pre id="arvoreDemo"></pre>
+    </section>
+
     <script type="module">
-        import {SkToast, SkTooltip, SkConfirmDialog, SkInfoCard, SkPaginador, VERSION} from '@sk-ui/core';
+        import {
+            SkToast, SkTooltip, SkConfirmDialog, SkInfoCard, SkPaginador,
+            SkCustomSelect, SkDatePicker, SkTreeEstrutura, SkTreeResizer,
+            icone, VERSION
+        } from '@sk-ui/core';
 
         console.log('sk-ui', VERSION);
 
@@ -94,6 +173,21 @@
             });
         });
 
+        // SkCustomSelect: o change vem do <select> original, nunca do widget.
+        SkCustomSelect(document.getElementById('selectDemo'));
+        document.getElementById('selSituacao').addEventListener('change', (e) => {
+            SkToast.success('Situação', 'Novo valor do <select>: ' + e.target.value);
+        });
+
+        // SkDatePicker: o ícone do botão vem do registry inline da lib.
+        ['btnDtData', 'btnDtDataHora', 'btnDtHora'].forEach((id) => {
+            document.getElementById(id).innerHTML = icone('calendar');
+        });
+        const datePicker = new SkDatePicker();
+        datePicker.attachTo('dtData', 'DATA');
+        datePicker.attachTo('dtDataHora', 'DATA_HORA');
+        datePicker.attachTo('dtHora', 'HORA');
+
         new SkInfoCard(document.getElementById('cardDemo')).mount({
             icone: 'info',
             titulo: 'Conflitos de agenda',
@@ -111,6 +205,35 @@
             }
         });
         paginador.mount(paginadorEl);
+
+        const larguraEl = document.getElementById('demoLargura');
+        new SkTreeResizer({
+            painel: '#demoPainel',
+            trilho: '#demoTrilho',
+            storageKey: 'sk-ui.playground.larguraPainel',
+            larguraPadrao: 240,
+            larguraMin: 140,
+            larguraMax: 480,
+            onChange: (px) => { larguraEl.textContent = px + 'px'; }
+        }).iniciar();
+
+        const estrutura = new SkTreeEstrutura();
+        const nos = [
+            {codMap: 1, codMapPai: null, sequencia: 2, codigo: 'B', descricao: 'Fábrica Sul'},
+            {codMap: 2, codMapPai: null, sequencia: 1, codigo: 'A', descricao: 'Fábrica Norte'},
+            {codMap: 3, codMapPai: 2, sequencia: 2, codigo: 'A2', descricao: 'Linha 2'},
+            {codMap: 4, codMapPai: 2, sequencia: 1, codigo: 'A1', descricao: 'Linha 1'},
+            {codMap: 5, codMapPai: 4, sequencia: 1, codigo: 'A1.1', descricao: 'Prensa'}
+        ];
+        const raizes = estrutura.construirArvore(nos);
+        estrutura.recalcularGrauSequencia(raizes);
+        const desenhar = (lista, nivel = 0) => lista.map((n) =>
+            '  '.repeat(nivel) + '• ' + n.codigo + ' — ' + n.descricao
+            + '  (grau ' + n.grau + ', seq ' + n.sequencia + ')\n'
+            + desenhar(n.filhos, nivel + 1)
+        ).join('');
+        document.getElementById('arvoreDemo').textContent = desenhar(raizes)
+            + '\nfiltro "prensa" → ' + JSON.stringify(estrutura.coletarVisiveisPorFiltro(nos, 'prensa'));
     </script>
 </body>
 </html>

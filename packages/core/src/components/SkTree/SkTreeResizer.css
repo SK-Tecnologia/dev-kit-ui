@@ -1,0 +1,46 @@
+/**
+ * SkTreeResizer.css
+ * ----------------------------------------------------------------------------
+ * Estado de arrasto do trilho. Na origem a classe `arvore-resizing` era
+ * aplicada no <body> mas NENHUM CSS do addon a definia - o cursor voltava a
+ * ser o padrao no meio do arrasto e o texto da tela era selecionado junto.
+ * Aqui ela ganha estilo de verdade.
+ *
+ * A classe de trilho (.sk-tree-resizer-trilho) e opcional: o host pode
+ * estilizar o proprio elemento e so passa-lo em `trilho`.
+ */
+
+body.sk-resizing,
+body.arvore-resizing {
+    cursor: col-resize;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body.sk-resizing *,
+body.arvore-resizing * {
+    cursor: col-resize !important;
+}
+
+.sk-tree-resizer-trilho {
+    flex: 0 0 auto;
+    width: 6px;
+    cursor: col-resize;
+    background: transparent;
+    position: relative;
+    transition: background 0.15s ease;
+}
+
+.sk-tree-resizer-trilho::after {
+    content: '';
+    position: absolute;
+    inset: 0 2px;
+    border-radius: 2px;
+    background: var(--sk-border);
+    transition: background 0.15s ease;
+}
+
+.sk-tree-resizer-trilho:hover::after,
+body.sk-resizing .sk-tree-resizer-trilho::after {
+    background: var(--sk-brand);
+}

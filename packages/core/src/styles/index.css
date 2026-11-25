@@ -1,10 +1,2 @@
 @import './tokens.css';
 @import './base.css';
-
-/**
- * Utilitarias Tailwind geradas em BUILD-TIME a partir do que os componentes
- * de src/components/ realmente usam (ver tailwind.config.js#content).
- * Substitui o <script src="https://cdn.tailwindcss.com"> que o addon injeta
- * em runtime hoje. Sem preflight: a lib nunca reseta o CSS da pagina host.
- */
-@tailwind utilities;

@@ -49,9 +49,12 @@ Somam-se `.form-input`, `.form-label`, `.custom-scrollbar` e `.checkbox-custom` 
 
 **Correção:** mover a regra para o `.css` do próprio componente, renomeando para o vocabulário `sk-`, e manter o nome antigo como alias enquanto as telas não forem atualizadas.
 
-### #4 — CDN em runtime
+### #4 — CDN em runtime e utilitárias Tailwind
 
-Resolvida de forma centralizada: ícones inline em `src/icons/` e Tailwind em build-time. Ver [ARQUITETURA.md](ARQUITETURA.md) §5. Nenhum componente portado deve introduzir `<script src="https://...">` ou `<i data-lucide>`.
+Resolvida de forma centralizada: ícones inline em `src/icons/`, e **nenhum Tailwind no core** — ver [ARQUITETURA.md](ARQUITETURA.md) §5. Regra para todo porte:
+
+- nada de `<script src="https://...">`, `<i data-lucide>` ou `<ion-icon>` → use `icone('nome')`;
+- nada de utilitária Tailwind no markup (`class="hidden flex-1 bg-white"`) → CSS próprio no `.css` do componente, com classe prefixada. Emitir `.hidden`/`.flex-1` a partir de uma biblioteca atropela o CSS de quem a consome.
 
 ---
 
@@ -63,17 +66,19 @@ Resolvida de forma centralizada: ícones inline em `src/icons/` e Tailwind em bu
 
 Objetivo era validar a esteira inteira — build ESM + IIFE + CSS + `.d.ts`, wrapper React, dois playgrounds — antes do volume. Feito.
 
-### Onda 1 — formulário (sem amarra, alto reuso)
+### Onda 1 — formulário (sem amarra, alto reuso) ✅ concluída
 
 `SkCustomSelect` · `SkDatePicker` · `SkTreeEstrutura` · `SkTreeResizer`
 
-Porte quase literal. `SkTreeEstrutura` é código puro (array in, array out) — bom primeiro candidato a teste unitário de verdade no repositório.
+Porte quase literal, com o algoritmo de posicionamento do `SkDatePicker` preservado integralmente. `SkTreeEstrutura` ganhou 11 testes unitários (`node --test`, sem dependência nova).
+
+Foi esta onda que derrubou a decisão de manter Tailwind no build — ver [ARQUITETURA.md](ARQUITETURA.md) §5. A amarra #4 passa a ser: **nenhuma utilitária Tailwind no markup**; cada componente traz o próprio CSS prefixado.
 
 ### Onda 2 — listagem
 
 `SkFiltroColuna` · `SkFiltroLateral` · `SkGridColumnConfig` · `SkDataGrid` · `SkFileGallery`
 
-`SkDataGrid` é o maior item do porte (996 + 424 linhas) e concentra 33 utilitárias Tailwind — é aqui que a compilação build-time do Tailwind é exercitada de verdade. Portar os três que ele usa antes dele.
+`SkDataGrid` é o maior item do porte (996 + 424 linhas) e concentra 33 utilitárias Tailwind, que viram CSS próprio (amarra #4) — é o item mais caro de toda a migração. Portar os três que ele usa antes dele.
 
 `SkFileGallery` é o único que faz rede (`fetch` + Blob para baixar anexo): o core recebe a URL pronta, nunca monta endpoint.
 
@@ -110,6 +115,8 @@ Para cada componente portado:
 - [ ] Global da tela → callback em `options` (amarra #1).
 - [ ] Markup fixo exigido → componente cria o próprio DOM (amarra #2).
 - [ ] Listeners por delegação no container, ligados uma vez.
+- [ ] Utilitárias Tailwind do markup → CSS próprio prefixado (amarra #4).
+- [ ] Teste em `test/`, quando houver lógica pura a cobrir.
 - [ ] Export em `src/index.js` **e** global em `src/global.js`.
 - [ ] Wrapper em `@sk-ui/react`, quando fizer sentido como componente/hook.
 - [ ] Demo nos dois playgrounds.

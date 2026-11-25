@@ -16,6 +16,10 @@ export {SkTooltip} from './components/SkTooltip/SkTooltip.js';
 export {SkConfirmDialog} from './components/SkConfirmDialog/SkConfirmDialog.js';
 export {SkPaginador} from './components/SkPaginador/SkPaginador.js';
 export {SkInfoCard} from './components/SkInfoCard/SkInfoCard.js';
+export {SkCustomSelect, fecharTodos as fecharSelects} from './components/SkCustomSelect/SkCustomSelect.js';
+export {SkDatePicker} from './components/SkDatePicker/SkDatePicker.js';
+export {SkTreeEstrutura} from './components/SkTree/SkTreeEstrutura.js';
+export {SkTreeResizer} from './components/SkTree/SkTreeResizer.js';
 
 export {icone, ICONES, registrarIcone, renderizarIcones} from './icons/index.js';
 export {escapeHtml} from './internal/dom.js';

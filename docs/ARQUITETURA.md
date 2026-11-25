@@ -46,16 +46,19 @@ Com isso, uma tela do addon que já define `--mms-brand` continua mandando na co
 
 > **Divergência herdada, ainda não resolvida:** o valor real em uso nos `--mms-brand` das telas é `#22c55e`, mas a skill `mms-design-system` do addon documenta `#00e277` como cor de marca, e esse valor aparece hardcoded em `SkCustomSelect`. Os dois estão expostos (`--sk-brand` e `--sk-accent`) até alguém decidir qual é a marca. Não foi unificado por conta própria — é decisão de design, não de engenharia.
 
-## 5. Ícones inline, Tailwind em build-time
+## 5. Ícones inline, e **nenhum** Tailwind
 
 A origem carrega **três** coisas por CDN em runtime: `cdn.tailwindcss.com` (injetado por JS), `unpkg.com/lucide@latest` e os dois scripts do Ionicons. Os componentes misturam `<i data-lucide>` com `<ion-icon name>`.
 
 Isso é inviável numa biblioteca: quebra sob CSP restritiva, quebra offline, e `lucide@latest` significa que um release de terceiro pode mudar o visual do produto sem aviso.
 
-Aqui:
+**Ícones** viram strings SVG em `src/icons/index.js`, com o mesmo traçado do Lucide (24×24, `currentColor`, stroke 2). `registrarIcone()` permite ao consumidor acrescentar glifos sem fork. Os nomes do Ionicons continuam funcionando via tabela de alias, e `renderizarIcones()` converte markup legado (`data-lucide`, `<ion-icon>`) — isso existe para a migração, não para código novo.
 
-- **Ícones** viram strings SVG em `src/icons/index.js`, com o mesmo traçado do Lucide (24×24, `currentColor`, stroke 2). `registrarIcone()` permite ao consumidor acrescentar glifos sem fork. Os nomes do Ionicons continuam funcionando via tabela de alias, e `renderizarIcones()` converte markup legado (`data-lucide`, `<ion-icon>`) — isso existe para a migração, não para código novo.
-- **Tailwind** roda só no build, com o tema copiado do `TailwindBootstrap.js` do addon, para que os componentes com utilitárias (`SkDataGrid`, `SkTree`, …) rendam igual. **`preflight` fica desligado**: uma biblioteca nunca pode resetar o CSS da página que a hospeda — faria a tela Sankhya em volta (e o app do cliente) mudar de aparência.
+**Tailwind foi retirado do core.** A decisão original era mantê-lo em build-time com `preflight` desligado; o primeiro componente portado que usa utilitárias (`SkCustomSelect`) mostrou o furo: as utilitárias que o markup usa são `hidden`, `relative`, `w-full`, `truncate`, `flex-1`, `bg-white`, `shadow-lg`, `px-3`… Emitir essas classes no CSS de uma biblioteca é despejar nomes genéricos no namespace global de quem a consome — um `.hidden{display:none}` nosso pode mudar o comportamento de um app React que já tem a própria `.hidden`.
+
+As duas saídas eram `prefix: 'sk-'` no Tailwind ou CSS próprio. Ambas exigem reescrever o mesmo markup (`class="hidden"` → outra coisa), mas a segunda não carrega uma dependência de build. Então: **cada componente traz o próprio CSS, com classes prefixadas**, e o core não depende de Tailwind em lugar nenhum. O `postcss.config.js` ficou só com o autoprefixer.
+
+Consequência para os próximos portes: as ~33 utilitárias do `SkDataGrid` e as 16 do `SkTree` viram CSS do componente. É trabalho mecânico e o resultado é um CSS menor e auditável.
 
 ## 6. Classes de chassi vêm junto
 
