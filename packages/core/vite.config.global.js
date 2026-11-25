@@ -17,7 +17,10 @@ export default defineConfig({
         sourcemap: true,
         lib: {
             entry: resolve(import.meta.dirname, 'src/global.js'),
-            name: 'SkUI',
+            // NAO use 'SkUI' aqui: o Rollup atribui os exports do bundle a
+            // esse nome no escopo global, e o src/global.js monta o window.SkUI
+            // dele proprio (com o namespace `icones`), que seria sobrescrito.
+            name: 'SkUIBundle',
             formats: ['iife'],
             fileName: () => 'sk-ui.global.js'
         },

@@ -82,6 +82,7 @@ npm install
 npm run build          # core (esm + cjs + iife + css + .d.ts) e react
 npm run dev:vanilla    # playground sem framework   → http://localhost:5180
 npm run dev:react      # playground React           → http://localhost:5181
+npm run test:smoke     # verifica o bundle IIFE (caminho do addon) sem browser
 ```
 
 Os dois playgrounds apontam para o **fonte** dos pacotes, não para `dist/`: editar um componente recarrega na hora.

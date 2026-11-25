@@ -11,6 +11,11 @@
  * Reexporta de ./index.js (e nao dos componentes direto) de proposito: assim
  * o CSS emitido por este build e o mesmo do build ESM, e nao existe risco de
  * o arquivo global sair sem os tokens/base que os componentes precisam.
+ *
+ * Este arquivo NAO exporta nada de proposito: num build IIFE, o Rollup
+ * atribui os exports do modulo ao global nomeado em build.lib.name, o que
+ * sobrescreveria o window.SkUI montado aqui embaixo por um objeto sem o
+ * namespace `icones`. Entry de efeito colateral, so.
  */
 import {
     SkToast,
@@ -44,5 +49,3 @@ if (typeof window !== 'undefined') {
         icones: {icone, ICONES, registrarIcone, renderizarIcones}
     };
 }
-
-export {SkToast, SkTooltip, SkConfirmDialog, SkPaginador, SkInfoCard, VERSION};
