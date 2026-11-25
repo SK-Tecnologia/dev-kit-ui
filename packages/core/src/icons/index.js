@@ -1,0 +1,148 @@
+/**
+ * icons/index.js
+ * ----------------------------------------------------------------------------
+ * Registry de icones INLINE - resolve a amarra #4 do levantamento: hoje o
+ * addon carrega DUAS bibliotecas de icone por CDN (Lucide via
+ * <script src="https://unpkg.com/lucide@latest"> e Ionicons via
+ * <script type="module" src=".../ionicons.esm.js">) e os componentes misturam
+ * <i data-lucide="..."> com <ion-icon name="...">.
+ *
+ * Aqui os glifos viram string SVG embutida no bundle: funciona offline, sob
+ * CSP restritiva, e sem o flash de icone vazio enquanto o CDN nao respondeu.
+ * Tracado/viewBox identicos aos do Lucide (24x24, stroke currentColor,
+ * stroke-width 2) para o visual nao mudar em relacao ao addon.
+ *
+ * Nomes Ionicons usados pelos componentes portados ficam registrados como
+ * ALIAS (chevron-back -> chevron-left, etc.), entao markup antigo continua
+ * valendo.
+ */
+
+/** @type {Record<string, string>} conteudo interno do <svg> por nome de icone */
+export const ICONES = {
+    'check': '<path d="M20 6 9 17l-5-5"/>',
+    'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    'alert-circle': '<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+    'alert-triangle': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    'info': '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    'help-circle': '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+    'copy': '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    'chevron-left': '<path d="m15 18-6-6 6-6"/>',
+    'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+    'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+    'chevron-up': '<path d="m18 15-6-6-6 6"/>',
+    'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
+    'trash-2': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>',
+    'refresh-cw': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+    'settings': '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+    'more-vertical': '<circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>',
+    'printer': '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V2h12v7"/><rect width="12" height="8" x="6" y="14" rx="1"/>',
+    'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    'calendar': '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+    'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+    'save': '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
+    'clipboard-list': '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+    'filter': '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+    'file-text': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>'
+};
+
+/** Nomes Ionicons/legados que os componentes do addon ainda passam. */
+const ALIAS = {
+    'chevron-back': 'chevron-left',
+    'chevron-forward': 'chevron-right',
+    'chevron-down-outline': 'chevron-down',
+    'close': 'x',
+    'close-outline': 'x',
+    'checkmark': 'check',
+    'checkmark-outline': 'check',
+    'search-outline': 'search',
+    'calendar-outline': 'calendar',
+    'information-circle-outline': 'info',
+    'warning-outline': 'alert-triangle',
+    'alert-circle-outline': 'alert-circle',
+    'add-outline': 'plus',
+    'trash-outline': 'trash-2',
+    'settings-outline': 'settings',
+    'ellipsis-vertical': 'more-vertical',
+    'print-outline': 'printer',
+    'download-outline': 'download',
+    'funnel-outline': 'filter',
+    'document-text-outline': 'file-text',
+    'list-outline': 'clipboard-list'
+};
+
+/**
+ * Registra (ou substitui) um icone - deixa o consumidor acrescentar o glifo
+ * dele sem fork da biblioteca.
+ *
+ * @param {string} nome
+ * @param {string} conteudoSvg conteudo interno do <svg> (paths, circles, ...)
+ */
+export function registrarIcone(nome, conteudoSvg) {
+    ICONES[nome] = conteudoSvg;
+}
+
+/**
+ * @param {string} nome nome do icone (ou alias Ionicons)
+ * @returns {string|null} nome canonico, ou null se desconhecido
+ */
+function resolver(nome) {
+    if (!nome) {
+        return null;
+    }
+    if (ICONES[nome]) {
+        return nome;
+    }
+    const alias = ALIAS[nome];
+    return alias && ICONES[alias] ? alias : null;
+}
+
+/**
+ * Devolve o SVG do icone como string, pronto pra concatenar em innerHTML.
+ * Icone desconhecido devolve '' (nunca quebra o render de quem chamou).
+ *
+ * @param {string} nome
+ * @param {{classe?: string, tamanho?: string|number}=} opts
+ * @returns {string}
+ */
+export function icone(nome, opts) {
+    const canonico = resolver(nome);
+    if (!canonico) {
+        return '';
+    }
+    const o = opts || {};
+    const classe = o.classe ? 'sk-icon ' + o.classe : 'sk-icon';
+    const tamanho = o.tamanho == null
+        ? ''
+        : ' style="width:' + o.tamanho + ';height:' + o.tamanho + '"';
+    return '<svg class="' + classe + '" viewBox="0 0 24 24" aria-hidden="true"' + tamanho + '>'
+        + ICONES[canonico]
+        + '</svg>';
+}
+
+/**
+ * Troca, dentro de uma raiz, todo elemento marcado com data-sk-icon="nome"
+ * pelo SVG correspondente. Equivalente ao lucide.createIcons({nodes}) que os
+ * componentes chamavam depois de cada innerHTML - util quando o HTML veio de
+ * um template do consumidor em vez de icone().
+ *
+ * Tambem aceita o markup legado <i data-lucide="nome"> e <ion-icon name="nome">
+ * para facilitar a migracao de telas existentes.
+ *
+ * @param {ParentNode=} raiz default: document
+ */
+export function renderizarIcones(raiz) {
+    const escopo = raiz || document;
+    const seletor = '[data-sk-icon],[data-lucide],ion-icon[name]';
+    escopo.querySelectorAll(seletor).forEach((el) => {
+        const nome = el.getAttribute('data-sk-icon')
+            || el.getAttribute('data-lucide')
+            || el.getAttribute('name');
+        const svg = icone(nome, {classe: el.getAttribute('class') || ''});
+        if (!svg) {
+            return;
+        }
+        el.outerHTML = svg;
+    });
+}
+
+export default {ICONES, icone, registrarIcone, renderizarIcones};

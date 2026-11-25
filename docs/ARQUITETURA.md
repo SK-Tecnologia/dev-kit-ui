@@ -1,0 +1,80 @@
+# Arquitetura e decisões
+
+Cada seção registra uma decisão e o motivo dela, para que uma mudança futura seja uma escolha consciente e não um acidente.
+
+## 1. O core é vanilla, e continua vanilla
+
+Os componentes da origem já são framework-free: `options` + `mount(el)`, innerHTML + rewire, callbacks para fora, nenhum conhecimento de Angular ou de `ServiceProxy`. Essa disciplina é o que torna a extração viável — e é o que permite que o mesmo código sirva uma tela Angular do Sankhya e um app React.
+
+Portanto: **nenhuma dependência de runtime no core.** Framework entra só nos pacotes de wrapper.
+
+### Por que não reescrever em React e gerar web components
+
+Porque o addon não pode consumir React (não tem bundler nem build step), e web components trariam Shadow DOM — que isolaria justamente o CSS que a tela Sankhya ao redor precisa compartilhar. O caminho inverso (vanilla no core, wrapper fino em React) atende os dois consumidores sem penalizar nenhum.
+
+## 2. Três formatos de saída, um código-fonte
+
+| Arquivo | Formato | Consumidor |
+| --- | --- | --- |
+| `dist/sk-ui.js` | ESM | React, Vite, Next, Webpack |
+| `dist/sk-ui.cjs` | CommonJS | Node, ferramentas legadas, Jest |
+| `dist/sk-ui.global.js` | IIFE | Addon Sankhya (`<script src>`) |
+| `dist/sk-ui.css` | CSS | ambos |
+| `dist/types/` | `.d.ts` | autocomplete e type-check |
+
+O build IIFE (`src/global.js`) reexporta de `src/index.js` e publica os globais `window.SkToast`, `window.SkConfirmDialog`, … — **exatamente os nomes que as telas do addon já usam**. Essa é a decisão que torna a migração barata: trocar 23 tags `<script>` por uma só, sem reescrever controller.
+
+`src/global.js` importa de `./index.js` (e não dos componentes diretamente) para que o CSS emitido pelos dois builds seja idêntico — caso contrário o arquivo global sairia sem os tokens e as classes base.
+
+## 3. Tipos por JSDoc, não TypeScript
+
+O código é JavaScript com JSDoc; o `.d.ts` é gerado por `tsc --allowJs --emitDeclarationOnly`.
+
+Motivo: ainda faltam ~13.000 linhas para portar, incluindo arquivos de 1.000+ linhas. Converter tudo para TS multiplicaria o custo e o risco de regressão de um porte que, de resto, é quase cópia. JSDoc entrega autocomplete e tipos publicados sem transformar o porte em reescrita. Se um dia o core virar TS, será por decisão própria, não por efeito colateral da extração.
+
+## 4. Tokens CSS, não cores literais
+
+`src/styles/tokens.css` é a fonte única. Nenhum componente usa cor literal — sempre `var(--sk-*)`.
+
+Na origem, os mesmos `--mms-*` estavam **duplicados no topo dos 7 CSS de tela**, e o `#00e277` aparecia hardcoded dentro de componentes. Aqui cada token tem fallback para o `--mms-*` equivalente:
+
+```css
+--sk-brand: var(--mms-brand, #22c55e);
+```
+
+Com isso, uma tela do addon que já define `--mms-brand` continua mandando na cor durante a migração, sem alteração. Um projeto React só redefine `--sk-*` em `:root`.
+
+> **Divergência herdada, ainda não resolvida:** o valor real em uso nos `--mms-brand` das telas é `#22c55e`, mas a skill `mms-design-system` do addon documenta `#00e277` como cor de marca, e esse valor aparece hardcoded em `SkCustomSelect`. Os dois estão expostos (`--sk-brand` e `--sk-accent`) até alguém decidir qual é a marca. Não foi unificado por conta própria — é decisão de design, não de engenharia.
+
+## 5. Ícones inline, Tailwind em build-time
+
+A origem carrega **três** coisas por CDN em runtime: `cdn.tailwindcss.com` (injetado por JS), `unpkg.com/lucide@latest` e os dois scripts do Ionicons. Os componentes misturam `<i data-lucide>` com `<ion-icon name>`.
+
+Isso é inviável numa biblioteca: quebra sob CSP restritiva, quebra offline, e `lucide@latest` significa que um release de terceiro pode mudar o visual do produto sem aviso.
+
+Aqui:
+
+- **Ícones** viram strings SVG em `src/icons/index.js`, com o mesmo traçado do Lucide (24×24, `currentColor`, stroke 2). `registrarIcone()` permite ao consumidor acrescentar glifos sem fork. Os nomes do Ionicons continuam funcionando via tabela de alias, e `renderizarIcones()` converte markup legado (`data-lucide`, `<ion-icon>`) — isso existe para a migração, não para código novo.
+- **Tailwind** roda só no build, com o tema copiado do `TailwindBootstrap.js` do addon, para que os componentes com utilitárias (`SkDataGrid`, `SkTree`, …) rendam igual. **`preflight` fica desligado**: uma biblioteca nunca pode resetar o CSS da página que a hospeda — faria a tela Sankhya em volta (e o app do cliente) mudar de aparência.
+
+## 6. Classes de chassi vêm junto
+
+`.form-input`, `.form-label`, `.custom-scrollbar`, `.checkbox-custom`: a origem usava essas classes dentro dos componentes mas as definia no CSS de cada *tela*. Um componente que só fica certo se a tela trouxer o CSS dele não é reusável.
+
+`src/styles/base.css` define as versões `.sk-*` e mantém os nomes antigos como alias, para o markup existente do addon não quebrar durante a transição.
+
+## 7. A fronteira `core` × `sankhya`
+
+Fica em `@sk-ui/sankhya` o que conhece o modelo de dados do ERP (`MTL_TELA`/`MTL_TELAABA`/`MTL_TELACAMPO`) ou exige um `ApiService` com métodos específicos: `SkPainelDinamico`, `SkScreenConfigModal`, `SkVinculoConfigModal`, `SkVinculoGenericoController`, `NivelIcones`.
+
+Eles continuam usando o core (grid, toolbar, tokens) — só não são publicados como parte dele. O core precisa servir um projeto React que não tem Sankhya nenhum atrás; contrabandear o contrato do ERP para dentro dele tornaria a fronteira invisível e, em pouco tempo, inexistente.
+
+## 8. Sem binding reativo — e o que isso significa em React
+
+O core não observa nada: `mount()` reconstrói via innerHTML. O wrapper React traduz isso para "re-mount quando as props mudarem" (`useSkComponent`), que é o contrato que um componente React precisa oferecer.
+
+Exceção deliberada: `SkInfoCard` com `children` usa `createPortal` para o React renderizar o corpo de verdade dentro do chassi desenhado pelo core — sem innerHTML, preservando estado e eventos do React. Esse é o padrão a seguir quando um componente portado tiver slot de conteúdo.
+
+## 9. Z-index em um lugar só
+
+`--sk-z-dropdown: 10000`, `--sk-z-tooltip: 10001`, `--sk-z-modal: 10020`, `--sk-z-toast: 10050`. Na origem esses números estavam espalhados por arquivo. Centralizados, dá para auditar as sobreposições de uma vez e o host pode deslocar a faixa inteira se precisar conviver com o z-index de outro app.

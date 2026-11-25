@@ -1,0 +1,75 @@
+/**
+ * tokens.css
+ * ----------------------------------------------------------------------------
+ * Fonte unica dos tokens visuais da biblioteca. Equivalente aos --mms-* que
+ * hoje estao DUPLICADOS no topo dos 7 CSS de tela do modulo-manutecao-skms-all-addon
+ * (cada tela redeclarava os mesmos valores).
+ *
+ * Todo token e sobrescrivivel pelo host: basta redeclarar em :root (ou em
+ * qualquer ancestral) depois de importar o sk-ui.css. Nenhum componente usa
+ * cor literal - sempre var(--sk-*).
+ *
+ * Compatibilidade com o addon atual: os --mms-* continuam valendo como
+ * FALLBACK, entao uma tela que ja define --mms-brand continua mandando na cor
+ * sem precisar mudar nada durante a migracao.
+ */
+
+:root {
+    /* Marca. #22c55e e o valor real em uso nos --mms-brand das telas;
+       #00e277 aparece hardcoded em alguns componentes antigos (SkCustomSelect)
+       e esta exposto separadamente como --sk-accent ate ser unificado. */
+    --sk-brand: var(--mms-brand, #22c55e);
+    --sk-brand-hover: var(--mms-brand-hover, #16a34a);
+    --sk-brand-light: var(--mms-brand-light, #dcfce7);
+    --sk-brand-dark: var(--mms-brand-dark, #1e293b);
+    --sk-brand-gray: var(--mms-brand-gray, #64748b);
+    --sk-accent: #00e277;
+
+    /* Superficies */
+    --sk-bg: var(--mms-bg, #f8fafc);
+    --sk-surface: #ffffff;
+    --sk-border: #e2e8f0;
+    --sk-border-soft: #f1f5f9;
+
+    /* Texto */
+    --sk-text: #0f172a;
+    --sk-text-muted: #64748b;
+    --sk-text-faint: #94a3b8;
+
+    /* Estados */
+    --sk-danger: #ef4444;
+    --sk-danger-hover: #dc2626;
+    --sk-danger-bg: #fef2f2;
+    --sk-warning: #f97316;
+    --sk-warning-bg: #fff7ed;
+    --sk-info: #3b82f6;
+    --sk-info-bg: #eff6ff;
+    --sk-success: #16a34a;
+
+    /* Sombras */
+    --sk-shadow-soft: var(--mms-shadow-soft, 0 4px 20px -2px rgba(0, 0, 0, 0.05));
+    --sk-shadow-glow: var(--mms-shadow-glow, 0 4px 14px 0 rgba(34, 197, 94, 0.39));
+    --sk-shadow-pop: 0 12px 40px -8px rgba(15, 23, 42, 0.22);
+
+    /* Raios */
+    --sk-radius-sm: 8px;
+    --sk-radius: 12px;
+    --sk-radius-lg: 16px;
+    --sk-radius-xl: 20px;
+
+    /* Metricas de formulario */
+    --sk-campo-h: var(--mms-campo-h, 42px);
+    --sk-campo-w: var(--mms-campo-w, 360px);
+    --sk-label-col: var(--mms-label-col, 200px);
+    --sk-lookup-cod-w: var(--mms-lookup-cod-w, 110px);
+
+    /* Tipografia */
+    --sk-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --sk-font-display: 'Poppins', 'Inter', sans-serif;
+
+    /* Empilhamento - um unico lugar para auditar z-index da lib */
+    --sk-z-dropdown: 10000;
+    --sk-z-tooltip: 10001;
+    --sk-z-modal: 10020;
+    --sk-z-toast: 10050;
+}

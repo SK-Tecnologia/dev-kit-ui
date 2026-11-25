@@ -1,0 +1,40 @@
+{
+  "name": "@sk-ui/react",
+  "version": "0.1.0",
+  "description": "Wrappers React finos sobre @sk-ui/core.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "files": ["dist", "src"],
+  "main": "./dist/sk-ui-react.cjs",
+  "module": "./dist/sk-ui-react.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/sk-ui-react.js",
+      "require": "./dist/sk-ui-react.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vite build && npm run types",
+    "types": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@sk-ui/core": "0.1.0"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  }
+}

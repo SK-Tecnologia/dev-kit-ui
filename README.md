@@ -1,0 +1,95 @@
+# sk-ui
+
+Biblioteca de componentes de UI da SK Tecnologia. O núcleo é **vanilla JS, zero dependências de runtime**, e é consumido por dois caminhos muito diferentes:
+
+- **Addons Sankhya** (Add-on Studio HTML5) — script clássico, sem bundler, via `dist/sk-ui.global.js`, que publica os mesmos globais `window.Sk*` que as telas já usam hoje.
+- **Projetos React** — via ESM (`import {SkPaginador} from '@sk-ui/react'`), com wrappers finos que embrulham o core no ciclo de vida do React.
+
+A origem é a pasta `vc/src/main/webapp/components/` do `modulo-manutecao-skms-all-addon`: 23 componentes vivos, ~15.000 linhas, que já seguiam um contrato uniforme (`options` + `mount(el)`, callbacks, sem framework). Este repositório é a extração disso em algo versionável e reusável.
+
+## Pacotes
+
+| Pacote | O que é |
+| --- | --- |
+| `@sk-ui/core` | Componentes vanilla + tokens CSS + registry de ícones inline. Builds ESM, CJS e IIFE. |
+| `@sk-ui/react` | Wrappers React (`<SkPaginador/>`, `<SkInfoCard/>`, `useSkToast`, `useSkConfirm`, `useSkTooltip`). |
+| `@sk-ui/sankhya` | Reservado para os componentes que dependem do modelo de dados Sankhya (`MTL_TELA`…). Ainda vazio — ver o README dele. |
+
+## Estado atual (v0.1.0)
+
+Fatia vertical completa, da fonte ao consumo, com 5 componentes portados:
+
+`SkToast` · `SkTooltip` · `SkConfirmDialog` · `SkPaginador` · `SkInfoCard`
+
+O resto do catálogo e a ordem de porte estão em [`docs/MIGRACAO.md`](docs/MIGRACAO.md).
+
+## Uso em projeto React
+
+```bash
+npm install @sk-ui/core @sk-ui/react
+```
+
+```jsx
+import {SkPaginador, SkInfoCard, useSkToast, useSkConfirm, useSkTooltip} from '@sk-ui/react';
+import '@sk-ui/core/sk-ui.css';   // uma vez, no root do app
+
+function Listagem() {
+    const toast = useSkToast();
+    const confirmar = useSkConfirm();
+    useSkTooltip();                 // habilita data-sk-tooltip="..."
+
+    const [pagina, setPagina] = useState(1);
+
+    async function excluir() {
+        if (await confirmar({type: 'danger', title: 'Excluir registro?'})) {
+            toast.success('Excluído', 'Registro removido.');
+        }
+    }
+
+    return (
+        <SkInfoCard icone="info" titulo="Resultados">
+            <SkPaginador
+                pagina={pagina}
+                tamanhoPagina={10}
+                total={137}
+                onMudarPagina={({pagina}) => setPagina(pagina)}
+            />
+        </SkInfoCard>
+    );
+}
+```
+
+## Uso em addon Sankhya
+
+Copie `packages/core/dist/` para `vc/src/main/webapp/components/sk-ui/` e troque, no launcher da tela:
+
+```html
+<!-- launcher/MinhaTela.include -->
+<link rel="stylesheet" href="components/sk-ui/sk-ui.css"></link>
+
+<!-- launcher/MinhaTela.body -->
+<script type="text/javascript" src="components/sk-ui/sk-ui.global.js"></script>
+```
+
+Isso substitui, de uma vez: os `<script>`/`<link>` de cada `components/SkX/`, o `<script src="https://unpkg.com/lucide@latest">`, as duas tags do Ionicons e — conforme os componentes forem migrando — o `cdn.tailwindcss.com` injetado pelo `TailwindBootstrap.js`.
+
+Os globais continuam idênticos (`window.SkToast.success(...)`, `new window.SkConfirmDialog()`, …), então **nenhum controller precisa ser reescrito**. Há também o namespace agregado `window.SkUI` para código novo.
+
+## Desenvolvimento
+
+```bash
+npm install
+npm run build          # core (esm + cjs + iife + css + .d.ts) e react
+npm run dev:vanilla    # playground sem framework   → http://localhost:5180
+npm run dev:react      # playground React           → http://localhost:5181
+```
+
+Os dois playgrounds apontam para o **fonte** dos pacotes, não para `dist/`: editar um componente recarrega na hora.
+
+> Em ambiente com `allowScripts` restritivo do npm, o `esbuild` (dependência do Vite) precisa do postinstall liberado uma vez: `npm install-scripts approve esbuild && npm rebuild esbuild`. Já está registrado no `package.json` da raiz.
+
+## Documentação
+
+- [`docs/CATALOGO.md`](docs/CATALOGO.md) — os 31 componentes da origem, o que cada um faz e para onde vai.
+- [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) — as decisões de build, tokens, ícones e fronteira de pacotes, com o porquê.
+- [`docs/MIGRACAO.md`](docs/MIGRACAO.md) — ordem de porte, as 4 amarras a desatar e o checklist por componente.

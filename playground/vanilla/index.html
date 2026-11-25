@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sk-ui · playground vanilla</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 32px;
+            background: #f8fafc;
+            font-family: Inter, sans-serif;
+            color: #0f172a;
+        }
+        h1 { font-family: Poppins, sans-serif; font-size: 1.25rem; margin: 0 0 4px; }
+        p.sub { margin: 0 0 28px; color: #64748b; font-size: 0.875rem; }
+        section { margin-bottom: 32px; max-width: 720px; }
+        h2 { font-family: Poppins, sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: .04em; color: #94a3b8; margin: 0 0 10px; }
+        .linha { display: flex; gap: 8px; flex-wrap: wrap; }
+        .demo-btn {
+            height: 36px; padding: 0 14px; border-radius: 10px; cursor: pointer;
+            border: 1px solid #e2e8f0; background: #fff; font-weight: 600; font-size: .8125rem;
+            font-family: Poppins, sans-serif;
+        }
+        .demo-btn:hover { border-color: #22c55e; color: #22c55e; }
+    </style>
+</head>
+<body>
+    <h1>sk-ui · playground vanilla</h1>
+    <p class="sub">Mesmo caminho de consumo do addon Sankhya: nenhum framework, nenhum CDN de Tailwind/Lucide/Ionicons.</p>
+
+    <section>
+        <h2>SkToast</h2>
+        <div class="linha">
+            <button class="demo-btn" data-toast="success">success</button>
+            <button class="demo-btn" data-toast="error">error</button>
+            <button class="demo-btn" data-toast="warning">warning</button>
+            <button class="demo-btn" data-toast="info">info</button>
+        </div>
+    </section>
+
+    <section>
+        <h2>SkConfirmDialog</h2>
+        <div class="linha">
+            <button class="demo-btn" data-confirm="warning">warning</button>
+            <button class="demo-btn" data-confirm="danger">danger</button>
+            <button class="demo-btn" data-confirm="info">info (onlyOk)</button>
+        </div>
+    </section>
+
+    <section>
+        <h2>SkTooltip</h2>
+        <div class="linha">
+            <button class="demo-btn" data-sk-tooltip="Aparece depois de 600ms parado aqui.">passe o mouse e espere</button>
+        </div>
+    </section>
+
+    <section>
+        <h2>SkInfoCard</h2>
+        <div id="cardDemo"></div>
+    </section>
+
+    <section>
+        <h2>SkPaginador</h2>
+        <div id="paginadorDemo"></div>
+    </section>
+
+    <script type="module">
+        import {SkToast, SkTooltip, SkConfirmDialog, SkInfoCard, SkPaginador, VERSION} from '@sk-ui/core';
+
+        console.log('sk-ui', VERSION);
+
+        SkTooltip.iniciar({atrasoMs: 600});
+
+        document.querySelectorAll('[data-toast]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const tipo = btn.getAttribute('data-toast');
+                SkToast[tipo]('Título do ' + tipo, 'Mensagem de exemplo do toast ' + tipo + '.');
+            });
+        });
+
+        const dialog = new SkConfirmDialog();
+        document.querySelectorAll('[data-confirm]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const type = btn.getAttribute('data-confirm');
+                const ok = await dialog.show({
+                    type,
+                    title: type === 'danger' ? 'Excluir registro?' : 'Confirmação',
+                    message: 'Esta ação de exemplo não faz nada de verdade.',
+                    onlyOk: type === 'info'
+                });
+                SkToast.info('Resultado', 'O diálogo resolveu ' + ok + '.');
+            });
+        });
+
+        new SkInfoCard(document.getElementById('cardDemo')).mount({
+            icone: 'info',
+            titulo: 'Conflitos de agenda',
+            corpoHtml: '<p style="margin:0">Nenhum conflito encontrado para o período selecionado.</p>'
+        });
+
+        const paginadorEl = document.getElementById('paginadorDemo');
+        const paginador = new SkPaginador({
+            pagina: 1,
+            tamanhoPagina: 10,
+            total: 137,
+            onMudarPagina: (e) => {
+                SkToast.info('Paginação', 'Página ' + e.pagina + ', ' + e.tamanhoPagina + ' por página.');
+                paginador.mount(paginadorEl);
+            }
+        });
+        paginador.mount(paginadorEl);
+    </script>
+</body>
+</html>
