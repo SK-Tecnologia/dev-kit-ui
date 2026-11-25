@@ -4,7 +4,10 @@
   "description": "Componentes de UI vanilla (zero dependencias de runtime) da SK Tecnologia.",
   "license": "UNLICENSED",
   "type": "module",
-  "files": ["dist", "src"],
+  "files": [
+    "dist",
+    "src"
+  ],
   "main": "./dist/sk-ui.cjs",
   "module": "./dist/sk-ui.js",
   "types": "./dist/types/index.d.ts",
@@ -19,18 +22,25 @@
     "./global": "./dist/sk-ui.global.js",
     "./package.json": "./package.json"
   },
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "scripts": {
     "build": "vite build && vite build --config vite.config.global.js && npm run types",
     "types": "tsc -p tsconfig.json",
-    "test": "node --test test/",
-    "dev": "vite --config vite.config.playground.js"
+    "test": "vitest run",
+    "dev": "vite --config vite.config.playground.js",
+    "test:watch": "vitest",
+    "test:cov": "vitest run --coverage"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "^2.1.9",
     "autoprefixer": "^10.4.20",
+    "jsdom": "^25.0.1",
     "postcss": "^8.4.47",
     "typescript": "^5.6.3",
-    "vite": "^5.4.10"
+    "vite": "^5.4.10",
+    "vitest": "^2.1.9"
   },
   "publishConfig": {
     "access": "restricted"

@@ -1,4 +1,4 @@
-import {useEffect, useRef} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {SkCustomSelect} from '@sk-ui/core';
 
 /**
@@ -24,6 +24,14 @@ export function SkSelect({value, onChange, options, disabled, id, className, ...
     const onChangeRef = useRef(onChange);
     onChangeRef.current = onChange;
 
+    /**
+     * Contador bombeado a cada escolha do usuário. Serve para forçar o efeito
+     * de sincronização a rodar mesmo quando nenhuma prop mudou — é o que faz
+     * o componente ser controlado de verdade: se o pai ignorar o `onChange`,
+     * o widget volta para o `value` da prop, como um `<input value>` do React.
+     */
+    const [sincronizacoes, setSincronizacoes] = useState(0);
+
     useEffect(() => {
         const container = containerRef.current;
         if (!container) {
@@ -40,7 +48,10 @@ export function SkSelect({value, onChange, options, disabled, id, className, ...
         }
         selectRef.current = select;
 
-        const aoMudar = (e) => onChangeRef.current?.(e.target.value);
+        const aoMudar = (e) => {
+            onChangeRef.current?.(e.target.value);
+            setSincronizacoes((n) => n + 1);
+        };
         select.addEventListener('change', aoMudar);
         container.appendChild(select);
 
@@ -69,7 +80,7 @@ export function SkSelect({value, onChange, options, disabled, id, className, ...
         // Re-aplica o widget: o core não observa o <select>, então toda
         // mudança de opções/valor/disabled exige remontar.
         SkCustomSelect(containerRef.current);
-    }, [options, value, disabled]);
+    }, [options, value, disabled, sincronizacoes]);
 
     return <div ref={containerRef} className={className} />;
 }

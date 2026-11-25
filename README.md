@@ -102,13 +102,31 @@ npm install
 npm run build          # core (esm + cjs + iife + css + .d.ts) e react
 npm run dev:vanilla    # playground sem framework   → http://localhost:5180
 npm run dev:react      # playground React           → http://localhost:5181
-npm test -w @sk-ui/core  # testes unitários (node --test, sem dependência extra)
-npm run test:smoke       # verifica o bundle IIFE (caminho do addon) sem browser
+npm test               # 356 testes unitários (Vitest + jsdom) nos dois pacotes
+npm run test:cov       # o mesmo, com relatório de cobertura
+npm run test:smoke     # verifica o bundle IIFE (caminho do addon) sem browser
+npm run check          # build + testes + smoke, tudo de uma vez
 ```
 
 Os dois playgrounds apontam para o **fonte** dos pacotes, não para `dist/`: editar um componente recarrega na hora.
 
 > Em ambiente com `allowScripts` restritivo do npm, o `esbuild` (dependência do Vite) precisa do postinstall liberado uma vez: `npm install-scripts approve esbuild && npm rebuild esbuild`. Já está registrado no `package.json` da raiz.
+
+## Testes
+
+| Suíte | Testes | Cobertura |
+| --- | --- | --- |
+| `@sk-ui/core` | 267 | 96,7% linhas · 100% funções |
+| `@sk-ui/react` | 89 | 95,8% linhas · 100% funções |
+| smoke do bundle IIFE | 21 verificações | — |
+
+Vitest + jsdom. Os thresholds de cobertura no `vitest.config.js` de cada pacote são **piso, não meta**: existem para a cobertura não cair sem ninguém perceber quando a próxima onda de componentes entrar.
+
+Três detalhes do ambiente, resolvidos em `test/setup.js` de cada pacote (vale ler antes de escrever teste novo):
+
+- `localStorage` não chega aos testes — o Node 26 reserva o nome e só o ativa com `--localstorage-file`. Instalamos um Storage em memória.
+- `documentElement.clientWidth/Height` são 0 no jsdom, e os componentes os usam como borda da viewport. Fixados em `window.innerWidth/innerHeight`.
+- jsdom não faz layout: use o helper `medir(el, {top, left, width, height})` de `test/helpers.js` para fixar o retângulo de um elemento antes de testar posicionamento.
 
 ## Documentação
 

@@ -116,9 +116,13 @@ Para cada componente portado:
 - [ ] Markup fixo exigido → componente cria o próprio DOM (amarra #2).
 - [ ] Listeners por delegação no container, ligados uma vez.
 - [ ] Utilitárias Tailwind do markup → CSS próprio prefixado (amarra #4).
-- [ ] Teste em `test/`, quando houver lógica pura a cobrir.
+- [ ] Teste em `packages/core/test/SkX.test.js` (Vitest + jsdom): render, interação,
+      caminhos de erro e desmontagem. A cobertura do pacote não pode cair dos
+      thresholds em `vitest.config.js`.
 - [ ] Export em `src/index.js` **e** global em `src/global.js`.
-- [ ] Wrapper em `@sk-ui/react`, quando fizer sentido como componente/hook.
+- [ ] Wrapper em `@sk-ui/react`, quando fizer sentido como componente/hook — com
+      teste em `packages/react/test/` cobrindo prop controlada, re-render sem
+      duplicação e limpeza no unmount.
 - [ ] Demo nos dois playgrounds.
 - [ ] Linha atualizada em `docs/CATALOGO.md`.
 

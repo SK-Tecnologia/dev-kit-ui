@@ -94,7 +94,10 @@ function abrirDropdown(trigger, dropdown, wrapper) {
     trigger.classList.add('custom-select-trigger--aberto');
     posicionarDropdown(trigger, dropdown);
     const ativo = dropdown.querySelector('.sk-select-opcao--ativa');
-    if (ativo) {
+    // scrollIntoView não existe em jsdom (nem em outros DOMs parciais), e
+    // rolar a lista é um detalhe de conforto - não vale derrubar a abertura
+    // do dropdown no ambiente de teste de quem consome a lib.
+    if (ativo && typeof ativo.scrollIntoView === 'function') {
         ativo.scrollIntoView({block: 'nearest'});
     }
 }
