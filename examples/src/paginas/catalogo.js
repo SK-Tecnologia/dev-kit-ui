@@ -24,16 +24,17 @@ const ONDAS = [
     },
     {
         nome: 'Onda 3 — toolbars e campos',
-        feita: false,
+        feita: true,
         itens: ['SkGridToolbar', 'SkFormToolbar', 'SkCamposDinamicos'],
-        porque: 'As duas toolbars já entraram, com o menu unificado em um arquivo compartilhado. '
-            + 'Falta o <code>SkCamposDinamicos</code>, que carrega a amarra #3.'
+        porque: 'As duas toolbars compartilham o menu num arquivo só, e o <code>SkCamposDinamicos</code> '
+            + 'desatou a amarra #3 — ele era o último componente do core preso a CSS de tela.'
     },
     {
         nome: 'Onda 4 — refactor de amarra',
-        feita: false,
+        feita: true,
         itens: ['SkSearchModal', 'SkTree', 'SkTreeDragDrop', 'SkPlanningTimeline', 'SkPlanningTimelineDragDrop', 'SkAgendaTecnicos', 'SkAgendaTecnicosDragDrop'],
-        porque: 'Última de propósito: é a única que muda comportamento interno, então entra quando a esteira já está rodada.'
+        porque: 'A amarra #1 caiu: nenhum componente gera mais <code>onclick="window.XxxCtrl…"</code>. '
+            + 'O par render/decisão foi mantido — os DragDrop ficaram só com a decisão, sem DOM.'
     },
     {
         nome: 'Onda 5 — @sk-ui/sankhya',
@@ -45,15 +46,15 @@ const ONDAS = [
 
 const AMARRAS = [
     ['#1', 'Globais da tela em handlers inline',
-        '<code>SkTree</code>, <code>SkPlanningTimeline</code> e <code>SkAgendaTecnicos</code> geram markup com '
-        + '<code>onclick="window.MmsArvoreAtivosCtrl.algo(…)"</code>. Correção: delegação de evento no container, '
-        + 'com <code>data-*</code> carregando a identidade, e callbacks em <code>options</code>.'],
+        '<strong>Resolvida.</strong> <code>SkTree</code>, <code>SkPlanningTimeline</code> e '
+        + '<code>SkAgendaTecnicos</code> geravam <code>onclick="window.MmsArvoreAtivosCtrl.algo(…)"</code>; '
+        + 'agora é delegação no container, com <code>data-*</code> carregando a identidade.'],
     ['#2', 'Markup fixo exigido na tela',
-        '<code>SkSearchModal</code> espera 5 ids já presentes no HTML — hoje duplicados em 5 arquivos. '
-        + 'Correção: o componente constrói o próprio DOM em <code>document.body</code>.'],
+        '<strong>Resolvida.</strong> O <code>SkSearchModal</code> exigia 5 ids no HTML da tela, duplicados em 5 '
+        + 'arquivos; agora constrói o próprio DOM em <code>document.body</code>.'],
     ['#3', 'CSS definido fora de components/',
-        '14 classes usadas no JS dos componentes mas definidas no CSS das <em>telas</em>. '
-        + 'Correção: mover a regra para o <code>.css</code> do componente, com o nome antigo como alias.'],
+        '<strong>Resolvida.</strong> Eram 14 classes usadas no JS mas definidas no CSS das <em>telas</em>; '
+        + 'a última caiu com o <code>SkCamposDinamicos</code>, que não tinha CSS próprio nenhum.'],
     ['#4', 'CDN em runtime e utilitárias Tailwind',
         '<strong>Resolvida.</strong> Ícones inline em <code>src/icons/</code> e nenhum Tailwind no core — '
         + 'ver <a href="#/arquitetura">Arquitetura §5</a>. A regra agora vale para todo porte novo.']
@@ -108,7 +109,7 @@ export default {
                     badge(portados.length + ' portados', 'ok'),
                     badge(pendentes.length + ' pendentes', 'pendente'),
                     badge(mortos.length + ' a descartar', 'neutro'),
-                    badge('ondas 0, 1 e 2 concluídas', 'ok')
+                    badge('ondas 0 a 4 concluídas', 'ok')
                 ]
             }),
 

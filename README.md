@@ -17,7 +17,7 @@ A origem é a pasta `vc/src/main/webapp/components/` do `modulo-manutecao-skms-a
 
 ## Estado atual (v0.1.0)
 
-**17 dos 18 componentes genéricos** portados — ondas 0, 1 e 2 concluídas, onda 3 quase:
+**Os 18 componentes genéricos** portados — ondas 0 a 4 concluídas, e as **4 amarras do levantamento resolvidas**:
 
 | | |
 | --- | --- |
@@ -27,11 +27,13 @@ A origem é a pasta `vc/src/main/webapp/components/` do `modulo-manutecao-skms-a
 | Listagem | `SkDataGrid` · `SkFiltroColuna` · `SkFiltroLateral` · `SkGridColumnConfig` · `SkFileGallery` |
 | Toolbars | `SkGridToolbar` · `SkFormToolbar` |
 | Modais | `SkSearchModal` |
-| Árvore | `SkTreeEstrutura` · `SkTreeResizer` |
+| Formulário dinâmico | `SkCamposDinamicos` |
+| Árvore | `SkTree` · `SkTreeEstrutura` · `SkTreeResizer` · `SkTreeDragDrop` |
+| Planejamento | `SkPlanningTimeline` · `SkAgendaTecnicos` (+ os dois DragDrop) |
 
-Falta ao core o `SkCamposDinamicos` (onda 3) e a família `SkTree`/`SkPlanningTimeline`/`SkAgendaTecnicos`
-(onda 4, a única que ainda depende de global da tela). As **amarras #2 e #4 estão resolvidas**; a #3
-só sobrevive no `SkCamposDinamicos`.
+Falta a **onda 5**: os 5 componentes de `@sk-ui/sankhya`, que conhecem o modelo de dados do ERP.
+
+Depois dela vem a reestruturação para `dev-ui-kit` — ver [`docs/MONOREPO.md`](docs/MONOREPO.md).
 
 O resto do catálogo e a ordem de porte estão em [`docs/MIGRACAO.md`](docs/MIGRACAO.md).
 
@@ -110,7 +112,7 @@ npm run build          # core (esm + cjs + iife + css + .d.ts) e react
 npm run dev:examples   # exemplos ao vivo            → http://localhost:5182
 npm run dev:vanilla    # playground sem framework     → http://localhost:5180
 npm run dev:react      # playground React             → http://localhost:5181
-npm test               # 736 testes unitários (Vitest + jsdom)
+npm test               # 920 testes unitários (Vitest + jsdom)
 npm run test:cov       # o mesmo, com relatório de cobertura
 npm run test:smoke     # verifica o bundle IIFE (caminho do addon) sem browser
 npm run check          # build + testes + smoke, tudo de uma vez
@@ -135,10 +137,10 @@ O roteamento é por hash, então `examples/dist/` é um punhado de arquivos est�
 
 | Suíte | Testes | Cobertura |
 | --- | --- | --- |
-| `@sk-ui/core` | 595 | 96,5% linhas · 100% funções |
+| `@sk-ui/core` | 781 | 96,5% linhas · 100% funções |
 | `@sk-ui/react` | 89 | 95,8% linhas · 100% funções |
-| exemplos | 52 | — |
-| smoke do bundle IIFE | 23 verificações | — |
+| exemplos | 50 | — |
+| smoke do bundle IIFE | 30 verificações | — |
 
 A suíte dos exemplos (`npm run test:examples`) é um smoke: toda página precisa renderizar sem lançar e todo link `#/x` precisa apontar para uma página existente. Existe porque as páginas são código — constroem DOM e instanciam os componentes de verdade —, e um erro em uma delas só apareceria ao navegar até ela no navegador.
 

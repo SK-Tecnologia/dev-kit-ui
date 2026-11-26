@@ -37,6 +37,10 @@ import skGridColumnConfig from './paginas/sk-grid-column-config.js';
 import skFileGallery from './paginas/sk-file-gallery.js';
 import skGridToolbar from './paginas/sk-grid-toolbar.js';
 import skFormToolbar from './paginas/sk-form-toolbar.js';
+import skCamposDinamicos from './paginas/sk-campos-dinamicos.js';
+import skTree from './paginas/sk-tree.js';
+import skPlanningTimeline from './paginas/sk-planning-timeline.js';
+import skAgendaTecnicos from './paginas/sk-agenda-tecnicos.js';
 
 import {paginasPendentes} from './paginas/pendentes.js';
 
@@ -48,7 +52,8 @@ const PORTADOS = [
     skTreeEstrutura, skTreeResizer,
     skSearchModal,
     skDataGrid, skFiltroColuna, skFiltroLateral, skGridColumnConfig, skFileGallery,
-    skGridToolbar, skFormToolbar
+    skGridToolbar, skFormToolbar, skCamposDinamicos,
+    skTree, skPlanningTimeline, skAgendaTecnicos
 ];
 
 /**

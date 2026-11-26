@@ -73,6 +73,9 @@ console.log('globais publicados');
     'SkCustomSelect', 'SkDatePicker', 'SkSearchModal', 'SkFiltroColuna',
     'SkFileGallery', 'SkFiltroLateral', 'SkDataGrid', 'SkGridColumnConfig',
     'SkGridToolbar', 'SkFormToolbar',
+    'SkCamposDinamicos', 'SkTree', 'SkTreeDragDrop',
+    'SkPlanningTimeline', 'SkPlanningTimelineDragDrop',
+    'SkAgendaTecnicos', 'SkAgendaTecnicosDragDrop',
     'SkTreeEstrutura', 'SkTreeResizer', 'SkUI'
 ].forEach((n) => checar('window.' + n, Boolean(ctx[n])));
 

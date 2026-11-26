@@ -31,74 +31,10 @@ export const PENDENTES = [
     /* ---------------------------------------------------------- Listagem */
 
     /* ---------------------------------------------------------- Toolbars */
-    {
-        id: 'sk-campos-dinamicos',
-        nome: 'SkCamposDinamicos',
-        grupo: 'Toolbars',
-        resumo: 'Builder de HTML + wiring para grupos de campos dinâmicos.',
-        loc: '219',
-        destino: 'core',
-        onda: 'Onda 3 — toolbars e campos',
-        amarra: '#3 — 7 classes CSS definidas no CSS das telas, não no componente',
-        funcionalidades: [
-            'Monta o HTML de grupos de campos a partir de configuração.',
-            'Um widget por tipo de campo: texto, lookup, data, lista, decimal e textarea.',
-            'Campos de pesquisa ganham widget de lupa (código + descrição).'
-        ],
-        notas: [
-            'As classes <code>.campo-grupo</code>, <code>.campo-grupo-campos</code>, <code>.campo-grupo-titulo</code>, '
-                + '<code>.campo-widget</code>, <code>.mms-lookup-cod-lupa</code>, <code>.mms-lookup-desc</code> e '
-                + '<code>.mms-lookup-desc-wrap</code> estão hoje no CSS das telas. No porte elas vêm para o '
-                + '<code>.css</code> do componente, renomeadas para o vocabulário <code>sk-</code>, com o nome antigo mantido como alias.'
-        ]
-    },
 
     /* ------------------------------------------------------------ Modais */
 
     /* ------------------------------------------------------------ Árvore */
-    {
-        id: 'sk-tree',
-        nome: 'SkTree',
-        grupo: 'Árvore',
-        resumo: 'Árvore hierárquica renderizada via innerHTML, fora do digest do Angular.',
-        loc: '245 + 97',
-        destino: 'core',
-        onda: 'Onda 4 — refactor de amarra',
-        amarra: '#1 — handlers inline chamando globais da tela',
-        global: 'window.MmsArvoreAtivosCtrl · window.MmsArvoreAtivos.NivelIcones',
-        funcionalidades: [
-            'Árvore hierárquica via <code>innerHTML</code> — deliberadamente fora do digest do Angular, por volume de nós.',
-            'Chevron de expansão/colapso.',
-            'Ícone por nível da hierarquia.',
-            'Badge de criticidade (A/B/C), com flag de exibição por nível.',
-            'Cor de texto por situação (INATIVO, REFORMA).',
-            'Drag and drop nativo.'
-        ],
-        notas: [
-            'A estrutura de dados por trás já está portada e testada: <a href="#/sk-tree-estrutura">SkTreeEstrutura</a>. '
-                + 'O que falta aqui é só a camada de render.',
-            'O catálogo de ícones de nível (<code>NivelIcones</code>) vai para <code>@sk-ui/sankhya</code> — a chave dele é '
-                + '<code>MMS_TRDNIV.ICONE</code>, que é modelo de dados do ERP. No core ele vira '
-                + '<code>options.iconeNivel(nome) → string</code>.'
-        ]
-    },
-    {
-        id: 'sk-tree-drag-drop',
-        nome: 'SkTreeDragDrop',
-        grupo: 'Árvore',
-        resumo: 'Decide se um nó pode ser movido e avisa quem criou o controller.',
-        loc: '117',
-        destino: 'core',
-        onda: 'Onda 4 — refactor de amarra',
-        amarra: null,
-        funcionalidades: [
-            'Consulta o <a href="#/sk-tree-estrutura">SkTreeEstrutura</a> para validar a movimentação.',
-            'Avisa o host por callback — já desacoplado de global.'
-        ],
-        notas: [
-            'Já recebe callbacks em vez de chamar global: entra junto do <a href="#/sk-tree">SkTree</a> por acoplamento, não por amarra.'
-        ]
-    },
     {
         id: 'sk-nivel-icones',
         nome: 'NivelIcones',
@@ -119,72 +55,6 @@ export const PENDENTES = [
     },
 
     /* --------------------------------------------------------- Planejamento */
-    {
-        id: 'sk-planning-timeline',
-        nome: 'SkPlanningTimeline',
-        grupo: 'Planejamento',
-        resumo: 'Metade direita de uma tela Gantt: linhas × colunas de data, com barras arrastáveis.',
-        loc: '249 + 206',
-        destino: 'core',
-        onda: 'Onda 4 — refactor de amarra',
-        amarra: '#1 — handlers inline chamando globais da tela',
-        global: 'window.SkPlanningTimelineCtrl',
-        funcionalidades: [
-            'Grid "linhas × colunas de data" com barras arrastáveis.',
-            'Um único CSS Grid para cabeçalho e linhas — é o que garante o alinhamento de coluna.',
-            'Altura de linha recebida do host, para alinhar com a árvore ao lado.'
-        ],
-        notas: [
-            'O par "árvore à esquerda + timeline à direita" é o motivo de o <a href="#/sk-tree-resizer">SkTreeResizer</a> '
-                + 'expor <code>onChange</code>: a timeline precisa saber a largura nova para se realinhar.'
-        ]
-    },
-    {
-        id: 'sk-planning-timeline-drag-drop',
-        nome: 'SkPlanningTimelineDragDrop',
-        grupo: 'Planejamento',
-        resumo: 'Arrasta barra para outra célula/linha preservando a duração.',
-        loc: '99',
-        destino: 'core',
-        onda: 'Onda 4 — refactor de amarra',
-        amarra: null,
-        funcionalidades: [
-            'Move a barra entre células e linhas mantendo a duração original.',
-            'Comunica por callback — já desacoplado.'
-        ]
-    },
-    {
-        id: 'sk-agenda-tecnicos',
-        nome: 'SkAgendaTecnicos',
-        grupo: 'Planejamento',
-        resumo: 'Grid "linhas × colunas" com N cartões empilháveis por célula.',
-        loc: '152 + 244',
-        destino: 'core',
-        onda: 'Onda 4 — refactor de amarra',
-        amarra: '#1 — handlers inline chamando globais da tela',
-        global: 'window.SkAgendaTecnicosCtrl',
-        funcionalidades: [
-            'Grid de linhas × colunas com vários cartões empilháveis por célula.',
-            'Não conhece domínio: não sabe o que é técnico nem ordem de serviço.'
-        ],
-        notas: [
-            'A diferença para o <a href="#/sk-planning-timeline">SkPlanningTimeline</a> é o modelo de ocupação: '
-                + 'aqui são <strong>N cartões por célula</strong>; lá, <strong>uma barra por intervalo</strong>.'
-        ]
-    },
-    {
-        id: 'sk-agenda-tecnicos-drag-drop',
-        nome: 'SkAgendaTecnicosDragDrop',
-        grupo: 'Planejamento',
-        resumo: '"Cartão X foi solto na linha Y, coluna Z".',
-        loc: '70',
-        destino: 'core',
-        onda: 'Onda 4 — refactor de amarra',
-        amarra: null,
-        funcionalidades: [
-            'Traduz o drop em coordenada (linha, coluna) e avisa o host por callback.'
-        ]
-    },
 
     /* ------------------------------------------------------- Produto Sankhya */
     {

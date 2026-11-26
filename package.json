@@ -2,6 +2,7 @@
   "name": "sk-ui",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "npm@12.0.2",
   "description": "Biblioteca de componentes de UI da SK Tecnologia - vanilla no core, wrappers React, consumivel por addons Sankhya (script classico) e por projetos React (ESM).",
   "workspaces": [
     "packages/core",
@@ -10,23 +11,24 @@
     "playground/react"
   ],
   "scripts": {
-    "build": "npm run build -w @sk-ui/core && npm run build -w @sk-ui/react",
-    "build:core": "npm run build -w @sk-ui/core",
-    "build:react": "npm run build -w @sk-ui/react",
-    "dev:vanilla": "npm run dev -w @sk-ui/core",
-    "dev:react": "npm run dev -w @sk-ui/playground-react",
-    "dev:examples": "npm run dev:examples -w @sk-ui/core",
-    "build:examples": "npm run build:examples -w @sk-ui/core",
-    "types": "npm run types -w @sk-ui/core",
-    "test:smoke": "node tools/smoke-global.mjs",
+    "build": "turbo run build",
+    "test": "turbo run test && npm run test:examples",
+    "test:cov": "turbo run test:cov",
+    "types": "turbo run types",
+    "build:core": "turbo run build --filter=@sk-ui/core",
+    "build:react": "turbo run build --filter=@sk-ui/react",
+    "dev:vanilla": "turbo run dev --filter=@sk-ui/core",
+    "dev:react": "turbo run dev --filter=@sk-ui/playground-react",
+    "dev:examples": "turbo run dev:examples --filter=@sk-ui/core",
+    "build:examples": "turbo run build:examples --filter=@sk-ui/core",
     "test:examples": "vitest run --root examples --config vitest.config.js",
-    "clean": "rm -rf packages/*/dist packages/*/node_modules node_modules examples/dist",
-    "test": "npm test -w @sk-ui/core && npm test -w @sk-ui/react && npm run test:examples",
+    "test:smoke": "node tools/smoke-global.mjs",
     "check": "npm run build && npm test && npm run test:smoke",
-    "test:cov": "npm run test:cov -w @sk-ui/core && npm run test:cov -w @sk-ui/react"
+    "clean": "turbo run clean && rm -rf node_modules examples/dist .turbo"
   },
   "devDependencies": {
     "jsdom": "^25.0.1",
+    "turbo": "^2.11.13",
     "typescript": "^5.6.3",
     "vite": "^5.4.10",
     "vitest": "^2.1.9"

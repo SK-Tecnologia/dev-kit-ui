@@ -23,17 +23,37 @@ describe('registry', () => {
         });
     });
 
-    it('todo componente exportado pelo core tem página com demo', () => {
+    it('todo componente exportado pelo core tem página', () => {
         // Guarda de contrato: portar sem documentar passa despercebido ate
         // alguem procurar o componente no site e nao achar.
-        const documentados = new Set(
-            PAGINAS.filter((pg) => pg.status === 'portado').map((pg) => pg.nome)
-        );
+        //
+        // `tambemDocumenta` existe para os controllers de arrasto: um
+        // SkTreeDragDrop sozinho nao rende uma pagina - ele so faz sentido
+        // junto do componente que serve, e e la que esta documentado.
+        const documentados = new Set();
+        PAGINAS.filter((pg) => pg.status === 'portado').forEach((pg) => {
+            documentados.add(pg.nome);
+            (pg.tambemDocumenta || []).forEach((n) => documentados.add(n));
+        });
+
         const semPagina = Object.keys(core)
             .filter((nome) => /^Sk[A-Z]/.test(nome))
             .filter((nome) => !documentados.has(nome));
 
         expect(semPagina).toEqual([]);
+    });
+
+    it('tambemDocumenta só aponta para coisa que o core exporta', () => {
+        const orfaos = [];
+        PAGINAS.forEach((pg) => {
+            (pg.tambemDocumenta || []).forEach((nome) => {
+                if (!core[nome]) {
+                    orfaos.push(pg.id + ' → ' + nome);
+                }
+            });
+        });
+
+        expect(orfaos).toEqual([]);
     });
 
     it('cobre o catálogo inteiro: portados + pendentes + mortos ≥ 31', () => {
