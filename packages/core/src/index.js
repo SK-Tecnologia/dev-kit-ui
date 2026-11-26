@@ -18,11 +18,24 @@ export {SkPaginador} from './components/SkPaginador/SkPaginador.js';
 export {SkInfoCard} from './components/SkInfoCard/SkInfoCard.js';
 export {SkCustomSelect, fecharTodos as fecharSelects} from './components/SkCustomSelect/SkCustomSelect.js';
 export {SkDatePicker} from './components/SkDatePicker/SkDatePicker.js';
+export {SkSearchModal} from './components/SkSearchModal/SkSearchModal.js';
+export {SkFiltroColuna, CONDICOES as CONDICOES_FILTRO} from './components/SkFiltroColuna/SkFiltroColuna.js';
+export {SkFileGallery, ICONE_POR_TIPO, TIPOS_IMAGEM} from './components/SkFileGallery/SkFileGallery.js';
+export {SkFiltroLateral} from './components/SkFiltroLateral/SkFiltroLateral.js';
+export {SkDataGrid} from './components/SkDataGrid/SkDataGrid.js';
+export {SkGridColumnConfig} from './components/SkGridColumnConfig/SkGridColumnConfig.js';
+export {SkGridToolbar} from './components/SkGridToolbar/SkGridToolbar.js';
+export {
+    SkFormToolbar,
+    renderizarEsquerda as formToolbarEsquerda,
+    renderizarDireita as formToolbarDireita,
+    renderizarMenuAcoes as formToolbarMenuAcoes
+} from './components/SkFormToolbar/SkFormToolbar.js';
 export {SkTreeEstrutura} from './components/SkTree/SkTreeEstrutura.js';
 export {SkTreeResizer} from './components/SkTree/SkTreeResizer.js';
 
 export {icone, ICONES, registrarIcone, renderizarIcones} from './icons/index.js';
-export {escapeHtml} from './internal/dom.js';
+export {escapeHtml, escapeAttr} from './internal/dom.js';
 
 /** Versao da biblioteca, util para log/diagnostico no console do addon. */
 export const VERSION = '0.1.0';

@@ -1,0 +1,412 @@
+/**
+ * SkDataGrid.css
+ * ----------------------------------------------------------------------------
+ * Grade de leitura (ver SkDataGrid.js).
+ *
+ * Portado de components/SkDataGrid/SkDataGrid.css do addon. Mudou:
+ *   - prefixo `.vinculos-grid-*` -> `.sk-data-grid-*`. O nome antigo era o da
+ *     TELA de origem (abas de vinculo), nao o do componente;
+ *   - as ~33 utilitarias Tailwind que o markup usava viraram regra propria -
+ *     este e o componente que motivou tirar o Tailwind do core
+ *     (ARQUITETURA.md §5);
+ *   - cor literal -> token `--sk-*`;
+ *   - `body.vinculos-col-resizing` virou `body.sk-data-grid-resizing`.
+ */
+
+.sk-data-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--sk-font-sans);
+    font-size: 0.8125rem;
+    color: var(--sk-text);
+}
+
+/* Durante o arrasto de coluna: sem seleção de texto e cursor de resize na
+   página inteira, não só sobre o handle. */
+body.sk-data-grid-resizing {
+    cursor: col-resize;
+    user-select: none;
+}
+
+/* ---------------------------------------------------------------- cabeçalho */
+
+.sk-data-grid thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.sk-data-grid-th {
+    position: relative;
+    padding: 0;
+    text-align: left;
+    vertical-align: middle;
+    background: var(--sk-bg);
+    border-bottom: 1px solid var(--sk-border);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sk-text-faint);
+    white-space: nowrap;
+}
+
+.sk-data-grid-th-linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+    padding: 9px 10px;
+}
+
+.sk-data-grid-th-linha > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* O rótulo é um <button> para a ordenação ser acessível por teclado, mas não
+   pode parecer um botão. */
+.sk-data-grid-ordenar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.sk-data-grid-ordenar > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sk-data-grid-ordenar:hover {
+    color: var(--sk-text);
+}
+
+.sk-data-grid-ordenar--ativa {
+    color: var(--sk-brand);
+}
+
+/* O ícone de ordenação só aparece no hover enquanto a coluna não está
+   ordenada — senão toda a faixa de cabeçalho vira um campo de setas. */
+.sk-data-grid-ordenar-icone {
+    display: flex;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+.sk-data-grid-ordenar-icone .sk-icon {
+    width: 12px;
+    height: 12px;
+}
+
+.sk-data-grid-th:hover .sk-data-grid-ordenar-icone,
+.sk-data-grid-ordenar--ativa .sk-data-grid-ordenar-icone {
+    opacity: 1;
+}
+
+.sk-data-grid-filtro-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--sk-text-faint);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.12s ease, color 0.12s ease;
+}
+
+.sk-data-grid-filtro-btn .sk-icon {
+    width: 12px;
+    height: 12px;
+}
+
+.sk-data-grid-th:hover .sk-data-grid-filtro-btn,
+.sk-data-grid-filtro-btn--ativo {
+    opacity: 1;
+}
+
+/* Funil aceso: a coluna está filtrada. É o único indicador de que a grade não
+   está mostrando tudo. */
+.sk-data-grid-filtro-btn--ativo {
+    background: var(--sk-brand-light);
+    color: var(--sk-brand);
+}
+
+.sk-data-grid-filtro-btn:hover {
+    color: var(--sk-brand);
+}
+
+.sk-data-grid-th--selecao,
+.sk-data-grid-th--config {
+    width: 36px;
+    padding: 0 8px;
+    text-align: center;
+}
+
+.sk-data-grid-th--acoes {
+    width: auto;
+}
+
+/* Coluna "fantasma" no fim: absorve a sobra quando o container é mais largo
+   que a soma das colunas, em vez de esticar a última coluna real. */
+.sk-data-grid-th--flex,
+.sk-data-grid-td--flex {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+}
+
+.sk-data-grid-config-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--sk-text-faint);
+    cursor: pointer;
+}
+
+.sk-data-grid-config-btn:hover {
+    background: var(--sk-border-soft);
+    color: var(--sk-brand);
+}
+
+.sk-data-grid-config-btn .sk-icon {
+    width: 14px;
+    height: 14px;
+}
+
+/* -------------------------------------------------------- resize de coluna */
+
+.sk-data-grid-resize {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 7px;
+    height: 100%;
+    cursor: col-resize;
+    user-select: none;
+}
+
+.sk-data-grid-resize::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: 3px;
+    width: 1px;
+    height: 60%;
+    background: var(--sk-border);
+    transition: background-color 0.12s ease;
+}
+
+.sk-data-grid-resize:hover::after,
+body.sk-data-grid-resizing .sk-data-grid-resize::after {
+    background: var(--sk-brand);
+}
+
+/* ------------------------------------------------- reordenar coluna (drag) */
+
+.sk-data-grid-th--arrastavel {
+    cursor: grab;
+}
+
+.sk-data-grid-th--arrastando {
+    opacity: 0.4;
+}
+
+.sk-data-grid-th--drag-antes {
+    box-shadow: inset 2px 0 0 0 var(--sk-brand);
+}
+
+.sk-data-grid-th--drag-depois {
+    box-shadow: inset -2px 0 0 0 var(--sk-brand);
+}
+
+/* ------------------------------------------------------------------ linhas */
+
+.sk-data-grid-tr {
+    cursor: pointer;
+    transition: background-color 0.1s ease;
+}
+
+.sk-data-grid-tr:hover {
+    background: var(--sk-bg);
+}
+
+.sk-data-grid-tr--selecionada {
+    background: var(--sk-brand-light);
+}
+
+.sk-data-grid-tr--selecionada:hover {
+    background: var(--sk-brand-light);
+}
+
+.sk-data-grid-td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--sk-border-soft);
+    vertical-align: middle;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sk-data-grid-td--selecao {
+    width: 36px;
+    padding: 0 8px;
+    text-align: center;
+}
+
+.sk-data-grid-vazio {
+    padding: 40px 12px;
+    text-align: center;
+    color: var(--sk-text-faint);
+    font-size: 0.8125rem;
+}
+
+/* ------------------------------------------------------------ edição inline */
+
+.sk-data-grid-cell-input {
+    width: 100%;
+    height: 26px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    outline: none;
+}
+
+.sk-data-grid-cell-input:hover {
+    border-color: var(--sk-border);
+    background: var(--sk-surface);
+}
+
+.sk-data-grid-cell-input:focus {
+    border-color: var(--sk-brand);
+    background: var(--sk-surface);
+    box-shadow: 0 0 0 2px var(--sk-brand-light);
+}
+
+/* ------------------------------------------------------------ ações da linha */
+
+.sk-data-grid-td--acoes {
+    width: 1%;
+    padding: 4px 8px;
+    white-space: nowrap;
+}
+
+.sk-data-grid-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+}
+
+.sk-data-grid-acao-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sk-text-faint);
+    cursor: pointer;
+}
+
+.sk-data-grid-acao-btn .sk-icon {
+    width: 15px;
+    height: 15px;
+}
+
+.sk-data-grid-acao-btn:hover {
+    background: var(--sk-border-soft);
+    color: var(--sk-brand);
+}
+
+.sk-data-grid-acao-btn--perigo:hover {
+    background: var(--sk-danger-bg);
+    color: var(--sk-danger);
+}
+
+/* ------------------------------------------------------------------ totais */
+
+.sk-data-grid-tr-total {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+}
+
+.sk-data-grid-td--total {
+    padding: 9px 10px;
+    border-top: 2px solid var(--sk-border);
+    border-bottom: none;
+    background: var(--sk-bg);
+    font-weight: 800;
+    color: var(--sk-text);
+    white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- modo simples */
+
+/* Linhas mais altas e limpas, sem a faixa de cabeçalho cinza. */
+.sk-data-grid--simples {
+    height: 100%;
+}
+
+.sk-data-grid--simples .sk-data-grid-th {
+    background: var(--sk-surface);
+    border-bottom: 1px solid var(--sk-border);
+}
+
+.sk-data-grid--simples .sk-data-grid-td {
+    padding: 13px 12px;
+    font-size: 0.875rem;
+}
+
+.sk-data-grid--simples .sk-data-grid-tr {
+    border-bottom: 1px solid var(--sk-border-soft);
+}
+
+/* O table{height:100%} do modo simples precisa de alguém para absorver a
+   sobra: sem isso, poucas linhas eram esticadas até preencher o host. Todas
+   as linhas de dados ficam com height:0 e a filler (sem este opt-out) recebe
+   100% da sobra. */
+.sk-data-grid--simples thead,
+.sk-data-grid--simples tfoot,
+.sk-data-grid--simples .sk-data-grid-tr,
+.sk-data-grid--simples .sk-data-grid-vazio {
+    height: 0;
+}
+
+.sk-data-grid-tr-filler {
+    height: auto;
+}
+
+.sk-data-grid-tr-filler td {
+    padding: 0;
+    border: none;
+}

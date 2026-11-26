@@ -25,6 +25,14 @@ import {
     SkInfoCard,
     SkCustomSelect,
     SkDatePicker,
+    SkSearchModal,
+    SkFiltroColuna,
+    SkFileGallery,
+    SkFiltroLateral,
+    SkDataGrid,
+    SkGridColumnConfig,
+    SkGridToolbar,
+    SkFormToolbar,
     SkTreeEstrutura,
     SkTreeResizer,
     icone,
@@ -42,6 +50,14 @@ if (typeof window !== 'undefined') {
     window.SkInfoCard = SkInfoCard;
     window.SkCustomSelect = SkCustomSelect;
     window.SkDatePicker = SkDatePicker;
+    window.SkSearchModal = SkSearchModal;
+    window.SkFiltroColuna = SkFiltroColuna;
+    window.SkFileGallery = SkFileGallery;
+    window.SkFiltroLateral = SkFiltroLateral;
+    window.SkDataGrid = SkDataGrid;
+    window.SkGridColumnConfig = SkGridColumnConfig;
+    window.SkGridToolbar = SkGridToolbar;
+    window.SkFormToolbar = SkFormToolbar;
     window.SkTreeEstrutura = SkTreeEstrutura;
     window.SkTreeResizer = SkTreeResizer;
 
@@ -56,6 +72,14 @@ if (typeof window !== 'undefined') {
         SkInfoCard,
         SkCustomSelect,
         SkDatePicker,
+        SkSearchModal,
+        SkFiltroColuna,
+        SkFileGallery,
+        SkFiltroLateral,
+        SkDataGrid,
+        SkGridColumnConfig,
+        SkGridToolbar,
+        SkFormToolbar,
         SkTreeEstrutura,
         SkTreeResizer,
         icones: {icone, ICONES, registrarIcone, renderizarIcones}

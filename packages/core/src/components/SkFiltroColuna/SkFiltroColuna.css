@@ -1,0 +1,207 @@
+/**
+ * SkFiltroColuna.css
+ * ----------------------------------------------------------------------------
+ * Popover de filtro por coluna (ver SkFiltroColuna.js).
+ *
+ * Portado de components/SkFiltroColuna/SkFiltroColuna.css do addon. Mudou:
+ *   - prefixo `.sfc-*` -> `.sk-filtro-coluna-*`;
+ *   - toda cor literal (#fff, #e2e8f0, #94a3b8, #1e293b, #334155, #cbd5e1...)
+ *     virou token `--sk-*`; o z-index literal 1000 virou --sk-z-dropdown;
+ *   - as regras que dependiam da `.form-input` definida no CSS da TELA passaram
+ *     a mirar a `.sk-form-input` que o proprio pacote traz (amarra #3).
+ */
+
+.sk-filtro-coluna {
+    position: fixed;
+    z-index: var(--sk-z-dropdown);
+    display: flex;
+    flex-direction: column;
+    max-height: min(420px, calc(100vh - 32px));
+    overflow: hidden;
+    border: 1px solid var(--sk-border);
+    border-radius: var(--sk-radius);
+    background: var(--sk-surface);
+    box-shadow: var(--sk-shadow-pop);
+    font-family: var(--sk-font-sans);
+    font-size: 0.8125rem;
+    color: var(--sk-text);
+}
+
+/* ------------------------------------------------------------------ header */
+
+.sk-filtro-coluna-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--sk-border-soft);
+    font-weight: 700;
+}
+
+.sk-filtro-coluna-titulo strong {
+    font-weight: 800;
+}
+
+.sk-filtro-coluna-fechar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sk-text-faint);
+    cursor: pointer;
+}
+
+.sk-filtro-coluna-fechar:hover {
+    background: var(--sk-border-soft);
+    color: var(--sk-text);
+}
+
+.sk-filtro-coluna-fechar .sk-icon {
+    width: 15px;
+    height: 15px;
+}
+
+/* ------------------------------------------------------------------- corpo */
+
+.sk-filtro-coluna-corpo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 12px 14px;
+    overflow-y: auto;
+}
+
+.sk-filtro-coluna-secao {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sk-filtro-coluna-rotulo {
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--sk-text-faint);
+}
+
+.sk-filtro-coluna .sk-form-input {
+    height: 34px;
+    font-size: 0.8125rem;
+}
+
+/* -------------------------------------------------------------- lista */
+
+.sk-filtro-coluna-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 2px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sk-filtro-coluna-item:hover {
+    background: var(--sk-bg);
+}
+
+.sk-filtro-coluna-item--todos {
+    margin-bottom: 2px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--sk-border-soft);
+    font-weight: 700;
+}
+
+.sk-filtro-coluna-item-rotulo {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sk-filtro-coluna-item-contagem {
+    flex-shrink: 0;
+    color: var(--sk-text-faint);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.sk-filtro-coluna-lista {
+    display: flex;
+    flex-direction: column;
+    max-height: 160px;
+    overflow-y: auto;
+}
+
+.sk-filtro-coluna-vazio {
+    margin: 4px 0;
+    color: var(--sk-text-faint);
+    font-size: 0.75rem;
+}
+
+.sk-filtro-coluna-contagem {
+    margin: 2px 0 0;
+    color: var(--sk-text-faint);
+    font-size: 0.75rem;
+}
+
+/* ------------------------------------------------------------------ rodape */
+
+.sk-filtro-coluna-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 12px 14px;
+    border-top: 1px solid var(--sk-border-soft);
+}
+
+.sk-filtro-coluna-btn {
+    padding: 6px 4px;
+    border: none;
+    background: transparent;
+    color: var(--sk-brand-hover);
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sk-filtro-coluna-btn:hover {
+    text-decoration: underline;
+}
+
+.sk-filtro-coluna-btn:disabled {
+    color: var(--sk-border);
+    cursor: not-allowed;
+    text-decoration: none;
+}
+
+.sk-filtro-coluna-btn--primario {
+    padding: 8px 18px;
+    border: 1px solid var(--sk-brand-dark);
+    border-radius: var(--sk-radius-sm);
+    background: var(--sk-brand-dark);
+    color: #fff;
+}
+
+.sk-filtro-coluna-btn--primario:hover {
+    border-color: #334155;
+    background: #334155;
+    text-decoration: none;
+}
+
+.sk-filtro-coluna-btn--primario:disabled {
+    border-color: var(--sk-border);
+    background: var(--sk-border);
+    color: var(--sk-surface);
+}

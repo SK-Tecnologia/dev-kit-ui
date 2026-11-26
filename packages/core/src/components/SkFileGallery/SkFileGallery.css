@@ -1,0 +1,170 @@
+/**
+ * SkFileGallery.css
+ * ----------------------------------------------------------------------------
+ * Mosaico de cartoes de documento (ver SkFileGallery.js).
+ *
+ * Portado de components/SkFileGallery/SkFileGallery.css do addon (que por sua
+ * vez saiu de MMS_ArvoreAtivos.css). Mudou:
+ *   - cor literal -> token --sk-*;
+ *   - `.selecionada` virou `.sk-file-gallery-card--ativa`: `selecionada` sozinha
+ *     e generica demais para sair numa biblioteca;
+ *   - a cor/fundo por tipo de arquivo, que vinha num `style=` inline com hex
+ *     dentro do JS, virou uma classe por variante aqui - assim o host consegue
+ *     sobrescrever a paleta de tipos sem fork do componente.
+ */
+
+.sk-file-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+    padding: 14px;
+}
+
+.sk-file-gallery-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--sk-border-soft);
+    border-radius: 14px;
+    background: var(--sk-surface);
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.sk-file-gallery-card:hover {
+    border-color: var(--sk-brand);
+}
+
+.sk-file-gallery-card:focus-visible {
+    outline: none;
+    border-color: var(--sk-brand);
+    box-shadow: 0 0 0 3px var(--sk-brand-light);
+}
+
+/* Selecionado: anel grosso + fundo esverdeado + badge de check no canto -
+   bem mais evidente que so a borda, que some num mosaico cheio. */
+.sk-file-gallery-card--ativa {
+    border-color: var(--sk-brand);
+    background: var(--sk-brand-light);
+    box-shadow: 0 0 0 3px var(--sk-brand-light);
+}
+
+.sk-file-gallery-check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--sk-surface);
+    color: var(--sk-brand);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.sk-file-gallery-check .sk-icon {
+    width: 14px;
+    height: 14px;
+    stroke-width: 3;
+}
+
+/* ---------------------------------------------------------------- visual */
+
+.sk-file-gallery-thumb {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--sk-bg);
+}
+
+.sk-file-gallery-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sk-file-gallery-icone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+}
+
+.sk-file-gallery-icone .sk-icon {
+    width: 34px;
+    height: 34px;
+}
+
+/* Uma variante por família de arquivo. O host sobrescreve redeclarando estas
+   classes — não precisa tocar no JS. */
+.sk-file-gallery-icone--pdf { color: var(--sk-danger); background: var(--sk-danger-bg); }
+.sk-file-gallery-icone--doc { color: #2563eb; background: var(--sk-info-bg); }
+.sk-file-gallery-icone--xls { color: var(--sk-success); background: #f0fdf4; }
+.sk-file-gallery-icone--xml { color: #d97706; background: #fffbeb; }
+.sk-file-gallery-icone--padrao { color: var(--sk-text-muted); background: var(--sk-bg); }
+
+.sk-file-gallery-tipo-tag {
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+/* ---------------------------------------------------------------- rodape */
+
+.sk-file-gallery-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-top: 1px solid var(--sk-border-soft);
+}
+
+.sk-file-gallery-desc {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--sk-text);
+}
+
+.sk-file-gallery-baixar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: var(--sk-radius-sm);
+    background: transparent;
+    color: var(--sk-text-faint);
+    cursor: pointer;
+}
+
+.sk-file-gallery-baixar:hover {
+    background: var(--sk-brand-light);
+    color: var(--sk-brand);
+}
+
+.sk-file-gallery-baixar .sk-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.sk-file-gallery-vazio {
+    padding: 40px 14px;
+    text-align: center;
+    color: var(--sk-text-faint);
+    font-size: 0.8125rem;
+}

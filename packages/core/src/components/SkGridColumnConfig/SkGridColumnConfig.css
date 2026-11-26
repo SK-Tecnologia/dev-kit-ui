@@ -1,0 +1,423 @@
+/**
+ * SkGridColumnConfig.css
+ * ----------------------------------------------------------------------------
+ * Modal "Configuração da grade" (ver SkGridColumnConfig.js).
+ *
+ * Portado de components/SkGridColumnConfig/SkGridColumnConfig.css do addon.
+ * Mudou: prefixo `.sgc-*` -> `.sk-grid-column-config-*`, cor literal -> token,
+ * z-index literal -> --sk-z-modal, e as classes de drag ganharam o prefixo
+ * `sk-` (`.drag-antes`/`.drag-depois`/`.drag-over`/`.arrastando` sao genericas
+ * demais para sair de uma biblioteca).
+ */
+
+.sk-grid-column-config-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--sk-z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.sk-grid-column-config {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 920px;
+    max-height: calc(100vh - 48px);
+    overflow: hidden;
+    border-radius: var(--sk-radius-lg);
+    background: var(--sk-surface);
+    box-shadow: var(--sk-shadow-pop);
+    font-family: var(--sk-font-sans);
+    font-size: 0.8125rem;
+    color: var(--sk-text);
+}
+
+/* ------------------------------------------------------------------ header */
+
+.sk-grid-column-config-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--sk-border-soft);
+}
+
+.sk-grid-column-config-titulos {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sk-grid-column-config-titulos h3 {
+    margin: 0;
+    font-family: var(--sk-font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--sk-text);
+}
+
+.sk-grid-column-config-subtitulo {
+    margin-top: 2px;
+    font-size: 0.75rem;
+    color: var(--sk-text-faint);
+}
+
+.sk-grid-column-config-fechar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: var(--sk-radius-sm);
+    background: transparent;
+    color: var(--sk-text-faint);
+    cursor: pointer;
+}
+
+.sk-grid-column-config-fechar:hover {
+    background: var(--sk-border-soft);
+    color: var(--sk-text);
+}
+
+.sk-grid-column-config-fechar .sk-icon {
+    width: 17px;
+    height: 17px;
+}
+
+/* ------------------------------------------------------------------- corpo */
+
+.sk-grid-column-config-corpo {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 20px;
+}
+
+.sk-grid-column-config-estado {
+    padding: 48px 0;
+    text-align: center;
+    color: var(--sk-text-faint);
+}
+
+.sk-grid-column-config-estado--erro {
+    color: var(--sk-danger);
+}
+
+/* ------------------------------------------------------------------ seção */
+
+.sk-grid-column-config-secao-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 4px 0 12px;
+    border: none;
+    background: none;
+    font-family: var(--sk-font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--sk-text);
+    cursor: pointer;
+}
+
+.sk-grid-column-config-secao-chevron {
+    display: flex;
+    color: var(--sk-text-faint);
+    transition: transform 0.2s ease;
+}
+
+.sk-grid-column-config-secao-chevron .sk-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.sk-grid-column-config-secao--fechada .sk-grid-column-config-secao-chevron {
+    transform: rotate(-90deg);
+}
+
+.sk-grid-column-config-secao--fechada .sk-grid-column-config-secao-corpo {
+    display: none;
+}
+
+.sk-grid-column-config-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    color: var(--sk-text-muted);
+    cursor: pointer;
+}
+
+.sk-grid-column-config-checkbox:has(input:disabled) {
+    color: var(--sk-text-faint);
+    cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------- duas listas */
+
+/* As duas listas crescem igual; as colunas de botão têm largura fixa. É um
+   grid, e não flex, para as listas ficarem exatamente do mesmo tamanho. */
+.sk-grid-column-config-duplo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.sk-grid-column-config-coluna {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sk-grid-column-config-coluna-titulo {
+    margin-bottom: 6px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sk-text-faint);
+}
+
+.sk-grid-column-config-busca {
+    position: relative;
+    margin-bottom: 6px;
+}
+
+.sk-grid-column-config-busca > span {
+    position: absolute;
+    top: 50%;
+    left: 8px;
+    transform: translateY(-50%);
+    display: flex;
+    color: var(--sk-text-faint);
+    pointer-events: none;
+}
+
+.sk-grid-column-config-busca .sk-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.sk-grid-column-config-busca input {
+    width: 100%;
+    height: 32px;
+    padding: 0 10px 0 28px;
+    border: 1px solid var(--sk-border);
+    border-radius: var(--sk-radius-sm);
+    background: var(--sk-surface);
+    font: inherit;
+    font-size: 0.78125rem;
+    color: var(--sk-text);
+    outline: none;
+}
+
+.sk-grid-column-config-busca input:focus {
+    border-color: var(--sk-brand);
+    box-shadow: 0 0 0 3px var(--sk-brand-light);
+}
+
+.sk-grid-column-config-lista {
+    flex: 1 1 auto;
+    height: 260px;
+    overflow-y: auto;
+    padding: 4px;
+    border: 1px solid var(--sk-border);
+    border-radius: var(--sk-radius-sm);
+    background: var(--sk-bg);
+}
+
+.sk-grid-column-config-lista.sk-drag-over {
+    border-color: var(--sk-brand);
+    background: var(--sk-brand-light);
+}
+
+.sk-grid-column-config-vazio {
+    padding: 20px 8px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--sk-text-faint);
+}
+
+/* -------------------------------------------------------------------- item */
+
+.sk-grid-column-config-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 8px;
+    margin-bottom: 2px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: var(--sk-surface);
+    cursor: pointer;
+    user-select: none;
+}
+
+.sk-grid-column-config-item:hover {
+    border-color: var(--sk-border);
+}
+
+.sk-grid-column-config-item--ativo {
+    border-color: var(--sk-brand);
+    background: var(--sk-brand-light);
+    color: var(--sk-brand-hover);
+    font-weight: 600;
+}
+
+.sk-grid-column-config-item-grip {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--sk-text-faint);
+    cursor: grab;
+}
+
+.sk-grid-column-config-item-grip .sk-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.sk-grid-column-config-item-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sk-grid-column-config-item.sk-arrastando {
+    opacity: 0.4;
+}
+
+/* Indicador de onde o item vai cair, antes ou depois do alvo. */
+.sk-grid-column-config-item.sk-drag-antes {
+    box-shadow: inset 0 2px 0 0 var(--sk-brand);
+}
+
+.sk-grid-column-config-item.sk-drag-depois {
+    box-shadow: inset 0 -2px 0 0 var(--sk-brand);
+}
+
+/* ----------------------------------------------------------------- botões */
+
+.sk-grid-column-config-botoes {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+}
+
+.sk-grid-column-config-btn-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--sk-border);
+    border-radius: var(--sk-radius-sm);
+    background: var(--sk-surface);
+    color: var(--sk-text-muted);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.sk-grid-column-config-btn-icone:hover:not(:disabled) {
+    border-color: var(--sk-brand);
+    background: var(--sk-brand-light);
+    color: var(--sk-brand);
+}
+
+.sk-grid-column-config-btn-icone:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.sk-grid-column-config-btn-icone .sk-icon {
+    width: 15px;
+    height: 15px;
+}
+
+/* ------------------------------------------------------------------ rodapé */
+
+.sk-grid-column-config-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 14px 20px;
+    border-top: 1px solid var(--sk-border-soft);
+    background: var(--sk-bg);
+}
+
+.sk-grid-column-config-rodape-dir {
+    display: flex;
+    gap: 8px;
+}
+
+.sk-grid-column-config-btn {
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid var(--sk-border);
+    border-radius: var(--sk-radius-sm);
+    background: var(--sk-surface);
+    font-family: var(--sk-font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--sk-text-muted);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.sk-grid-column-config-btn:hover:not(:disabled) {
+    background: var(--sk-border-soft);
+    color: var(--sk-text);
+}
+
+.sk-grid-column-config-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.sk-grid-column-config-btn--marca {
+    border-color: var(--sk-brand);
+    background: var(--sk-surface);
+    color: var(--sk-brand-hover);
+}
+
+.sk-grid-column-config-btn--marca:hover:not(:disabled) {
+    background: var(--sk-brand-light);
+    color: var(--sk-brand-hover);
+}
+
+.sk-grid-column-config-btn--escuro {
+    border-color: var(--sk-brand-dark);
+    background: var(--sk-brand-dark);
+    color: #fff;
+}
+
+.sk-grid-column-config-btn--escuro:hover:not(:disabled) {
+    border-color: #334155;
+    background: #334155;
+    color: #fff;
+}
+
+@media (max-width: 860px) {
+    /* Em tela estreita, as duas listas empilham e as colunas de botão viram
+       faixas horizontais entre elas. */
+    .sk-grid-column-config-duplo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sk-grid-column-config-botoes {
+        flex-direction: row;
+        justify-content: center;
+    }
+}

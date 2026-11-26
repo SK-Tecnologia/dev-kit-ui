@@ -1,0 +1,212 @@
+/**
+ * SkSearchModal.css
+ * ----------------------------------------------------------------------------
+ * Na origem este arquivo era VAZIO: o componente ligava eventos num markup
+ * fixo que morava na tela (MMS_ArvoreAtivos.html) e era estilizado so por
+ * utilitarias Tailwind. Agora que o componente constroi o proprio DOM
+ * (amarra #2), o estilo precisa vir junto - estas regras sao a traducao
+ * daquelas utilitarias para classes proprias (amarra #4).
+ */
+
+.sk-search-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--sk-z-modal);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 64px 16px 16px;
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.sk-search-overlay.sk-hidden {
+    display: none;
+}
+
+.sk-search-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 680px;
+    max-height: calc(100vh - 128px);
+    border-radius: var(--sk-radius-lg);
+    background: var(--sk-surface);
+    box-shadow: var(--sk-shadow-pop);
+    overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ header */
+
+.sk-search-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--sk-border-soft);
+}
+
+.sk-search-titulo {
+    flex: 1;
+    margin: 0;
+    font-family: var(--sk-font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--sk-text);
+}
+
+.sk-search-fechar {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border: 0;
+    border-radius: var(--sk-radius-sm);
+    background: transparent;
+    color: var(--sk-text-muted);
+    cursor: pointer;
+}
+
+.sk-search-fechar:hover {
+    background: var(--sk-border-soft);
+    color: var(--sk-text);
+}
+
+.sk-search-fechar .sk-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* ------------------------------------------------------------------- busca */
+
+.sk-search-busca {
+    position: relative;
+    padding: 12px 20px;
+}
+
+.sk-search-busca-icone {
+    position: absolute;
+    top: 50%;
+    left: 32px;
+    transform: translateY(-50%);
+    display: flex;
+    color: var(--sk-text-faint);
+    pointer-events: none;
+}
+
+.sk-search-busca-icone .sk-icon {
+    width: 17px;
+    height: 17px;
+}
+
+.sk-search-input.sk-form-input {
+    width: 100%;
+    padding-left: 38px;
+}
+
+/* ------------------------------------------------------------------ tabela */
+
+.sk-search-corpo {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    border-top: 1px solid var(--sk-border-soft);
+}
+
+.sk-search-tabela {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sk-search-th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 9px 24px;
+    text-align: left;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sk-text-faint);
+    background: var(--sk-bg);
+    border-bottom: 1px solid var(--sk-border);
+    white-space: nowrap;
+}
+
+.sk-search-th--cod {
+    width: 180px;
+}
+
+.sk-search-th--acao {
+    width: 112px;
+}
+
+.sk-search-linha {
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.sk-search-linha:hover,
+.sk-search-linha:focus-visible {
+    background: var(--sk-brand-light);
+    outline: none;
+}
+
+.sk-search-td {
+    padding: 11px 24px;
+    border-bottom: 1px solid var(--sk-border-soft);
+    vertical-align: middle;
+}
+
+.sk-search-td--cod {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    color: var(--sk-text-muted);
+}
+
+.sk-search-cod {
+    font-weight: 700;
+    color: var(--sk-text);
+}
+
+.sk-search-cod-aux {
+    margin-top: 2px;
+    font-size: 0.625rem;
+    color: var(--sk-text-faint);
+}
+
+.sk-search-td--desc {
+    color: var(--sk-text);
+    font-weight: 500;
+}
+
+.sk-search-td--acao {
+    text-align: right;
+}
+
+/* O botao "Selecionar" so aparece na linha sob o cursor - na origem isso era
+   `opacity-0 group-hover:opacity-100` do Tailwind. Ele e decorativo: quem
+   captura o clique e a linha inteira, entao nao e um <button>. */
+.sk-search-btn-sel {
+    display: inline-block;
+    padding: 3px 11px;
+    border: 1px solid var(--sk-brand-light);
+    border-radius: var(--sk-radius-sm);
+    background: var(--sk-surface);
+    color: var(--sk-brand-hover);
+    font-size: 0.75rem;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+.sk-search-linha:hover .sk-search-btn-sel,
+.sk-search-linha:focus-visible .sk-search-btn-sel {
+    opacity: 1;
+}
+
+.sk-search-vazio {
+    padding: 32px 24px;
+    text-align: center;
+    color: var(--sk-text-faint);
+    font-size: 0.875rem;
+}

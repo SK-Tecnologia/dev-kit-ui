@@ -1,0 +1,38 @@
+/**
+ * SkFormToolbar.css
+ * ----------------------------------------------------------------------------
+ * Faixa de botoes de formulario (ver SkFormToolbar.js).
+ *
+ * Quase tudo que este componente precisa mora em internal/menu.css, que ele
+ * compartilha com o SkGridToolbar: o botao-icone (`.sk-toolbar-btn`, antes
+ * duplicado como `.mms-toolbar-icon-btn` e `.sk-form-toolbar-icon-btn` com
+ * regras praticamente iguais) e o menu de acoes. O que sobra aqui e so o
+ * layout da faixa - que na origem morava no CSS da TELA.
+ */
+
+.sk-form-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-family: var(--sk-font-sans);
+}
+
+.sk-form-toolbar-esq,
+.sk-form-toolbar-dir {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* A navegação entre registros lida como um bloco só: as setas ficam coladas,
+   separadas dos botões de ação vizinhos. */
+.sk-form-toolbar-esq .sk-toolbar-btn[data-acao="primeiro"] {
+    margin-left: 4px;
+}
+
+.sk-form-toolbar-esq .sk-toolbar-btn[data-acao="ultimo"] {
+    margin-right: 4px;
+}

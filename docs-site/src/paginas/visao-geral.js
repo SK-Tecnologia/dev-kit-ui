@@ -1,0 +1,137 @@
+import {VERSION} from '@sk-ui/core';
+import {h, p, nota, secao, sub, badge, cabecalho, codigo, lista} from '../ui.js';
+
+/** Preenchido pelo registry para evitar import circular entre páginas. */
+export const estado = {paginas: []};
+
+export default {
+    id: 'visao-geral',
+    nome: 'Visão geral',
+    grupo: 'Começar',
+    status: 'doc',
+    resumo: 'O que é a biblioteca, os dois caminhos de consumo e onde ela está.',
+
+    render() {
+        const componentes = estado.paginas.filter((pg) => pg.status === 'portado');
+
+        const cards = componentes.map((pg) => h('a.doc-card', {href: '#/' + pg.id},
+            h('span.doc-card-nome', {texto: pg.nome}),
+            h('span.doc-card-desc', {texto: pg.resumo}),
+            h('span.doc-card-rodape', badge(pg.grupo, 'neutro'))
+        ));
+
+        return h('article.doc-pagina',
+            cabecalho({
+                grupo: 'Começar',
+                titulo: 'sk-ui',
+                lead: 'Biblioteca de componentes de UI da SK Tecnologia. O núcleo é <strong>vanilla JS, zero dependências de runtime</strong>, '
+                    + 'e serve dois consumidores muito diferentes pelo mesmo código-fonte.',
+                badges: [
+                    badge('v' + VERSION, 'ok'),
+                    badge(componentes.length + ' componentes portados'),
+                    badge('zero dependência de runtime', 'info'),
+                    badge('ondas 0, 1 e 2 concluídas', 'ok')
+                ]
+            }),
+
+            secao('Os dois caminhos de consumo',
+                p('Essa dupla é a restrição que dita toda a arquitetura: o addon Sankhya <strong>não tem bundler</strong>, '
+                    + 'e um app React não quer saber do ERP. O mesmo fonte atende os dois porque o core não conhece framework nenhum.'),
+                h('div.doc-grid',
+                    h('div.doc-card',
+                        h('span.doc-card-nome', {texto: 'Addon Sankhya'}),
+                        h('span.doc-card-desc', {html: 'Add-on Studio HTML5, script clássico. Um único '
+                            + '<code>&lt;script src="sk-ui.global.js"&gt;</code> publica os mesmos globais '
+                            + '<code>window.Sk*</code> que as telas já usam — nenhum controller precisa ser reescrito.'}),
+                        h('span.doc-card-rodape', badge('IIFE', 'neutro'), badge('window.SkUI', 'neutro'))
+                    ),
+                    h('div.doc-card',
+                        h('span.doc-card-nome', {texto: 'Projeto React'}),
+                        h('span.doc-card-desc', {html: 'ESM via <code>@sk-ui/react</code>, com wrappers finos que embrulham o core '
+                            + 'no ciclo de vida do React (re-mount quando as props mudam, limpeza no unmount).'}),
+                        h('span.doc-card-rodape', badge('ESM', 'neutro'), badge('hooks', 'neutro'))
+                    )
+                )
+            ),
+
+            secao('Instalação',
+                codigo([
+                    {rotulo: 'react', codigo: `
+npm install @sk-ui/core @sk-ui/react
+`},
+                    {rotulo: 'addon sankhya', codigo: `
+# Copie o dist para dentro do addon:
+cp -r packages/core/dist/ \\
+      ../modulo-manutecao-skms-all-addon/vc/src/main/webapp/components/sk-ui/
+
+# Ou use o script do repositório:
+./tools/sync-addon.sh
+`},
+                    {rotulo: 'desenvolvimento', codigo: `
+npm install
+npm run build          # core (esm + cjs + iife + css + .d.ts) e react
+npm run dev:docs       # esta documentação         → http://localhost:5182
+npm run dev:vanilla    # playground sem framework  → http://localhost:5180
+npm run dev:react      # playground React          → http://localhost:5181
+npm test               # Vitest + jsdom, nos 3 pacotes
+npm run check          # build + testes + smoke do bundle IIFE
+`}
+                ])
+            ),
+
+            secao('Pacotes',
+                h('div.doc-tabela-wrap',
+                    h('table.doc-tabela',
+                        h('thead', h('tr',
+                            h('th', {texto: 'pacote'}),
+                            h('th', {texto: 'o que é'}),
+                            h('th', {texto: 'estado'})
+                        )),
+                        h('tbody',
+                            h('tr',
+                                h('td.doc-tabela-nome', {texto: '@sk-ui/core'}),
+                                h('td', {html: 'Componentes vanilla + <a href="#/tokens">tokens CSS</a> + <a href="#/icones">registry de ícones</a> inline. Builds ESM, CJS e IIFE.'}),
+                                h('td', badge('v' + VERSION, 'ok'))
+                            ),
+                            h('tr',
+                                h('td.doc-tabela-nome', {texto: '@sk-ui/react'}),
+                                h('td', {html: '<a href="#/react">Wrappers React</a>: 4 componentes e 4 hooks sobre o core.'}),
+                                h('td', badge('v' + VERSION, 'ok'))
+                            ),
+                            h('tr',
+                                h('td.doc-tabela-nome', {texto: '@sk-ui/sankhya'}),
+                                h('td', {html: 'Reservado para os componentes que dependem do modelo de dados do ERP (<code>MTL_TELA</code>…).'}),
+                                h('td', badge('vazio', 'pendente'))
+                            )
+                        )
+                    )
+                )
+            ),
+
+            secao('Componentes portados',
+                p('Clique para ver a demo ao vivo, a API e as notas de porte de cada um. '
+                    + 'O <a href="#/catalogo">catálogo completo</a> lista também os que ainda não vieram.'),
+                h('div.doc-grid', ...cards)
+            ),
+
+            secao('De onde vem',
+                p('A origem é a pasta <code>vc/src/main/webapp/components/</code> do '
+                    + '<code>modulo-manutecao-skms-all-addon</code>: 31 pastas, ~15.100 linhas, das quais 23 componentes estavam vivos. '
+                    + 'Eles já seguiam um contrato uniforme — <code>options</code> + <code>mount(el)</code>, callbacks para fora, '
+                    + 'nenhum conhecimento de Angular — e é essa disciplina que tornou a extração viável.'),
+                nota('Esta documentação aponta para o <strong>fonte</strong> dos pacotes, não para <code>dist/</code>: '
+                    + 'editar um componente recarrega a página na hora.')
+            ),
+
+            secao('Como ler uma página de componente',
+                lista([
+                    '<strong>Demonstração</strong> — o componente de verdade, rodando. Os controles abaixo do palco alteram as <code>options</code> ao vivo.',
+                    '<strong>Console de eventos</strong> — o que o componente avisa para fora. É aqui que se entende o contrato: o visual mostra o que ele desenha, o console mostra o que ele notifica.',
+                    '<strong>&lt;/&gt; código</strong> — o trecho equivalente, em abas por consumidor (vanilla, React, addon).',
+                    '<strong>API</strong> — opções e métodos, com tipo e padrão.',
+                    '<strong>Notas de porte</strong> — o que mudou em relação ao addon, e por quê. É o que evita refazer uma decisão já tomada.'
+                ])
+            )
+        );
+    }
+};

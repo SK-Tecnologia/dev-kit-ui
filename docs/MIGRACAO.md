@@ -33,7 +33,9 @@ Caso especial: `SkTree` lê `window.MmsArvoreAtivos.NivelIcones` para o ícone d
 
 `SkSearchModal` espera que a tela já tenha no HTML os ids `#modalPesquisa`, `#modalPesquisaTitle`, `#inputPesquisaModal`, `#modalPesquisaBody`, `#btnFecharModalPesquisa` — hoje duplicados em 5 arquivos `.html`.
 
-**Correção:** o componente constrói o próprio DOM em `document.body` na primeira instanciação, como `SkScreenConfigModal` e `SkConfirmDialog` já fazem. Os ids antigos podem ser mantidos nos elementos criados durante uma versão, para não quebrar `onclick` inline que ainda os referencie.
+**Correção aplicada:** o componente constrói o próprio DOM em `document.body` na primeira instanciação, como `SkConfirmDialog` já fazia. Os ids antigos foram mantidos nos elementos criados, para não quebrar `onclick` inline que ainda os referencie.
+
+Junto saiu a função global `window.selecionarItemPesquisa`, que o construtor publicava e que duas instâncias na mesma tela sobrescreviam uma da outra — virou delegação de evento no `<tbody>`.
 
 ### #3 — CSS definido fora de `components/`
 
@@ -74,25 +76,31 @@ Porte quase literal, com o algoritmo de posicionamento do `SkDatePicker` preserv
 
 Foi esta onda que derrubou a decisão de manter Tailwind no build — ver [ARQUITETURA.md](ARQUITETURA.md) §5. A amarra #4 passa a ser: **nenhuma utilitária Tailwind no markup**; cada componente traz o próprio CSS prefixado.
 
-### Onda 2 — listagem
+### Onda 2 — listagem ✅ concluída
 
 `SkFiltroColuna` · `SkFiltroLateral` · `SkGridColumnConfig` · `SkDataGrid` · `SkFileGallery`
 
-`SkDataGrid` é o maior item do porte (996 + 424 linhas) e concentra 33 utilitárias Tailwind, que viram CSS próprio (amarra #4) — é o item mais caro de toda a migração. Portar os três que ele usa antes dele.
+Os três que o `SkDataGrid` consome entraram antes dele, como planejado. O grid era o item mais caro da migração (996 + 424 linhas, 33 utilitárias Tailwind) e foi o que mais mudou por dentro: **todos** os eventos viraram delegação no container, e os dois listeners permanentes em `document` do resize passaram a existir só durante o arrasto.
 
-`SkFileGallery` é o único que faz rede (`fetch` + Blob para baixar anexo): o core recebe a URL pronta, nunca monta endpoint.
+`SkFileGallery` continua sendo o único que faz rede (`fetch` + Blob): o core recebe a URL pronta e nunca monta endpoint.
 
-### Onda 3 — toolbars e campos
+Entrou junto, fora de ordem, o `SkSearchModal` — o `SkFiltroLateral` depende dele para o campo `tipo: 'pesquisa'`, então a amarra #2 foi desatada aqui em vez da onda 4.
 
-`SkGridToolbar` · `SkFormToolbar` · `SkCamposDinamicos`
+### Onda 3 — toolbars e campos — parcial
 
-Amarra #3 em `SkCamposDinamicos`. As duas toolbars compartilham as classes `.mms-toolbar-menu*` — unificar em um único arquivo de menu no core.
+`SkGridToolbar` ✅ · `SkFormToolbar` ✅ · `SkCamposDinamicos` ⏳
 
-### Onda 4 — os que exigem refactor (amarra #1 e #2)
+As duas toolbars entraram, e o menu de ações foi unificado em `src/internal/menu.js` + `menu.css`, compartilhado pelas duas — resolvendo a dependência não declarada em que o menu do `SkFormToolbar` só ficava estilizado se a tela também carregasse o CSS do `SkGridToolbar`. O botão-ícone e o botão de texto foram junto.
 
-`SkSearchModal` · `SkTree` + `SkTreeDragDrop` · `SkPlanningTimeline` + DragDrop · `SkAgendaTecnicos` + DragDrop
+Falta o `SkCamposDinamicos`, que carrega a amarra #3 (7 classes no CSS das telas).
+
+### Onda 4 — os que exigem refactor (amarra #1)
+
+~~`SkSearchModal`~~ (antecipado para a onda 2) · `SkTree` + `SkTreeDragDrop` · `SkPlanningTimeline` + DragDrop · `SkAgendaTecnicos` + DragDrop
 
 Última onda de propósito: é a única que muda comportamento interno, então entra quando a esteira já está rodada e as telas já consomem a lib para o resto.
+
+A amarra #2 já está desatada (`SkSearchModal`). O que sobra aqui é a #1: os três componentes que geram `onclick="window.XxxCtrl.algo(...)"` no markup.
 
 ### Onda 5 — `@sk-ui/sankhya`
 

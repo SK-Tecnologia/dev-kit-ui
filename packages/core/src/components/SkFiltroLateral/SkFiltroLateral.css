@@ -1,0 +1,242 @@
+/**
+ * SkFiltroLateral.css
+ * ----------------------------------------------------------------------------
+ * Painel lateral colapsavel de "Filtros rapidos" (ver SkFiltroLateral.js).
+ *
+ * Portado de components/SkFiltroLateral/SkFiltroLateral.css do addon. Mudou:
+ *   - prefixo uniforme `.sk-filtro-lateral-*` (na origem metade das classes era
+ *     `.sk-filtro-*`, que colide com o SkFiltroColuna);
+ *   - cor literal -> token;
+ *   - a familia `.mms-lookup-*`, que vinha do CSS da TELA, virou
+ *     `.sk-filtro-lateral-lookup-*` aqui (amarra #3).
+ */
+
+/* O painel preenche a altura TODA da coluna lateral — não é um cartão do
+   tamanho do próprio conteúdo. Sem borda/sombra: encosta nos limites da área
+   reservada em vez de flutuar. `overflow: hidden` garante que, se o conteúdo
+   for alto demais, quem rola é o corpo, e o painel nunca passa do espaço
+   disponível. */
+.sk-filtro-lateral {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--sk-surface);
+    font-family: var(--sk-font-sans);
+}
+
+/* "Aplicar" fixo no TOPO, fora da área com scroll — por flex-shrink, não por
+   position: sticky. Escuro de propósito: o verde fica para os botões de ação
+   do rodapé. */
+.sk-filtro-lateral-aplicar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    height: 42px;
+    margin: 16px 16px 0;
+    border: none;
+    border-radius: var(--sk-radius);
+    background: var(--sk-brand-dark);
+    color: #fff;
+    font-family: var(--sk-font-display);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.sk-filtro-lateral-aplicar:hover {
+    background: #334155;
+}
+
+.sk-filtro-lateral-aplicar:active {
+    transform: scale(0.98);
+}
+
+.sk-filtro-lateral-corpo {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 8px;
+}
+
+/* ------------------------------------------------------------------ seção */
+
+.sk-filtro-lateral-secao {
+    border-bottom: 1px solid var(--sk-border-soft);
+}
+
+.sk-filtro-lateral-secao-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: calc(100% - 32px);
+    margin: 0 16px;
+    padding: 16px 0 12px;
+    border: none;
+    border-bottom: 2px solid var(--sk-brand);
+    background: none;
+    font-family: var(--sk-font-display);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--sk-brand-dark);
+    cursor: pointer;
+}
+
+.sk-filtro-lateral-secao-chevron {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--sk-brand);
+    transition: transform 0.2s ease;
+}
+
+.sk-filtro-lateral-secao-chevron .sk-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.sk-filtro-lateral-secao--recolhida .sk-filtro-lateral-secao-chevron {
+    transform: rotate(-90deg);
+}
+
+.sk-filtro-lateral-secao-corpo {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px 16px 18px;
+}
+
+.sk-filtro-lateral-secao--recolhida .sk-filtro-lateral-secao-corpo {
+    display: none;
+}
+
+/* ------------------------------------------------------------------ campos */
+
+.sk-filtro-lateral-campo {
+    width: 100%;
+}
+
+/* Rótulo dentro do painel é minúscula e peso normal — não a maiúscula cinza da
+   `.sk-form-label` do resto da tela. Escopado aqui, para não mexer na global. */
+.sk-filtro-lateral .sk-form-label {
+    text-transform: none;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--sk-text-muted);
+}
+
+.sk-filtro-lateral-obrigatorio {
+    color: var(--sk-danger);
+}
+
+/* Dt. Inicial / Dt. Final lado a lado, não empilhados. */
+.sk-filtro-lateral-campo--periodo {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.sk-filtro-lateral-campo-data {
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ------------------------------------------------------------------ lookup */
+
+/* Duas caixas separadas (código + descrição), cada uma com borda própria — é
+   o mesmo visual do lookup da Árvore de Ativos. */
+.sk-filtro-lateral-lookup {
+    display: flex;
+    gap: 6px;
+}
+
+.sk-filtro-lateral-lookup-cod {
+    position: relative;
+    flex: 0 0 90px;
+    width: 90px;
+}
+
+.sk-filtro-lateral-lookup-cod .sk-form-input {
+    width: 100%;
+    padding-left: 30px;
+}
+
+.sk-filtro-lateral-lookup-lupa {
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    z-index: 1;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--sk-text-faint);
+    cursor: pointer;
+}
+
+.sk-filtro-lateral-lookup-lupa:hover {
+    color: var(--sk-brand);
+}
+
+.sk-filtro-lateral-lookup-lupa .sk-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.sk-filtro-lateral-lookup-desc {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: var(--sk-bg);
+    cursor: default;
+}
+
+/* ------------------------------------------------------------------ rodapé */
+
+.sk-filtro-lateral-rodape {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--sk-border-soft);
+}
+
+.sk-filtro-lateral-btn-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    border: 1px solid var(--sk-border);
+    border-radius: var(--sk-radius);
+    background: var(--sk-surface);
+    font-family: var(--sk-font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--sk-brand-dark);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sk-filtro-lateral-btn-rodape .sk-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--sk-brand);
+}
+
+.sk-filtro-lateral-btn-rodape:hover {
+    background: var(--sk-brand-light);
+    border-color: var(--sk-brand);
+}

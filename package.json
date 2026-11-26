@@ -15,16 +15,21 @@
     "build:react": "npm run build -w @sk-ui/react",
     "dev:vanilla": "npm run dev -w @sk-ui/core",
     "dev:react": "npm run dev -w @sk-ui/playground-react",
+    "dev:docs": "npm run dev:docs -w @sk-ui/core",
+    "build:docs": "npm run build:docs -w @sk-ui/core",
     "types": "npm run types -w @sk-ui/core",
     "test:smoke": "node tools/smoke-global.mjs",
-    "clean": "rm -rf packages/*/dist packages/*/node_modules node_modules",
-    "test": "npm test -w @sk-ui/core && npm test -w @sk-ui/react",
+    "test:docs": "vitest run --root docs-site --config vitest.config.js",
+    "clean": "rm -rf packages/*/dist packages/*/node_modules node_modules docs-site/dist",
+    "test": "npm test -w @sk-ui/core && npm test -w @sk-ui/react && npm run test:docs",
     "check": "npm run build && npm test && npm run test:smoke",
     "test:cov": "npm run test:cov -w @sk-ui/core && npm run test:cov -w @sk-ui/react"
   },
   "devDependencies": {
+    "jsdom": "^25.0.1",
     "typescript": "^5.6.3",
-    "vite": "^5.4.10"
+    "vite": "^5.4.10",
+    "vitest": "^2.1.9"
   },
   "engines": {
     "node": ">=18"

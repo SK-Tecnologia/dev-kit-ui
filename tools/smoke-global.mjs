@@ -70,7 +70,10 @@ const checar = (nome, ok) => {
 console.log('globais publicados');
 [
     'SkToast', 'SkTooltip', 'SkConfirmDialog', 'SkPaginador', 'SkInfoCard',
-    'SkCustomSelect', 'SkDatePicker', 'SkTreeEstrutura', 'SkTreeResizer', 'SkUI'
+    'SkCustomSelect', 'SkDatePicker', 'SkSearchModal', 'SkFiltroColuna',
+    'SkFileGallery', 'SkFiltroLateral', 'SkDataGrid', 'SkGridColumnConfig',
+    'SkGridToolbar', 'SkFormToolbar',
+    'SkTreeEstrutura', 'SkTreeResizer', 'SkUI'
 ].forEach((n) => checar('window.' + n, Boolean(ctx[n])));
 
 console.log('namespace SkUI');

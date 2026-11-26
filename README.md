@@ -17,14 +17,21 @@ A origem é a pasta `vc/src/main/webapp/components/` do `modulo-manutecao-skms-a
 
 ## Estado atual (v0.1.0)
 
-**9 dos 18 componentes genéricos** portados — ondas 0 e 1 concluídas:
+**17 dos 18 componentes genéricos** portados — ondas 0, 1 e 2 concluídas, onda 3 quase:
 
 | | |
 | --- | --- |
 | Feedback | `SkToast` · `SkTooltip` · `SkConfirmDialog` |
 | Layout | `SkInfoCard` · `SkPaginador` |
 | Formulário | `SkCustomSelect` · `SkDatePicker` |
+| Listagem | `SkDataGrid` · `SkFiltroColuna` · `SkFiltroLateral` · `SkGridColumnConfig` · `SkFileGallery` |
+| Toolbars | `SkGridToolbar` · `SkFormToolbar` |
+| Modais | `SkSearchModal` |
 | Árvore | `SkTreeEstrutura` · `SkTreeResizer` |
+
+Falta ao core o `SkCamposDinamicos` (onda 3) e a família `SkTree`/`SkPlanningTimeline`/`SkAgendaTecnicos`
+(onda 4, a única que ainda depende de global da tela). As **amarras #2 e #4 estão resolvidas**; a #3
+só sobrevive no `SkCamposDinamicos`.
 
 O resto do catálogo e a ordem de porte estão em [`docs/MIGRACAO.md`](docs/MIGRACAO.md).
 
@@ -100,15 +107,27 @@ Os globais continuam idênticos (`window.SkToast.success(...)`, `new window.SkCo
 ```bash
 npm install
 npm run build          # core (esm + cjs + iife + css + .d.ts) e react
-npm run dev:vanilla    # playground sem framework   → http://localhost:5180
-npm run dev:react      # playground React           → http://localhost:5181
-npm test               # 356 testes unitários (Vitest + jsdom) nos dois pacotes
+npm run dev:docs       # site de documentação         → http://localhost:5182
+npm run dev:vanilla    # playground sem framework     → http://localhost:5180
+npm run dev:react      # playground React             → http://localhost:5181
+npm test               # 736 testes unitários (Vitest + jsdom)
 npm run test:cov       # o mesmo, com relatório de cobertura
 npm run test:smoke     # verifica o bundle IIFE (caminho do addon) sem browser
 npm run check          # build + testes + smoke, tudo de uma vez
+npm run build:docs     # site estático em docs-site/dist/
 ```
 
-Os dois playgrounds apontam para o **fonte** dos pacotes, não para `dist/`: editar um componente recarrega na hora.
+O site e os dois playgrounds apontam para o **fonte** dos pacotes, não para `dist/`: editar um componente recarrega na hora.
+
+### Site de documentação
+
+`npm run dev:docs` sobe a referência visual em [`docs-site/`](docs-site/): uma página por componente, com **demo ao vivo**, controles que alteram as `options` em tempo real, console dos eventos que o componente dispara, tabela de API e as notas de porte.
+
+Cobre o **catálogo inteiro**, não só o que já foi portado: os pendentes e os 8 mortos têm página com funcionalidade, tamanho, amarra a desatar e onda de porte, para o acompanhamento não depender de abrir o addon. Só os portados têm demo ao vivo.
+
+Dois testes de contrato amarram o site ao core: toda página marcada como portada precisa existir em `@sk-ui/core`, e **todo componente exportado pelo core precisa ter página** — portar sem documentar quebra o build.
+
+O roteamento é por hash, então `docs-site/dist/` é um punhado de arquivos estáticos que funciona servido de qualquer subpasta.
 
 > Em ambiente com `allowScripts` restritivo do npm, o `esbuild` (dependência do Vite) precisa do postinstall liberado uma vez: `npm install-scripts approve esbuild && npm rebuild esbuild`. Já está registrado no `package.json` da raiz.
 
@@ -116,9 +135,12 @@ Os dois playgrounds apontam para o **fonte** dos pacotes, não para `dist/`: edi
 
 | Suíte | Testes | Cobertura |
 | --- | --- | --- |
-| `@sk-ui/core` | 267 | 96,7% linhas · 100% funções |
+| `@sk-ui/core` | 595 | 96,5% linhas · 100% funções |
 | `@sk-ui/react` | 89 | 95,8% linhas · 100% funções |
-| smoke do bundle IIFE | 21 verificações | — |
+| site de documentação | 52 | — |
+| smoke do bundle IIFE | 23 verificações | — |
+
+A suíte do site (`npm run test:docs`) é um smoke: toda página precisa renderizar sem lançar e todo link `#/x` precisa apontar para uma página existente. Existe porque as páginas são código — constroem DOM e instanciam os componentes de verdade —, e um erro em uma delas só apareceria ao navegar até ela no navegador.
 
 Vitest + jsdom. Os thresholds de cobertura no `vitest.config.js` de cada pacote são **piso, não meta**: existem para a cobertura não cair sem ninguém perceber quando a próxima onda de componentes entrar.
 
@@ -130,6 +152,7 @@ Três detalhes do ambiente, resolvidos em `test/setup.js` de cada pacote (vale l
 
 ## Documentação
 
+- [`docs-site/`](docs-site/) — **referência visual** com demo ao vivo de cada componente (`npm run dev:docs`).
 - [`docs/CATALOGO.md`](docs/CATALOGO.md) — os 31 componentes da origem, o que cada um faz e para onde vai.
 - [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) — as decisões de build, tokens, ícones e fronteira de pacotes, com o porquê.
 - [`docs/MIGRACAO.md`](docs/MIGRACAO.md) — ordem de porte, as 4 amarras a desatar e o checklist por componente.

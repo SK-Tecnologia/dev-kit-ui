@@ -15,6 +15,14 @@ const COMPONENTES = [
     'SkInfoCard',
     'SkCustomSelect',
     'SkDatePicker',
+    'SkSearchModal',
+    'SkFiltroColuna',
+    'SkFileGallery',
+    'SkFiltroLateral',
+    'SkDataGrid',
+    'SkGridColumnConfig',
+    'SkGridToolbar',
+    'SkFormToolbar',
     'SkTreeEstrutura',
     'SkTreeResizer'
 ];
@@ -25,7 +33,8 @@ describe('índice ESM', () => {
     });
 
     test('exporta os utilitários públicos', () => {
-        ['icone', 'ICONES', 'registrarIcone', 'renderizarIcones', 'escapeHtml', 'fecharSelects']
+        ['icone', 'ICONES', 'registrarIcone', 'renderizarIcones', 'escapeHtml', 'escapeAttr', 'fecharSelects',
+            'CONDICOES_FILTRO', 'ICONE_POR_TIPO', 'TIPOS_IMAGEM']
             .forEach((nome) => expect(core[nome], nome).toBeDefined());
     });
 

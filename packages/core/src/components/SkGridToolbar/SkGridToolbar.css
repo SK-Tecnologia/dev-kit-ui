@@ -1,0 +1,158 @@
+/**
+ * SkGridToolbar.css
+ * ----------------------------------------------------------------------------
+ * Barra de acoes de listagem (ver SkGridToolbar.js).
+ *
+ * Portado de components/SkGridToolbar/SkGridToolbar.css do addon. Mudou:
+ *   - prefixo `.mms-toolbar-*` -> `.sk-grid-toolbar-*`;
+ *   - o botao-icone (`.mms-toolbar-icon-btn`), o botao de texto e o menu
+ *     suspenso sairam daqui para internal/menu.css, compartilhados com o
+ *     SkFormToolbar - ver o cabecalho daquele arquivo;
+ *   - as classes do campo de pesquisa deixaram de se chamar `.arvore-pesquisa*`
+ *     (nome da TELA de origem, nao do componente);
+ *   - cor literal -> token; o z-index literal 30 virou uma faixa abaixo de
+ *     --sk-z-dropdown, para o menu da propria barra ficar por cima dela.
+ */
+
+.sk-grid-toolbar {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    border: 1px solid var(--sk-border-soft);
+    border-radius: var(--sk-radius-xl);
+    background: var(--sk-surface);
+    box-shadow: var(--sk-shadow-soft);
+    font-family: var(--sk-font-sans);
+}
+
+.sk-grid-toolbar-esq {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.sk-grid-toolbar-titulos {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sk-grid-toolbar-titulo {
+    margin: 0;
+    font-family: var(--sk-font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--sk-brand-dark);
+}
+
+.sk-grid-toolbar-subtitulo {
+    margin: 2px 0 0;
+    font-size: 0.75rem;
+    color: var(--sk-text-faint);
+}
+
+.sk-grid-toolbar-dir {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* ---------------------------------------------------------------- pesquisa */
+
+.sk-grid-toolbar-pesquisa {
+    position: relative;
+    flex: 1 1 180px;
+    width: min(280px, 100%);
+    min-width: 160px;
+    max-width: 320px;
+}
+
+.sk-grid-toolbar-pesquisa-icone {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    display: flex;
+    color: var(--sk-text-faint);
+    pointer-events: none;
+}
+
+.sk-grid-toolbar-pesquisa-icone .sk-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.sk-grid-toolbar-pesquisa-input {
+    width: 100%;
+    height: 36px;
+    padding: 0 36px 0 34px;
+    border: 1px solid var(--sk-border);
+    border-radius: 10px;
+    background: var(--sk-surface);
+    font-family: var(--sk-font-display);
+    font-size: 0.8125rem;
+    color: var(--sk-brand-dark);
+    outline: none;
+    box-shadow: none;
+}
+
+.sk-grid-toolbar-pesquisa-input::placeholder {
+    color: var(--sk-text-faint);
+}
+
+.sk-grid-toolbar-pesquisa-input:focus {
+    border-color: var(--sk-brand);
+    box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.3);
+}
+
+/* O "x" de limpar some quando o campo está vazio — sem JS, pelo
+   :placeholder-shown. */
+.sk-grid-toolbar-pesquisa-limpar {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--sk-text-faint);
+    cursor: pointer;
+}
+
+.sk-grid-toolbar-pesquisa-limpar .sk-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.sk-grid-toolbar-pesquisa-input:placeholder-shown ~ .sk-grid-toolbar-pesquisa-limpar {
+    display: none;
+}
+
+.sk-grid-toolbar-pesquisa-limpar:hover {
+    color: var(--sk-text-muted);
+}
+
+@media (max-width: 720px) {
+    .sk-grid-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sk-grid-toolbar-dir {
+        justify-content: flex-start;
+    }
+}
