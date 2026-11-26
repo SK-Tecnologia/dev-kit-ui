@@ -23,6 +23,13 @@ const COMPONENTES = [
     'SkGridColumnConfig',
     'SkGridToolbar',
     'SkFormToolbar',
+    'SkCamposDinamicos',
+    'SkTree',
+    'SkTreeDragDrop',
+    'SkPlanningTimeline',
+    'SkPlanningTimelineDragDrop',
+    'SkAgendaTecnicos',
+    'SkAgendaTecnicosDragDrop',
     'SkTreeEstrutura',
     'SkTreeResizer'
 ];

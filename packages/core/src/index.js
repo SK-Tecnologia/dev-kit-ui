@@ -31,6 +31,20 @@ export {
     renderizarDireita as formToolbarDireita,
     renderizarMenuAcoes as formToolbarMenuAcoes
 } from './components/SkFormToolbar/SkFormToolbar.js';
+export {
+    SkCamposDinamicos,
+    montar as montarCamposDinamicos,
+    montarCampo as montarCampoDinamico,
+    wire as wireCamposDinamicos,
+    campoDescricaoPadrao,
+    formatarDataExibicao
+} from './components/SkCamposDinamicos/SkCamposDinamicos.js';
+export {SkTree} from './components/SkTree/SkTree.js';
+export {SkTreeDragDrop} from './components/SkTree/SkTreeDragDrop.js';
+export {SkPlanningTimeline, diffDias, somarDias} from './components/SkPlanningTimeline/SkPlanningTimeline.js';
+export {SkPlanningTimelineDragDrop} from './components/SkPlanningTimeline/SkPlanningTimelineDragDrop.js';
+export {SkAgendaTecnicos} from './components/SkAgendaTecnicos/SkAgendaTecnicos.js';
+export {SkAgendaTecnicosDragDrop} from './components/SkAgendaTecnicos/SkAgendaTecnicosDragDrop.js';
 export {SkTreeEstrutura} from './components/SkTree/SkTreeEstrutura.js';
 export {SkTreeResizer} from './components/SkTree/SkTreeResizer.js';
 

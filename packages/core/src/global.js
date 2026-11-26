@@ -33,6 +33,13 @@ import {
     SkGridColumnConfig,
     SkGridToolbar,
     SkFormToolbar,
+    SkCamposDinamicos,
+    SkTree,
+    SkTreeDragDrop,
+    SkPlanningTimeline,
+    SkPlanningTimelineDragDrop,
+    SkAgendaTecnicos,
+    SkAgendaTecnicosDragDrop,
     SkTreeEstrutura,
     SkTreeResizer,
     icone,
@@ -58,6 +65,13 @@ if (typeof window !== 'undefined') {
     window.SkGridColumnConfig = SkGridColumnConfig;
     window.SkGridToolbar = SkGridToolbar;
     window.SkFormToolbar = SkFormToolbar;
+    window.SkCamposDinamicos = SkCamposDinamicos;
+    window.SkTree = SkTree;
+    window.SkTreeDragDrop = SkTreeDragDrop;
+    window.SkPlanningTimeline = SkPlanningTimeline;
+    window.SkPlanningTimelineDragDrop = SkPlanningTimelineDragDrop;
+    window.SkAgendaTecnicos = SkAgendaTecnicos;
+    window.SkAgendaTecnicosDragDrop = SkAgendaTecnicosDragDrop;
     window.SkTreeEstrutura = SkTreeEstrutura;
     window.SkTreeResizer = SkTreeResizer;
 
@@ -80,6 +94,13 @@ if (typeof window !== 'undefined') {
         SkGridColumnConfig,
         SkGridToolbar,
         SkFormToolbar,
+        SkCamposDinamicos,
+        SkTree,
+        SkTreeDragDrop,
+        SkPlanningTimeline,
+        SkPlanningTimelineDragDrop,
+        SkAgendaTecnicos,
+        SkAgendaTecnicosDragDrop,
         SkTreeEstrutura,
         SkTreeResizer,
         icones: {icone, ICONES, registrarIcone, renderizarIcones}

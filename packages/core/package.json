@@ -30,8 +30,8 @@
     "types": "tsc -p tsconfig.json",
     "test": "vitest run",
     "dev": "vite --config vite.config.playground.js",
-    "dev:docs": "vite --config vite.config.docs.js",
-    "build:docs": "vite build --config vite.config.docs.js",
+    "dev:examples": "vite --config vite.config.examples.js",
+    "build:examples": "vite build --config vite.config.examples.js",
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage"
   },

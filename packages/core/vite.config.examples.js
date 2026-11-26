@@ -4,7 +4,7 @@ import {resolve} from 'node:path';
 const raiz = resolve(import.meta.dirname, '../..');
 
 /**
- * Site de documentacao (npm run dev:docs / npm run build:docs).
+ * Site de exemplos / documentacao (npm run dev:examples / npm run build:examples).
  *
  * Mora aqui, e nao numa workspace propria, pelo mesmo motivo do playground
  * vanilla: assim o site roda com o `node_modules` ja instalado na raiz, sem
@@ -14,11 +14,11 @@ const raiz = resolve(import.meta.dirname, '../..');
  * servido de qualquer subpasta - inclusive aberto de dentro do addon.
  */
 export default defineConfig({
-    root: resolve(raiz, 'docs-site'),
+    root: resolve(raiz, 'examples'),
     base: './',
     server: {port: 5182, open: true},
     build: {
-        outDir: resolve(raiz, 'docs-site/dist'),
+        outDir: resolve(raiz, 'examples/dist'),
         emptyOutDir: true
     },
     resolve: {

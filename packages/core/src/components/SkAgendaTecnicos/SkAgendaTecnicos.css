@@ -1,0 +1,264 @@
+/**
+ * SkAgendaTecnicos.css
+ * ----------------------------------------------------------------------------
+ * Grid de agenda com cartoes empilhaveis (ver SkAgendaTecnicos.js).
+ *
+ * Portado de components/SkAgendaTecnicos/SkAgendaTecnicos.css do addon.
+ * Mudou: cor literal -> token, `.dragging` -> `--arrastando` e
+ * `--drag-over` -> `--alvo`, para o vocabulario de arrasto ficar igual ao do
+ * SkTree, SkPlanningTimeline e SkGridColumnConfig.
+ */
+
+.sk-agenda-cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: grid;
+    background: var(--sk-surface);
+    border-bottom: 1px solid var(--sk-border);
+    font-family: var(--sk-font-sans);
+}
+
+.sk-agenda-cabecalho-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 6px 4px;
+    border-left: 1px solid var(--sk-border);
+    background: var(--sk-surface);
+}
+
+.sk-agenda-cabecalho-col.sk-agenda-backlog {
+    border-left: none;
+    background: var(--sk-bg);
+}
+
+/* A coluna de rótulo é sticky na horizontal: rolar as datas não pode esconder
+   de quem é a linha. */
+.sk-agenda-rotulo-col {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    min-width: 0;
+    background: var(--sk-surface);
+    border-right: 1px solid var(--sk-border);
+}
+
+/* No cabeçalho ela precisa ficar acima das duas camadas sticky ao mesmo
+   tempo — a da linha e a da coluna. */
+.sk-agenda-cabecalho .sk-agenda-rotulo-col {
+    z-index: 6;
+}
+
+.sk-agenda-linha > .sk-agenda-rotulo-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 14px;
+}
+
+.sk-agenda-rotulo-titulo {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--sk-text);
+}
+
+.sk-agenda-rotulo-subtitulo {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--sk-text-faint);
+}
+
+.sk-agenda-rotulo-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+}
+
+.sk-agenda-cabecalho-dia {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--sk-text-faint);
+}
+
+.sk-agenda-cabecalho-data {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--sk-text);
+}
+
+.sk-agenda-cabecalho-col.sk-agenda-fimdesemana {
+    background: var(--sk-bg);
+}
+
+.sk-agenda-cabecalho-col.sk-agenda-hoje .sk-agenda-cabecalho-data {
+    color: var(--sk-brand-hover);
+}
+
+/* ------------------------------------------------------------------ corpo */
+
+.sk-agenda-corpo {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--sk-font-sans);
+}
+
+.sk-agenda-linha {
+    display: grid;
+    border-bottom: 1px solid var(--sk-bg);
+}
+
+/* Linha que é só origem de arrasto (o balde "sem responsável"): o fundo âmbar
+   avisa que ela não recebe drop. */
+.sk-agenda-linha--sem-destino {
+    background: var(--sk-warning-bg);
+}
+
+.sk-agenda-celula {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    min-height: 64px;
+    padding: 6px;
+    border-left: 1px solid var(--sk-bg);
+    transition: background-color 0.1s ease;
+}
+
+.sk-agenda-celula.sk-agenda-backlog {
+    border-left: none;
+    background: #fafbfc;
+}
+
+.sk-agenda-celula.sk-agenda-fimdesemana {
+    background: #fafbfc;
+}
+
+.sk-agenda-celula--alvo {
+    outline: 2px dashed var(--sk-brand);
+    outline-offset: -2px;
+    background: var(--sk-brand-light);
+}
+
+.sk-agenda-capacidade {
+    align-self: flex-end;
+    font-size: 0.625rem;
+    font-weight: 700;
+    color: var(--sk-text-faint);
+}
+
+/* ---------------------------------------------------------------- cartões */
+
+.sk-agenda-cartao {
+    padding: 8px 10px;
+    border: 1px solid var(--sk-border-soft);
+    border-radius: 10px;
+    background: var(--sk-surface);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    cursor: grab;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.sk-agenda-cartao:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.sk-agenda-cartao--arrastando {
+    opacity: 0.5;
+}
+
+.sk-agenda-cartao--selecionado {
+    outline: 2px solid var(--sk-brand-hover);
+    outline-offset: 1px;
+}
+
+.sk-agenda-cartao-topo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+/* A cor da tag e do ponto de status vem do DADO (do registro), não do tema —
+   por isso continuam inline no JS. */
+.sk-agenda-cartao-tag {
+    flex-shrink: 0;
+    padding: 1px 5px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 0.625rem;
+    font-weight: 700;
+}
+
+.sk-agenda-cartao-titulo {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--sk-text);
+}
+
+.sk-agenda-cartao-linha2 {
+    font-size: 0.6875rem;
+    color: var(--sk-text-muted);
+}
+
+.sk-agenda-cartao-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.sk-agenda-badge {
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--sk-border-soft);
+    color: var(--sk-text-muted);
+    font-size: 0.625rem;
+    font-weight: 600;
+}
+
+.sk-agenda-badge--faltante {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.sk-agenda-cartao-atrasada {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.625rem;
+    font-weight: 700;
+    color: var(--sk-danger-hover);
+}
+
+.sk-agenda-cartao-atrasada .sk-icon {
+    width: 12px;
+    height: 12px;
+}
+
+.sk-agenda-cartao-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--sk-text-muted);
+}
+
+.sk-agenda-status-ponto {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
