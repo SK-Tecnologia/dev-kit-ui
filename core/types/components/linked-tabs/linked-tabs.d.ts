@@ -9,12 +9,23 @@ export class LinkedTabs {
     _seq: number;
     _searchModal: SearchModal;
     _confirm: ConfirmDialog;
+    /** Moldura (`card`) recolhida; null = ainda nao lida de `card.collapsed`. */
+    _cardRecolhido: any;
+    /** Moldura de cartao em volta da barra de abas (`card`, so no modo `tabs`). */
+    _card(): any;
+    _cardFechado(): any;
+    /**
+     * Recolhe/expande a moldura (`card`). Ao expandir, carrega a aba ativa.
+     * @param {boolean=} collapsed sem valor, alterna
+     * @returns {boolean} recolhida depois da chamada
+     */
+    setCardCollapsed(collapsed?: boolean | undefined): boolean;
     get texts(): any;
     /** Abas exibidas, ordenadas. */
     getTabs(): any;
     _aba(id: any): any;
     _st(id: any): any;
-    _display(): "tabs" | "cards";
+    _display(): "cards" | "tabs";
     _editavel(tab: any): boolean;
     _ctx(tab: any, extra: any): any;
     _chave(tab: any, row: any): string;
@@ -27,6 +38,8 @@ export class LinkedTabs {
     _aberta(tab: any): any;
     _htmlContador(tab: any): string;
     _htmlAbas(abas: any): string;
+    /** Envolve a barra de abas no cartao da moldura (`card`), com o mesmo cabecalho dos cards. */
+    _moldura(html: any): any;
     _htmlCards(abas: any): string;
     _htmlSlots(): string;
     _painel(tab: any): any;
@@ -47,6 +60,9 @@ export class LinkedTabs {
         hideMenu: boolean;
         menuItems: any;
         menuOpen: boolean;
+        buttonsItems: any;
+        buttonsMenuOpen: boolean;
+        onButtonsItemClick: (item: any) => void;
         onMenuItemClick: (item: any) => void;
         labels: any;
         extraButtons: any;
@@ -63,11 +79,18 @@ export class LinkedTabs {
             refresh: () => Promise<void>;
             config: () => any;
             toggleMenu: () => void;
+            toggleButtonsMenu: () => void;
         };
     };
+    /** Linhas que um botao da tabela recebe: o registro aberto, ou as marcadas/selecionada na grade. */
+    _selecionadas(tab: any): any;
+    /** Abre/fecha o menu "Botões adicionais"; carrega os botoes (tab.tableButtons.load) na primeira vez. */
+    _alternarBotoesTabela(tab: any): void;
     _renderToolbar(tab: any, slot: any): void;
     _campos(tab: any): any;
     _renderGrade(tab: any, slot: any): void;
+    /** Modo grade em mosaico (`tab.gallery`): selecao por clique, mesma faixa de acoes. */
+    _renderGaleria(tab: any, slot: any): void;
     _renderForm(tab: any, slot: any): void;
     _setCount(tab: any, n: any): void;
     _carregar(tab: any): Promise<void>;
@@ -194,6 +217,45 @@ export type LinkedTab = {
      * contador inicial (antes da carga)
      */
     count?: number | undefined;
+    /**
+     * modo grade desenhado como FileGallery
+     * (mosaico de arquivos) em vez de DataGrid; faixa de acoes e formulario iguais
+     */
+    gallery?: LinkedTabGallery | undefined;
+};
+export type LinkedTabGallery = {
+    /**
+     * linha -> item do FileGallery
+     */
+    toItem: (row: any) => {
+        id?: any;
+        name?: any;
+        type?: any;
+        url?: any;
+    };
+    /**
+     * texto sem itens (padrao: `tab.emptyText`/`texts.empty`)
+     */
+    emptyText?: string | undefined;
+    /**
+     * repassado ao FileGallery
+     */
+    iconByType?: any | undefined;
+};
+export type LinkedTabsCard = {
+    /**
+     * titulo da moldura (modo `tabs`)
+     */
+    title: string;
+    subtitle?: string | undefined;
+    /**
+     * nome do registro de icones (padrao `layers`)
+     */
+    icon?: string | undefined;
+    /**
+     * comeca recolhida
+     */
+    collapsed?: boolean | undefined;
 };
 export type LinkedTabRenderContext = {
     context: any;

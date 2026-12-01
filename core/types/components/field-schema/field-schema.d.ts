@@ -65,6 +65,32 @@ export function toLayoutOverrides(layout: {
     tabs: any[];
 };
 /**
+ * Aplica a configuracao salva das abas de vinculo (store 'linkedTabs',
+ * `{tabs}` de toLayoutOverrides) sobre as abas da tela: titulo, icone, ordem,
+ * visivel e - nas abas com `fields` - ordem/rotulo/visivel/grupo de cada
+ * campo. Aba sem configuracao salva vai para o fim, na ordem original.
+ * E' o que o CrudScreen faz em `getLinkedTabs`; exposto para telas que usam
+ * LinkedTabs direto.
+ *
+ * @param {Object[]} tabs abas da tela (LinkedTab; funcoes preservadas)
+ * @param {{tabs: Object[]}|Object[]|null=} saved
+ * @param {{includeHidden?: boolean}=} opts `includeHidden` mantem as ocultas (para o editor)
+ * @returns {Object[]} copias ordenadas
+ */
+export function mergeLinkedTabs(tabs: any[], saved?: ({
+    tabs: any[];
+} | any[] | null) | undefined, opts?: {
+    includeHidden?: boolean;
+} | undefined): any[];
+/**
+ * Abas de vinculo (saida de mergeLinkedTabs com `includeHidden`) no formato
+ * do FieldLayoutEditor: sem funcoes, `hasFields` nas abas com campos.
+ *
+ * @param {Object[]} tabs
+ * @returns {Object[]}
+ */
+export function toLinkedTabsEditorTabs(tabs: any[]): any[];
+/**
  * Campos obrigatorios sem valor. Considera so os visiveis e editaveis.
  *
  * @param {Object[]} fields campos (de uma aba, de `normalizeLayout().fields` ou de groups)

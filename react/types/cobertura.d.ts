@@ -46,6 +46,10 @@ export const COBERTURA_DO_CORE: Readonly<{
         tipo: string;
         react: string;
     };
+    LookupSuggest: {
+        tipo: string;
+        react: string;
+    };
     ColumnFilter: {
         tipo: string;
         react: string;

@@ -5,8 +5,9 @@ export { mapDateType, fromDateType, FIELD_TYPES, mapFieldType, toDynamicField, t
 export { toSearchItems, fromSearchItem, fromSearchItems, toSearchModalOptions, toListOptions, fromListOptions, mapToListOptions, toMenuItems, TOOLBAR_ACTIONS, toFormToolbarActions, toFormToolbarState, toPaginationOptions } from "./lists.js";
 export { rowKey, toGridColumns, fromGridColumns, toGridOptions, toColumnConfig, fromColumnConfig } from "./grid.js";
 export { mapFilterType, toFilterSections, fromFilterValues, toFilterValues, toFilterPanelOptions } from "./filters.js";
-export { ION_TO_DK, TAB_ICONS, ICON_GLYPHS, registerIcons, mapIonIcon, toIonIcon } from "./icons.js";
+export { ION_TO_DK, TAB_ICONS, ICON_GLYPHS, registerIcons, mapIonIcon, toIonIcon, LEVEL_ICONS, mapLevelIcon } from "./icons.js";
 export { isFixedTab, toLayoutTabs, fromLayoutTabs, toFieldLayoutEditorOptions, toSourceItem, toSourceField, fromCreateTabData, toLazySection, toLazySections, toLazyColumns } from "./layout.js";
 export { schemaFromRenderizarTela, schemaFromConfiguracao, linkedTabsFromConfiguracao } from "./schema.js";
 export { createServiceCaller, toServiceError, unwrapResponse } from "./service.js";
+export { toSearchFields, createLookupSource } from "./lookups.js";
 export { GRID_WIDTHS_PREFIX, migrateStorageKey, migrateGridWidths, migrateLegacyStorage, createLocalStoreWithLegacy } from "./storage.js";

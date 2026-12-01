@@ -26,6 +26,16 @@ export function mapIonIcon(nome: string | null | undefined): any;
  */
 export function toIonIcon(nome: string | null | undefined): any;
 /**
+ * Codigo gravado do nivel (atual ou legado) -> nome do icone no registro da
+ * lib, pronto para `TreeNode.icon`. Vazio ou desconhecido cai em 'factory'.
+ *
+ *   nodes.map((n) => ({...n, icon: mapLevelIcon(n.ICONE)}));
+ *
+ * @param {string|null|undefined} code
+ * @returns {string}
+ */
+export function mapLevelIcon(code: string | null | undefined): string;
+/**
  * Nome Ionicons -> nome canonico do registro da lib. Os que a lib ja aceita
  * como alias (grid-outline, layers-outline...) tambem estao aqui para o
  * caminho de volta (toIonIcon) ser deterministico.
@@ -88,3 +98,31 @@ export const ICON_GLYPHS: Readonly<{
     grip: "<circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"9\" cy=\"5\" r=\"1\"/><circle cx=\"9\" cy=\"19\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><circle cx=\"15\" cy=\"19\" r=\"1\"/>";
     zap: "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>";
 }>;
+/**
+ * Catalogo de icones de nivel da arvore (valor gravado em `MMS_TRDNIV.ICONE`,
+ * ate 15 caracteres - limite de `TDDOPC.VALOR`). Substitui o antigo
+ * `NivelIcones.js` do addon: o glifo agora e do registro da lib.
+ *
+ * `code` e o que se grava no banco; `icon` e o nome no registro da lib.
+ */
+export const LEVEL_ICONS: readonly (Readonly<{
+    code: "factory";
+    label: "Fábrica / indústria";
+    icon: "factory";
+}> | Readonly<{
+    code: "list";
+    label: "Área / lista";
+    icon: "align-left";
+}> | Readonly<{
+    code: "cube";
+    label: "Cubo / centro";
+    icon: "box";
+}> | Readonly<{
+    code: "construct";
+    label: "Chave / sistema";
+    icon: "wrench";
+}> | Readonly<{
+    code: "settings";
+    label: "Engrenagem / equipamento";
+    icon: "settings";
+}>)[];

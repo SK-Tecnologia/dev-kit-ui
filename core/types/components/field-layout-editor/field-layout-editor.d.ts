@@ -231,7 +231,17 @@ export class FieldLayoutEditor {
     _visible(tab: any): any;
     _renumber(tab: any): void;
     _pickKey(tabId: any, field: any): string;
-    /** Ocultos exibidos no painel lateral: de todas as abas ('shared') ou so da ativa ('perTab'). */
+    /**
+     * A aba divide os campos com as outras? 'shared': todas; 'perTab': nenhuma;
+     * 'mixed': so as abas com `sharedFields: true` (ex.: secoes do formulario),
+     * as demais tem os proprios campos (ex.: abas de vinculo).
+     */
+    _shared(tab: any): boolean;
+    /** Campo pode ir da aba `a` para a aba `b`? (mesma aba, ou as duas compartilham campos) */
+    _canTransfer(a: any, b: any): boolean;
+    /** Abas que trocam campos com `tab` (ela inclusa), so as que tem campos. */
+    _scopeTabs(tab: any): any[];
+    /** Ocultos exibidos no painel lateral: das abas que compartilham campos com a ativa ('shared'), ou so da ativa ('perTab'). */
     _available(): any[];
     _properties(): FieldLayoutPropertyDef[];
     _tabProperties(): (string | FieldLayoutPropertyDef)[];

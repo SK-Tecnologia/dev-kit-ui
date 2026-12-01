@@ -21,6 +21,11 @@
  *   salvar (toast, banner...). Sem isto, a falha so reabilita o botao
  * @property {boolean=} allowSharing habilita o checkbox de
  *   compartilhamento, quando houver backend de preferencia por usuario
+ * @property {boolean=} showSharing false esconde o checkbox de
+ *   compartilhamento (default true)
+ * @property {number=} maxVisible limite de selecionadas; com ele cheio, mover
+ *   para "selecionadas" fica bloqueado e a dica `texts.limit` aparece
+ * @property {Partial<typeof DEFAULT_TEXTS>=} texts
  * @property {() => void=} onClose
  */
 export class GridColumnConfig {
@@ -58,6 +63,26 @@ export class GridColumnConfig {
     _renderErro(mensagem: any): void;
     _shell(conteudo: any, comRodape: any): string;
     _renderRodape(): string;
+    /** Textos efetivos: default + `options.texts`. */
+    get texts(): {
+        section: string;
+        available: string;
+        selected: string;
+        emptyAvailable: string;
+        emptySelected: string;
+        share: string;
+        limit: string;
+    } & Partial<{
+        section: string;
+        available: string;
+        selected: string;
+        emptyAvailable: string;
+        emptySelected: string;
+        share: string;
+        limit: string;
+    }>;
+    /** Quantas colunas ainda cabem em "selecionadas" (Infinity sem `maxVisible`). */
+    _vagas(): number;
     _render(): void;
     _renderSecaoColunas(): string;
     _renderColunaLista(lista: any, titulo: any): string;
@@ -101,6 +126,9 @@ export class GridColumnConfig {
     _soltarSobreItemSelecionado(dadosArrastados: any, codigoAlvo: any, antes: any): void;
     _restaurarPadrao(): void;
     _salvar(botaoSalvar: any): void;
+}
+export namespace GridColumnConfig {
+    export { DEFAULT_TEXTS };
 }
 export default GridColumnConfig;
 export type GridColumnConfigColumn = {
@@ -150,5 +178,25 @@ export type GridColumnConfigOptions = {
      * compartilhamento, quando houver backend de preferencia por usuario
      */
     allowSharing?: boolean | undefined;
+    /**
+     * false esconde o checkbox de
+     * compartilhamento (default true)
+     */
+    showSharing?: boolean | undefined;
+    /**
+     * limite de selecionadas; com ele cheio, mover
+     * para "selecionadas" fica bloqueado e a dica `texts.limit` aparece
+     */
+    maxVisible?: number | undefined;
+    texts?: Partial<typeof DEFAULT_TEXTS> | undefined;
     onClose?: (() => void) | undefined;
 };
+declare namespace DEFAULT_TEXTS {
+    let section: string;
+    let available: string;
+    let selected: string;
+    let emptyAvailable: string;
+    let emptySelected: string;
+    let share: string;
+    let limit: string;
+}

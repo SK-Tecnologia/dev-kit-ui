@@ -1,9 +1,9 @@
 /**
  * Corpo do ServiceProxy `{itens:[...]}` ou array de `{cod,desc,id_oculto}` /
- * `{codigo,descricao}` -> `[{code, description, hiddenId}]` (SearchModal.items,
+ * `{codigo,descricao}` (+ `valores`) -> `[{code, description, hiddenId, values}]` (SearchModal.items,
  * `search` de FilterPanel/lookups, onSearch). Ja-traduzidos passam.
  * @param {Object[]|{itens?: Object[], items?: Object[]}|null} corpoOuLista
- * @returns {{code, description, hiddenId?}[]}
+ * @returns {{code, description, hiddenId?, values?}[]}
  */
 export function toSearchItems(corpoOuLista: any[] | {
     itens?: any[];
@@ -12,6 +12,7 @@ export function toSearchItems(corpoOuLista: any[] | {
     code: any;
     description: any;
     hiddenId?: any;
+    values?: any;
 }[];
 /** `{code,description,hiddenId}` -> `{cod, desc, id_oculto}` (formato dos servicos). */
 export function fromSearchItem(item: any): {

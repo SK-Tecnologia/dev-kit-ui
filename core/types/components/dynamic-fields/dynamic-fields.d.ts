@@ -62,8 +62,11 @@ export class DynamicFields {
     _datePicker: DatePicker;
     _onChange: (ev: any) => void;
     _onClick: (ev: any) => void;
+    _lookup: LookupAutocomplete;
     /** @param {HTMLElement} containerEl */
     mount(containerEl: HTMLElement): void;
+    /** Autocomplete dos lookups (so quando algum campo tem `lookupSearch`). */
+    _wireLookups(containerEl: any): void;
     /**
      * Delegacao no container, ligada uma vez. A origem percorria
      * cada campo e cada lupa dando addEventListener em cada, a cada render.
@@ -142,6 +145,14 @@ export type DynamicFieldsTexts = {
     codePlaceholder?: string | undefined;
     descriptionPlaceholder?: string | undefined;
     /**
+     * placeholder da descricao com autocomplete
+     */
+    typeToSearch?: string | undefined;
+    /**
+     * aria-label do botao de limpar do lookup
+     */
+    clear?: string | undefined;
+    /**
      * primeira opcao das listas
      */
     selectPlaceholder?: string | undefined;
@@ -196,9 +207,45 @@ export type DynamicFieldsOptions = {
         trueValue?: any;
         falseValue?: any;
     } | undefined;
+    /**
+     *   busca de cada lookup para o AUTOCOMPLETE: `(term, {limit, isCurrent}) =>
+     *   Item[] | {items} | Promise`. Campo em `lookupFields` com busca aqui ganha
+     *   descricao editavel com sugestoes (LookupSuggest), botao limpar e
+     *   resolucao do codigo digitado.
+     */
+    lookupSearch?: ({
+        [x: string]: Function;
+    } | ((field: string) => Function | null)) | undefined;
+    /**
+     * false desliga o autocomplete de todos
+     * os campos (default true); por campo, `field.autocomplete: false`
+     */
+    autocomplete?: boolean | undefined;
+    /**
+     * codigo digitado busca a descricao e, sem
+     * registro unico, abre a lupa filtrada (default true)
+     */
+    resolveCode?: boolean | undefined;
+    /**
+     * repasse ao LookupSuggest (`minChars`,
+     * `debounceMs`, `limit`, `emptyText`...)
+     */
+    suggestOptions?: any | undefined;
+    /**
+     * falha da busca do
+     * autocomplete ao resolver um codigo digitado
+     */
+    onLookupError?: ((message: string) => void) | undefined;
     onFieldChange?: ((field: string, value: any) => void) | undefined;
-    onLookupOpen?: ((field: string) => void) | undefined;
+    /**
+     *   lupa clicada (`extra` vazio) ou codigo digitado sem registro unico
+     *   (`extra.term` = o codigo)
+     */
+    onLookupOpen?: ((field: string, extra: {
+        term?: string;
+    }) => void) | undefined;
 };
 import { DatePicker } from '../date-picker/date-picker.js';
+import { LookupAutocomplete } from '../../internal/lookup-autocomplete.js';
 /** @type {Required<DynamicFieldsTexts>} */
 declare const DEFAULT_TEXTS: Required<DynamicFieldsTexts>;

@@ -78,12 +78,15 @@ export class CrudScreen {
     _reordenarColunas(ordem: any): void;
     _indiceAtual(): number;
     _renderToolbar(): void;
+    _buttonsOpen: any;
     _menuOpen: any;
+    /** Linhas que um botao da tabela recebe: o registro aberto, ou as marcadas/selecionada na listagem. */
+    _linhasSelecionadas(): any[];
+    /** Abre/fecha o menu "Botões adicionais"; carrega os botoes (tableButtons.load) na primeira vez. */
+    _alternarBotoesTabela(): void;
+    _buttons: any[];
     /** Engrenagem das abas de vinculo na faixa principal (padrao) em vez de dentro das abas. */
     _configAbasNaFaixa(): boolean;
-    /** Menu da engrenagem do cadastro quando ha formulario E abas configuraveis. */
-    _alternarMenuConfig(abrir: any): void;
-    _fecharMenuConfig: (ev: any) => void;
     _abrirSelecionado(): void;
     _garantirLayout(): Promise<any>;
     _schema: any;
@@ -119,7 +122,7 @@ export class CrudScreen {
     getValues(): any;
     _abasBase(): any;
     /** Abas de vinculo com a configuracao salva (titulo, icone, ordem, visivel, campos). */
-    getLinkedTabs(incluirOcultas: any): any;
+    getLinkedTabs(incluirOcultas: any): any[];
     _renderAbas(novoRegistro: any): Promise<void>;
     _abasDinamicas: any[];
     /**
@@ -151,6 +154,35 @@ export class CrudScreen {
     /** Abre o FieldLayoutEditor das abas de vinculo; salva no store ('linkedTabs'). */
     openLinkedTabsConfig(): void;
     _tabsEditor: FieldLayoutEditor;
+    /**
+     * Configuracao do cadastro inteiro num editor so (formulario + abas de
+     * vinculo), usado pela engrenagem quando os dois sao configuraveis. As
+     * secoes do formulario trocam campos entre si (`sharedFields`); cada aba
+     * de vinculo tem os proprios campos (FieldLayoutEditor `fieldScope:
+     * 'mixed'`). Ao salvar, cada parte vai para o seu destino (formEditor.save
+     * ou store 'form'; linkedTabs.editor.save ou store 'linkedTabs').
+     */
+    openRecordConfig(): Promise<void>;
+    _recordEditor: FieldLayoutEditor;
+    /** Abas do formulario (esquema + configuracao salva) no formato do editor, sem funcoes. */
+    _abasFormularioParaEditor(): any;
+    /** Grava o layout do formulario (formEditor.save ou store 'form'). */
+    _gravarFormulario(abas: any): Promise<void>;
+    _depoisDeGravarFormulario(): void;
+    /** Abas dinamicas carregadas (loadTabs) antes de abrir um editor. */
+    _garantirAbasDinamicas(): Promise<void>;
+    /** Abas de vinculo (com a configuracao salva, ocultas inclusas) no formato do editor. */
+    _abasVinculoParaEditor(): any[];
+    /** onCreateTab do editor (assistente de nova aba de vinculo), ou undefined. */
+    _criarAbaNoEditor(marcar: any): (data: any, ok: any, fail: any) => void;
+    /**
+     * Grava a configuracao das abas de vinculo: editor.save (o host persiste
+     * por conta propria, ex.: abas genericas no servidor com o formato
+     * completo, `_source` incluso) ou o store 'linkedTabs'.
+     * @returns {Promise<Object>} o que foi salvo (overrides)
+     */
+    _gravarAbasVinculo(abas: any): Promise<any>;
+    _depoisDeGravarAbas(salvo: any): void;
     destroy(): void;
 }
 export namespace CrudScreen {
@@ -188,6 +220,7 @@ declare const DEFAULT_TEXTS: Readonly<{
     configureTabs: "Configurar abas";
     configure: "Configurar";
     formEditorTitle: "Configuração do formulário";
+    recordEditorTitle: "Configuração do cadastro";
     tabsEditorTitle: "Configuração das abas";
     defaultTab: "Dados";
     empty: "Nenhum registro";

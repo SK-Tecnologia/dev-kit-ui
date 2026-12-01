@@ -1,11 +1,4 @@
-/**
- * Botoes extras (`state.extraButtons`), com `data-action="extra"` e
- * `data-index` - o FormToolbar resolve o clique; quem usa so as funcoes puras
- * faz o mesmo na delegacao dele.
- * @param {FormToolbarState} state
- * @returns {string}
- */
-export function renderExtraButtons(state: FormToolbarState, position: any): string;
+export function renderExtraButtons(state: any, position: any): any;
 /**
  * Botoes da esquerda: alternar modo + CRUD + navegacao. Com `readOnly`, so
  * Atualizar.
@@ -21,11 +14,24 @@ export function renderLeft(opts: FormToolbarState): string;
  */
 export function renderActionsMenu(state: FormToolbarState): string;
 /**
- * Botoes da direita: engrenagem + menu de acoes.
+ * Menu "Botões adicionais" (raio): botoes adicionais ligados a tabela.
+ * @param {FormToolbarState} state
+ * @returns {string}
+ */
+export function renderButtonsMenu(state: FormToolbarState): string;
+/**
+ * Botoes da direita, nesta ordem: extras `right`, menu de acoes, engrenagem e
+ * menu "Botões adicionais" (raio).
  * @param {FormToolbarState} opts
  * @returns {string}
  */
 export function renderRight(opts: FormToolbarState): string;
+/**
+ * Menu aberto + clique fora dele (no documento) = fecha, chamando a mesma acao
+ * de abrir/fechar do host (o estado do menu e' do host). Liga o listener so
+ * enquanto ha menu aberto; devolve o listener ativo (ou null).
+ */
+export function sincronizarCliqueFora(dono: any, containerEl: any, estado: any, acoes: any): (ev: any) => void;
 export class FormToolbar {
     /** @param {FormToolbarOptions=} options */
     constructor(options?: FormToolbarOptions | undefined);
@@ -35,6 +41,7 @@ export class FormToolbar {
     _onClick: (ev: any) => void;
     /** @param {HTMLElement} containerEl */
     mount(containerEl: HTMLElement): void;
+    _fecharAoClicarFora: (ev: any) => void;
     _wireEvents(containerEl: any): void;
     /** Solta o listener do container. */
     destroy(): void;
@@ -116,6 +123,16 @@ export type FormToolbarState = {
         id: string | number;
         label: string;
     }> | undefined;
+    /**
+     * menu
+     * "Botões adicionais" (raio, depois da engrenagem): botoes adicionais ligados a
+     * tabela. Com o array (mesmo vazio) o botao aparece; sem ele, nao.
+     */
+    buttonsItems?: Array<{
+        id: string | number;
+        label: string;
+    }> | undefined;
+    buttonsMenuOpen?: boolean | undefined;
     labels?: FormToolbarLabels | undefined;
     /**
      * botoes-icone extras,
@@ -145,10 +162,11 @@ export type FormToolbarExtraButton = {
      */
     badge?: (number | string) | undefined;
     /**
-     * 'start' poe o botao no inicio da faixa
-     * (antes do alternar); padrao 'end' (depois de Atualizar)
+     * 'start' poe o botao no inicio da
+     * faixa (antes do alternar); padrao 'end' (depois de Atualizar); 'right' poe
+     * no grupo da direita, antes da engrenagem (acoes do registro aberto)
      */
-    position?: ("start" | "end") | undefined;
+    position?: ("start" | "end" | "right") | undefined;
     /**
      * estado ligado/pressionado (ex.: painel de
      * filtros aberto): classe `dk-toolbar-btn--active` + `aria-pressed`
@@ -199,5 +217,9 @@ export type FormToolbarActions = {
     refresh?: (() => void) | undefined;
     config?: (() => void) | undefined;
     toggleMenu?: (() => void) | undefined;
+    /**
+     * abre/fecha o menu "Botões adicionais"
+     */
+    toggleButtonsMenu?: (() => void) | undefined;
 };
 export type FormToolbarOptions = any;

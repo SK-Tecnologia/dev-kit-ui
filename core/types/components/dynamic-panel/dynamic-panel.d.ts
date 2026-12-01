@@ -49,6 +49,12 @@ export class DynamicPanel {
     _children: any[];
     _ownData: {};
     _destroyed: boolean;
+    _searchModal: SearchModal;
+    /** Campos `lookup` com `search` proprio (pesquisa aberta pelo painel). */
+    _camposComPesquisa(): any[];
+    _modal(): any;
+    /** Lupa de campo com `search`: abre o SearchModal, grava codigo + descricao em `data` e redesenha. */
+    _abrirPesquisa(field: any, term: any): boolean;
     /** @param {HTMLElement} containerEl */
     mount(containerEl: HTMLElement): void;
     /**
@@ -80,7 +86,7 @@ export class DynamicPanel {
      */
     _emptyFieldsText(t: any): any;
     _renderSections(el: any, tabs: any, t: any): void;
-    _sectionHtml(key: any, title: any, icon: any, unit: any): string;
+    _sectionHtml(key: any, title: any, icon: any, unit: any, subtitle: any): string;
     _mountUnits(el: any, unidades: any): void;
     _bind(el: any): void;
     _unbind(): void;
@@ -210,7 +216,48 @@ export type DynamicPanelOptions = {
     texts?: any | undefined;
     onTabChange?: ((id: string, tab: any) => void) | undefined;
     onFieldChange?: ((field: string, value: any) => void) | undefined;
-    onLookupOpen?: ((field: string) => void) | undefined;
+    /**
+     *   busca do autocomplete por campo (ver DynamicFields); campos com `search`
+     *   ja ganham a deles
+     */
+    lookupSearch?: ({
+        [x: string]: Function;
+    } | ((field: string) => Function | null)) | undefined;
+    /**
+     * false desliga o autocomplete (repasse)
+     */
+    autocomplete?: boolean | undefined;
+    /**
+     * repasse ao DynamicFields
+     */
+    resolveCode?: boolean | undefined;
+    /**
+     * repasse ao DynamicFields
+     */
+    suggestOptions?: any | undefined;
+    /**
+     * sem isto, campo `lookup` com
+     * `search` abre a pesquisa sozinho (SearchModal)
+     */
+    onLookupOpen?: ((field: string, extra: {
+        term?: string;
+    }) => void) | undefined;
+    /**
+     * instancia de SearchModal (criada sob demanda)
+     */
+    searchModal?: any | undefined;
+    /**
+     * onde a pesquisa em
+     * cartoes guarda os campos escolhidos (default localStorage)
+     */
+    searchStore?: {
+        get: Function;
+        set: Function;
+    } | undefined;
+    /**
+     * falha da `search` de um campo
+     */
+    onLookupError?: ((message: string) => void) | undefined;
     /**
      * depois de aplicar um layout carregado por `load`
      */
@@ -220,6 +267,7 @@ export type DynamicPanelOptions = {
     }) => void) | undefined;
     onLoadError?: ((error: any) => void) | undefined;
 };
+import { SearchModal } from '../search-modal/search-modal.js';
 declare namespace DEFAULT_TEXTS {
     let loading: string;
     let loadError: string;

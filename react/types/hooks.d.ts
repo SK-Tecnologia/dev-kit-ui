@@ -79,6 +79,9 @@ export function useTreeResizer({ panelRef, handleRef, storageKey, onChange, defa
  *   close: () => void,
  *   isOpen: () => boolean,
  *   renderData: (items: import('@sk-tecnologia/dev-kit-ui').SearchModalItem[]) => void,
+ *   getDisplayFields: () => string[],
+ *   setDisplayFields: (fields: string[]) => Promise<void>,
+ *   openFieldConfig: () => void,
  *   instance: () => SearchModal
  * }}
  */
@@ -87,6 +90,9 @@ export function useSearchModal(): {
     close: () => void;
     isOpen: () => boolean;
     renderData: (items: import("@sk-tecnologia/dev-kit-ui").SearchModalItem[]) => void;
+    getDisplayFields: () => string[];
+    setDisplayFields: (fields: string[]) => Promise<void>;
+    openFieldConfig: () => void;
     instance: () => SearchModal;
 };
 /**
@@ -168,6 +174,25 @@ export function useFieldLayoutEditor(): {
     instance: () => FieldLayoutEditor;
 };
 /**
+ * Autocomplete de campo de pesquisa ligado a um `<input>`: a lista abre logo
+ * abaixo do campo, com a largura dele, enquanto o usuário digita.
+ *
+ *   const descRef = useRef(null);
+ *   useLookupSuggest(descRef, {
+ *       search: (term, {limit}) => api.buscarEmpresas(term, limit),
+ *       onSelect: (item) => setEmpresa(item)
+ *   });
+ *   return <input ref={descRef} className="dk-form-input"/>;
+ *
+ * `search`, `onSelect` e `onError` podem ser arrow inline: o controller é
+ * criado uma vez e sempre chama a versão mais nova. Solto no unmount.
+ *
+ * @param {import('react').RefObject<HTMLInputElement>} inputRef
+ * @param {import('@sk-tecnologia/dev-kit-ui').LookupSuggestOptions} options
+ * @returns {LookupSuggest}
+ */
+export function useLookupSuggest(inputRef: import("react").RefObject<HTMLInputElement>, options: import("@sk-tecnologia/dev-kit-ui").LookupSuggestOptions): LookupSuggest;
+/**
  * Regras de mover nó da árvore (ciclo, destino inválido, validação própria),
  * para passar ao `<Tree dragDrop={dd}/>`.
  *
@@ -237,6 +262,7 @@ import { SearchModal } from '@sk-tecnologia/dev-kit-ui';
 import { ColumnFilter } from '@sk-tecnologia/dev-kit-ui';
 import { GridColumnConfig } from '@sk-tecnologia/dev-kit-ui';
 import { FieldLayoutEditor } from '@sk-tecnologia/dev-kit-ui';
+import { LookupSuggest } from '@sk-tecnologia/dev-kit-ui';
 import { TreeDragDrop } from '@sk-tecnologia/dev-kit-ui';
 import { PlanningTimelineDragDrop } from '@sk-tecnologia/dev-kit-ui';
 import { ResourceScheduleDragDrop } from '@sk-tecnologia/dev-kit-ui';

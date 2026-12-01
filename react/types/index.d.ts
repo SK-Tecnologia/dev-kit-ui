@@ -20,5 +20,5 @@ export { ResourceSchedule } from "./ResourceSchedule.jsx";
 export { DayBoard } from "./DayBoard.jsx";
 export { ColorInput } from "./ColorInput.jsx";
 export { useComponent } from "./internal/useComponent.js";
-export { useToast, useTooltip, useConfirm, useTreeResizer, useSearchModal, useColumnFilter, useGridColumnConfig, useFieldLayoutEditor, useTreeDragDrop, usePlanningTimelineDragDrop, useResourceScheduleDragDrop, useDayBoardDragDrop, useColorPicker } from "./hooks.js";
-export { Toast, Tooltip, ConfirmDialog, CustomSelect, DatePicker, TreeStructure, TreeResizer, SearchModal, ColumnFilter, GridColumnConfig, FieldLayoutEditor, TreeDragDrop, PlanningTimelineDragDrop, ResourceScheduleDragDrop, DayBoardDragDrop, ColorPicker, iconSvg, registerIcon, renderBadge, mergeSchemaLayout, toLayoutOverrides, validateRequired, createLocalStore } from "@sk-tecnologia/dev-kit-ui";
+export { useToast, useTooltip, useConfirm, useTreeResizer, useSearchModal, useLookupSuggest, useColumnFilter, useGridColumnConfig, useFieldLayoutEditor, useTreeDragDrop, usePlanningTimelineDragDrop, useResourceScheduleDragDrop, useDayBoardDragDrop, useColorPicker } from "./hooks.js";
+export { Toast, Tooltip, ConfirmDialog, CustomSelect, DatePicker, TreeStructure, TreeResizer, SearchModal, LookupSuggest, ColumnFilter, GridColumnConfig, FieldLayoutEditor, TreeDragDrop, PlanningTimelineDragDrop, ResourceScheduleDragDrop, DayBoardDragDrop, ColorPicker, iconSvg, registerIcon, renderBadge, mergeSchemaLayout, toLayoutOverrides, validateRequired, createLocalStore } from "@sk-tecnologia/dev-kit-ui";
