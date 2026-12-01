@@ -703,3 +703,64 @@ a.doc-card:hover { border-color: var(--dk-brand); box-shadow: var(--dk-shadow-so
     .doc-logo-nome, .doc-logo-versao { display: none; }
     .doc-h1 { font-size: 24px; }
 }
+
+/* --- paginas de guia (markdown de docs/) ----------------------------- */
+.doc-pagina--md { max-width: 960px; }
+.doc-md h2, .doc-md h3, .doc-md h4, .doc-md h5 { scroll-margin-top: 80px; }
+.doc-md .doc-md-h2 {
+    margin: 40px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--dk-border, #e2e8f0);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dk-text, #0f172a);
+}
+.doc-md .doc-md-h3 { margin: 28px 0 10px; font-size: 17px; font-weight: 700; color: var(--dk-text, #0f172a); }
+.doc-md .doc-md-h4 { margin: 20px 0 8px; font-size: 15px; font-weight: 700; }
+.doc-md .doc-prosa, .doc-md .doc-lista { margin: 10px 0; line-height: 1.65; }
+.doc-md .doc-lista { padding-left: 22px; }
+.doc-md .doc-lista .doc-lista { margin: 4px 0; }
+.doc-md .doc-codigo { margin: 12px 0; }
+.doc-md .doc-tabela-wrap { margin: 12px 0; }
+.doc-md code { font-size: 0.86em; }
+.doc-md-hr { margin: 32px 0; border: 0; border-top: 1px solid var(--dk-border, #e2e8f0); }
+.doc-md-check { list-style: none; margin-left: -20px; display: flex; gap: 8px; align-items: baseline; }
+.doc-md-box {
+    flex: 0 0 auto;
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid #94a3b8;
+    border-radius: 3px;
+    transform: translateY(2px);
+}
+.doc-md-box--ok { background: var(--dk-brand, #22c55e); border-color: var(--dk-brand, #22c55e); }
+.doc-md-sumario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin: 16px 0 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--dk-border-soft, #f1f5f9);
+    border-radius: 12px;
+    background: #fff;
+}
+.doc-md-sumario-titulo {
+    margin: 0 8px 0 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+.doc-md-sumario-item {
+    padding: 4px 10px;
+    border: 1px solid var(--dk-border, #e2e8f0);
+    border-radius: 999px;
+    background: #f8fafc;
+    font: inherit;
+    font-size: 12.5px;
+    color: #334155;
+    cursor: pointer;
+}
+.doc-md-sumario-item:hover { border-color: var(--dk-brand, #22c55e); color: #15803d; }

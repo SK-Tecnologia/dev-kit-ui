@@ -7,7 +7,7 @@ Biblioteca de componentes de UI da SK Tecnologia. O núcleo é **vanilla JS, zer
 
 A origem é a pasta `vc/src/main/webapp/components/` do `modulo-manutecao-skms-all-addon`: 23 componentes vivos, ~15.000 linhas, que já seguiam um contrato uniforme (`options` + `mount(el)`, callbacks, sem framework). Este repositório é a extração disso em algo versionável e reusável.
 
-**Documentação:** referência de cada componente em [`docs/api/`](docs/api/) · site com demo ao vivo em **https://sk-tecnologia.github.io/dev-kit-ui/** · para assistentes de IA: [`AGENTS.md`](AGENTS.md), [`llms.txt`](llms.txt) e [`llms-full.txt`](llms-full.txt).
+**Documentação:** **[guia de telas](docs/GUIA-TELAS.md)** (passo a passo do Java à tela) · referência de cada componente em [`docs/api/`](docs/api/) · site com demo ao vivo e o guia em **https://sk-tecnologia.github.io/dev-kit-ui/** · para assistentes de IA: [`AGENTS.md`](AGENTS.md), [`llms.txt`](llms.txt), [`llms-full.txt`](llms-full.txt) e a skill [`claude-plugin/`](claude-plugin/).
 
 ## Instalação
 
@@ -26,6 +26,7 @@ Os pacotes ficam no registry do GitHub. Ele exige um token **até para instalar*
 export GITHUB_TOKEN=ghp_...            # o token acima (nunca commite)
 npm install @sk-tecnologia/dev-kit-ui                                  # vanilla
 npm install @sk-tecnologia/dev-kit-ui @sk-tecnologia/dev-kit-ui-react  # React
+npm install @sk-tecnologia/dev-kit-ui-sankhya                          # adaptadores do Sankhya (opcional)
 ```
 
 ```js
@@ -40,8 +41,8 @@ O pacote leva junto a referência (`docs/`), o `llms.txt`/`llms-full.txt` e os t
 A cada release, o workflow grava o `dist/` na tag `cdn-X.Y.Z` deste repositório, que o jsDelivr serve sem configuração:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.1.0/core/dev-kit-ui.global.css">
-<script src="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.1.0/core/dev-kit-ui.global.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.2.0/core/dev-kit-ui.global.css">
+<script src="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.2.0/core/dev-kit-ui.global.js"></script>
 <script>
     Toast.success('Pronto', 'dev-kit-ui ' + DevKitUI.VERSION + ' carregada.');
 </script>
@@ -51,16 +52,20 @@ A cada release, o workflow grava o `dist/` na tag `cdn-X.Y.Z` deste repositório
 | --- | --- |
 | `core/dev-kit-ui.global.js` + `core/dev-kit-ui.global.css` | `<script>` clássico: publica `window.Toast`, `window.DataGrid`… e `window.DevKitUI` |
 | `core/dev-kit-ui.js` + `core/dev-kit-ui.css` | `<script type="module">` / import direto do navegador |
+| `sankhya/dev-kit-ui-sankhya.global.js` | adaptadores do Sankhya: publica `window.DevKitUISankhya` (carregar depois do core) |
 
-Fixe sempre a versão (`@cdn-0.1.0`) em produção. Os mesmos arquivos também vão anexados à [GitHub Release](https://github.com/SK-Tecnologia/dev-kit-ui/releases) de cada versão, para quem prefere copiar para dentro do projeto (é o caso do addon, abaixo).
+Fixe sempre a versão (`@cdn-0.2.0`) em produção. Os mesmos arquivos também vão anexados à [GitHub Release](https://github.com/SK-Tecnologia/dev-kit-ui/releases) de cada versão, para quem prefere copiar para dentro do projeto (é o caso do addon, abaixo).
 
 ### Publicar uma versão nova
 
 ```bash
-# 1. sobe a versão nos dois pacotes (e na dependência do react)
-npm version 0.2.0 -w packages/core -w packages/react --no-git-tag-version
-# 2. commit + tag; o workflow Release faz o resto (npm + CDN + GitHub Release)
-git commit -am "Release 0.2.0" && git tag v0.2.0 && git push origin main v0.2.0
+# 1. sobe a versão nos três pacotes, depois ajusta à mão as dependências internas
+#    (react e sankhya -> core, playground -> core/react) e o VERSION de packages/core/src/index.js
+npm version 0.3.0 -w packages/core -w packages/react -w packages/sankhya --no-git-tag-version
+# 2. confere tudo
+npm run docs:llms && npm run check
+# 3. commit + tag; o workflow Release faz o resto (npm + CDN + GitHub Release)
+git commit -am "Release 0.3.0" && git tag v0.3.0 && git push origin main v0.3.0
 ```
 
 ## Pacotes
@@ -71,9 +76,9 @@ git commit -am "Release 0.2.0" && git tag v0.2.0 && git push origin main v0.2.0
 | `@sk-tecnologia/dev-kit-ui-react` | Wrappers React de **todos** os componentes do core — componentes (`<DataGrid/>`, `<DynamicPanel/>`…) e hooks (`useToast`, `useFieldLayoutEditor`…). |
 | `@sk-tecnologia/dev-kit-ui-sankhya` | Adaptadores do formato Sankhya (tipos do dicionário, `MTL_TELA*`, abas de vínculo, pesquisa, chamadas serializadas ao `ServiceProxy`) para alimentar `CrudScreen`/`LinkedTabs`/`DynamicPanel`. Ver o [README dele](packages/sankhya/README.md). |
 
-## Estado atual (v0.1.0)
+## Estado atual (v0.2.0)
 
-**23 componentes genéricos no core**, todos com wrapper React e página no site de exemplos. As ondas 0 a 4 portaram os 18 previstos no levantamento; depois deles vieram **5 componentes novos**, generalizados a partir de código que o levantamento tinha marcado como "produto Sankhya" ou "código morto" (ver [`docs/CATALOGO.md`](docs/CATALOGO.md)):
+**25 componentes genéricos no core**, todos com wrapper React e página no site de exemplos. A 0.2.0 trouxe as **telas prontas** (`CrudScreen` e `LinkedTabs`), o carregamento dinâmico de campos e o pacote `@sk-tecnologia/dev-kit-ui-sankhya`. Antes disso, as ondas 0 a 4 portaram os 18 previstos no levantamento; depois deles vieram **5 componentes novos**, generalizados a partir de código que o levantamento tinha marcado como "produto Sankhya" ou "código morto" (ver [`docs/CATALOGO.md`](docs/CATALOGO.md)):
 
 | | |
 | --- | --- |
@@ -92,7 +97,28 @@ Novos: `MultiSelect` (do `FilterMultiSelect`), `ColorPicker` + funções de cor 
 
 **A API pública é toda em inglês** — nomes de componente (`Paginador` → `Pagination`, `FiltroColuna` → `ColumnFilter`…), métodos (`destroy`, `open`/`close`, `init`), opções (`rows`, `columns`, `title`), callbacks (`onRowSelect`, `onPageChange`), enums (`'date' | 'datetime' | 'time'`) e classes CSS (`.dk-*`). As regras e as tabelas de "antes → depois" estão em [`docs/CONVENCOES.md`](docs/CONVENCOES.md).
 
-Pendente: só o catálogo de ícones de nível (`NivelIcones`), que vai para `@sk-tecnologia/dev-kit-ui-sankhya` junto com os adaptadores do formato do ERP. A reestruturação do repositório e o pacote de dicionário estão em [`docs/MONOREPO.md`](docs/MONOREPO.md); a ordem de porte e o guia de migração do addon, em [`docs/MIGRACAO.md`](docs/MIGRACAO.md).
+Pendente: só o catálogo de ícones de nível (`NivelIcones`). A reestruturação do repositório e o pacote de dicionário estão em [`docs/MONOREPO.md`](docs/MONOREPO.md); a ordem de porte e o guia de migração do addon, em [`docs/MIGRACAO.md`](docs/MIGRACAO.md).
+
+## Tela de cadastro em 5 minutos (CrudScreen)
+
+O caminho recomendado para telas "listagem + cadastro": o `CrudScreen` monta filtros, grade, paginação, cadastro, abas de vínculo e as três engrenagens (colunas, formulário, abas). A tela só declara dados, regras e chamadas ao servidor.
+
+```js
+const tela = new CrudScreen({
+    title: 'Pedidos', storageKey: 'pedidos',
+    columns: [{field: 'id', label: 'Número'}, {field: 'clienteNome', label: 'Cliente'}],
+    filters: [{title: 'Filtros', fields: [{field: 'status', label: 'Status', type: 'list', options: STATUS}]}],
+    loadList: ({page, pageSize, filters}) => api.listar({page, pageSize, ...filters}),   // {rows, total}
+    loadSchema: () => api.campos(),                    // campos dinâmicos (dicionário)
+    saveRecord: (data, {isNew}) => api.salvar(data),
+    deleteRecords: (rows) => api.excluir(rows),
+    linkedTabs: {tabs: [{id: 'itens', title: 'Itens', fields: CAMPOS_ITEM, load, save, remove}]},
+    store: DevKitUISankhya.createServerStore({call, screen: 'PEDIDOS'})   // preferências por usuário
+});
+tela.mount(document.getElementById('tela'));
+```
+
+O passo a passo completo, do `metadados.xml` e do Java (repository, service, endpoints, testes) até a tela no Sankhya, está no **[guia de telas](docs/GUIA-TELAS.md)**, que também está no site e na skill `dev-kit-ui-telas` ([`claude-plugin/`](claude-plugin/)).
 
 ## Uso em projeto React
 
@@ -144,7 +170,7 @@ function Listagem() {
 }
 ```
 
-Componentes: `Pagination` · `InfoCard` · `Select` · `MultiSelect` · `DateInput` · `ColorInput` · `DataGrid` · `LazySections` · `FileGallery` · `FilterPanel` · `GridToolbar` · `FormToolbar` · `DynamicFields` · `DynamicPanel` · `Tree` · `PlanningTimeline` · `ResourceSchedule`.
+Componentes: `CrudScreen` · `LinkedTabs` · `Pagination` · `InfoCard` · `Select` · `MultiSelect` · `DateInput` · `ColorInput` · `DataGrid` · `LazySections` · `FileGallery` · `FilterPanel` · `GridToolbar` · `FormToolbar` · `DynamicFields` · `DynamicPanel` · `Tree` · `PlanningTimeline` · `ResourceSchedule`.
 Hooks: `useToast` · `useTooltip` · `useConfirm` · `useTreeResizer` · `useSearchModal` · `useColumnFilter` · `useGridColumnConfig` · `useFieldLayoutEditor` · `useColorPicker` · `useTreeDragDrop` · `usePlanningTimelineDragDrop` · `useResourceScheduleDragDrop` (e o primitivo `useComponent`).
 
 Props têm os mesmos nomes das opções do core. Nos wrappers com `ref`, ele expõe `instance` (a instância do core) e os métodos úteis do componente — `getValues()` no `DynamicFields`/`DynamicPanel`/`FilterPanel`/`MultiSelect`, `reload()` no `LazySections`/`DynamicPanel`, `findNode()` na `Tree`.
@@ -154,15 +180,22 @@ A API imperativa do core é reexportada para quem precisar dela direto (`Toast`,
 
 ## Uso em addon Sankhya
 
-Copie `packages/core/dist/` para `vc/src/main/webapp/components/dev-kit-ui/` e troque, no launcher da tela:
+Copie os bundles para `vc/src/main/webapp/components/dev-kit-ui/` (no addon de manutenção: `tools/sync-dev-kit-ui.sh --cdn 0.2.0` ou `--local <lib>`) e use, no launcher da tela (sempre dentro de `<ignored>…</ignored>`):
 
 ```html
 <!-- launcher/MinhaTela.include -->
-<link rel="stylesheet" href="components/dev-kit-ui/dev-kit-ui.css"></link>
+<ignored>
+    <link rel="stylesheet" href="components/dev-kit-ui/dev-kit-ui.global.css"></link>
+</ignored>
 
 <!-- launcher/MinhaTela.body -->
-<script type="text/javascript" src="components/dev-kit-ui/dev-kit-ui.global.js"></script>
+<ignored>
+    <script type="text/javascript" src="components/dev-kit-ui/dev-kit-ui.global.js"></script>
+    <script type="text/javascript" src="components/dev-kit-ui/dev-kit-ui-sankhya.global.js"></script>
+</ignored>
 ```
+
+Para uma tela de cadastro, siga o [guia de telas](docs/GUIA-TELAS.md): `CrudScreen` + fila de chamadas ao `ServiceProxy` + campos do dicionário (`CamposDinamicosControllerSP`) + preferências na `MTL_TELACONFIG`.
 
 Isso substitui, de uma vez: os `<script>`/`<link>` de cada `components/x/`, o `<script src="https://unpkg.com/lucide@latest">`, as duas tags do Ionicons e — conforme os componentes forem migrando — o `cdn.tailwindcss.com` injetado pelo `TailwindBootstrap.js`.
 
@@ -175,21 +208,22 @@ Não há apelidos para os nomes antigos, e **não basta trocar o nome do global*
 - **opções, callbacks e enums** — `linhas`/`colunas` → `rows`/`columns`, `onSelecionarLinha` → `onRowSelect`, `'DATA_HORA'` → `'datetime'`…;
 - **CSS** — `.sk-*`/`--sk-*` → `.dk-*`/`--dk-*`.
 
-O formato do ERP também não entra no core: nós com `codMap`/`codMapPai`, tipos do dicionário (`PESQUISA`, `INTEIRO`…), item `{cod, desc}` e `SEQUENCIA` como chave de linha precisam ser traduzidos para `{id, parentId}`, `'lookup'`/`'integer'`, `{code, description}` e `getRowKey`. Essa tradução fica para os adaptadores de `@sk-tecnologia/dev-kit-ui-sankhya`. Detalhes em [`docs/MIGRACAO.md`](docs/MIGRACAO.md).
+O formato do ERP também não entra no core: nós com `codMap`/`codMapPai`, tipos do dicionário (`PESQUISA`, `INTEIRO`…), item `{cod, desc}` e `SEQUENCIA` como chave de linha precisam ser traduzidos para `{id, parentId}`, `'lookup'`/`'integer'`, `{code, description}` e `getRowKey`. Essa tradução fica nos adaptadores de `@sk-tecnologia/dev-kit-ui-sankhya` ([referência](docs/api/sankhya-adapters.md)). Detalhes em [`docs/MIGRACAO.md`](docs/MIGRACAO.md).
 
 ## Desenvolvimento
 
 ```bash
 npm install
-npm run build          # core (esm + cjs + iife + css + .d.ts) e react
+npm run build          # core (esm + cjs + iife + css + .d.ts), react e sankhya
 npm run dev:examples   # exemplos ao vivo            → http://localhost:5182
 npm run dev:vanilla    # playground sem framework     → http://localhost:5180
 npm run dev:react      # playground React             → http://localhost:5181
-npm test               # 1525 testes unitários (Vitest + jsdom): core, react e exemplos
+npm test               # ~1.670 testes unitários (Vitest + jsdom): core, react, sankhya e exemplos
 npm run test:cov       # o mesmo, com relatório de cobertura
 npm run test:smoke     # verifica o bundle IIFE (caminho do addon) sem browser
 npm run check          # build + testes + smoke, tudo de uma vez
 npm run build:examples # site estático em examples/dist/
+npm run docs:llms      # regenera llms.txt/llms-full.txt e as referências da skill do Claude
 ```
 
 O site e os dois playgrounds apontam para o **fonte** dos pacotes, não para `dist/`: editar um componente recarrega na hora.
@@ -210,9 +244,10 @@ O roteamento é por hash, então `examples/dist/` é um punhado de arquivos est�
 
 | Suíte | Testes | Cobertura |
 | --- | --- | --- |
-| `@sk-tecnologia/dev-kit-ui` | 1193 | 96,2% linhas · 99,5% funções |
-| `@sk-tecnologia/dev-kit-ui-react` | 283 | 98,4% linhas · 100% funções |
-| exemplos | 49 | — |
+| `@sk-tecnologia/dev-kit-ui` | 1261 | — |
+| `@sk-tecnologia/dev-kit-ui-react` | 296 | — |
+| `@sk-tecnologia/dev-kit-ui-sankhya` | 65 | ~99% linhas |
+| exemplos | 54 | — |
 | smoke do bundle IIFE | 69 verificações | — |
 
 A suíte dos exemplos (`npm run test:examples`) é um smoke: toda página precisa renderizar sem lançar e todo link `#/x` precisa apontar para uma página existente. Existe porque as páginas são código — constroem DOM e instanciam os componentes de verdade —, e um erro em uma delas só apareceria ao navegar até ela no navegador.
@@ -227,7 +262,8 @@ Três detalhes do ambiente, resolvidos em `test/setup.js` de cada pacote (vale l
 
 ## Documentação
 
-- [`docs/GUIA-TELAS.md`](docs/GUIA-TELAS.md) — **passo a passo de uma tela de cadastro** com o `CrudScreen`: front, abas de vínculo, campos dinâmicos do dicionário, preferências por usuário e o backend Sankhya.
+- [`docs/GUIA-TELAS.md`](docs/GUIA-TELAS.md) — **passo a passo de uma tela de cadastro** com o `CrudScreen`: do dicionário e do Java (repository, service, endpoints, testes) até o front, abas de vínculo, campos dinâmicos, preferências por usuário. Também no site (Começar → Guia de telas).
+- [`claude-plugin/`](claude-plugin/) — skill `dev-kit-ui-telas` para o Claude (as referências são geradas por `npm run docs:llms`).
 - [`docs/MELHORIAS.md`](docs/MELHORIAS.md) — melhorias propostas a partir da migração do addon.
 - [`docs/api/`](docs/api/) — **referência de cada componente**: opções, métodos, eventos, React, CSS, acessibilidade e armadilhas.
 - [`AGENTS.md`](AGENTS.md) — como usar e contribuir, escrito para assistentes de IA (Claude, Copilot, Cursor). [`llms.txt`](llms.txt) é o índice e [`llms-full.txt`](llms-full.txt) a documentação inteira num arquivo, para colar no contexto.

@@ -50,6 +50,7 @@ import lazySections from './paginas/lazy-sections.js';
 import dynamicPanel from './paginas/dynamic-panel.js';
 import linkedTabs from './paginas/linked-tabs.js';
 import crudScreen from './paginas/crud-screen.js';
+import {guiaTelasPagina, camposDinamicosPagina, adaptadoresSankhyaPagina, estado as estadoGuias} from './paginas/guias.js';
 
 import {paginasPendentes} from './paginas/pendentes.js';
 
@@ -64,7 +65,7 @@ const PORTADOS = [
     gridToolbar, formToolbar, dynamicFields,
     tree, planningTimeline, resourceSchedule, dayBoard,
     multiSelect, colorPicker, fieldLayoutEditor, lazySections, dynamicPanel,
-    linkedTabs, crudScreen
+    linkedTabs, crudScreen, camposDinamicosPagina, adaptadoresSankhyaPagina
 ];
 
 /**
@@ -88,7 +89,7 @@ export const ORDEM_GRUPOS = [
 ];
 
 export const PAGINAS = [
-    visaoGeral, catalogo, arquitetura,
+    visaoGeral, guiaTelasPagina, catalogo, arquitetura,
     tokens, icones, badgePagina, react,
     ...PORTADOS,
     ...paginasPendentes
@@ -98,6 +99,7 @@ export const PAGINAS = [
 // por aqui evita que visao-geral.js e catalogo.js importem o registry, o que
 // fecharia um ciclo de import.
 estadoVisaoGeral.paginas = PAGINAS;
+estadoGuias.paginas = PAGINAS;
 estadoCatalogo.paginas = PAGINAS;
 
 /** @param {string} id @returns {Object|undefined} */

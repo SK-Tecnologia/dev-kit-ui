@@ -1,6 +1,6 @@
 # Guia: tela de cadastro com o CrudScreen
 
-Passo a passo para montar uma tela "listagem + cadastro" com a `@sk-tecnologia/dev-kit-ui`: front (CrudScreen e componentes), campos dinâmicos vindos do dicionário, preferências por usuário e o backend Sankhya que sustenta tudo isso.
+Passo a passo para montar uma tela "listagem + cadastro" com a `@sk-tecnologia/dev-kit-ui`: front (CrudScreen e componentes), campos dinâmicos vindos do dicionário, preferências por usuário e o backend Sankhya que sustenta tudo isso, do XML do dicionário e do Java até a tela (seção 3).
 
 **Tela de referência:** Apontamento de OS no addon `modulo-manutecao-skms-all-addon-2`
 - front: `vc/src/main/webapp/html5/MMS_ApontamentoOs/MMS_ApontamentoOs.js`, cerca de 420 linhas, todas de configuração e regra de negócio;
@@ -236,7 +236,225 @@ Métodos úteis: `reload()`, `openRecord(row)`, `backToList()`, `getRecord()`, `
 
 ---
 
-## 3. Backend Sankhya (addon)
+## 3. Do Java à tela: passo a passo
+
+O caminho completo de uma tela nova num addon Sankhya, da tabela até o `CrudScreen`. Os exemplos usam uma tela fictícia **Pedido de Peças** (`MMS_TRDPPE`, chave `NUPED`), com uma aba de itens (`MMS_TRDPPI`, chave `NUPED + SEQUENCIA`). Troque os nomes pelos da sua tela.
+
+```
+metadados.xml ──► Auto DDL cria a tabela + dicionário (TDDCAM/TDDPCO/TDDOPC/TDDLGC)
+      │
+      ▼
+Repository (NativeSql) ──► Service @Controller (endpoints) ──► *SPBean gerado pelo Add-on Studio
+                                                                        │  ServiceProxy.callService('addon@XControllerSP.metodo', {request})
+                                                                        ▼
+                                           ApiService.js (front) ──► CrudScreen (loadList, loadRecord, saveRecord, linkedTabs...)
+```
+
+### 3.1 Dicionário (`datadictionary/`)
+
+Crie um `metadados.xml` por tabela. O Auto DDL cria a tabela e o dicionário que alimenta os **campos dinâmicos**. Tudo o que a tela mostra sai daqui:
+
+```xml
+<table name="MMS_TRDPPI" sequenceType="M">
+    <description>Item do Pedido de Peças</description>
+    <primaryKey><field name="NUPED"/><field name="SEQUENCIA"/></primaryKey>
+    <instances><instance name="ItemPedidoPeca"><description>Item do Pedido de Peças</description></instance></instances>
+    <fields>
+        <field name="NUPED" dataType="INTEIRO" readOnly="S" order="1"><description>Pedido</description></field>
+        <field name="SEQUENCIA" dataType="INTEIRO" readOnly="S" order="2"><description>Sequência</description></field>
+        <field name="CODPROD" dataType="PESQUISA" targetInstance="Produto" targetField="CODPROD" targetType="INTEIRO"
+               required="S" UITabName="__main" order="3"><description>Produto</description></field>
+        <field name="QTD" dataType="DECIMAL" required="S" UITabName="__main" order="4"><description>Quantidade</description></field>
+        <field name="URGENCIA" dataType="LISTA" size="1" UITabName="__main" order="5">
+            <description>Urgência</description>
+            <fieldOptions><option value="N">Normal</option><option value="U">Urgente</option></fieldOptions>
+        </field>
+        <field name="OBS" dataType="CAIXA_TEXTO" UITabName="__main" order="6"><description>Observação</description></field>
+        <!-- auditoria: aba "Outras Informações" (a tela esconde e trata como somente leitura) -->
+    </fields>
+</table>
+```
+
+| No XML | Vira na tela |
+| --- | --- |
+| `dataType` | tipo do campo: `TEXTO` texto, `INTEIRO`/`DECIMAL` número, `DATA`/`DATA_HORA`/`HORA` calendário, `LISTA` select, `PESQUISA` lupa, `CAIXA_TEXTO` área de texto, `CHECKBOX` caixa de marcar |
+| `required="S"` | asterisco + validação antes de salvar (o servidor também valida) |
+| `readOnly="S"` | campo protegido e fora das colunas gravadas |
+| `fieldOptions` | opções da lista |
+| `targetInstance` | lupa genérica (ver 4.2 sobre vários campos para a mesma tabela) |
+| `UITabName` | aba/agrupamento; `Outras Informações` = auditoria oculta |
+| `order` / `description` | ordem e rótulo padrão (o usuário pode mudar pela engrenagem) |
+
+### 3.2 Repository (`domain/repository/`)
+
+Um `@Component` com SQL nativo. Parâmetros sempre nomeados; nome de tabela/coluna só de constante.
+
+```java
+@Component
+public class PedidoPecaRepository {
+    public static final String TABELA = "MMS_TRDPPE";
+    public static final String TABELA_ITENS = "MMS_TRDPPI";
+
+    public List<Map<String, Object>> listar(String status, int pagina, int tamanho) throws Exception {
+        JdbcWrapper jdbc = JapeFactory.getEntityFacade().getJdbcWrapper();
+        jdbc.openSession();
+        NativeSql sql = new NativeSql(jdbc);
+        try {
+            sql.appendSql("SELECT * FROM (SELECT P.*, ROW_NUMBER() OVER (ORDER BY P.NUPED DESC) RN FROM " + TABELA + " P"
+                    + " WHERE (:STATUS IS NULL OR P.STATUS = :STATUS)) WHERE RN BETWEEN :INI AND :FIM");
+            sql.setNamedParameter("STATUS", status);
+            sql.setNamedParameter("INI", (pagina - 1) * tamanho + 1);
+            sql.setNamedParameter("FIM", pagina * tamanho);
+            return lerLinhas(sql.executeQuery());          // ResultSet -> List<Map> (CLOB como String)
+        } finally {
+            NativeSql.releaseResources(sql);
+            JdbcWrapper.closeSession(jdbc);
+        }
+    }
+    // contar(...), buscar(nuPed), listarItens(nuPed), inserirItem/atualizarItem/excluirItem(...)
+}
+```
+
+### 3.3 DTOs (`domain/dto/`)
+
+Um request por endpoint (o front manda `{request: {...}}`), validado com Bean Validation; respostas simples com Lombok.
+
+```java
+@Data
+public class ListarPedidosRequest {
+    private String status;
+    @NotNull private Integer pagina;
+    @NotNull private Integer tamanhoPagina;
+}
+
+@Data
+public class SalvarItemPedidoRequest {
+    @NotEmpty(message = "Informe a linha a gravar.")
+    private Map<String, Object> linha;        // NUPED + SEQUENCIA (edição) + campos do esquema
+}
+
+@Data @NoArgsConstructor @AllArgsConstructor
+public class ResultadoPaginadoResponse {
+    private List<Map<String, Object>> linhas;
+    private int total;
+}
+```
+
+### 3.4 Service com endpoints (`services/`)
+
+```java
+@Controller(serviceName = "PedidoPecaControllerSP", transactionType = EJBTransactionType.Required)
+public class PedidoPecaService {
+
+    private final PedidoPecaRepository repository;
+    private final CamposDinamicosCatalogo catalogo;      // colunas editáveis do dicionário
+    private final UsuarioSessao usuarioSessao;           // usuário SEMPRE da sessão
+
+    @Inject
+    public PedidoPecaService(PedidoPecaRepository repository, CamposDinamicosCatalogo catalogo, UsuarioSessao usuarioSessao) {
+        this.repository = repository;
+        this.catalogo = catalogo;
+        this.usuarioSessao = usuarioSessao;
+    }
+
+    public ResultadoPaginadoResponse listar(@Valid ListarPedidosRequest r) throws Exception {
+        return comSessaoJape(() -> new ResultadoPaginadoResponse(
+                repository.listar(r.getStatus(), r.getPagina(), r.getTamanhoPagina()), repository.contar(r.getStatus())));
+    }
+
+    public SalvarVinculadoResponse salvarItem(@Valid SalvarItemPedidoRequest r) throws Exception {
+        return comSessaoJape(() -> {
+            Set<String> editaveis = catalogo.colunasEditaveis(PedidoPecaRepository.TABELA_ITENS);
+            r.getLinha().keySet().removeIf(c -> !"NUPED".equals(c) && !"SEQUENCIA".equals(c) && !editaveis.contains(c));
+            validarRegras(r.getLinha());                  // regra de negócio fica no servidor
+            return gravar(r.getLinha());
+        });
+    }
+
+    // ---- tudo abaixo PRIVATE: método não privado de @Controller vira endpoint ----
+    private void validarRegras(Map<String, Object> linha) { /* ... */ }
+    private SalvarVinculadoResponse gravar(Map<String, Object> linha) throws Exception { /* ... */ return null; }
+
+    private <T> T comSessaoJape(JapeCallable<T> callable) throws Exception {
+        JapeSession.SessionHandle sessao = JapeSession.open();
+        try { return callable.call(); } finally { JapeSession.close(sessao); }
+    }
+    @FunctionalInterface private interface JapeCallable<T> { T call() throws Exception; }
+}
+```
+
+Para os campos dinâmicos, acrescente a tabela em `CamposDinamicosCatalogo.TABELAS_PERMITIDAS`. Os endpoints `obterEsquema` e `pesquisar` do `CamposDinamicosControllerSP` passam a servir essa tabela. Se a lupa não sair do dicionário, registre-a em `LookupDinamicoRegistry`.
+
+### 3.5 Testes Java
+
+JUnit 5 + Mockito: o repository com `mockConstruction(NativeSql.class)` (confere SQL e parâmetros), e o service com `mockStatic(JapeSession.class)` e os repositories mockados. Modelos: `TelaConfigRepositoryTest`, `CamposDinamicosCatalogoTest`, `ApontamentoOsServiceTest`. Rode a suíte inteira antes do deploy.
+
+### 3.6 Build e endpoints gerados
+
+O build do Add-on Studio gera um `*SPBean` por `@Controller`. **Confira que só os endpoints viraram serviço:**
+
+```bash
+grep -n "public void" model/ejbsrc/br/com/sktecnologia/mms/services/PedidoPecaControllerSPBean.java
+```
+
+### 3.7 Tela no menu (`datadictionary/menu.xml`)
+
+```xml
+<ui id="mms_form_pedidopeca" resourceId="mms.pedidopeca" url="/$ctx/MMS_PedidoPeca.xhtml5" description="Pedido de Peças"/>
+```
+
+Arquivos do front em `vc/src/main/webapp/html5/MMS_PedidoPeca/`: `MMS_PedidoPeca.html`, `MMS_PedidoPeca.js`, `MMS_PedidoPeca.css`, `services/PedidoPecaApiService.js`, `launcher/MMS_PedidoPeca.include` e `launcher/MMS_PedidoPeca.body` (ver passo 1).
+
+### 3.8 ApiService (front): o elo com o Java
+
+Um método por endpoint, sempre com o envelope `{request: ...}`; erros viram `Error(message)`:
+
+```js
+var SERVICE = 'modulo-manutencao-skms-all-addon@PedidoPecaControllerSP';
+var CAMPOS = 'modulo-manutencao-skms-all-addon@CamposDinamicosControllerSP';
+function corpo(r) { return (r && r.responseBody && r.responseBody.body) || {}; }
+function erro(e) {
+    var m = e && e.responseBody && e.responseBody.error && e.responseBody.error.message;
+    return Promise.reject(new Error(m || 'Falha na comunicação com o servidor.'));
+}
+function PedidoPecaApiService(proxy) { this.proxy = proxy; }          // proxy SERIALIZADO (passo 3)
+PedidoPecaApiService.prototype.listar = function (req) {
+    return this.proxy.callService(SERVICE + '.listar', {request: req}).then(corpo).catch(erro);
+};
+PedidoPecaApiService.prototype.salvarItem = function (linha) {
+    return this.proxy.callService(SERVICE + '.salvarItem', {request: {linha: linha}}, {ignorePopUpErrorMsgs: true})
+        .then(corpo).catch(erro);
+};
+PedidoPecaApiService.prototype.obterEsquema = function (tabela) {
+    return this.proxy.callService(CAMPOS + '.obterEsquema', {request: {tabela: tabela}}).then(corpo).catch(erro);
+};
+PedidoPecaApiService.prototype.pesquisarCampo = function (tabela, campo, termo) {
+    return this.proxy.callService(CAMPOS + '.pesquisar', {request: {tabela: tabela, campo: campo, termo: termo || ''}})
+        .then(corpo).catch(erro);
+};
+```
+
+Alternativa sem escrever o ApiService à mão: `var call = DevKitUISankhya.createServiceCaller(proxy, SERVICE); call.request('listar', req)`.
+
+### 3.9 Carregando na tela
+
+Cada endpoint entra numa função do `CrudScreen`:
+
+| Endpoint (Java) | Onde entra no CrudScreen |
+| --- | --- |
+| `listar({status, pagina, tamanhoPagina})` → `{linhas, total}` | `loadList: q => api.listar({...q.filters, pagina: q.page, tamanhoPagina: q.pageSize}).then(c => ({rows: c.linhas, total: c.total}))` |
+| `buscar({nuPed})` | `loadRecord: row => api.buscar(row.NUPED)` |
+| `salvar` / `excluir` (cabeçalho) | `saveRecord` / `deleteRecords` |
+| `obterEsquema({tabela})` | `loadSchema` (formulário) ou `fields` de uma aba (passo 7) |
+| `pesquisar({tabela, campo, termo})` | `search` de cada campo lookup (passo 7) |
+| `listarItens` / `salvarItem` / `excluirItem` | `load` / `save` / `remove` da aba em `linkedTabs` |
+| `obterPreferencias` / `salvarPreferencia` (`PreferenciaTelaControllerSP`) | `store: DevKitUISankhya.createServerStore(...)` |
+
+Depois: build, deploy, e o roteiro do checklist (seção 5) no navegador.
+
+---
+
+## 4. Backend Sankhya: peças genéricas
 
 As peças abaixo estão no addon de referência e são genéricas. Para outro addon, copie e troque o pacote.
 
@@ -246,12 +464,12 @@ As peças abaixo estão no addon de referência e são genéricas. Para outro ad
 | `TelaConfigRepository` | `buscar`, `gravar` (MERGE) e `excluir` na `MTL_TELACONFIG`. |
 | `PreferenciaTelaService` (`PreferenciaTelaControllerSP`) | `obterPreferencias` (usuário > global), `salvarPreferencia`, `restaurarPreferencia`. Usuário sempre da sessão (`UsuarioSessao`). Global só para diretor, gerente, supervisor ou SUP. |
 | `DicionarioCamposRepository` | Lê `TDDCAM`, `TDDPCO` (requerido, readOnly, visivel, UITabName), `TDDOPC` e `TDDLGC`/`TDDINS` (ligações). |
-| `LookupDinamicoRegistry` | Lupas que o dicionário não cobre: vários campos para a mesma tabela (a Sankhya guarda **uma ligação por par de tabelas**) e filtro fixo (ex.: `TIPO = 'D'`). |
+| `LookupDinamicoRegistry` | (4.2) Lupas que o dicionário não cobre: vários campos para a mesma tabela (a Sankhya guarda **uma ligação por par de tabelas**) e filtro fixo (ex.: `TIPO = 'D'`). |
 | `CamposDinamicosCatalogo` (`@Component`) | Monta o esquema, resolve a lupa (registro > dicionário) e diz as `colunasEditaveis(tabela)`. Lista `TABELAS_PERMITIDAS`. |
 | `CamposDinamicosService` (`CamposDinamicosControllerSP`) | Endpoints `obterEsquema({tabela})` e `pesquisar({tabela, campo, termo})`. |
 | `AbasGenericasConfig` (`@Component`) | Abas genéricas em JSON na `MTL_TELACONFIG`, no lugar de `MTL_TELA*`. Importa uma vez o que existia nas `MTL_*`. |
 
-### Para liberar uma tabela nova
+### 4.1 Para liberar uma tabela nova
 
 1. Garanta o dicionário completo no `metadados.xml`:
    - `dataType`, `required`, `readOnly`;
@@ -264,7 +482,20 @@ As peças abaixo estão no addon de referência e são genéricas. Para outro ad
 4. No endpoint de gravação da tela, filtre a linha por `catalogo.colunasEditaveis(tabela)` mais a chave, e aplique as regras de negócio (usuário da sessão, status, vínculos).
 5. Escreva testes no padrão de `CamposDinamicosCatalogoTest` e `ApontamentoOsServiceTest`.
 
-### ⚠ Armadilha do Add-on Studio
+### 4.2 Lupas que o dicionário não resolve
+
+A Sankhya guarda **uma ligação por par de tabelas** (`TDDLIG`/`TDDLGC`). Três campos apontando para a mesma tabela (ex.: Defeito, Causa e Solução → `MMS_TRDDCS`) ficam com uma ligação só, e filtros fixos (`TIPO = 'D'`) não existem no dicionário. Registre esses campos:
+
+```java
+// LookupDinamicoRegistry (static)
+registrar("MMS_TRDAPO", "CODDCSDEFEITO",
+        new Def("MMS_TRDDCS", "CODDCS", "DESCRICAO", "TIPO = 'D'", "DESCRDEFEITO"));
+//                tabela       código   descrição    filtro fixo   campo de descrição na listagem
+```
+
+Ordem de resolução: registro → ligação do dicionário (descrição = campo de apresentação da tabela de destino). O `campoDescricao` vai no esquema; o front usa para mostrar "código - descrição".
+
+### 4.3 ⚠ Armadilha do Add-on Studio
 
 **Todo método não privado de uma classe `@Controller` vira serviço chamável pelo front**, porque o gerador cria um endpoint no `*SPBean`. Por isso:
 
@@ -275,8 +506,9 @@ As peças abaixo estão no addon de referência e são genéricas. Para outro ad
 
 ---
 
-## 4. Checklist de uma tela nova
+## 5. Checklist de uma tela nova
 
+- [ ] Java: dicionário, repository, DTOs, service só com endpoints públicos, testes, tela no `menu.xml` (seção 3).
 - [ ] Launchers com `<ignored>`, CSS no `.include`, scripts da lib antes dos da tela.
 - [ ] Um container no HTML; `tela.mount(...)` no `init`.
 - [ ] Proxy serializado e o mesmo proxy em todas as chamadas.
@@ -294,7 +526,7 @@ As peças abaixo estão no addon de referência e são genéricas. Para outro ad
   - lupas;
   - as três engrenagens, conferindo a `MTL_TELACONFIG`.
 
-## 5. Problemas comuns
+## 6. Problemas comuns
 
 | Sintoma | Causa | Correção |
 | --- | --- | --- |

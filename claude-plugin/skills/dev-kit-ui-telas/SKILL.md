@@ -22,7 +22,8 @@ A tela só declara **dados, regras e chamadas de rede**. Layout, faixa de açõe
    - cadastro: `loadRecord` + `renderHeader` e/ou `loadSchema` + `saveRecord`;
    - abas: `linkedTabs.tabs` (fixas), `loadTabs` (esquema + genéricas), `save`/`remove` para CRUD, `render` para corpo próprio;
    - `store: DevKitUISankhya.createServerStore({call, screen, fallback: DevKitUI.schema.createLocalStore(...)})`.
-3. **Backend** (seção 3 do guia), se a tela usa campos dinâmicos:
+3. **Backend Java** — seção 3 do guia ("Do Java à tela"), na ordem: `metadados.xml` (dicionário) → repository (`NativeSql`, parâmetros nomeados) → DTOs (`{request}`, Bean Validation) → service `@Controller` (só endpoints públicos) → testes → conferir o `*SPBean` gerado → `menu.xml` → ApiService.js → funções do `CrudScreen` (tabela 3.9 liga cada endpoint à opção da tela).
+   Peças genéricas (seção 4), se a tela usa campos dinâmicos:
    - dicionário completo no `metadados.xml` (dataType, required, readOnly, fieldOptions, targetInstance, UITabName);
    - tabela em `CamposDinamicosCatalogo.TABELAS_PERMITIDAS`;
    - lupas especiais em `LookupDinamicoRegistry` (vários campos para a mesma tabela — a Sankhya guarda uma ligação por par de tabelas —, filtro fixo, descrição de outra tabela);
@@ -42,6 +43,6 @@ A tela só declara **dados, regras e chamadas de rede**. Layout, faixa de açõe
 
 ## Arquivos de referência
 
-- `references/GUIA-TELAS.md` — passo a passo, código de cada etapa, checklist, problemas comuns.
+- `references/GUIA-TELAS.md` — passo a passo do front (seção 2), do Java à tela (seção 3, com exemplo completo de uma tela nova), peças genéricas do backend (seção 4), checklist e problemas comuns.
 - `references/api/crud-screen.md`, `linked-tabs.md`, `field-schema.md`, `sankhya-adapters.md`, `dynamic-panel.md`, `dynamic-fields.md`, `field-layout-editor.md`, `grid-column-config.md`, `data-grid.md`, `filter-panel.md`, `form-toolbar.md`.
 - Implementação de referência: addon `modulo-manutecao-skms-all-addon-2`, tela `vc/src/main/webapp/html5/MMS_ApontamentoOs/MMS_ApontamentoOs.js` e `model/src/main/java/br/com/sktecnologia/mms/services/` (`CamposDinamicos*`, `PreferenciaTelaService`, `AbasGenericasConfig`).
