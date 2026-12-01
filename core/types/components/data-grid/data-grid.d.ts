@@ -176,6 +176,7 @@ export class DataGrid {
      */
     _abrirColumnFilter(coluna: any, ancora: any): void;
     _selecionarLinha(chave: any): void;
+    _marcarSelecao(): void;
     _executarAcaoLinha(indice: any, chave: any): void;
     /**
      * "Selecionar todas" so afeta as linhas EXIBIDAS agora: marcar acrescenta
