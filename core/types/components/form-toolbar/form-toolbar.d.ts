@@ -5,7 +5,7 @@
  * @param {FormToolbarState} state
  * @returns {string}
  */
-export function renderExtraButtons(state: FormToolbarState): string;
+export function renderExtraButtons(state: FormToolbarState, position: any): string;
 /**
  * Botoes da esquerda: alternar modo + CRUD + navegacao. Com `readOnly`, so
  * Atualizar.
@@ -111,7 +111,8 @@ export type FormToolbarState = {
     labels?: FormToolbarLabels | undefined;
     /**
      * botoes-icone extras,
-     * depois de Atualizar; nao sao afetados por `readOnly` (o host decide)
+     * depois de Atualizar (ou no inicio da faixa, com `position: 'start'`);
+     * nao sao afetados por `readOnly` (o host decide)
      */
     extraButtons?: FormToolbarExtraButton[] | undefined;
     /**
@@ -135,6 +136,16 @@ export type FormToolbarExtraButton = {
      * contador no canto do botao; 0/vazio esconde
      */
     badge?: (number | string) | undefined;
+    /**
+     * 'start' poe o botao no inicio da faixa
+     * (antes do alternar); padrao 'end' (depois de Atualizar)
+     */
+    position?: ("start" | "end") | undefined;
+    /**
+     * estado ligado/pressionado (ex.: painel de
+     * filtros aberto): classe `dk-toolbar-btn--active` + `aria-pressed`
+     */
+    active?: boolean | undefined;
 };
 export type FormToolbarIcons = {
     /**
