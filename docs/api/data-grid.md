@@ -169,7 +169,7 @@ Ordenação e seleção de valores do funil usam o valor **bruto** (`row.STATUS`
 
 ## Armadilhas
 
-- **Selecionar não redesenha a tabela** (desde 0.1.1): o clique só troca a classe `dk-data-grid-tr--selected`/`aria-selected` das linhas, então o `<tr>` continua o mesmo e o `dblclick` (`onRowOpen`) funciona mesmo depois de o primeiro clique selecionar. Se o `onRowSelect` do host redesenhar a grade (ex.: chamando `mount()`), o duplo clique volta a se perder — evite redesenhar na seleção.
+- **Selecionar não redesenha a tabela** (desde 0.1.2): o clique só troca a classe `dk-data-grid-tr--selected`/`aria-selected` das linhas, então o `<tr>` continua o mesmo e o `dblclick` (`onRowOpen`) funciona mesmo depois de o primeiro clique selecionar. Se o `onRowSelect` do host redesenhar a grade (ex.: chamando `mount()`), o duplo clique volta a se perder — evite redesenhar na seleção.
 - **Sem binding reativo**: alterar `options.rows` não redesenha; chame `mount()` de novo.
 - A grade **muta `options.selectedRowKey`** ao clicar numa linha (guarda a chave lida do DOM, como string). Em React, se você não controlar `selectedRowKey`, a seleção some no próximo re-render com outras props — controle-a.
 - `multiSelect` é **controlado**: a grade não guarda as marcações; ela chama `onSelectionChange` e redesenha com o `selectedRowKeys` atual. Sem atualizar `selectedRowKeys`, o checkbox volta ao estado anterior.
