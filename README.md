@@ -226,6 +226,7 @@ Três detalhes do ambiente, resolvidos em `test/setup.js` de cada pacote (vale l
 
 ## Documentação
 
+- [`docs/MELHORIAS.md`](docs/MELHORIAS.md) — melhorias propostas a partir da migração do addon.
 - [`docs/api/`](docs/api/) — **referência de cada componente**: opções, métodos, eventos, React, CSS, acessibilidade e armadilhas.
 - [`AGENTS.md`](AGENTS.md) — como usar e contribuir, escrito para assistentes de IA (Claude, Copilot, Cursor). [`llms.txt`](llms.txt) é o índice e [`llms-full.txt`](llms-full.txt) a documentação inteira num arquivo, para colar no contexto.
 - [Site de exemplos](https://sk-tecnologia.github.io/dev-kit-ui/) — **referência visual** com demo ao vivo de cada componente (local: `npm run dev:examples`).
