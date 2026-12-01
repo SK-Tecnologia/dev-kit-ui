@@ -122,3 +122,52 @@ export function mapIonIcon(nome) {
 export function toIonIcon(nome) {
     return nome ? (DK_TO_ION[nome] || nome) : nome;
 }
+
+/**
+ * Catalogo de icones de nivel da arvore (valor gravado em `MMS_TRDNIV.ICONE`,
+ * ate 15 caracteres - limite de `TDDOPC.VALOR`). Substitui o antigo
+ * `NivelIcones.js` do addon: o glifo agora e do registro da lib.
+ *
+ * `code` e o que se grava no banco; `icon` e o nome no registro da lib.
+ */
+export const LEVEL_ICONS = Object.freeze([
+    Object.freeze({code: 'factory', label: 'Fábrica / indústria', icon: 'factory'}),
+    Object.freeze({code: 'list', label: 'Área / lista', icon: 'align-left'}),
+    Object.freeze({code: 'cube', label: 'Cubo / centro', icon: 'box'}),
+    Object.freeze({code: 'construct', label: 'Chave / sistema', icon: 'wrench'}),
+    Object.freeze({code: 'settings', label: 'Engrenagem / equipamento', icon: 'settings'})
+]);
+
+/** Codigos de seeds antigos (Ionicons / Font Awesome) -> codigo do catalogo. */
+const LEVEL_LEGACY = Object.freeze({
+    'business': 'factory', 'storefront': 'factory', 'map': 'list', 'git-network': 'construct',
+    'layers': 'cube', 'hardware-chip': 'settings',
+    'fa-building': 'factory', 'fa-industry': 'factory', 'fa-map': 'list',
+    'fa-screwdriver-wrench': 'construct', 'fa-diagram-project': 'construct',
+    'fa-gear': 'settings', 'fa-cog': 'settings', 'fa-puzzle-piece': 'cube',
+    'fa-list': 'list', 'fa-cube': 'cube', 'fa-wrench': 'construct',
+    'git-network-outline': 'construct', 'layers-outline': 'cube',
+    'hardware-chip-outline': 'settings', 'business-outline': 'factory',
+    'storefront-outline': 'factory', 'list-outline': 'list', 'cube-outline': 'cube',
+    'settings-outline': 'settings', 'construct-outline': 'construct'
+});
+
+const LEVEL_POR_CODIGO = {};
+LEVEL_ICONS.forEach((item) => {
+    LEVEL_POR_CODIGO[item.code] = item;
+});
+
+/**
+ * Codigo gravado do nivel (atual ou legado) -> nome do icone no registro da
+ * lib, pronto para `TreeNode.icon`. Vazio ou desconhecido cai em 'factory'.
+ *
+ *   nodes.map((n) => ({...n, icon: mapLevelIcon(n.ICONE)}));
+ *
+ * @param {string|null|undefined} code
+ * @returns {string}
+ */
+export function mapLevelIcon(code) {
+    const bruto = code == null ? '' : String(code).trim();
+    const item = LEVEL_POR_CODIGO[bruto] || LEVEL_POR_CODIGO[LEVEL_LEGACY[bruto]];
+    return item ? item.icon : 'factory';
+}

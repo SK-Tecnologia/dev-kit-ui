@@ -6,6 +6,7 @@
 import guiaTelas from '../../../docs/GUIA-TELAS.md?raw';
 import fieldSchema from '../../../docs/api/field-schema.md?raw';
 import sankhyaAdapters from '../../../docs/api/sankhya-adapters.md?raw';
+import backendSankhya from '../../../docs/BACKEND-SANKHYA.md?raw';
 import {h, badge, cabecalho} from '../ui.js';
 import {renderMarkdown} from '../markdown.js';
 
@@ -20,25 +21,16 @@ function paginaMarkdown(cfg) {
         status: cfg.status || 'doc',
         resumo: cfg.resumo,
 
+        arquivo: cfg.arquivo,
+
         render() {
             const md = renderMarkdown(cfg.fonte, {
                 pularTitulo: true,
                 resolverPagina: (id) => estado.paginas.some((pg) => pg.id === id)
             });
+            // O indice "Nesta pagina" e montado pela casca (main.js) a partir
+            // dos h2/h3, igual nas paginas de componente.
             const conteudo = h('div.doc-md', {html: md.html});
-            const sumario = md.titulos.filter((t) => t.nivel === 2);
-            const indice = sumario.length > 2 ? h('nav.doc-md-sumario', {'aria-label': 'Nesta página'},
-                h('p.doc-md-sumario-titulo', {texto: 'Nesta página'}),
-                ...sumario.map((t) => {
-                    const b = h('button.doc-md-sumario-item', {type: 'button', texto: t.texto});
-                    b.addEventListener('click', () => {
-                        const alvo = conteudo.querySelector('[id="' + t.id + '"]');
-                        if (alvo) {
-                            window.scrollTo({top: alvo.getBoundingClientRect().top + window.scrollY - 72});
-                        }
-                    });
-                    return b;
-                })) : null;
             return h('article.doc-pagina.doc-pagina--md',
                 cabecalho({
                     grupo: cfg.grupo,
@@ -48,7 +40,6 @@ function paginaMarkdown(cfg) {
                         badge('fonte: ' + cfg.arquivo)
                     ])
                 }),
-                indice,
                 conteudo
             );
         }
@@ -93,4 +84,18 @@ export const adaptadoresSankhyaPagina = paginaMarkdown({
     badges: [['novo', 'ok']],
     arquivo: 'docs/api/sankhya-adapters.md',
     fonte: sankhyaAdapters
+});
+
+export const backendSankhyaPagina = paginaMarkdown({
+    id: 'backend-sankhya',
+    nome: 'Backend Sankhya',
+    grupo: 'Sankhya',
+    resumo: 'MTL_TELACONFIG e o jar do motor de telas: o que usamos, por que MTL_TELA* saiu e como instalar.',
+    titulo: 'Backend Sankhya: MTL_TELACONFIG e motor de telas',
+    lead: 'As duas peças de backend das telas: a tabela <code>MTL_TELACONFIG</code> (preferências e configuração em JSON) e o '
+        + '<code>sankhya-motor-telas-lib</code> (dicionário, CRUD por Jape e botões nativos). Os arquivos estão em '
+        + '<code>backend-sankhya/</code>.',
+    badges: [['backend', 'info']],
+    arquivo: 'docs/BACKEND-SANKHYA.md',
+    fonte: backendSankhya
 });

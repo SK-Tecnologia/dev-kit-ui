@@ -11,7 +11,7 @@
  */
 import {describe, it, expect, beforeEach, afterEach, vi} from 'vitest';
 import * as core from '@sk-tecnologia/dev-kit-ui';
-import {PAGINAS, porId, agrupadas, ORDEM_GRUPOS} from '../src/registry.js';
+import {PAGINAS, porId, agrupadas, emOrdem, ORDEM_GRUPOS, CATEGORIAS} from '../src/registry.js';
 
 describe('registry', () => {
     it('toda página "portado" corresponde a um export do core', () => {
@@ -58,30 +58,25 @@ describe('registry', () => {
         expect(orfaos).toEqual([]);
     });
 
-    it('cobre o catálogo inteiro: portados + pendentes + mortos ≥ 31', () => {
-        const porStatus = (s) => PAGINAS.filter((pg) => pg.status === s).length;
-
-        expect(porStatus('pendente')).toBeGreaterThan(0);
-        // Eram 8 mortos; 4 deles foram reescritos no core (FilterMultiSelect ->
-        // MultiSelect; ColorPalette, ColorPickerPopover e ColorUtils -> ColorPicker
-        // + funcoes de cor) e viraram paginas 'portado'. Ficam os 4 sobrepostos
-        // por componente vivo: Table, ModalDialog, Alert, FilterSelect.
-        expect(porStatus('morto')).toBe(4);
-
-        // O catalogo fala em 31 pastas. Alguns arquivos irmaos (NivelIcones,
-        // TreeStructure, TreeResizer) saem de pastas compartilhadas e ganham
-        // pagina propria; em compensacao, 8 entradas da origem foram fundidas
-        // em 5 componentes novos (ex.: ScreenConfigModal + VinculoConfigModal
-        // -> FieldLayoutEditor). A conta hoje fecha em 31.
-        const componentes = PAGINAS.filter((pg) => pg.status !== 'doc');
-        expect(componentes.length).toBeGreaterThanOrEqual(31);
+    it('só há componentes portados e páginas de texto (sem pendente nem morto)', () => {
+        // NivelIcones virou icones do core + mapLevelIcon (pacote sankhya) e os
+        // 4 mortos sobrepostos (Table, ModalDialog, Alert, FilterSelect) foram
+        // descartados: o site nao tem mais esses estados.
+        const status = new Set(PAGINAS.map((pg) => pg.status));
+        expect([...status].sort()).toEqual(['doc', 'portado']);
     });
 
-    it('nenhum componente está ao mesmo tempo portado e pendente', () => {
-        const portados = new Set(PAGINAS.filter((p) => p.status === 'portado').map((p) => p.nome));
-        const pendentes = PAGINAS.filter((p) => p.status === 'pendente').map((p) => p.nome);
+    it('toda página está numa categoria da navegação', () => {
+        const ids = new Set(CATEGORIAS.flatMap((c) => c.ids));
+        expect(PAGINAS.filter((pg) => !ids.has(pg.id)).map((pg) => pg.id)).toEqual([]);
+        // e nenhuma categoria aponta para pagina inexistente
+        expect([...ids].filter((id) => !porId(id))).toEqual([]);
+    });
 
-        expect(pendentes.filter((n) => portados.has(n))).toEqual([]);
+    it('emOrdem segue a navegação e passa por todas as páginas', () => {
+        const ordem = emOrdem();
+        expect(ordem.length).toBe(PAGINAS.length);
+        expect(ordem[0].id).toBe('visao-geral');
     });
 
     it('não repete id', () => {

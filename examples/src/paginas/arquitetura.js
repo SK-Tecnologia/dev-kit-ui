@@ -92,7 +92,7 @@ const DECISOES = [
         titulo: 'A fronteira core × sankhya',
         corpo: [
             'Fica em <code>@sk-tecnologia/dev-kit-ui-sankhya</code> o que conhece o modelo de dados do ERP '
-                + '(<code>MTL_TELA</code>/<code>MTL_TELAABA</code>/<code>MTL_TELACAMPO</code>) ou exige um <code>ApiService</code> com '
+                + '(dicionário, formato de abas/campos de tela, <code>MTL_TELACONFIG</code>) ou exige um <code>ApiService</code> com '
                 + 'métodos específicos.',
             'O plano punha ali <code>PainelDinamico</code>, <code>ScreenConfigModal</code>, <code>VinculoConfigModal</code> e '
                 + '<code>VinculoGenericoController</code>. No porte, a regra foi aplicada ao <strong>código</strong>, não ao componente: '
@@ -100,7 +100,8 @@ const DECISOES = [
                 + 'entrou no core como <a href="#/dynamic-panel">DynamicPanel</a>, <a href="#/field-layout-editor">FieldLayoutEditor</a> e '
                 + '<a href="#/lazy-sections">LazySections</a>. Em <code>@sk-tecnologia/dev-kit-ui-sankhya</code> ficam os <strong>adaptadores</strong> '
                 + 'do formato do ERP (<code>codMap</code>/<code>codMapPai</code>, tipos <code>PESQUISA</code>/<code>INTEIRO</code>, '
-                + '<code>{cod, desc}</code>, <code>SEQUENCIA</code>) e o <a href="#/nivel-icones">NivelIcones</a>.',
+                + '<code>{cod, desc}</code>, <code>SEQUENCIA</code>) e o catálogo de ícones de nível (<code>mapLevelIcon</code>; os glifos ficaram no <a href="#/icones">registro do core</a>). '
+                + 'O backend (tabela e motor de telas) está em <a href="#/backend-sankhya">Backend Sankhya</a>.',
             'O pacote continua usando o core (grid, toolbar, tokens) — só não é publicado como parte dele. O core precisa servir um '
                 + 'projeto React que não tem Sankhya nenhum atrás; contrabandear o contrato do ERP para dentro dele tornaria a fronteira '
                 + 'invisível e, em pouco tempo, inexistente.'

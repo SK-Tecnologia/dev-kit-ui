@@ -46,10 +46,11 @@ const ONDAS = [
             + '<code>FilterMultiSelect</code> e o trio de cor (<code>ColorPickerPopover</code>/<code>ColorPalette</code>/<code>ColorUtils</code>).'
     },
     {
-        nome: 'Próximo — @sk-tecnologia/dev-kit-ui-sankhya',
-        feita: false,
-        itens: ['NivelIcones'],
-        porque: 'O catálogo de ícones de nível (chave <code>MMS_TRDNIV.ICONE</code>) e os <strong>adaptadores</strong> que traduzem '
+        nome: 'Onda 6 — @sk-tecnologia/dev-kit-ui-sankhya',
+        feita: true,
+        itens: ['Adaptadores Sankhya', 'Ícones'],
+        porque: 'O catálogo de ícones de nível (<code>NivelIcones</code>, chave <code>MMS_TRDNIV.ICONE</code>) virou glifos do registro '
+            + '(<code>factory</code>, <code>box</code>, <code>align-left</code>) + <code>LEVEL_ICONS</code>/<code>mapLevelIcon</code>; e os <strong>adaptadores</strong> que traduzem '
             + 'o formato do ERP (<code>codMap</code>/<code>codMapPai</code>, tipos <code>PESQUISA</code>/<code>INTEIRO</code>, '
             + 'item <code>{cod, desc}</code>, <code>SEQUENCIA</code> como chave) para as opções do core.'
     }
@@ -82,16 +83,12 @@ export default {
         const todas = estado.paginas;
         const porStatus = (s) => todas.filter((pg) => pg.status === s);
         const portados = porStatus('portado');
-        const pendentes = porStatus('pendente');
-        const mortos = porStatus('morto');
 
         const linhaComponente = (pg) => h('tr',
             h('td.doc-tabela-nome', h('a', {href: '#/' + pg.id, texto: pg.nome})),
             h('td', {texto: pg.grupo}),
             h('td', {texto: pg.resumo}),
-            h('td', pg.status === 'portado' ? badge('✓ portado', 'ok')
-                : pg.status === 'pendente' ? badge('⏳ pendente', 'pendente')
-                : badge('✗ morto', 'neutro'))
+            h('td', badge('✓ portado', 'ok'))
         );
 
         const tabela = (titulo, itens) => h('div',
@@ -118,21 +115,19 @@ export default {
                     + '(carregadas em algum <code>launcher/*.body</code>) e 8 eram código morto.',
                 badges: [
                     badge(portados.length + ' portados', 'ok'),
-                    badge(pendentes.length + ' pendentes', 'pendente'),
-                    badge(mortos.length + ' a descartar', 'neutro'),
-                    badge('ondas 0 a 5 concluídas', 'ok')
+                    badge('0 pendentes', 'ok'),
+                    badge('ondas 0 a 6 concluídas', 'ok')
                 ]
             }),
 
-            nota('Só os <strong>' + portados.length + ' portados</strong> têm demo ao vivo. '
-                + 'O que não foi portado (' + pendentes.length + ' pendente, ' + mortos.length + ' descartados) tem página com '
-                + 'funcionalidade, tamanho e destino, para o acompanhamento não depender de abrir o addon. '
+            nota('Todo componente da origem foi portado ou descartado. Os 4 descartados (<code>Table</code>, <code>ModalDialog</code>, '
+                + '<code>Alert</code>, <code>FilterSelect</code>) eram código morto sobreposto por componente vivo '
+                + '(<a href="#/data-grid">DataGrid</a>, <a href="#/confirm-dialog">ConfirmDialog</a>, <a href="#/toast">Toast</a>, '
+                + '<a href="#/custom-select">CustomSelect</a>) e não têm página. '
                 + 'Os nomes abaixo são os <strong>atuais</strong> da lib; o nome de origem de cada um está nas notas de porte da página.'),
 
-            secao('Os ' + todas.filter((pg) => pg.status !== 'doc').length + ' componentes',
-                tabela('Portados', portados),
-                tabela('Pendentes', pendentes),
-                tabela('Descartados (código morto sobreposto)', mortos)
+            secao('Os ' + portados.length + ' componentes',
+                tabela('Portados', portados)
             ),
 
             secao('As 4 amarras',
@@ -194,12 +189,12 @@ export default {
                     + 'os 4 que o levantamento chamava de "produto Sankhya" e 4 do código morto. Na lib, esses 26 viraram '
                     + '<strong>23 componentes</strong> — os 18 mais <code>MultiSelect</code>, <code>ColorPicker</code>, '
                     + '<code>FieldLayoutEditor</code> (que funde dois), <code>LazySections</code> e <code>DynamicPanel</code>. '
-                    + 'Sobram <strong>1 pendente</strong> em <code>@sk-tecnologia/dev-kit-ui-sankhya</code> (<code>NivelIcones</code>) e '
-                    + '<strong>4 descartados</strong>, sobrepostos por componentes vivos.')
+                    + 'O <code>NivelIcones</code> foi para <code>@sk-tecnologia/dev-kit-ui-sankhya</code> (<code>mapLevelIcon</code>, com os glifos no core) e '
+                    + '<strong>4 foram descartados</strong>, sobrepostos por componentes vivos.')
             ),
 
             secao('Faxina na origem',
-                p('Pode rodar a qualquer momento: apagar do addon os 8 componentes mortos. Os 4 reaproveitáveis já têm '
+                p('Pode rodar a qualquer momento: apagar do addon os 8 componentes mortos e o <code>NivelIcones.js</code> (troque por <code>mapLevelIcon</code>). Os 4 reaproveitáveis já têm '
                     + 'equivalente no core — <a href="#/multi-select">MultiSelect</a> (de <code>FilterMultiSelect</code>) e '
                     + '<a href="#/color-picker">ColorPicker</a> + funções de cor (de <code>ColorPickerPopover</code>, '
                     + '<code>ColorPalette</code> e <code>ColorUtils</code>).')

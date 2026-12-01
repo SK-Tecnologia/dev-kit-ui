@@ -51,6 +51,8 @@ Backend Sankhya: os adaptadores do formato do ERP ficam em `@sk-tecnologia/dev-k
 
 **Passo a passo completo (front + backend Sankhya, campos dinâmicos, preferências): `docs/GUIA-TELAS.md`.**
 
+Backend: a configuração da tela fica só na `MTL_TELACONFIG` (XML em `backend-sankhya/datadictionary/screens/`); **não** crie `MTL_TELA`/`MTL_TELAABA`/`MTL_TELACAMPO`. Do motor de telas (jar em `backend-sankhya/libs/`) usamos metadata, CRUD por Jape e botões nativos; o layout não. Ver `docs/BACKEND-SANKHYA.md`.
+
 ## Padrões que todo componente segue
 
 | Tipo | Ciclo de vida | Exemplos |

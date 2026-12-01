@@ -45,7 +45,7 @@ O componente é genérico; o que o prende é o handler inline (`onclick=`, `ondr
 | **PlanningTimelineDragDrop** | 99 | callbacks | Arrastar barra para outra célula/linha preservando a duração | core | ✅ portado |
 | **ResourceSchedule** | 152 + 244 | `window.ResourceScheduleCtrl` | Grid "linhas × colunas" com N cartões empilháveis por célula (vs. uma barra por intervalo no PlanningTimeline); não conhece domínio | core | ✅ portado como `ResourceSchedule` |
 | **ResourceScheduleDragDrop** | 70 | callbacks | "Cartão X foi solto na linha Y, coluna Z" | core | ✅ portado como `ResourceScheduleDragDrop` |
-| **Tree/NivelIcones** | 142 | — | Catálogo de SVGs de ícone de nível (indústria, lista, cubo, chave inglesa, engrenagem); a chave vem de `MMS_TRDNIV.ICONE` | sankhya | ⏳ pendente |
+| **Tree/NivelIcones** | 142 | — | Catálogo de SVGs de ícone de nível (indústria, lista, cubo, chave inglesa, engrenagem); a chave vem de `MMS_TRDNIV.ICONE` | sankhya | ✅ portado: glifos `factory`, `box` e `align-left` no registro de ícones do core; catálogo e legado em `LEVEL_ICONS`/`mapLevelIcon` do `@sk-tecnologia/dev-kit-ui-sankhya` |
 
 ## 3. Eram "produto Sankhya" — viraram genéricos no core
 
@@ -62,14 +62,10 @@ O levantamento classificou estes quatro como componentes de **produto**: dependi
 
 Nunca carregados por nenhum launcher. São ES modules (`export default class`, `import … from`) copiados de um addon com bundler; neste addon, que é script clássico, jamais poderiam funcionar. Alguns referenciam custom elements (`<ds-select>`) que não existem aqui e uma família de ícones diferente.
 
-O código não veio, mas metade deles tinha uma ideia que faltava na lib — essa metade foi **reescrita** como componente genérico do core.
+O código não veio, mas metade deles tinha uma ideia que faltava na lib — essa metade foi **reescrita** como componente genérico do core. A outra metade (`Table`, `ModalDialog`, `Alert`, `FilterSelect`) era sobreposta por componente vivo (`DataGrid`, `ConfirmDialog`/`SearchModal`, `Toast`, `CustomSelect`/`ColumnFilter`) e foi **descartada**: não tem página nem entra na lib.
 
 | Componente | LOC | Observação | Destino | Status |
 | --- | --- | --- | --- | --- |
-| **Table** | 458 + 12 | O que ele deveria fazer já é feito pelo `DataGrid`, melhor e em uso | descartar | ✗ sobreposto por `DataGrid` |
-| **ModalDialog** | 117 + 12 | Sobreposto por `ConfirmDialog` + `SearchModal` | descartar | ✗ sobreposto |
-| **Alert** | 101 + 12 | Sobreposto por `Toast` | descartar | ✗ sobreposto |
-| **FilterSelect** | 48 + 12 | Sobreposto por `CustomSelect` / `ColumnFilter` | descartar | ✗ sobreposto |
 | **FilterMultiSelect** | 49 + 12 | Label + "Todos" + `onChange(values[])`, sobre um `<ds-multi-select>` que nunca existiu | core | ✅ reescrito como `MultiSelect` |
 | **ColorPalette** | 72 + 12 | Decodifica cor em formato antigo ("1".."6") e novo (hex) do DRE; guarda "últimas cores" em `localStorage` | core | ✅ o conceito virou `getRecentColors`/`addRecentColor`/`clearRecentColors` + `DEFAULT_COLOR_PALETTE` (sem o formato do DRE) |
 | **ColorPickerPopover** | 280 + 12 | Seletor de cor livre completo (quadrado SB + slider de matiz + opacidade + hex + conta-gotas + últimas cores), sem lib externa | core | ✅ reescrito como `ColorPicker` (React: `<ColorInput/>`, `useColorPicker`) |
@@ -87,6 +83,6 @@ O código não veio, mas metade deles tinha uma ideia que faltava na lib — ess
 | Arquivos | 54 | 14 | 68 |
 | Linhas | ~13.900 | ~1.200 | ~15.100 |
 
-Destino, contando pela origem: **26 → core** (todos portados: os 18 genéricos previstos, os 4 que eram "produto Sankhya" e 4 dos mortos), **1 → sankhya** (`NivelIcones`, pendente), **4 → descartar** (`Table`, `ModalDialog`, `Alert`, `FilterSelect` — sobrepostos).
+Destino, contando pela origem: **26 → core** (todos portados: os 18 genéricos previstos, os 4 que eram "produto Sankhya" e 4 dos mortos), **1 → sankhya** (`NivelIcones`, portado como `LEVEL_ICONS`/`mapLevelIcon` + glifos no core), **4 descartados** (`Table`, `ModalDialog`, `Alert`, `FilterSelect` — sobrepostos).
 
 Na lib, esses 26 itens da origem viraram **23 componentes** no `@sk-tecnologia/dev-kit-ui`: os 18 previstos mais 5 novos — `MultiSelect`, `ColorPicker` (+ funções de cor), `FieldLayoutEditor` (funde dois), `LazySections` e `DynamicPanel`.

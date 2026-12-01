@@ -30,7 +30,7 @@ export default {
                     badge('v' + VERSION, 'ok'),
                     badge(componentes.length + ' componentes portados'),
                     badge('zero dependência de runtime', 'info'),
-                    badge('ondas 0 a 5 concluídas', 'ok')
+                    badge('ondas 0 a 6 concluídas', 'ok')
                 ]
             }),
 
@@ -101,8 +101,8 @@ npm run check          # build + testes + smoke do bundle IIFE
                             ),
                             h('tr',
                                 h('td.doc-tabela-nome', {texto: '@sk-tecnologia/dev-kit-ui-sankhya'}),
-                                h('td', {html: 'Reservado para os adaptadores do formato do ERP (<code>MTL_TELA</code>, <code>codMap</code>, <code>{cod, desc}</code>…) e o catálogo <a href="#/nivel-icones">NivelIcones</a>.'}),
-                                h('td', badge('vazio', 'pendente'))
+                                h('td', {html: '<a href="#/sankhya-adapters">Adaptadores</a> do formato do ERP (dicionário, abas de vínculo, pesquisa, <code>{cod, desc}</code>, ícones de nível) e o <a href="#/backend-sankhya">backend</a> (<code>MTL_TELACONFIG</code> + motor de telas).'}),
+                                h('td', badge('v' + VERSION, 'ok'))
                             )
                         )
                     )
@@ -111,7 +111,7 @@ npm run check          # build + testes + smoke do bundle IIFE
 
             secao('Componentes portados',
                 p('Clique para ver a demo ao vivo, a API e as notas de porte de cada um. '
-                    + 'O <a href="#/catalogo">catálogo completo</a> lista também os que ainda não vieram.'),
+                    + 'O <a href="#/catalogo">catálogo completo</a> conta a origem de cada um.'),
                 h('div.doc-grid', ...cards)
             ),
 
@@ -131,7 +131,8 @@ npm run check          # build + testes + smoke do bundle IIFE
                 lista([
                     '<strong>Demonstração</strong> — o componente de verdade, rodando. Os controles abaixo do palco alteram as <code>options</code> ao vivo.',
                     '<strong>Console de eventos</strong> — o que o componente avisa para fora. É aqui que se entende o contrato: o visual mostra o que ele desenha, o console mostra o que ele notifica.',
-                    '<strong>&lt;/&gt; código</strong> — o trecho equivalente, em abas por consumidor (vanilla, React, addon).',
+                    '<strong>Código</strong> — logo abaixo do exemplo, em abas por consumidor (vanilla, React, addon), com botão de copiar.',
+                    '<strong>Nesta página</strong> — o índice à direita acompanha a rolagem.',
                     '<strong>API</strong> — opções e métodos, com tipo e padrão.',
                     '<strong>Notas de porte</strong> — o que mudou em relação ao addon, e por quê. É o que evita refazer uma decisão já tomada.'
                 ])

@@ -4,30 +4,25 @@ import {
     consoleEventos, tabelaApi, tabelaMetodos, lista, codigo
 } from '../ui.js';
 
-/** Catálogo de ícones de brinquedo — na prática vem do host (ou do @sk-tecnologia/dev-kit-ui-sankhya). */
-const ICONS = {
-    fabrica: '<svg class="dk-tree-icon" viewBox="0 0 24 24" aria-hidden="true">'
-        + '<path d="M2 20h20V10l-6 4V10l-6 4V4H2z"/></svg>',
-    linha: '<svg class="dk-tree-icon" viewBox="0 0 24 24" aria-hidden="true">'
-        + '<path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h12v2H3z"/></svg>',
-    maquina: '<svg class="dk-tree-icon" viewBox="0 0 24 24" aria-hidden="true">'
-        + '<path d="M12 8a4 4 0 100 8 4 4 0 000-8zm9 4l-2-1 1-2-2-2-2 1-1-2h-3l-1 2-2-1-2 2 1 2-2 1v3l2 1-1 2 2 2 2-1 1 2h3l1-2 2 1 2-2-1-2 2-1z"/></svg>'
-};
-
+/**
+ * Ícones de nível: nomes do registro da lib (`factory`, `align-left`, `box`,
+ * `wrench`, `settings`). No Sankhya, o código gravado em `MMS_TRDNIV.ICONE`
+ * vira esse nome com `mapLevelIcon` do @sk-tecnologia/dev-kit-ui-sankhya.
+ */
 /** Status do domínio → modificador visual do core (danger | warning | muted). */
 const STATUS_CLASS = {INATIVO: 'danger', REFORMA: 'warning', DESATIVADO: 'muted'};
 
 const NOS = () => [
-    {id: 1, parentId: null, order: 1, code: 'A', label: 'Fábrica Norte', icon: 'fabrica'},
-    {id: 2, parentId: 1, order: 1, code: 'A1', label: 'Linha de montagem', icon: 'linha'},
+    {id: 1, parentId: null, order: 1, code: 'A', label: 'Fábrica Norte', icon: 'factory'},
+    {id: 2, parentId: 1, order: 1, code: 'A1', label: 'Linha de montagem', icon: 'align-left'},
     {id: 3, parentId: 2, order: 1, code: 'A1.1', label: 'Prensa hidráulica',
-        leaf: true, icon: 'maquina', badge: {text: 'A', variant: 'danger', tooltip: 'Criticidade A'}},
+        leaf: true, icon: 'settings', badge: {text: 'A', variant: 'danger', tooltip: 'Criticidade A'}},
     {id: 4, parentId: 2, order: 2, code: 'A1.2', label: 'Esteira de saída',
-        leaf: true, icon: 'maquina', status: 'REFORMA', badge: {text: 'B', variant: 'warning', tooltip: 'Criticidade B'}},
-    {id: 5, parentId: 1, order: 2, code: 'A2', label: 'Linha de envase', icon: 'linha'},
+        leaf: true, icon: 'settings', status: 'REFORMA', badge: {text: 'B', variant: 'warning', tooltip: 'Criticidade B'}},
+    {id: 5, parentId: 1, order: 2, code: 'A2', label: 'Linha de envase', icon: 'align-left'},
     {id: 6, parentId: 5, order: 1, code: 'A2.1', label: 'Envasadora',
-        leaf: true, icon: 'maquina', status: 'INATIVO', badge: {text: 'C', tooltip: 'Criticidade C'}},
-    {id: 7, parentId: null, order: 2, code: 'B', label: 'Fábrica Sul', icon: 'fabrica'}
+        leaf: true, icon: 'settings', status: 'INATIVO', badge: {text: 'C', tooltip: 'Criticidade C'}},
+    {id: 7, parentId: null, order: 2, code: 'B', label: 'Fábrica Sul', icon: 'factory'}
 ];
 
 export default {
@@ -51,7 +46,6 @@ export default {
         let filtro = '';
 
         const arvore = new Tree({
-            getIcon: (node) => ICONS[node.icon] || '',
             statusClass: STATUS_CLASS,
             onNodeSelect: (id, node) => {
                 selecionado = id;
@@ -151,8 +145,9 @@ import {Tree, TreeDragDrop, TreeStructure} from '@sk-tecnologia/dev-kit-ui';
 
 const structure = new TreeStructure();
 
+// node.icon = nome do registro de ícones ('factory', 'align-left', 'settings'...).
+// No Sankhya: icon: mapLevelIcon(row.ICONE)  (@sk-tecnologia/dev-kit-ui-sankhya)
 const arvore = new Tree({
-    getIcon: (node) => CATALOGO[node.icon] || '',
     statusClass: {INATIVO: 'danger', REFORMA: 'warning'},
     onNodeSelect: (id, node) => abrirDetalhe(node),
     onNodeToggle: (id, expanded) => guardar(id, expanded)
@@ -197,9 +192,11 @@ arvore.render(roots, {
                     + 'Angular. Mas obrigava a tela a publicar <code>window.MmsArvoreAtivosCtrl</code> com esse nome '
                     + 'exato — e <strong>só um</strong>, então duas árvores na mesma tela era impossível.'),
                 nota('O catálogo de ícones de nível também era consultado direto em '
-                    + '<code>window.MmsArvoreAtivos.NivelIcones</code>. Virou <code>node.icon</code> (nome de ícone da '
-                    + 'biblioteca) ou <code>options.getIcon(node)</code>; o catálogo do ERP vai para '
-                    + '<code>@sk-tecnologia/dev-kit-ui-sankhya</code>.')
+                    + '<code>window.MmsArvoreAtivos.NivelIcones</code>. Os glifos entraram no '
+                    + '<a href="#/icones">registro de ícones</a> (<code>factory</code>, <code>align-left</code>, <code>box</code>, '
+                    + '<code>wrench</code>, <code>settings</code>) e o nó usa <code>node.icon</code>. O código gravado no ERP '
+                    + '(<code>MMS_TRDNIV.ICONE</code>, inclusive os legados) vira nome da lib com <code>mapLevelIcon</code> do '
+                    + '<a href="#/sankhya-adapters">@sk-tecnologia/dev-kit-ui-sankhya</a>.')
             ),
 
             secao('As três peças da árvore',
@@ -263,7 +260,7 @@ arvore.render(roots, {
     label: 'Prensa',            // rótulo principal
     leaf: true,                 // folha (item); ausente/false = agrupador
     status: 'REFORMA',          // chave de options.statusClass
-    icon: 'maquina',            // nome de ícone, ou chave para options.getIcon
+    icon: 'settings',            // nome de ícone, ou chave para options.getIcon
     badge: {text: 'A', variant: 'danger', tooltip: 'Criticidade A'}
 }
 `),

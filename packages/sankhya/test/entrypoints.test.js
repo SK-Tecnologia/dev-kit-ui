@@ -9,7 +9,7 @@ const API = [
     'mapToListOptions', 'toMenuItems', 'TOOLBAR_ACTIONS', 'toFormToolbarActions', 'toFormToolbarState', 'toPaginationOptions',
     'rowKey', 'toGridColumns', 'fromGridColumns', 'toGridOptions', 'toColumnConfig', 'fromColumnConfig',
     'mapFilterType', 'toFilterSections', 'fromFilterValues', 'toFilterValues', 'toFilterPanelOptions',
-    'ION_TO_DK', 'TAB_ICONS', 'ICON_GLYPHS', 'registerIcons', 'mapIonIcon', 'toIonIcon',
+    'ION_TO_DK', 'TAB_ICONS', 'ICON_GLYPHS', 'registerIcons', 'mapIonIcon', 'toIonIcon', 'LEVEL_ICONS', 'mapLevelIcon',
     'isFixedTab', 'toLayoutTabs', 'fromLayoutTabs', 'toFieldLayoutEditorOptions', 'toSourceItem', 'toSourceField',
     'fromCreateTabData', 'toLazySection', 'toLazySections', 'toLazyColumns',
     'schemaFromRenderizarTela', 'schemaFromConfiguracao', 'linkedTabsFromConfiguracao',

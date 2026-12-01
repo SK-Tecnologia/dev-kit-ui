@@ -1,7 +1,8 @@
 /**
  * layout.js
  * ----------------------------------------------------------------------------
- * Layout de tela do motor de telas (MTL_TELA / MTL_TELAABA / MTL_TELACAMPO) e
+ * Layout de tela (formato abas/campos herdado das antigas MTL_TELA*; hoje vem
+ * do dicionario + MTL_TELACONFIG) e
  * configuracao das abas de vinculo <-> `{tabs}` do FieldLayoutEditor /
  * DynamicPanel; abas genericas -> LazySections.
  *

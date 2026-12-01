@@ -153,10 +153,12 @@ export function demo(opts) {
     const blocoCodigo = o.codigo ? codigo(o.codigo) : null;
     const acoes = (o.acoes || []).slice();
 
+    // Como no Bootstrap: o codigo fica sempre logo abaixo do exemplo. O chip
+    // so recolhe, para demos com trecho longo.
     if (blocoCodigo) {
         const alternar = h('button.doc-chip', {
             type: 'button',
-            'aria-pressed': 'false',
+            'aria-pressed': 'true',
             texto: '</> código'
         });
         alternar.addEventListener('click', () => {
@@ -164,7 +166,6 @@ export function demo(opts) {
             alternar.setAttribute('aria-pressed', String(!aberto));
             blocoCodigo.hidden = aberto;
         });
-        blocoCodigo.hidden = true;
         acoes.push(alternar);
     }
 
@@ -219,7 +220,36 @@ export function codigo(entradas) {
     }
 
     wrap.appendChild(pre);
+    botaoCopiar(wrap);
     return wrap;
+}
+
+/**
+ * Poe o botao "Copiar" num bloco `.doc-codigo` (o do `codigo()` ou o que o
+ * markdown gerou como HTML). Idempotente.
+ *
+ * @param {HTMLElement} wrap
+ */
+export function botaoCopiar(wrap) {
+    if (wrap.querySelector(':scope > .doc-codigo-copiar')) {
+        return;
+    }
+    const copiar = h('button.doc-codigo-copiar', {type: 'button', texto: 'Copiar', 'aria-label': 'Copiar código'});
+    copiar.addEventListener('click', () => {
+        const pre = wrap.querySelector('pre');
+        const feito = (ok) => {
+            copiar.textContent = ok ? 'Copiado!' : 'Falhou';
+            setTimeout(() => {
+                copiar.textContent = 'Copiar';
+            }, 1500);
+        };
+        try {
+            navigator.clipboard.writeText(pre ? pre.textContent : '').then(() => feito(true), () => feito(false));
+        } catch (e) {
+            feito(false);
+        }
+    });
+    wrap.insertBefore(copiar, wrap.firstChild);
 }
 
 /** Remove a indentacao comum dos template literals das paginas. */

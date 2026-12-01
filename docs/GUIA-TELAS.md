@@ -457,7 +457,7 @@ Depois: build, deploy, e o roteiro do checklist (seção 6) no navegador.
 
 ## 4. Backend Sankhya: peças genéricas
 
-As peças abaixo estão no addon de referência e são genéricas. Para outro addon, copie e troque o pacote.
+As peças abaixo estão no addon de referência e são genéricas. Para outro addon, copie e troque o pacote. O XML da `MTL_TELACONFIG` e o jar do motor de telas estão versionados em `backend-sankhya/`; instalação, o que ainda usamos do motor e por que `MTL_TELA*` saiu: [backend Sankhya](BACKEND-SANKHYA.md).
 
 | Peça | Papel |
 | --- | --- |

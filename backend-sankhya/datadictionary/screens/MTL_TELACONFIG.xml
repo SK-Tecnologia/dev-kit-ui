@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../../.gradle/metadados.xsd">
+
+    <!--
+        MTL_TELACONFIG - configuracao de tela das telas HTML5 (CrudScreen da
+        @sk-tecnologia/dev-kit-ui), no mesmo grupo das tabelas do motor de telas
+        (MTL_*). Uma linha por TELA + ESCOPO + CODUSU + CHAVE, VALOR em JSON:
+
+          ESCOPO U (usuario, CODUSU = dono): preferencias - colunas da grade
+            ('grid'), layout do formulario ('form'), abas fixas ('linkedTabs');
+          ESCOPO G (global, CODUSU = 0): padrao de todos os usuarios e a
+            configuracao da tela - ex.: abas genericas ('abasGenericas': titulo,
+            tabela, coluna de ligacao, icone, ativo, campos), que antes ficavam
+            em MTL_TELA/MTL_TELAABA/MTL_TELACAMPO.
+
+        ESCOPO esta na PK porque o CODUSU 0 e' o usuario SUP no Sankhya - nao
+        da para usar "CODUSU = 0" como padrao global igual a TSICONF.
+
+        Substitui MMS_TRDPRF (2026-12-01). Telas que ja usam esta tabela no
+        lugar de MTL_TELA*: MMS_ApontamentoOs. As demais migram quando passarem
+        para o CrudScreen (ver docs/PLANO-PREFERENCIAS-E-CAMPOS-DINAMICOS.md).
+
+        Acesso so por TelaConfigRepository (NativeSql, MERGE); o repository
+        preenche DHCREATE/DHALTER/CODUSUALTER no SQL.
+    -->
+    <table name="MTL_TELACONFIG" sequenceType="M">
+        <description>Motor de Telas - Configura&#231;&#227;o de Tela</description>
+
+        <primaryKey>
+            <field name="TELA"/>
+            <field name="ESCOPO"/>
+            <field name="CODUSU"/>
+            <field name="CHAVE"/>
+        </primaryKey>
+
+        <instances>
+            <instance name="MTL_TELACONFIG">
+                <description>Motor de Telas - Configura&#231;&#227;o de Tela</description>
+            </instance>
+        </instances>
+
+        <fields>
+            <field name="TELA" dataType="TEXTO" size="60" required="S" readOnly="S"
+                   order="1" allowSearch="S" visibleOnSearch="S">
+                <description>Tela</description>
+            </field>
+
+            <field name="ESCOPO" dataType="LISTA" size="1" required="S" readOnly="S"
+                   order="2" allowSearch="S" visibleOnSearch="S">
+                <description>Escopo</description>
+                <fieldOptions>
+                    <option value="U">Usu&#225;rio</option>
+                    <option value="G">Global (todos os usu&#225;rios)</option>
+                </fieldOptions>
+            </field>
+
+            <field name="CODUSU" dataType="INTEIRO" required="S" readOnly="S"
+                   order="3" allowSearch="S" visibleOnSearch="S">
+                <description>Usu&#225;rio</description>
+            </field>
+
+            <field name="CHAVE" dataType="TEXTO" size="40" required="S" readOnly="S"
+                   order="4" allowSearch="S" visibleOnSearch="S">
+                <description>Chave</description>
+            </field>
+
+            <field name="VALOR" dataType="CAIXA_TEXTO"
+                   order="5" allowSearch="N" visibleOnSearch="N">
+                <description>Valor (JSON)</description>
+            </field>
+
+            <field name="VERSAO" dataType="INTEIRO"
+                   order="6" allowSearch="N" visibleOnSearch="N">
+                <description>Vers&#227;o do formato</description>
+            </field>
+
+            <field name="CODUSUALTER" dataType="INTEIRO" readOnly="S"
+                   UITabName="Outras Informa&#231;&#245;es" order="90" allowSearch="N" visibleOnSearch="N">
+                <description>Usu&#225;rio Altera&#231;&#227;o</description>
+                <expression><![CDATA[return $ctx_usuario_logado;]]></expression>
+            </field>
+
+            <field name="DHCREATE" dataType="DATA_HORA" readOnly="S"
+                   UITabName="Outras Informa&#231;&#245;es" order="91" allowSearch="N" visibleOnSearch="N">
+                <description>Data de Inclus&#227;o</description>
+                <expression><![CDATA[if ($col_DHCREATE == null) { return $ctx_dh_atual; } else { return $col_DHCREATE; }]]></expression>
+            </field>
+
+            <field name="DHALTER" dataType="DATA_HORA" readOnly="S"
+                   UITabName="Outras Informa&#231;&#245;es" order="92" allowSearch="N" visibleOnSearch="N">
+                <description>Data de Altera&#231;&#227;o</description>
+                <expression><![CDATA[return $ctx_dh_atual;]]></expression>
+            </field>
+        </fields>
+    </table>
+
+</metadados>

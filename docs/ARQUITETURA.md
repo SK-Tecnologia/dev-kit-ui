@@ -68,9 +68,9 @@ Consequência para os próximos portes: as ~33 utilitárias do `DataGrid` e as 1
 
 ## 7. A fronteira `core` × `sankhya`
 
-Fica em `@sk-tecnologia/dev-kit-ui-sankhya` o que conhece o modelo de dados do ERP (`MTL_TELA`/`MTL_TELAABA`/`MTL_TELACAMPO`, nós `codMap`/`codMapPai`, tipos `PESQUISA`/`INTEIRO`…, item `{cod, desc}`, `SEQUENCIA` como chave) ou exige um `ApiService` com métodos específicos.
+Fica em `@sk-tecnologia/dev-kit-ui-sankhya` o que conhece o modelo de dados do ERP (formato de abas/campos de tela, nós `codMap`/`codMapPai`, tipos `PESQUISA`/`INTEIRO`…, item `{cod, desc}`, `SEQUENCIA` como chave) ou exige um `ApiService` com métodos específicos.
 
-O plano original punha ali `PainelDinamico`, `ScreenConfigModal`, `VinculoConfigModal` e `VinculoGenericoController`. No porte, a regra foi aplicada ao **código**, não ao componente: o que conhecia o ERP era só a ponta (a chamada ao `ApiService` e o formato da resposta). Cortada a ponta, o resto era UI genérica e entrou no core como `DynamicPanel`, `FieldLayoutEditor` e `LazySections` — recebendo layout/seções prontos ou uma função `load`/`loadSection`. Em `@sk-tecnologia/dev-kit-ui-sankhya` ficam os **adaptadores** que traduzem o formato do ERP para essas opções, e o catálogo `NivelIcones` (chave `MMS_TRDNIV.ICONE`).
+O plano original punha ali `PainelDinamico`, `ScreenConfigModal`, `VinculoConfigModal` e `VinculoGenericoController`. No porte, a regra foi aplicada ao **código**, não ao componente: o que conhecia o ERP era só a ponta (a chamada ao `ApiService` e o formato da resposta). Cortada a ponta, o resto era UI genérica e entrou no core como `DynamicPanel`, `FieldLayoutEditor` e `LazySections` — recebendo layout/seções prontos ou uma função `load`/`loadSection`. Em `@sk-tecnologia/dev-kit-ui-sankhya` ficam os **adaptadores** que traduzem o formato do ERP para essas opções, e o catálogo de ícones de nível (`LEVEL_ICONS`/`mapLevelIcon`, chave `MMS_TRDNIV.ICONE`), cujos glifos (`factory`, `box`, `align-left`) entraram no registro de ícones do core.
 
 O pacote continua usando o core (grid, toolbar, tokens) — só não é publicado como parte dele. O core precisa servir um projeto React que não tem Sankhya nenhum atrás; contrabandear o contrato do ERP para dentro dele tornaria a fronteira invisível e, em pouco tempo, inexistente.
 

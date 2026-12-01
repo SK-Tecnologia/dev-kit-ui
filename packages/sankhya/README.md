@@ -1,6 +1,6 @@
 # @sk-tecnologia/dev-kit-ui-sankhya
 
-Adaptadores entre a plataforma **Sankhya** e o [`@sk-tecnologia/dev-kit-ui`](../core). O core não conhece ERP nenhum; este pacote é onde mora o que conhece: dicionário de dados, motor de telas (`MTL_TELA` / `MTL_TELAABA` / `MTL_TELACAMPO`), `ServiceProxy` e o formato das respostas dos controllers dos addons.
+Adaptadores entre a plataforma **Sankhya** e o [`@sk-tecnologia/dev-kit-ui`](../core). O core não conhece ERP nenhum; este pacote é onde mora o que conhece: dicionário de dados, formato de abas e campos de tela, `ServiceProxy` e o formato das respostas dos controllers dos addons.
 
 São **funções puras, sem dependência de runtime** (nem do core): o pacote funciona com bundler (ESM/CJS) e por `<script>` (IIFE que publica `window.DevKitUISankhya`), sem carregar nada além dele.
 
@@ -16,7 +16,7 @@ Referência completa: [`docs/api/sankhya-adapters.md`](../../docs/api/sankhya-ad
 | Layout e editor de abas | `toLayoutTabs` / `fromLayoutTabs`, `isFixedTab`, `toFieldLayoutEditorOptions`, `toSourceItem`, `toSourceField`, `fromCreateTabData`, `toLazySections` |
 | Pesquisa e listas | `toSearchItems` / `fromSearchItems`, `toSearchModalOptions`, `toListOptions` / `fromListOptions` |
 | Grade e filtros | `toGridColumns`, `toGridOptions`, `toColumnConfig` / `fromColumnConfig`, `toFilterPanelOptions`, `fromFilterValues` / `toFilterValues` |
-| Ícones | `mapIonIcon` / `toIonIcon` (Ionicons ↔ lib), `TAB_ICONS`, `registerIcons` |
+| Ícones | `mapIonIcon` / `toIonIcon` (Ionicons ↔ lib), `TAB_ICONS`, `registerIcons`, `LEVEL_ICONS` / `mapLevelIcon` (ícone de nível da árvore) |
 | localStorage | `createLocalStoreWithLegacy`, `migrateStorageKey`, `migrateGridWidths`, `migrateLegacyStorage` |
 
 | Formato Sankhya | Formato do core |
@@ -24,10 +24,11 @@ Referência completa: [`docs/api/sankhya-adapters.md`](../../docs/api/sankhya-ad
 | tipos do dicionário (`PESQUISA`, `LISTA`, `INTEIRO`, `FLOAT`, `DATA_HORA`, `CLOB`, `SIM_NAO`…) | `type: 'lookup' \| 'list' \| 'integer' \| 'decimal' \| 'datetime' \| 'textarea' \| 'boolean'…` |
 | `RenderizarTelaResponse` | esquema `{fields, tabs}` do `loadSchema` do `CrudScreen` |
 | `AbaVinculoConfiguracaoResponse[]` | abas do `LinkedTabs` (`linkedTabs.loadTabs`) |
-| abas/campos de `MTL_TELA*` | `{tabs}` do `FieldLayoutEditor` (e volta, com `ABA_<timestamp>`) |
+| abas/campos de tela (`nomeCampo`, `ABA_<n>`) | `{tabs}` do `FieldLayoutEditor` (e volta, com `ABA_<timestamp>`) |
 | item de pesquisa `{cod, desc, id_oculto}` | `{code, description, hiddenId}` |
 | opção `{valor, descricao}` | `{value, label}` |
 | ícone Ionicons (`cube-outline`) | ícone da lib (`box`) |
+| ícone de nível `MMS_TRDNIV.ICONE` (`factory`, `fa-gear`…) | ícone da lib (`mapLevelIcon`) |
 
 ## Instalação
 

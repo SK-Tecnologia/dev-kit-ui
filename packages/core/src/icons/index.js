@@ -84,7 +84,13 @@ export const ICONS = {
     'message-square-more': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/>',
     'banknote': '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
     // Grade 2x2 (Lucide `layout-grid`), o equivalente visual do `grid-outline` do Ionicons.
-    'grid': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>'
+    'grid': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+    // Glifos de nivel de hierarquia (arvore): vieram do catalogo de icones de
+    // nivel do addon (NivelIcones, Font Awesome solid) redesenhados no traco
+    // Lucide para combinar com o resto do registro.
+    'factory': '<path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/>',
+    'box': '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+    'align-left': '<path d="M15 12H3"/><path d="M17 18H3"/><path d="M21 6H3"/>'
 };
 
 /** Nomes Ionicons/legados que os componentes do addon ainda passam. */
@@ -128,7 +134,10 @@ const ALIAS = {
     'chatbox-outline': 'message-square',
     'chatbox-ellipses-outline': 'message-square-more',
     'cash-outline': 'banknote',
-    'grid-outline': 'grid'
+    'grid-outline': 'grid',
+    'cube': 'box',
+    'cube-outline': 'box',
+    'business-outline': 'factory'
 };
 
 /**

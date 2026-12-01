@@ -31,10 +31,16 @@ function link(href, resolverPagina) {
     if (api && resolverPagina && resolverPagina(api[1])) {
         return '#/' + api[1];
     }
-    if (/GUIA-TELAS\.md$/.test(limpo)) {
+    if (/GUIA-TELAS\.md(#.*)?$/.test(limpo)) {
         return '#/guia-telas';
     }
-    const caminho = /^(docs|packages|examples|tools|claude-plugin)\//.test(limpo) ? limpo
+    if (/BACKEND-SANKHYA\.md(#.*)?$/.test(limpo)) {
+        return '#/backend-sankhya';
+    }
+    if (limpo === 'backend-sankhya') {
+        return REPO.replace('/blob/', '/tree/') + limpo;
+    }
+    const caminho = /^(docs|packages|examples|tools|claude-plugin|backend-sankhya)\//.test(limpo) ? limpo
         : (/^[A-Za-z0-9_-]+\.md$/.test(limpo) && !/^(README|AGENTS|CLAUDE)\.md$/.test(limpo) ? 'docs/' + limpo : limpo);
     return REPO + caminho;
 }

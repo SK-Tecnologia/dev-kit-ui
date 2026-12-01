@@ -1,7 +1,7 @@
 {
   "name": "@sk-tecnologia/dev-kit-ui-sankhya",
   "version": "0.3.0",
-  "description": "Adaptadores entre a plataforma Sankhya (dicionario, motor de telas MTL_TELA*, ServiceProxy) e os componentes do @sk-tecnologia/dev-kit-ui. ESM e IIFE (window.DevKitUISankhya), sem dependencias de runtime.",
+  "description": "Adaptadores entre a plataforma Sankhya (dicionario, esquema de tela, ServiceProxy) e os componentes do @sk-tecnologia/dev-kit-ui. ESM e IIFE (window.DevKitUISankhya), sem dependencias de runtime.",
   "license": "MIT",
   "type": "module",
   "files": [

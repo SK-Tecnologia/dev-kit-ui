@@ -1,6 +1,6 @@
 # Adaptadores Sankhya
 
-> Funções puras que traduzem o formato da plataforma Sankhya (dicionário de dados, motor de telas `MTL_TELA*`, `ServiceProxy` e respostas dos controllers dos addons) para as opções dos componentes do core — [CrudScreen](crud-screen.md), [LinkedTabs](linked-tabs.md), [DynamicPanel](dynamic-panel.md), [FieldLayoutEditor](field-layout-editor.md), [DataGrid](data-grid.md), [FilterPanel](filter-panel.md), [SearchModal](search-modal.md) — e de volta.
+> Funções puras que traduzem o formato da plataforma Sankhya (dicionário de dados, abas e campos de tela, `ServiceProxy` e respostas dos controllers dos addons) para as opções dos componentes do core — [CrudScreen](crud-screen.md), [LinkedTabs](linked-tabs.md), [DynamicPanel](dynamic-panel.md), [FieldLayoutEditor](field-layout-editor.md), [DataGrid](data-grid.md), [FilterPanel](filter-panel.md), [SearchModal](search-modal.md) — e de volta.
 
 **Pacote:** `@sk-tecnologia/dev-kit-ui-sankhya` · **React:** — (funções puras; use direto) · **Global (addon/CDN):** `window.DevKitUISankhya`
 
@@ -90,7 +90,9 @@ Não é componente: cada função recebe o dado de origem e, quando faz sentido,
 | `TEXTO` / `STRING` / desconhecido | `'text'` |
 
 ## Métodos
-### Motor de telas → componentes novos do core
+### Esquema de tela → componentes novos do core
+O formato `abas`/`campos` (`nomeCampo`, `ABA_<número>`) é o mesmo das antigas `MTL_TELA*`; hoje ele vem do dicionário (`CamposDinamicosControllerSP`) e da `MTL_TELACONFIG` (ver [backend Sankhya](../BACKEND-SANKHYA.md)).
+
 | Função | Descrição |
 | --- | --- |
 | `schemaFromRenderizarTela(resp, opts?)` | `RenderizarTelaResponse` (ou o array `abas`) → esquema `{fields, tabs}` do `loadSchema` do CrudScreen. Campo: `{field, label, type, required, readOnly, options?, group, order, visible, tab, defaultValue?, descriptionField?}`; aba: `{id, title, icon?, order, display (tipoExibicao), removable}`. |
@@ -105,7 +107,7 @@ Não é componente: cada função recebe o dado de origem e, quando faz sentido,
 | --- | --- |
 | `mapDateType(tipo)` / `fromDateType(type)` | `'DATA' \| 'DATA_HORA' \| 'HORA'` ↔ `'date' \| 'datetime' \| 'time'`. Desconhecido avisa e vira `'date'`. |
 | `mapFieldType(campo, opts?)` | Campo do dicionário → `type` (tabela acima). |
-| `toDynamicField(campo, opts?)` | Campo do dicionário/`MTL_TELACAMPO` → DynamicField (+ `order`, `visible`, `group`, `defaultValue`, `_source`). |
+| `toDynamicField(campo, opts?)` | Campo do dicionário → DynamicField (+ `order`, `visible`, `group`, `defaultValue`, `_source`). |
 | `toFieldGroups(grupos, opts?)` | `[{titulo, campos}]` → `groups` `[{title, fields}]`. |
 | `fromTelaLayout(tela, opts?)` | `renderizarTela` → `{layout: {tabs}, fieldsByName}` para o DynamicPanel (sem fusão com layout salvo). |
 | `descriptionFieldFor(field)` | `CODxxx` → `DESCRxxx`; outros → `null`. |
@@ -113,7 +115,7 @@ Não é componente: cada função recebe o dado de origem e, quando faz sentido,
 ### Layout de tela e abas (FieldLayoutEditor)
 | Função | Descrição |
 | --- | --- |
-| `isFixedTab(aba)` | Vínculo: `origem === 'FIXA'`; MTL_TELA: código que não é `ABA_<número>`. |
+| `isFixedTab(aba)` | Vínculo: `origem === 'FIXA'`; aba de tela: código que não é `ABA_<número>`. |
 | `toLayoutTabs(abas, opts?)` | Abas de tela (`nomeCampo`) ou de vínculo (`codCampo`) → `{tabs}` com `removable`, `hasFields`, ícone traduzido e `_source`. |
 | `fromLayoutTabs(layout, opts?)` | Caminho de volta: remescla `_source`, mantém `nomeCampo`/`codCampo`, aba `new-tab-*` → `ABA_<timestamp + índice>`, ícone → Ionicons. |
 | `toFieldLayoutEditorOptions(o, opts?)` | Opções do modal antigo (`carregar`, `salvar`, `pesquisarTabelas`, `listarCamposTabela`, `criarAba`, `colChavePadrao`, `permiteSemTabela`) → `FieldLayoutEditor.open`. |
@@ -143,6 +145,7 @@ Não é componente: cada função recebe o dado de origem e, quando faz sentido,
 | `mapIonIcon(nome)` / `toIonIcon(nome)` | Ionicons (`'cube-outline'`) ↔ nome da lib (`'box'`). Desconhecido passa igual (com `window.DevKitUI` carregado, avisa quando a lib não desenha). |
 | `ION_TO_DK` | O mapa completo. |
 | `TAB_ICONS` | Galeria de ícones de aba (20) já no nome da lib — `linkedTabs.editor.tabIcons`. |
+| `LEVEL_ICONS` / `mapLevelIcon(code)` | Catálogo de ícones de nível da árvore (`{code, label, icon}`: `factory`, `list`, `cube`, `construct`, `settings`) e a tradução do código gravado (`MMS_TRDNIV.ICONE`, inclusive os legados Ionicons/Font Awesome) para o nome da lib, pronto para `TreeNode.icon`. Desconhecido ou vazio → `'factory'`. Substitui o `NivelIcones.js` do addon. |
 | `ICON_GLYPHS` / `registerIcons(registry?)` | Glifos que faltam na lib; registra sem sobrescrever (`registerIcons(icons)` do core ou, sem argumento, `window.DevKitUI.icons`). Devolve os nomes registrados. |
 
 ### localStorage

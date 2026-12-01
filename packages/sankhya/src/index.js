@@ -2,7 +2,7 @@
  * @sk-tecnologia/dev-kit-ui-sankhya
  * ----------------------------------------------------------------------------
  * Adaptadores entre o formato da plataforma Sankhya (dicionario de dados,
- * motor de telas MTL_TELA*, ServiceProxy e respostas dos controllers dos
+ * esquema de abas/campos de tela, ServiceProxy e respostas dos controllers dos
  * addons) e o formato generico do @sk-tecnologia/dev-kit-ui (API em ingles).
  *
  * Funcoes puras e sem dependencia de runtime (nem do core): o pacote funciona
@@ -24,7 +24,9 @@ export {
 } from './lists.js';
 export {rowKey, toGridColumns, fromGridColumns, toGridOptions, toColumnConfig, fromColumnConfig} from './grid.js';
 export {mapFilterType, toFilterSections, fromFilterValues, toFilterValues, toFilterPanelOptions} from './filters.js';
-export {ION_TO_DK, TAB_ICONS, ICON_GLYPHS, registerIcons, mapIonIcon, toIonIcon} from './icons.js';
+export {
+    ION_TO_DK, TAB_ICONS, ICON_GLYPHS, registerIcons, mapIonIcon, toIonIcon, LEVEL_ICONS, mapLevelIcon
+} from './icons.js';
 export {
     isFixedTab, toLayoutTabs, fromLayoutTabs, toFieldLayoutEditorOptions,
     toSourceItem, toSourceField, fromCreateTabData, toLazySection, toLazySections, toLazyColumns

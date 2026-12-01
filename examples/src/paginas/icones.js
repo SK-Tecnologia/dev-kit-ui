@@ -31,9 +31,9 @@ export default {
         const nomes = Object.keys(ICONS).sort();
 
         const grade = h('div.doc-icones', ...nomes.map((nome) => {
-            const btn = h('button.doc-iconSvg', {type: 'button', title: 'copiar nome'},
+            const btn = h('button.doc-icone', {type: 'button', title: 'copiar nome'},
                 h('span', {html: iconSvg(nome)}),
-                h('span.doc-iconSvg-nome', {texto: nome})
+                h('span.doc-icone-nome', {texto: nome})
             );
             btn.addEventListener('click', async () => {
                 try {
@@ -90,6 +90,40 @@ iconSvg('nao-existe');   // → ''
 
 Object.keys(ICONS);   // os nomes disponíveis
 `})
+            ),
+
+            secao('Ícones de nível (árvore)',
+                p('Os glifos do antigo catálogo <code>NivelIcones</code> do addon (ícone por nível da árvore de ativos) '
+                    + 'entraram no registro, no mesmo traço dos demais. A tradução do código gravado no ERP fica no pacote Sankhya.'),
+                h('div.doc-tabela-wrap',
+                    h('table.doc-tabela',
+                        h('thead', h('tr',
+                            h('th', {texto: 'glifo'}),
+                            h('th', {texto: 'nome na lib'}),
+                            h('th', {texto: 'código gravado (MMS_TRDNIV.ICONE)'}),
+                            h('th', {texto: 'uso'})
+                        )),
+                        h('tbody', ...[
+                            ['factory', 'factory', 'Fábrica / indústria'],
+                            ['align-left', 'list', 'Área / lista'],
+                            ['box', 'cube', 'Cubo / centro'],
+                            ['wrench', 'construct', 'Chave / sistema'],
+                            ['settings', 'settings', 'Engrenagem / equipamento']
+                        ].map(([nome, codigo, uso]) => h('tr',
+                            h('td', {html: iconSvg(nome, {size: 20})}),
+                            h('td.doc-tabela-nome', {texto: nome}),
+                            h('td', h('code', {texto: codigo})),
+                            h('td', {texto: uso})
+                        )))
+                    )
+                ),
+                codigo(`
+import {mapLevelIcon} from '@sk-tecnologia/dev-kit-ui-sankhya';
+
+// Código gravado (atual ou legado: 'fa-gear', 'cube-outline'...) -> nome da lib.
+const nodes = linhas.map((l) => ({...l, icon: mapLevelIcon(l.ICONE)}));
+tree.render(structure.buildTree(nodes));
+`)
             ),
 
             secao('Tamanho e cor',

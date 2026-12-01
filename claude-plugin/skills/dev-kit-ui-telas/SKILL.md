@@ -32,6 +32,7 @@ A tela só declara **dados, regras e chamadas de rede**. Layout, faixa de açõe
    - lupas especiais em `LookupDinamicoRegistry` (vários campos para a mesma tabela — a Sankhya guarda uma ligação por par de tabelas —, filtro fixo, descrição de outra tabela);
    - gravação filtrada por `colunasEditaveis(tabela)` + chave, com as regras de negócio no servidor (usuário da sessão, status, vínculos);
    - abas genéricas via `AbasGenericasConfig` (JSON na `MTL_TELACONFIG`), não `MTL_TELA*`.
+   - XML da `MTL_TELACONFIG` e jar do motor de telas (metadata, CRUD por Jape, botões nativos; o `motor-layout` não é usado): `references/BACKEND-SANKHYA.md`.
 4. **Testes**: Vitest/jsdom para lógica de front quando houver; JUnit + Mockito no padrão de `CamposDinamicosCatalogoTest`/`ApontamentoOsServiceTest`; `node --check` nos JS do addon; `npm run test:front`.
 5. **Deploy e roteiro no navegador**: listar, filtrar, abrir; incluir/salvar/excluir em cada aba (apague o que criar em teste); lupas; as três engrenagens, conferindo a `MTL_TELACONFIG`.
 
@@ -67,6 +68,7 @@ Sem listagem não há CrudScreen: `GridToolbar` (com `tableButtons`) + `DynamicP
 ## Arquivos de referência
 
 - `references/GUIA-TELAS.md` — passo a passo do front (seção 2), do Java à tela (seção 3, com exemplo completo de uma tela nova), peças genéricas do backend (seção 4), **padrão visual: barras, botões, abas e preferências (seção 5)**, checklist e problemas comuns.
+- `references/BACKEND-SANKHYA.md` — `MTL_TELACONFIG` e jar do motor de telas: o que usamos, por que `MTL_TELA*` saiu, instalação.
 - `references/api/crud-screen.md`, `grid-toolbar.md`, `linked-tabs.md`, `field-schema.md`, `sankhya-adapters.md`, `dynamic-panel.md`, `dynamic-fields.md`, `field-layout-editor.md`, `grid-column-config.md`, `data-grid.md`, `filter-panel.md`, `form-toolbar.md`, `search-modal.md`, `lookup-suggest.md`.
 - Implementação de referência: addon `modulo-manutecao-skms-all-addon-2`:
   - `html5/MMS_OrdemServico/MMS_OrdemServico.js` (a mais completa: menu de ações com bloqueio por status, abas de tabela pelo dicionário, ⚡, sem paginação, totais);

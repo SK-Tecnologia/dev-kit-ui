@@ -74,7 +74,7 @@ git commit -am "Release 0.3.0" && git tag v0.3.0 && git push origin main v0.3.0
 | --- | --- |
 | `@sk-tecnologia/dev-kit-ui` | Componentes vanilla + tokens CSS + registry de ícones inline (`iconSvg`, `ICONS`, `registerIcon`, `renderIcons`). Builds ESM, CJS e IIFE. |
 | `@sk-tecnologia/dev-kit-ui-react` | Wrappers React de **todos** os componentes do core — componentes (`<DataGrid/>`, `<DynamicPanel/>`…) e hooks (`useToast`, `useFieldLayoutEditor`…). |
-| `@sk-tecnologia/dev-kit-ui-sankhya` | Adaptadores do formato Sankhya (tipos do dicionário, `MTL_TELA*`, abas de vínculo, pesquisa, chamadas serializadas ao `ServiceProxy`) para alimentar `CrudScreen`/`LinkedTabs`/`DynamicPanel`. Ver o [README dele](packages/sankhya/README.md). |
+| `@sk-tecnologia/dev-kit-ui-sankhya` | Adaptadores do formato Sankhya (tipos do dicionário, esquema de tela, abas de vínculo, pesquisa, chamadas serializadas ao `ServiceProxy`) para alimentar `CrudScreen`/`LinkedTabs`/`DynamicPanel`. Ver o [README dele](packages/sankhya/README.md). |
 
 ## Estado atual (v0.3.0)
 

@@ -381,6 +381,19 @@ describe('icones', () => {
         expect(A.registerIcons({})).toEqual([]);
     });
 
+    test('icones de nivel: catalogo, legado e fallback, todos desenhados pela lib', () => {
+        expect(A.LEVEL_ICONS.map((i) => i.code)).toEqual(['factory', 'list', 'cube', 'construct', 'settings']);
+        for (const item of A.LEVEL_ICONS) {
+            expect(A.mapLevelIcon(item.code)).toBe(item.icon);
+            expect(iconSvg(item.icon), item.icon).not.toBe('');
+        }
+        expect(A.mapLevelIcon('fa-gear')).toBe('settings');
+        expect(A.mapLevelIcon('cube-outline')).toBe('box');
+        expect(A.mapLevelIcon(' map ')).toBe('align-left');
+        expect(A.mapLevelIcon(null)).toBe('factory');
+        expect(A.mapLevelIcon('inexistente')).toBe('factory');
+    });
+
     test('Ionicons -> lib -> Ionicons e deterministico', () => {
         for (const ion of Object.keys(A.ION_TO_DK)) {
             expect(A.toIonIcon(A.mapIonIcon(ion)), ion).toBe(ion);
