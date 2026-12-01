@@ -5801,7 +5801,7 @@ class As {
     o + s > i - F && t.top - yt - s >= F && (o = t.top - yt - s), o = Math.max(F, o), this._el.style.width = kt + "px", this._el.style.left = a + "px", this._el.style.top = o + "px";
   }
 }
-const Cs = "0.1.3";
+const Cs = "0.1.4";
 export {
   He as BADGE_VARIANTS,
   As as ColorPicker,
