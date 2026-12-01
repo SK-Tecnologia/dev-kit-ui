@@ -131,7 +131,8 @@ const LABELS_PADRAO = {
  * @property {Array<{id: string|number, label: string}>=} menuItems
  * @property {FormToolbarLabels=} labels
  * @property {FormToolbarExtraButton[]=} extraButtons botoes-icone extras,
- *   depois de Atualizar; nao sao afetados por `readOnly` (o host decide)
+ *   depois de Atualizar (ou no inicio da faixa, com `position: 'start'`);
+ *   nao sao afetados por `readOnly` (o host decide)
  * @property {FormToolbarIcons=} icons troca icones por acao/estado
  */
 
@@ -143,6 +144,10 @@ const LABELS_PADRAO = {
  * @property {'primary'|'primary-dark'|'danger'=} variant
  * @property {boolean=} disabled
  * @property {number|string=} badge contador no canto do botao; 0/vazio esconde
+ * @property {'start'|'end'=} position 'start' poe o botao no inicio da faixa
+ *   (antes do alternar); padrao 'end' (depois de Atualizar)
+ * @property {boolean=} active estado ligado/pressionado (ex.: painel de
+ *   filtros aberto): classe `dk-toolbar-btn--active` + `aria-pressed`
  */
 
 /**
@@ -210,17 +215,21 @@ function iconeDe(state, chave, padrao) {
  * @param {FormToolbarState} state
  * @returns {string}
  */
-export function renderExtraButtons(state) {
+export function renderExtraButtons(state, position) {
     const extras = (state && state.extraButtons) || [];
-    return extras.map((b, i) => renderToolbarButton({
+    // `data-index` e o indice no array inteiro (nao no grupo), para o clique
+    // achar o botao certo independente da posicao.
+    return extras.map((b, i) => (
+        position && (b.position === 'start' ? 'start' : 'end') !== position ? '' : renderToolbarButton({
         action: 'extra',
         icon: b.icon,
         title: b.title || '',
         variant: b.variant,
         disabled: b.disabled,
         badge: b.badge,
+        active: b.active,
         attrs: 'data-index="' + i + '" '
-    })).join('');
+    }))).join('');
 }
 
 /**
@@ -242,7 +251,9 @@ export function renderLeft(opts) {
     const indice = o.currentIndex || 0;
     const ultimoIndiceReal = Math.max(0, total - 1);
 
-    let html = '';
+    // Extras com `position: 'start'` vem antes de tudo (ex.: o botao que abre o
+    // painel de filtros, no inicio da faixa como na tela nativa).
+    let html = renderExtraButtons(o, 'start');
 
     if (!o.readOnly) {
         if (hasForm) {
@@ -288,7 +299,7 @@ export function renderLeft(opts) {
     }
 
     html += btn('refresh', iconeDe(o, 'refresh', 'refresh-cw'), l.refresh);
-    html += renderExtraButtons(o);
+    html += renderExtraButtons(o, 'end');
     return html;
 }
 

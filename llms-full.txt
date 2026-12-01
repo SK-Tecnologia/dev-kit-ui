@@ -2581,6 +2581,8 @@ As funções puras só geram HTML: quem as usa liga os próprios listeners (dele
 - Botão "Ações" com `aria-haspopup="menu"`/`aria-expanded`; menu `role="menu"`, itens `role="menuitem"`. Sem navegação por setas.
 
 ## Armadilhas
+
+- **`extraButtons[].position`** (desde 0.1.3): `'start'` põe o botão no início da faixa, antes do alternar (é o lugar do botão de filtros); o padrão `'end'` fica depois de Atualizar. **`active: true`** marca o botão como ligado (`.dk-toolbar-btn--active`, verde claro + `aria-pressed`). O `data-index` é sempre o índice no array inteiro.
 - **Ao contrário do GridToolbar, os botões aparecem mesmo sem callback.** A visibilidade vem do estado (`hasForm`, `hideAdd`...), não de `actions`; botão sem ação em `actions` simplesmente não faz nada.
 - `readOnly` não esconde tudo, por contrato: Atualizar continua, e engrenagem e menu "Ações" dependem só das próprias opções. Para esconder a engrenagem use `hideConfig: true`; se algum item do menu edita dados, tire-o de `menuItems` quando `readOnly`.
 - `next` fica habilitado no último registro real (`currentIndex === total - 1`), levando ao "registro novo em branco" (`currentIndex === total`). Trate esse índice na tela.

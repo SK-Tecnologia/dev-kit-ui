@@ -6,6 +6,6 @@
   "license": "MIT",
   "type": "module",
   "dependencies": {
-    "@sk-tecnologia/dev-kit-ui": "0.1.2"
+    "@sk-tecnologia/dev-kit-ui": "0.1.3"
   }
 }

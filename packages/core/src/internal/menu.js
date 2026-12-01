@@ -105,8 +105,11 @@ export function renderToolbarButton(b) {
     const mod = b.variant ? ' dk-toolbar-btn--' + escapeAttr(b.variant) : '';
     const title = b.title || '';
     const badge = renderButtonBadge(b.badge);
-    return '<button type="button" class="dk-toolbar-btn' + mod + (badge ? ' dk-toolbar-btn--has-badge' : '') + '" '
+    const ativo = b.active === true;
+    return '<button type="button" class="dk-toolbar-btn' + mod + (badge ? ' dk-toolbar-btn--has-badge' : '')
+        + (ativo ? ' dk-toolbar-btn--active' : '') + '" '
         + 'data-action="' + escapeAttr(b.action) + '" '
+        + (b.active != null ? 'aria-pressed="' + (ativo ? 'true' : 'false') + '" ' : '')
         + (b.attrs || '')
         + 'data-dk-tooltip="' + escapeAttr(title) + '" aria-label="' + escapeAttr(title) + '"'
         + (b.disabled ? ' disabled' : '') + '>'

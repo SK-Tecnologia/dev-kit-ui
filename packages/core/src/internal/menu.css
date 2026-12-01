@@ -152,6 +152,15 @@
     color: #fff;
 }
 
+/* Estado ligado (extraButtons com `active: true`, ex.: painel de filtros
+   aberto): fundo verde claro + contorno da marca. */
+.dk-toolbar-btn--active,
+.dk-toolbar-btn--active:hover {
+    background: var(--dk-brand-light);
+    border-color: var(--dk-brand);
+    color: var(--dk-brand-dark);
+}
+
 .dk-toolbar-btn--danger:hover {
     background: var(--dk-danger-bg);
     border-color: #fecaca;

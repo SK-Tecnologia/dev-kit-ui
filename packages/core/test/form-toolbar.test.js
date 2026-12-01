@@ -376,3 +376,60 @@ describe('FormToolbar', () => {
         });
     });
 });
+
+describe('extraButtons: position e active', () => {
+    it("position 'start' vem antes do alternar; o padrão fica depois de Atualizar", () => {
+        const html = renderLeft({
+            hasForm: true,
+            extraButtons: [
+                {icon: 'list-filter', title: 'Filtros', position: 'start', onClick() {}},
+                {icon: 'zap', title: 'Extra', onClick() {}}
+            ]
+        });
+        const el = document.createElement('div');
+        el.innerHTML = html;
+        const acoes = [...el.querySelectorAll('[data-action]')].map((b) => b.getAttribute('data-action')
+            + (b.hasAttribute('data-index') ? b.getAttribute('data-index') : ''));
+
+        expect(acoes[0]).toBe('extra0');
+        expect(acoes[1]).toBe('toggleMode');
+        expect(acoes[acoes.length - 1]).toBe('extra1');
+        expect(acoes[acoes.length - 2]).toBe('refresh');
+    });
+
+    it('active liga a classe e aria-pressed; ausente não põe aria-pressed', () => {
+        const el = document.createElement('div');
+        el.innerHTML = renderLeft({
+            extraButtons: [
+                {icon: 'list-filter', title: 'F', active: true, onClick() {}},
+                {icon: 'list-filter', title: 'G', active: false, onClick() {}},
+                {icon: 'list-filter', title: 'H', onClick() {}}
+            ]
+        });
+        const [a, b, c] = el.querySelectorAll('[data-action="extra"]');
+        expect(a.classList.contains('dk-toolbar-btn--active')).toBe(true);
+        expect(a.getAttribute('aria-pressed')).toBe('true');
+        expect(b.getAttribute('aria-pressed')).toBe('false');
+        expect(c.hasAttribute('aria-pressed')).toBe(false);
+    });
+
+    it('o clique no extra do início chama o onClick certo', () => {
+        const host = document.createElement('div');
+        document.body.appendChild(host);
+        const inicio = vi.fn();
+        const fim = vi.fn();
+        const t = new FormToolbar({
+            extraButtons: [
+                {icon: 'zap', title: 'Fim', onClick: fim},
+                {icon: 'list-filter', title: 'Início', position: 'start', onClick: inicio}
+            ]
+        });
+        t.mount(host);
+
+        host.querySelector('[data-action="extra"]').click();
+
+        expect(inicio).toHaveBeenCalledTimes(1);
+        expect(fim).not.toHaveBeenCalled();
+        t.destroy();
+    });
+});
