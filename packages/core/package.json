@@ -1,6 +1,6 @@
 {
   "name": "@sk-tecnologia/dev-kit-ui",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Componentes de UI vanilla JS (zero dependências de runtime): ESM, CJS e IIFE para <script>. Genéricos, API em inglês.",
   "license": "MIT",
   "type": "module",

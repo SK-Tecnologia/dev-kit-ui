@@ -277,6 +277,22 @@ body.dk-data-grid-resizing .dk-data-grid-resize::after {
     text-align: center;
 }
 
+/* O checkbox da lib e `display: grid` (bloco): `text-align: center` da celula
+   nao o centraliza, ele encosta no padding da esquerda - e cabecalho e linhas
+   tem paddings diferentes (inclusive quando o host sobrescreve o padding das
+   .dk-data-grid-td), o que desalinhava a coluna. margin auto centraliza pelo
+   proprio checkbox, independente do padding. */
+.dk-data-grid th.dk-data-grid-th--select,
+.dk-data-grid td.dk-data-grid-td--select {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.dk-data-grid-th--select input.dk-checkbox[type="checkbox"],
+.dk-data-grid-td--select input.dk-checkbox[type="checkbox"] {
+    margin: 0 auto;
+}
+
 .dk-data-grid-empty {
     padding: 40px 12px;
     text-align: center;
