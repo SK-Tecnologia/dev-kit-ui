@@ -1,0 +1,168 @@
+/**
+ * dynamic-fields.css
+ * ----------------------------------------------------------------------------
+ * Grupos de campos dinamicos (ver dynamic-fields.js).
+ *
+ * Na origem este componente NAO TINHA CSS: as 7 classes que o JS usava
+ * (.campo-grupo, .campo-grupo-campos, .campo-grupo-titulo, .campo-widget,
+ * .mms-lookup-cod-lupa, .mms-lookup-desc, .mms-lookup-desc-wrap) eram
+ * definidas no CSS de cada TELA - era a amarra #3 do levantamento, e este
+ * arquivo e o que a desata. Os nomes antigos NAO foram mantidos como alias
+ * porque `.campo-grupo` e `.campo-widget` sao genericas demais para sair de
+ * uma biblioteca.
+ */
+
+.dk-dynamic-fields-group {
+    margin-bottom: 18px;
+}
+
+.dk-dynamic-fields-group:last-child {
+    margin-bottom: 0;
+}
+
+.dk-dynamic-fields-group-title {
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--dk-border-soft);
+    font-family: var(--dk-font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--dk-text-faint);
+}
+
+/* Os campos se acomodam em quantas colunas couberem, respeitando a largura de
+   campo do design system (--dk-campo-w). */
+.dk-dynamic-fields-group-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 12px 16px;
+}
+
+.dk-dynamic-fields-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.dk-dynamic-fields-field .dk-form-input {
+    width: 100%;
+}
+
+.dk-dynamic-fields-required {
+    color: var(--dk-danger);
+}
+
+.dk-dynamic-fields-textarea {
+    height: auto;
+    min-height: 80px;
+    max-height: none;
+    padding: 8px 12px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.dk-dynamic-fields-empty {
+    margin: 0;
+    padding: 20px 4px;
+    color: var(--dk-text-faint);
+    font-size: 0.8125rem;
+}
+
+/* ----------------------------------------------------------------- boolean */
+
+.dk-dynamic-fields-checkbox {
+    display: inline-flex;
+    align-items: center;
+    height: var(--dk-campo-h);
+    cursor: pointer;
+}
+
+.dk-dynamic-fields-checkbox input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--dk-brand);
+    cursor: inherit;
+}
+
+.dk-dynamic-fields-checkbox.dk-dynamic-fields-readonly {
+    cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------------ lookup */
+
+.dk-dynamic-fields-lookup {
+    display: flex;
+    gap: 6px;
+    min-width: 0;
+}
+
+.dk-dynamic-fields-lookup-code {
+    position: relative;
+    flex: 0 0 var(--dk-lookup-cod-w);
+    width: var(--dk-lookup-cod-w);
+}
+
+.dk-dynamic-fields-lookup-code .dk-form-input {
+    width: 100%;
+    padding-left: 32px;
+}
+
+.dk-dynamic-fields-lookup-btn {
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    z-index: 1;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--dk-text-faint);
+    cursor: pointer;
+}
+
+.dk-dynamic-fields-lookup-btn:hover:not(:disabled) {
+    background: var(--dk-brand-light);
+    color: var(--dk-brand);
+}
+
+/* Campo PESQUISA sem lupa declarada em camposComLupa: o botão continua
+   visível, mas desabilitado e com tooltip explicando — em vez de sumir e
+   deixar o usuário sem saber que ali havia uma busca. */
+.dk-dynamic-fields-lookup-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.dk-dynamic-fields-lookup-btn .dk-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.dk-dynamic-fields-lookup-description {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: var(--dk-bg);
+    cursor: default;
+}
+
+.dk-dynamic-fields-lookup--readonly .dk-form-input {
+    background: var(--dk-border-soft);
+    color: var(--dk-text-muted);
+}
+
+.dk-dynamic-fields-readonly input,
+.dk-dynamic-fields-readonly .dk-btn-cal {
+    background: var(--dk-border-soft);
+    color: var(--dk-text-muted);
+    cursor: not-allowed;
+}

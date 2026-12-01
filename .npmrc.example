@@ -1,7 +1,8 @@
-# Registry npm privado da Sankhya para o escopo @sk-ui.
-# Copie para .npmrc (que esta no .gitignore) e preencha a URL/credencial reais
-# antes do primeiro `npm publish`. A URL abaixo e um PLACEHOLDER - confirme o
-# caminho do repositorio npm no Nexus de artifacts-partners.
+# Os pacotes @sk-tecnologia/* sao publicados no GitHub Packages.
+# O GitHub Packages exige autenticacao ate para INSTALAR pacote publico:
+# crie um token classico com o escopo `read:packages` em
+# https://github.com/settings/tokens e exporte GITHUB_TOKEN antes do npm install.
 #
-# @sk-ui:registry=https://artifacts-partners.sankhya.com.br/repository/npm-releases/
-# //artifacts-partners.sankhya.com.br/repository/npm-releases/:_authToken=${NPM_TOKEN}
+# Copie este arquivo para .npmrc no SEU projeto (nao commite o token).
+@sk-tecnologia:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}

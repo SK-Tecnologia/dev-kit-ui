@@ -1,0 +1,268 @@
+/**
+ * resource-schedule.css
+ * ----------------------------------------------------------------------------
+ * Grid de agenda com cartoes empilhaveis (ver resource-schedule.js).
+ *
+ * Portado de components/SkAgendaTecnicos/SkAgendaTecnicos.css do addon.
+ * Mudou: cor literal -> token, classes em ingles com prefixo
+ * `dk-resource-schedule-` (`--dragging`, `--drop-target`, `--drop-disabled`).
+ */
+
+.dk-resource-schedule-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: grid;
+    background: var(--dk-surface);
+    border-bottom: 1px solid var(--dk-border);
+    font-family: var(--dk-font-sans);
+}
+
+.dk-resource-schedule-header-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 6px 4px;
+    border-left: 1px solid var(--dk-border);
+    background: var(--dk-surface);
+}
+
+.dk-resource-schedule-header-col.dk-resource-schedule-backlog {
+    border-left: none;
+    background: var(--dk-bg);
+}
+
+/* A coluna de rótulo é sticky na horizontal: rolar as datas não pode esconder
+   de quem é a linha. */
+.dk-resource-schedule-label-col {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    min-width: 0;
+    background: var(--dk-surface);
+    border-right: 1px solid var(--dk-border);
+}
+
+/* No cabeçalho ela precisa ficar acima das duas camadas sticky ao mesmo
+   tempo — a da linha e a da coluna. */
+.dk-resource-schedule-header .dk-resource-schedule-label-col {
+    z-index: 6;
+}
+
+.dk-resource-schedule-row > .dk-resource-schedule-label-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 14px;
+}
+
+.dk-resource-schedule-label-title {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--dk-text);
+}
+
+.dk-resource-schedule-label-subtitle {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--dk-text-faint);
+}
+
+.dk-resource-schedule-label-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+}
+
+.dk-resource-schedule-header-day {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--dk-text-faint);
+}
+
+.dk-resource-schedule-header-date {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--dk-text);
+}
+
+.dk-resource-schedule-header-col.dk-resource-schedule-weekend {
+    background: var(--dk-bg);
+}
+
+.dk-resource-schedule-header-col.dk-resource-schedule-today .dk-resource-schedule-header-date {
+    color: var(--dk-brand-hover);
+}
+
+/* ------------------------------------------------------------------ corpo */
+
+.dk-resource-schedule-body {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--dk-font-sans);
+}
+
+.dk-resource-schedule-row {
+    display: grid;
+    border-bottom: 1px solid var(--dk-bg);
+}
+
+/* Linha que é só origem de arrasto (o balde "sem responsável"): o fundo âmbar
+   avisa que ela não recebe drop. */
+.dk-resource-schedule-row--drop-disabled {
+    background: var(--dk-warning-bg);
+}
+
+.dk-resource-schedule-cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    min-height: 64px;
+    padding: 6px;
+    border-left: 1px solid var(--dk-bg);
+    transition: background-color 0.1s ease;
+}
+
+.dk-resource-schedule-cell.dk-resource-schedule-backlog {
+    border-left: none;
+    background: #fafbfc;
+}
+
+.dk-resource-schedule-cell.dk-resource-schedule-weekend {
+    background: #fafbfc;
+}
+
+.dk-resource-schedule-cell--drop-target {
+    outline: 2px dashed var(--dk-brand);
+    outline-offset: -2px;
+    background: var(--dk-brand-light);
+}
+
+.dk-resource-schedule-capacity {
+    align-self: flex-end;
+    font-size: 0.625rem;
+    font-weight: 700;
+    color: var(--dk-text-faint);
+}
+
+/* ---------------------------------------------------------------- cartões */
+
+.dk-resource-schedule-card {
+    padding: 8px 10px;
+    border: 1px solid var(--dk-border-soft);
+    border-radius: 10px;
+    background: var(--dk-surface);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    cursor: grab;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.dk-resource-schedule-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.dk-resource-schedule-card--dragging {
+    opacity: 0.5;
+}
+
+.dk-resource-schedule-card--selected {
+    outline: 2px solid var(--dk-brand-hover);
+    outline-offset: 1px;
+}
+
+.dk-resource-schedule-card-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+/* A cor da tag e do ponto de status vem do DADO (do registro), não do tema —
+   por isso continuam inline no JS. */
+.dk-resource-schedule-card-tag {
+    flex-shrink: 0;
+    padding: 1px 5px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 0.625rem;
+    font-weight: 700;
+}
+
+.dk-resource-schedule-card-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--dk-text);
+}
+
+.dk-resource-schedule-card-subtitle {
+    font-size: 0.6875rem;
+    color: var(--dk-text-muted);
+}
+
+.dk-resource-schedule-card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.dk-resource-schedule-badge {
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--dk-border-soft);
+    color: var(--dk-text-muted);
+    font-size: 0.625rem;
+    font-weight: 600;
+}
+
+.dk-resource-schedule-badge--danger {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.dk-resource-schedule-badge--warning {
+    background: var(--dk-warning-bg);
+    color: #b45309;
+}
+
+.dk-resource-schedule-card-overdue {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.625rem;
+    font-weight: 700;
+    color: var(--dk-danger-hover);
+}
+
+.dk-resource-schedule-card-overdue .dk-icon {
+    width: 12px;
+    height: 12px;
+}
+
+.dk-resource-schedule-card-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--dk-text-muted);
+}
+
+.dk-resource-schedule-status-dot {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}

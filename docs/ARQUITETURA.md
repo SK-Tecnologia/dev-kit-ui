@@ -16,13 +16,13 @@ Porque o addon não pode consumir React (não tem bundler nem build step), e web
 
 | Arquivo | Formato | Consumidor |
 | --- | --- | --- |
-| `dist/sk-ui.js` | ESM | React, Vite, Next, Webpack |
-| `dist/sk-ui.cjs` | CommonJS | Node, ferramentas legadas, Jest |
-| `dist/sk-ui.global.js` | IIFE | Addon Sankhya (`<script src>`) |
-| `dist/sk-ui.css` | CSS | ambos |
+| `dist/dev-kit-ui.js` | ESM | React, Vite, Next, Webpack |
+| `dist/dev-kit-ui.cjs` | CommonJS | Node, ferramentas legadas, Jest |
+| `dist/dev-kit-ui.global.js` | IIFE | Addon Sankhya (`<script src>`) |
+| `dist/dev-kit-ui.css` | CSS | ambos |
 | `dist/types/` | `.d.ts` | autocomplete e type-check |
 
-O build IIFE (`src/global.js`) reexporta de `src/index.js` e publica os globais `window.SkToast`, `window.SkConfirmDialog`, … — **exatamente os nomes que as telas do addon já usam**. Essa é a decisão que torna a migração barata: trocar 23 tags `<script>` por uma só, sem reescrever controller.
+O build IIFE (`src/global.js`) reexporta de `src/index.js` e publica os globais `window.Toast`, `window.ConfirmDialog`, … — os nomes do addon **sem o prefixo `Sk`** (`window.SkToast` virou `window.Toast`), sem apelidos de compatibilidade. Tudo também fica agregado em `window.DevKitUI`, com os ícones no namespace `DevKitUI.icons` (`iconSvg`, `ICONS`, `registerIcon`, `renderIcons`) as funções de cor em `DevKitUI.colorUtils` e os demais utilitários ESM em `DevKitUI.select`, `DevKitUI.dynamicFields` e `DevKitUI.layout` (nada solto em `window`). Migrar uma tela é trocar 23 tags `<script>` por uma só e atualizar nos controllers os nomes antigos — de global **e** de método/opção, porque a API foi traduzida (§10).
 
 `src/global.js` importa de `./index.js` (e não dos componentes diretamente) para que o CSS emitido pelos dois builds seja idêntico — caso contrário o arquivo global sairia sem os tokens e as classes base.
 
@@ -30,21 +30,21 @@ O build IIFE (`src/global.js`) reexporta de `src/index.js` e publica os globais 
 
 O código é JavaScript com JSDoc; o `.d.ts` é gerado por `tsc --allowJs --emitDeclarationOnly`.
 
-Motivo: ainda faltam ~13.000 linhas para portar, incluindo arquivos de 1.000+ linhas. Converter tudo para TS multiplicaria o custo e o risco de regressão de um porte que, de resto, é quase cópia. JSDoc entrega autocomplete e tipos publicados sem transformar o porte em reescrita. Se um dia o core virar TS, será por decisão própria, não por efeito colateral da extração.
+Motivo: quando a decisão foi tomada faltavam ~13.000 linhas para portar, incluindo arquivos de 1.000+ linhas. Converter tudo para TS multiplicaria o custo e o risco de regressão de um porte que, de resto, é quase cópia. JSDoc entrega autocomplete e tipos publicados sem transformar o porte em reescrita. Se um dia o core virar TS, será por decisão própria, não por efeito colateral da extração.
 
 ## 4. Tokens CSS, não cores literais
 
-`src/styles/tokens.css` é a fonte única. Nenhum componente usa cor literal — sempre `var(--sk-*)`.
+`src/styles/tokens.css` é a fonte única. Nenhum componente usa cor literal — sempre `var(--dk-*)`.
 
 Na origem, os mesmos `--mms-*` estavam **duplicados no topo dos 7 CSS de tela**, e o `#00e277` aparecia hardcoded dentro de componentes. Aqui cada token tem fallback para o `--mms-*` equivalente:
 
 ```css
---sk-brand: var(--mms-brand, #22c55e);
+--dk-brand: var(--mms-brand, #22c55e);
 ```
 
-Com isso, uma tela do addon que já define `--mms-brand` continua mandando na cor durante a migração, sem alteração. Um projeto React só redefine `--sk-*` em `:root`.
+Com isso, uma tela do addon que já define `--mms-brand` continua mandando na cor durante a migração, sem alteração. Um projeto React só redefine `--dk-*` em `:root`.
 
-> **Divergência herdada, ainda não resolvida:** o valor real em uso nos `--mms-brand` das telas é `#22c55e`, mas a skill `mms-design-system` do addon documenta `#00e277` como cor de marca, e esse valor aparece hardcoded em `SkCustomSelect`. Os dois estão expostos (`--sk-brand` e `--sk-accent`) até alguém decidir qual é a marca. Não foi unificado por conta própria — é decisão de design, não de engenharia.
+> **Divergência herdada, ainda não resolvida:** o valor real em uso nos `--mms-brand` das telas é `#22c55e`, mas a skill `mms-design-system` do addon documenta `#00e277` como cor de marca, e esse valor aparece hardcoded em `CustomSelect`. Os dois estão expostos (`--dk-brand` e `--dk-accent`) até alguém decidir qual é a marca. Não foi unificado por conta própria — é decisão de design, não de engenharia.
 
 ## 5. Ícones inline, e **nenhum** Tailwind
 
@@ -52,32 +52,40 @@ A origem carrega **três** coisas por CDN em runtime: `cdn.tailwindcss.com` (inj
 
 Isso é inviável numa biblioteca: quebra sob CSP restritiva, quebra offline, e `lucide@latest` significa que um release de terceiro pode mudar o visual do produto sem aviso.
 
-**Ícones** viram strings SVG em `src/icons/index.js`, com o mesmo traçado do Lucide (24×24, `currentColor`, stroke 2). `registrarIcone()` permite ao consumidor acrescentar glifos sem fork. Os nomes do Ionicons continuam funcionando via tabela de alias, e `renderizarIcones()` converte markup legado (`data-lucide`, `<ion-icon>`) — isso existe para a migração, não para código novo.
+**Ícones** viram strings SVG em `src/icons/index.js`, com o mesmo traçado do Lucide (24×24, `currentColor`, stroke 2). `registerIcon()` permite ao consumidor acrescentar glifos sem fork. Os nomes do Ionicons continuam funcionando via tabela de alias, e `renderIcons()` converte markup legado (`data-lucide`, `<ion-icon>`) — isso existe para a migração, não para código novo.
 
-**Tailwind foi retirado do core.** A decisão original era mantê-lo em build-time com `preflight` desligado; o primeiro componente portado que usa utilitárias (`SkCustomSelect`) mostrou o furo: as utilitárias que o markup usa são `hidden`, `relative`, `w-full`, `truncate`, `flex-1`, `bg-white`, `shadow-lg`, `px-3`… Emitir essas classes no CSS de uma biblioteca é despejar nomes genéricos no namespace global de quem a consome — um `.hidden{display:none}` nosso pode mudar o comportamento de um app React que já tem a própria `.hidden`.
+**Tailwind foi retirado do core.** A decisão original era mantê-lo em build-time com `preflight` desligado; o primeiro componente portado que usa utilitárias (`CustomSelect`) mostrou o furo: as utilitárias que o markup usa são `hidden`, `relative`, `w-full`, `truncate`, `flex-1`, `bg-white`, `shadow-lg`, `px-3`… Emitir essas classes no CSS de uma biblioteca é despejar nomes genéricos no namespace global de quem a consome — um `.hidden{display:none}` nosso pode mudar o comportamento de um app React que já tem a própria `.hidden`.
 
-As duas saídas eram `prefix: 'sk-'` no Tailwind ou CSS próprio. Ambas exigem reescrever o mesmo markup (`class="hidden"` → outra coisa), mas a segunda não carrega uma dependência de build. Então: **cada componente traz o próprio CSS, com classes prefixadas**, e o core não depende de Tailwind em lugar nenhum. O `postcss.config.js` ficou só com o autoprefixer.
+As duas saídas eram `prefix: 'dk-'` no Tailwind ou CSS próprio. Ambas exigem reescrever o mesmo markup (`class="hidden"` → outra coisa), mas a segunda não carrega uma dependência de build. Então: **cada componente traz o próprio CSS, com classes prefixadas**, e o core não depende de Tailwind em lugar nenhum. O `postcss.config.js` ficou só com o autoprefixer.
 
-Consequência para os próximos portes: as ~33 utilitárias do `SkDataGrid` e as 16 do `SkTree` viram CSS do componente. É trabalho mecânico e o resultado é um CSS menor e auditável.
+Consequência para os próximos portes: as ~33 utilitárias do `DataGrid` e as 16 do `Tree` viram CSS do componente. É trabalho mecânico e o resultado é um CSS menor e auditável.
 
 ## 6. Classes de chassi vêm junto
 
 `.form-input`, `.form-label`, `.custom-scrollbar`, `.checkbox-custom`: a origem usava essas classes dentro dos componentes mas as definia no CSS de cada *tela*. Um componente que só fica certo se a tela trouxer o CSS dele não é reusável.
 
-`src/styles/base.css` define as versões `.sk-*` e mantém os nomes antigos como alias, para o markup existente do addon não quebrar durante a transição.
+`src/styles/base.css` define as versões `.dk-*` e mantém os nomes antigos como alias, para o markup existente do addon não quebrar durante a transição.
 
 ## 7. A fronteira `core` × `sankhya`
 
-Fica em `@sk-ui/sankhya` o que conhece o modelo de dados do ERP (`MTL_TELA`/`MTL_TELAABA`/`MTL_TELACAMPO`) ou exige um `ApiService` com métodos específicos: `SkPainelDinamico`, `SkScreenConfigModal`, `SkVinculoConfigModal`, `SkVinculoGenericoController`, `NivelIcones`.
+Fica em `@sk-tecnologia/dev-kit-ui-sankhya` o que conhece o modelo de dados do ERP (`MTL_TELA`/`MTL_TELAABA`/`MTL_TELACAMPO`, nós `codMap`/`codMapPai`, tipos `PESQUISA`/`INTEIRO`…, item `{cod, desc}`, `SEQUENCIA` como chave) ou exige um `ApiService` com métodos específicos.
 
-Eles continuam usando o core (grid, toolbar, tokens) — só não são publicados como parte dele. O core precisa servir um projeto React que não tem Sankhya nenhum atrás; contrabandear o contrato do ERP para dentro dele tornaria a fronteira invisível e, em pouco tempo, inexistente.
+O plano original punha ali `PainelDinamico`, `ScreenConfigModal`, `VinculoConfigModal` e `VinculoGenericoController`. No porte, a regra foi aplicada ao **código**, não ao componente: o que conhecia o ERP era só a ponta (a chamada ao `ApiService` e o formato da resposta). Cortada a ponta, o resto era UI genérica e entrou no core como `DynamicPanel`, `FieldLayoutEditor` e `LazySections` — recebendo layout/seções prontos ou uma função `load`/`loadSection`. Em `@sk-tecnologia/dev-kit-ui-sankhya` ficam os **adaptadores** que traduzem o formato do ERP para essas opções, e o catálogo `NivelIcones` (chave `MMS_TRDNIV.ICONE`).
+
+O pacote continua usando o core (grid, toolbar, tokens) — só não é publicado como parte dele. O core precisa servir um projeto React que não tem Sankhya nenhum atrás; contrabandear o contrato do ERP para dentro dele tornaria a fronteira invisível e, em pouco tempo, inexistente.
 
 ## 8. Sem binding reativo — e o que isso significa em React
 
-O core não observa nada: `mount()` reconstrói via innerHTML. O wrapper React traduz isso para "re-mount quando as props mudarem" (`useSkComponent`), que é o contrato que um componente React precisa oferecer.
+O core não observa nada: `mount()` reconstrói via innerHTML. O wrapper React traduz isso para "re-mount quando as props mudarem" (`useComponent`), que é o contrato que um componente React precisa oferecer.
 
-Exceção deliberada: `SkInfoCard` com `children` usa `createPortal` para o React renderizar o corpo de verdade dentro do chassi desenhado pelo core — sem innerHTML, preservando estado e eventos do React. Esse é o padrão a seguir quando um componente portado tiver slot de conteúdo.
+Exceção deliberada: `InfoCard` com `children` usa `createPortal` para o React renderizar o corpo de verdade dentro do chassi desenhado pelo core — sem innerHTML, preservando estado e eventos do React. Esse é o padrão a seguir quando um componente portado tiver slot de conteúdo.
 
 ## 9. Z-index em um lugar só
 
-`--sk-z-dropdown: 10000`, `--sk-z-tooltip: 10001`, `--sk-z-modal: 10020`, `--sk-z-toast: 10050`. Na origem esses números estavam espalhados por arquivo. Centralizados, dá para auditar as sobreposições de uma vez e o host pode deslocar a faixa inteira se precisar conviver com o z-index de outro app.
+`--dk-z-dropdown: 10000`, `--dk-z-tooltip: 10001`, `--dk-z-modal: 10020`, `--dk-z-toast: 10050`. Na origem esses números estavam espalhados por arquivo. Centralizados, dá para auditar as sobreposições de uma vez e o host pode deslocar a faixa inteira se precisar conviver com o z-index de outro app.
+
+## 10. API pública em inglês
+
+Depois do porte, toda a API pública foi traduzida: nomes de componente (`Paginador` → `Pagination`, `FiltroColuna` → `ColumnFilter`, `FiltroLateral` → `FilterPanel`, `CamposDinamicos` → `DynamicFields`, `AgendaTecnicos` → `ResourceSchedule`, `TreeEstrutura` → `TreeStructure`), pastas e arquivos em kebab-case, métodos (`destroy`, `open`/`close`, `isOpen`, `init`, `getValues`), opções, callbacks `on*` no padrão React, enums minúsculos (`'date' | 'datetime' | 'time'`), classes CSS `.dk-<componente>-*` e os ícones (`iconSvg`, `ICONS`, `registerIcon`, `renderIcons`). Comentários, documentação e textos exibidos ao usuário continuam em português.
+
+Motivo: o mesmo componente serve um app React, onde a convenção de props é inglês, e a mistura (`options.linhas` ao lado de `onRowSelect`) obrigava quem consome a decorar qual nome estava em qual língua. As regras — e as tabelas de nome antigo → novo — estão em [`CONVENCOES.md`](CONVENCOES.md), que vale para todo componente novo.

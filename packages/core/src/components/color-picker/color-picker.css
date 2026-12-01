@@ -1,0 +1,292 @@
+/**
+ * color-picker.css
+ * ----------------------------------------------------------------------------
+ * Popover de cor (ver color-picker.js) e o botao-amostra `.dk-color-input`
+ * usado pelo <ColorInput/> do pacote React.
+ *
+ * Portado de docs/components/SkColorPickerPopover, que era todo em classes
+ * Tailwind. Toda cor de cromo e token `--dk-*`; as unicas cores literais sao
+ * as do proprio espectro (gradiente de matiz, branco/preto do quadrado) e o
+ * xadrez de transparencia, que nao sao tema.
+ */
+
+.dk-color-picker {
+    --dk-color-picker-checker: linear-gradient(45deg, #d1d5db 25%, transparent 25%),
+        linear-gradient(-45deg, #d1d5db 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #d1d5db 75%),
+        linear-gradient(-45deg, transparent 75%, #d1d5db 75%);
+
+    position: fixed;
+    z-index: var(--dk-z-dropdown);
+    box-sizing: border-box;
+    width: 260px;
+    padding: 16px;
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-lg);
+    background: var(--dk-surface);
+    box-shadow: var(--dk-shadow-pop);
+    font-family: var(--dk-font-sans);
+    font-size: 0.8125rem;
+    color: var(--dk-text);
+}
+
+.dk-color-picker *,
+.dk-color-picker *::before,
+.dk-color-picker *::after {
+    box-sizing: border-box;
+}
+
+.dk-color-picker [role="slider"]:focus-visible,
+.dk-color-picker button:focus-visible {
+    outline: 2px solid var(--dk-brand);
+    outline-offset: 2px;
+}
+
+/* ------------------------------------------------- saturacao x brilho */
+
+.dk-color-picker-sv {
+    position: relative;
+    height: 150px;
+    margin-bottom: 16px;
+    border-radius: var(--dk-radius);
+    background-image: linear-gradient(to top, #000, rgba(0, 0, 0, 0)),
+        linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+}
+
+.dk-color-picker-sv-thumb {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.3);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* -------------------------------------------------------------- sliders */
+
+.dk-color-picker-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.dk-color-picker-slider {
+    position: relative;
+    flex: 1;
+    height: 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+}
+
+.dk-color-picker-hue {
+    background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+
+.dk-color-picker-alpha {
+    margin-bottom: 16px;
+    background-image: var(--dk-color-picker-checker);
+    background-size: 10px 10px;
+    background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+}
+
+.dk-color-picker-alpha-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.dk-color-picker-thumb {
+    position: absolute;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.3);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.dk-color-picker-eyedropper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--dk-radius-sm);
+    background: transparent;
+    color: var(--dk-text-faint);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.dk-color-picker-eyedropper:hover {
+    color: var(--dk-brand-hover);
+}
+
+/* -------------------------------------------------------------- campos */
+
+.dk-color-picker-fields {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.dk-color-picker-field-label {
+    flex-shrink: 0;
+    padding: 5px 8px;
+    border: 1px solid var(--dk-border);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--dk-text-muted);
+}
+
+.dk-color-picker-input {
+    min-width: 0;
+    height: 28px;
+    padding: 0 8px;
+    border: 1px solid var(--dk-border);
+    border-radius: 999px;
+    background: var(--dk-surface);
+    font-size: 12px;
+    text-align: center;
+    color: var(--dk-text);
+    outline: none;
+}
+
+.dk-color-picker-input:focus {
+    border-color: var(--dk-brand);
+}
+
+.dk-color-picker-hex {
+    flex: 1;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.dk-color-picker-opacity {
+    width: 56px;
+    flex-shrink: 0;
+}
+
+/* ----------------------------------------------------------- recentes */
+
+.dk-color-picker-recent-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border: 1px solid var(--dk-border);
+    border-radius: 999px;
+    background: transparent;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dk-text-muted);
+    cursor: pointer;
+}
+
+.dk-color-picker-recent-toggle:hover {
+    background: var(--dk-bg);
+}
+
+.dk-color-picker-chevron {
+    color: var(--dk-text-faint);
+    transition: transform 0.15s ease;
+}
+
+.dk-color-picker-recent-toggle--closed .dk-color-picker-chevron {
+    transform: rotate(-90deg);
+}
+
+.dk-color-picker-swatches {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+}
+
+.dk-color-picker-swatch,
+.dk-color-input-swatch {
+    background-image: var(--dk-color-picker-checker, none);
+    background-size: 8px 8px;
+    background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}
+
+.dk-color-picker-swatch {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.dk-color-picker-swatch:hover {
+    transform: scale(1.1);
+}
+
+.dk-color-picker-swatch > span,
+.dk-color-input-swatch > span {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* --------------------------------------- botao-amostra (ColorInput React) */
+
+.dk-color-input {
+    --dk-color-picker-checker: linear-gradient(45deg, #d1d5db 25%, transparent 25%),
+        linear-gradient(-45deg, #d1d5db 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #d1d5db 75%),
+        linear-gradient(-45deg, transparent 75%, #d1d5db 75%);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 10px 0 4px;
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-surface);
+    font-family: var(--dk-font-sans);
+    font-size: 12px;
+    color: var(--dk-text);
+    cursor: pointer;
+}
+
+.dk-color-input:hover:not(:disabled) {
+    border-color: var(--dk-brand);
+}
+
+.dk-color-input:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.dk-color-input-swatch {
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+}
+
+.dk-color-input-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}

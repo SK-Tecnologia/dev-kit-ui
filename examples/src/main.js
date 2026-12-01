@@ -3,13 +3,13 @@
  * ----------------------------------------------------------------------------
  * Casca do site: navegacao lateral, busca e roteador por hash.
  *
- * Hash (`#/sk-toast`) e nao History API de proposito: assim o `dist/` do site e
+ * Hash (`#/toast`) e nao History API de proposito: assim o `dist/` do site e
  * um punhado de arquivos estaticos que funcionam servidos de qualquer subpasta,
  * sem precisar de rewrite no servidor - inclusive de dentro do proprio addon.
  */
-import '@sk-ui/core/sk-ui.css';
+import '@sk-tecnologia/dev-kit-ui/dev-kit-ui.css';
 import './docs.css';
-import {VERSION} from '@sk-ui/core';
+import {VERSION} from '@sk-tecnologia/dev-kit-ui';
 import {PAGINAS, porId, agrupadas} from './registry.js';
 import {h, badge} from './ui.js';
 
@@ -137,7 +137,7 @@ function navegar() {
     window.scrollTo({top: 0});
     fecharNavMobile();
 
-    document.title = pagina.nome + ' · sk-ui';
+    document.title = pagina.nome + ' · dev-kit-ui';
 }
 
 /* ---------------------------------------------------------------- mobile */
@@ -187,7 +187,7 @@ desenharNav('');
 navegar();
 
 // Diagnostico no console, para checar rapidamente se alguma pagina sumiu.
-console.log('[sk-ui docs] v' + VERSION + ' — ' + PAGINAS.length + ' páginas: '
+console.log('[dev-kit-ui docs] v' + VERSION + ' — ' + PAGINAS.length + ' páginas: '
     + PAGINAS.filter((p) => p.status === 'portado').length + ' portadas, '
     + PAGINAS.filter((p) => p.status === 'pendente').length + ' pendentes, '
     + PAGINAS.filter((p) => p.status === 'morto').length + ' mortas.');

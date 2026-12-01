@@ -1,11 +1,11 @@
 {
-  "name": "@sk-ui/sankhya",
+  "name": "@sk-tecnologia/dev-kit-ui-sankhya",
   "version": "0.1.0",
   "private": true,
   "description": "Componentes que dependem do contrato de dados da plataforma Sankhya (MTL_TELA/MTL_TELAABA/MTL_TELACAMPO e dos ApiService dos addons). Separado do core de proposito - ver README.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
-    "@sk-ui/core": "0.1.0"
+    "@sk-tecnologia/dev-kit-ui": "0.1.0"
   }
 }

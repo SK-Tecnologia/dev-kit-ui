@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "examples",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:examples", "-w", "@sk-tecnologia/dev-kit-ui", "--", "--open=false"],
+      "port": 5182
+    }
+  ]
+}

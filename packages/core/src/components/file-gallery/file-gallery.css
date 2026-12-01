@@ -1,0 +1,180 @@
+/**
+ * file-gallery.css
+ * ----------------------------------------------------------------------------
+ * Mosaico de cartoes de documento (ver file-gallery.js).
+ *
+ * Portado de components/SkFileGallery/SkFileGallery.css do addon (que por sua
+ * vez saiu de MMS_ArvoreAtivos.css). Mudou:
+ *   - cor literal -> token --dk-*;
+ *   - `.selecionada` virou `.dk-file-gallery-card--active`: `selecionada` sozinha
+ *     e generica demais para sair numa biblioteca;
+ *   - a cor/fundo por tipo de arquivo, que vinha num `style=` inline com hex
+ *     dentro do JS, virou uma classe por variante aqui - assim o host consegue
+ *     sobrescrever a paleta de tipos sem fork do componente.
+ */
+
+.dk-file-gallery {
+    /* Paleta por familia de arquivo: variaveis do componente, derivadas dos
+       tokens. O host tematiza redefinindo-as (ou os tokens), sem hex fixo. */
+    --dk-file-gallery-pdf-color: var(--dk-danger);
+    --dk-file-gallery-pdf-bg: var(--dk-danger-bg);
+    --dk-file-gallery-doc-color: var(--dk-info);
+    --dk-file-gallery-doc-bg: var(--dk-info-bg);
+    --dk-file-gallery-xls-color: var(--dk-success);
+    --dk-file-gallery-xls-bg: color-mix(in srgb, var(--dk-success) 8%, var(--dk-surface));
+    --dk-file-gallery-xml-color: var(--dk-warning);
+    --dk-file-gallery-xml-bg: var(--dk-warning-bg);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+    padding: 14px;
+}
+
+.dk-file-gallery-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--dk-border-soft);
+    border-radius: 14px;
+    background: var(--dk-surface);
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.dk-file-gallery-card:hover {
+    border-color: var(--dk-brand);
+}
+
+.dk-file-gallery-card:focus-visible {
+    outline: none;
+    border-color: var(--dk-brand);
+    box-shadow: 0 0 0 3px var(--dk-brand-light);
+}
+
+/* Selecionado: anel grosso + fundo esverdeado + badge de check no canto -
+   bem mais evidente que so a borda, que some num mosaico cheio. */
+.dk-file-gallery-card--active {
+    border-color: var(--dk-brand);
+    background: var(--dk-brand-light);
+    box-shadow: 0 0 0 3px var(--dk-brand-light);
+}
+
+.dk-file-gallery-check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--dk-surface);
+    color: var(--dk-brand);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.dk-file-gallery-check .dk-icon {
+    width: 14px;
+    height: 14px;
+    stroke-width: 3;
+}
+
+/* ---------------------------------------------------------------- visual */
+
+.dk-file-gallery-thumb {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--dk-bg);
+}
+
+.dk-file-gallery-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dk-file-gallery-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+}
+
+.dk-file-gallery-icon .dk-icon {
+    width: 34px;
+    height: 34px;
+}
+
+/* Uma variante por família de arquivo. O host sobrescreve redefinindo as
+   variáveis --dk-file-gallery-<variante>-color/-bg — não precisa tocar no JS. */
+.dk-file-gallery-icon--pdf { color: var(--dk-file-gallery-pdf-color); background: var(--dk-file-gallery-pdf-bg); }
+.dk-file-gallery-icon--doc { color: var(--dk-file-gallery-doc-color); background: var(--dk-file-gallery-doc-bg); }
+.dk-file-gallery-icon--xls { color: var(--dk-file-gallery-xls-color); background: var(--dk-file-gallery-xls-bg); }
+.dk-file-gallery-icon--xml { color: var(--dk-file-gallery-xml-color); background: var(--dk-file-gallery-xml-bg); }
+.dk-file-gallery-icon--default { color: var(--dk-text-muted); background: var(--dk-bg); }
+
+.dk-file-gallery-type-tag {
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+/* ---------------------------------------------------------------- rodape */
+
+.dk-file-gallery-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-top: 1px solid var(--dk-border-soft);
+}
+
+.dk-file-gallery-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--dk-text);
+}
+
+.dk-file-gallery-download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: var(--dk-radius-sm);
+    background: transparent;
+    color: var(--dk-text-faint);
+    cursor: pointer;
+}
+
+.dk-file-gallery-download:hover {
+    background: var(--dk-brand-light);
+    color: var(--dk-brand);
+}
+
+.dk-file-gallery-download .dk-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.dk-file-gallery-empty {
+    padding: 40px 14px;
+    text-align: center;
+    color: var(--dk-text-faint);
+    font-size: 0.8125rem;
+}

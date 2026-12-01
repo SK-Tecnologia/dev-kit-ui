@@ -2,14 +2,27 @@
 
 Planejamento de duas coisas que andam juntas:
 
-1. a **reestruturação** deste repositório em `dev-ui-kit`, com nomes em inglês e
+1. a **reestruturação** deste repositório em `dev-kit-ui`, com nomes em inglês e
    classes CSS padronizadas;
 2. o **pacote novo** que vai renderizar campos automaticamente a partir do
    dicionário de dados, e que vive aqui dentro.
 
-> Decisões já tomadas (2026-11-25): componentes **sem prefixo** (`DataGrid`,
+> Decisões tomadas em 2026-11-25: componentes **sem prefixo** (`DataGrid`,
 > `Toast`), classes CSS com prefixo **`dui-`** em BEM, e a renomeação acontece
 > **depois** de o catálogo estar inteiro portado.
+>
+> **O que foi feito de fato:** o repositório já é `dev-kit-ui` (pacotes
+> `@sk-tecnologia/dev-kit-ui*`), os componentes perderam o prefixo `Sk`, os nomes em
+> português viraram inglês (`Paginador` → `Pagination`, `FiltroColuna` →
+> `ColumnFilter`, `FiltroLateral` → `FilterPanel`, `CamposDinamicos` →
+> `DynamicFields`, `AgendaTecnicos` → `ResourceSchedule`, `TreeEstrutura` →
+> `TreeStructure`), pastas e arquivos estão em kebab-case e **toda a API
+> pública** (métodos, opções, callbacks, enums, ícones) foi traduzida. O prefixo
+> CSS ficou **`dk-`** + nome do componente em kebab (`.dk-column-filter-*`), sem
+> BEM, e os tokens continuam `--dk-*`; `packages/styles` não foi separado. As
+> regras vigentes estão em [`CONVENCOES.md`](CONVENCOES.md) — onde este plano
+> divergir delas, vale a convenção. O resto deste documento fica como registro
+> do plano.
 
 ---
 
@@ -21,15 +34,16 @@ uma pasta por componente, `index.js` de barril em cada uma, e o CSS num pacote
 separado do JS.
 
 **O nome de arquivo e de pasta é kebab-case**, como já é em `examples/src/paginas/`
-hoje (`sk-data-grid.js`, `sk-tooltip.js`) — só perdendo o `sk-`. Vale para tudo:
+(`data-grid.js`, `tooltip.js`) e em `packages/core/src/components/`
+(`column-filter/column-filter.js`). Vale para tudo:
 pasta, `.js`, `.css` e teste. O chatscope usa PascalCase aqui; divergimos de
 propósito, porque o repositório já tem a outra convenção estabelecida e um
 projeto com duas regras de nome de arquivo é pior que qualquer uma das duas.
 
 ```
-dev-ui-kit/
+dev-kit-ui/
 ├── packages/
-│   ├── core/                    @dev-ui-kit/core      — componentes vanilla
+│   ├── core/                    @sk-tecnologia/dev-kit-ui      — componentes vanilla
 │   │   ├── src/
 │   │   │   ├── components/
 │   │   │   │   ├── data-grid/
@@ -49,18 +63,18 @@ dev-ui-kit/
 │   │       ├── data-grid.test.js
 │   │       └── tree.test.js
 │   │
-│   ├── styles/                  @dev-ui-kit/styles    — CSS, separado do JS
+│   ├── styles/                  @sk-tecnologia/dev-kit-ui-styles    — CSS, separado do JS
 │   │   └── src/
 │   │       ├── tokens.css
 │   │       ├── base.css
 │   │       ├── components/data-grid.css
 │   │       └── themes/default.css
 │   │
-│   ├── react/                   @dev-ui-kit/react     — wrappers
+│   ├── react/                   @sk-tecnologia/dev-kit-ui-react     — wrappers
 │   │
-│   ├── sankhya/                 @dev-ui-kit/sankhya   — o que conhece o ERP
+│   ├── sankhya/                 @sk-tecnologia/dev-kit-ui-sankhya   — o que conhece o ERP
 │   │
-│   └── data-dictionary/         @dev-ui-kit/data-dictionary  ← o pacote novo
+│   └── data-dictionary/         @sk-tecnologia/dev-kit-ui-data-dictionary  ← o pacote novo
 │
 ├── examples/                    site de exemplos (já existe)
 └── docs/
@@ -72,9 +86,9 @@ As três convenções, para não restar dúvida:
 | --- | --- | --- |
 | Pasta, arquivo, teste | kebab-case | `components/data-grid/data-grid.js` |
 | Classe/função exportada | PascalCase | `export class DataGrid` |
-| Classe CSS | kebab-case com `dui-`, em BEM | `.dui-data-grid__cell` |
+| Classe CSS | kebab-case com `dk-` + componente (adotado; o plano era `dui-` em BEM) | `.dk-data-grid-cell` |
 
-### Por que separar `@dev-ui-kit/styles`
+### Por que separar `@sk-tecnologia/dev-kit-ui-styles`
 
 Hoje cada componente importa o próprio `.css`, e o Vite concatena. Funciona, mas
 amarra: quem quer só o JS (para aplicar o próprio design system) leva o CSS
@@ -83,45 +97,61 @@ junto, e quem quer trocar o tema precisa sobrescrever regra a regra.
 Separado, o consumidor escolhe:
 
 ```js
-import {DataGrid} from '@dev-ui-kit/core';
-import '@dev-ui-kit/styles/default.css';     // ou o tema próprio dele
+import {DataGrid} from '@sk-tecnologia/dev-kit-ui';
+import '@sk-tecnologia/dev-kit-ui-styles/default.css';     // ou o tema próprio dele
 ```
 
 É o que o chatscope faz, e é a razão de eles conseguirem publicar temas sem
 mexer no pacote de componentes.
 
-### Mapa de renomeação
+### Mapa de renomeação (proposta não adotada)
 
-| Hoje | Depois |
+A coluna da esquerda é o nome **atual** do export no core. A da direita era uma
+proposta de encurtar nomes que **não foi adotada** — o rename que aconteceu foi
+o de português → inglês listado em [`CONVENCOES.md`](CONVENCOES.md). Do lado
+React, o `CustomSelect` já é exposto como `<Select/>` e o `DatePicker` como
+`<DateInput/>`.
+
+| Nome atual | Proposta original |
 | --- | --- |
-| `SkToast` | `Toast` |
-| `SkTooltip` | `Tooltip` |
-| `SkConfirmDialog` | `ConfirmDialog` |
-| `SkPaginador` | `Pagination` |
-| `SkInfoCard` | `InfoCard` |
-| `SkCustomSelect` | `Select` |
-| `SkDatePicker` | `DatePicker` |
-| `SkSearchModal` | `SearchModal` |
-| `SkDataGrid` | `DataGrid` |
-| `SkFiltroColuna` | `ColumnFilter` |
-| `SkFiltroLateral` | `FilterPanel` |
-| `SkGridColumnConfig` | `ColumnConfig` |
-| `SkFileGallery` | `FileGallery` |
-| `SkGridToolbar` | `GridToolbar` |
-| `SkFormToolbar` | `FormToolbar` |
-| `SkCamposDinamicos` | `DynamicFields` |
-| `SkTree` | `Tree` |
-| `SkTreeEstrutura` | `TreeStructure` |
-| `SkTreeResizer` | `Resizer` |
-| `SkTreeDragDrop` | `TreeDragDrop` |
-| `SkPlanningTimeline` | `Timeline` |
-| `SkAgendaTecnicos` | `Scheduler` |
+| `Toast` | `Toast` |
+| `Tooltip` | `Tooltip` |
+| `ConfirmDialog` | `ConfirmDialog` |
+| `Pagination` | `Pagination` |
+| `InfoCard` | `InfoCard` |
+| `CustomSelect` | `Select` |
+| `DatePicker` | `DatePicker` |
+| `SearchModal` | `SearchModal` |
+| `DataGrid` | `DataGrid` |
+| `ColumnFilter` | `ColumnFilter` |
+| `FilterPanel` | `FilterPanel` |
+| `GridColumnConfig` | `ColumnConfig` |
+| `FileGallery` | `FileGallery` |
+| `GridToolbar` | `GridToolbar` |
+| `FormToolbar` | `FormToolbar` |
+| `DynamicFields` | `DynamicFields` |
+| `Tree` | `Tree` |
+| `TreeStructure` | `TreeStructure` |
+| `TreeResizer` | `Resizer` |
+| `TreeDragDrop` | `TreeDragDrop` |
+| `PlanningTimeline` | `Timeline` |
+| `ResourceSchedule` | `Scheduler` |
+| `MultiSelect` | `MultiSelect` (novo) |
+| `ColorPicker` | `ColorPicker` (novo) |
+| `FieldLayoutEditor` | `FieldLayoutEditor` (novo) |
+| `LazySections` | `LazySections` (novo) |
+| `DynamicPanel` | `DynamicPanel` (novo) |
 
-Dentro do código, a API pública também vai para o inglês (`options.linhas` →
-`rows`, `onSelecionarLinha` → `onRowSelect`). O comentário continua em
+Dentro do código, a API pública **foi** para o inglês (`options.linhas` →
+`rows`, `onSelecionarLinha` → `onRowSelect`, `destruir()` → `destroy()`) — ver
+[`CONVENCOES.md`](CONVENCOES.md). O comentário continua em
 português: ele explica **por que** a decisão foi tomada, e o leitor é a equipe.
 
-### Padrão de classe CSS
+### Padrão de classe CSS (proposta não adotada)
+
+> Adotado: prefixo `dk-` + nome do componente em kebab, sem BEM
+> (`.dk-data-grid-*`, `.dk-column-filter-*`), e tokens `--dk-*`. A proposta
+> abaixo fica como registro.
 
 BEM com prefixo `dui-`, uma raiz por componente:
 
@@ -134,24 +164,28 @@ BEM com prefixo `dui-`, uma raiz por componente:
 ```
 
 Regra: **o nome do bloco é o nome do componente em kebab-case**. Nada de
-`.sk-tree-linha--selecionada` (que mistura português e inglês) nem
+`.dk-tree-linha--selecionada` (que mistura português e inglês) nem
 `.vinculos-grid-th` (que é o nome da tela de origem).
 
-Tokens seguem o mesmo prefixo: `--dui-brand`, `--dui-radius`. Os `--sk-*` ficam
+Tokens seguem o mesmo prefixo: `--dui-brand`, `--dui-radius`. Os `--dk-*` ficam
 como alias por uma versão, do mesmo jeito que os `--mms-*` ficaram.
 
 ### Como a migração não quebra o addon
 
-O addon consome o bundle IIFE e hoje chama `window.SkToast.success(...)`. A
-renomeação mantém os globais antigos por uma versão:
+O addon consome o bundle IIFE e hoje chama `window.SkToast.success(...)`.
+Decisão tomada no rename para `dev-kit-ui`: o prefixo `Sk` saiu dos componentes
+(`SkToast` → `Toast`) e das classes/variáveis CSS (`.sk-*`/`--sk-*` →
+`.dk-*`/`--dk-*`), **sem apelidos** para os nomes antigos. Como a API também
+foi traduzida, cada tela atualiza nos controllers, no mesmo commit em que troca
+os `<script>`, os nomes de global **e** de método/opção (`Tooltip.iniciar()` →
+`Tooltip.init()`, `ConfirmDialog.show()` → `open()`, `linhas` → `rows`) — ver
+[`MIGRACAO.md`](MIGRACAO.md):
 
 ```js
 // global.js
-window.DevUI = {Toast, DataGrid, …};
-
-// Compatibilidade — remover na 0.3.0
-window.SkToast = Toast;
-window.SkDataGrid = DataGrid;
+window.DevKitUI = {Toast, DataGrid, …, icons: {iconSvg, ICONS, registerIcon, renderIcons}};
+window.Toast = Toast;
+window.DataGrid = DataGrid;
 ```
 
 Assim o `git revert` continua sendo de um arquivo de launcher, que é a regra que
@@ -159,7 +193,7 @@ Assim o `git revert` continua sendo de um arquivo de launcher, que é a regra qu
 
 ---
 
-## 2. `@dev-ui-kit/data-dictionary`
+## 2. `@sk-tecnologia/dev-kit-ui-data-dictionary`
 
 ### O problema
 
@@ -172,20 +206,20 @@ de dados do Sankhya — `MTL_TELA`, `MTL_TELAABA`, `MTL_TELACAMPO` e os XML de
 O pacote fecha essa lacuna: **dicionário entra, componente configurado sai.**
 
 ```js
-import {DictionaryForm, DictionaryGrid} from '@dev-ui-kit/data-dictionary';
+import {DictionaryForm, DictionaryGrid} from '@sk-tecnologia/dev-kit-ui-data-dictionary';
 
 // Em vez de declarar 40 colunas à mão:
 const grid = new DictionaryGrid({
-    entidade: 'MMS_ORDEMSERVICO',
-    fonte: apiDicionario,
-    onAbrirLinha: (linha) => abrirFormulario(linha)
+    entity: 'MMS_ORDEMSERVICO',
+    source: apiDicionario,
+    onRowOpen: (row) => abrirFormulario(row)
 });
 grid.mount(el);
 ```
 
 ### A fronteira, que é o ponto delicado
 
-O `@dev-ui-kit/core` **não pode** saber o que é `MTL_TELACAMPO`. Essa é a
+O `@sk-tecnologia/dev-kit-ui` **não pode** saber o que é `MTL_TELACAMPO`. Essa é a
 decisão §7 de [`ARQUITETURA.md`](ARQUITETURA.md), e é o que permite o core
 servir um app React sem ERP nenhum atrás.
 
@@ -195,10 +229,10 @@ Então o pacote novo é um **tradutor**, não um componente:
 dicionário (MTL_TELACAMPO)
         │
         ▼
-  @dev-ui-kit/data-dictionary      ← conhece o ERP
+  @sk-tecnologia/dev-kit-ui-data-dictionary      ← conhece o ERP
         │  traduz para options
         ▼
-  @dev-ui-kit/core                 ← não conhece nada
+  @sk-tecnologia/dev-kit-ui                 ← não conhece nada
 ```
 
 Ele depende do core. O core **nunca** depende dele.
@@ -207,14 +241,15 @@ Ele depende do core. O core **nunca** depende dele.
 
 | Dicionário | Vira | Componente |
 | --- | --- | --- |
-| `MTL_TELACAMPO.DATATYPE` | `tipo` do campo | `DynamicFields` |
-| `MTL_TELACAMPO.ORDEM` / `VISIVEL` | `ordem` / `visivel` da coluna | `DataGrid` |
-| `MTL_TELAABA` | grupos de campos | `DynamicFields` |
-| `<field dataType="LISTA">` + `<expression>` | `opcoesCombo` | `DynamicFields` |
-| `PESQUISA` + a entidade alvo | `pesquisarFn` ligado ao lookup | `SearchModal` |
-| `OBRIGATORIO` | `obrigatorio` | `DynamicFields` |
-| `DECIMAL` + casas | `formatar` da coluna | `DataGrid` |
-| `<filters>` do XML | seções do painel | `FilterPanel` |
+| `MTL_TELACAMPO.DATATYPE` (`PESQUISA`, `INTEIRO`, `LISTA`…) | `type` do campo (`'lookup'`, `'integer'`, `'list'`…) | `DynamicFields` |
+| `MTL_TELACAMPO.ORDEM` / `VISIVEL` | `order` / `visible` da coluna | `DataGrid` |
+| `MTL_TELA` / `MTL_TELAABA` / `MTL_TELACAMPO` | `layout: {tabs: [{id, title, fields}]}` | `DynamicPanel`, `FieldLayoutEditor` |
+| `<field dataType="LISTA">` + `<expression>` | `options: [{value, label}]` | `DynamicFields` |
+| `PESQUISA` + a entidade alvo | `lookupFields` + `onLookupOpen` → `SearchModal` com itens `{code, description}` | `DynamicFields`, `SearchModal` |
+| `OBRIGATORIO` | `required` | `DynamicFields` |
+| `DECIMAL` + casas | `format` da coluna | `DataGrid` |
+| `<filters>` do XML | `sections` do painel | `FilterPanel` |
+| `SEQUENCIA` / `codMap` como chave | `getRowKey` / `{id, parentId}` | `DataGrid`, `TreeStructure` |
 
 ### Módulos
 
@@ -264,16 +299,17 @@ começar assim que a renomeação assentar.
 
 ### Duas armadilhas conhecidas
 
-1. **Não deixar o pacote virar o motor de tela do ERP.** O `SkPainelDinamico`
-   do addon já faz algo parecido e é componente de *produto*, com modos
-   `cartoes`/`abas-fixas` e estado no controller Angular. Este pacote é
-   **tradução**, não orquestração: se uma função dele precisar saber em que aba
-   o usuário está, ela está no lugar errado — pertence a `@dev-ui-kit/sankhya`.
+1. **Não deixar o pacote virar o motor de tela do ERP.** O motor já existe e é
+   genérico: o `PainelDinamico` do addon virou o `DynamicPanel` do core (modos
+   `'tabs'`/`'sections'`, estado da aba ativa na instância), que recebe um
+   `layout` pronto. Este pacote é **tradução**, não orquestração: ele produz o
+   `layout`; se uma função dele precisar saber em que aba o usuário está, ela
+   está no lugar errado.
 
 2. **O lookup é assíncrono e o dicionário não.** Um campo `PESQUISA` sabe qual
    entidade consultar, mas quem consulta é o host. O adapter devolve a
-   *configuração* do lookup; quem passa a `pesquisarFn` é o `DictionarySource`,
-   injetado. Sem essa separação, o pacote precisaria de um cliente HTTP — e aí
+   *configuração* do lookup; quem responde ao `onLookupOpen` (ou à `search` do
+   `FilterPanel`) é o `DictionarySource`, injetado. Sem essa separação, o pacote precisaria de um cliente HTTP — e aí
    ele deixa de ser testável sem rede, que é o problema que o `FileGallery`
    deliberadamente evitou.
 
@@ -283,33 +319,35 @@ começar assim que a renomeação assentar.
 
 ```
 ┌─ feito ──────────────────────────────────────────┐
-│ Ondas 0–4: 18 componentes genéricos no core      │
-│ Site de exemplos, 781 testes                     │
+│ Ondas 0–4: os 18 genéricos no core               │
+│ Onda 5: PainelDinamico, ScreenConfig,            │
+│  VinculoConfig e VinculoGenerico generalizados   │
+│  no core (DynamicPanel, FieldLayoutEditor,       │
+│  LazySections) + MultiSelect e ColorPicker       │
+│ Rename para dev-kit-ui                           │
+│ · pacotes @sk-tecnologia/dev-kit-ui*, sem prefixo Sk          │
+│ · API pública em inglês (CONVENCOES.md)          │
+│ · arquivos e pastas em kebab-case                │
+│ · classes .dk-<componente>-*                     │
+│ Site de exemplos, ~1.300 testes                  │
 └──────────────────────────────────────────────────┘
           │
           ▼  próximo
 ┌──────────────────────────────────────────────────┐
-│ Onda 5: os 5 de @sk-ui/sankhya                   │
-│ (PainelDinamico, ScreenConfig, VinculoConfig,    │
-│  VinculoGenerico, NivelIcones)                   │
+│ @sk-tecnologia/dev-kit-ui-sankhya: adaptadores do formato do   │
+│ ERP (codMap, tipos do dicionário, {cod, desc},   │
+│ SEQUENCIA) + NivelIcones                         │
 └──────────────────────────────────────────────────┘
           │
           ▼
 ┌──────────────────────────────────────────────────┐
-│ Rename para dev-ui-kit                           │
-│ · pacotes, componentes, API em inglês            │
-│ · arquivos e pastas em kebab-case                │
-│ · classes para dui- em BEM                       │
-│ · packages/styles separado                       │
-│ · alias Sk* por uma versão                       │
-└──────────────────────────────────────────────────┘
-          │
-          ▼
-┌──────────────────────────────────────────────────┐
-│ @dev-ui-kit/data-dictionary, fases 0 a 5         │
+│ @sk-tecnologia/dev-kit-ui-data-dictionary, fases 0 a 5         │
 └──────────────────────────────────────────────────┘
 ```
 
-A renomeação vem **antes** do pacote de dicionário de propósito: ele vai nascer
+Não entraram (e podem nunca entrar): `packages/styles` separado, classes `dui-`
+em BEM e o encurtamento de nomes do mapa acima.
+
+A renomeação veio **antes** do pacote de dicionário de propósito: ele vai nascer
 já consumindo a API nova, em vez de nascer com os nomes antigos e ser renomeado
 junto duas semanas depois.

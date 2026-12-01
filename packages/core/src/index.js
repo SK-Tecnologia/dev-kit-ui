@@ -1,54 +1,82 @@
 /**
- * @sk-ui/core
+ * @sk-tecnologia/dev-kit-ui
  * ----------------------------------------------------------------------------
  * Entrypoint ESM - consumo por bundler (React, Vite, Next, Webpack):
  *
- *   import {SkToast, SkConfirmDialog} from '@sk-ui/core';
- *   import '@sk-ui/core/sk-ui.css';
+ *   import {Toast, ConfirmDialog} from '@sk-tecnologia/dev-kit-ui';
+ *   import '@sk-tecnologia/dev-kit-ui/dev-kit-ui.css';
  *
- * Para addon Sankhya (script classico, sem bundler) use dist/sk-ui.global.js,
- * que publica os mesmos globais window.Sk* de hoje - ver src/global.js.
+ * Para addon Sankhya (script classico, sem bundler) use dist/dev-kit-ui.global.js,
+ * que publica cada componente em window SEM prefixo (window.DataGrid,
+ * window.Toast...) e tudo agregado em window.DevKitUI, com os utilitarios em
+ * namespaces (DevKitUI.icons, DevKitUI.formToolbar...). Os nomes antigos
+ * window.Sk* NAO sao publicados - ver src/global.js.
  */
 import './styles/index.css';
 
-export {SkToast, show as toastShow, dismiss as toastDismiss} from './components/SkToast/SkToast.js';
-export {SkTooltip} from './components/SkTooltip/SkTooltip.js';
-export {SkConfirmDialog} from './components/SkConfirmDialog/SkConfirmDialog.js';
-export {SkPaginador} from './components/SkPaginador/SkPaginador.js';
-export {SkInfoCard} from './components/SkInfoCard/SkInfoCard.js';
-export {SkCustomSelect, fecharTodos as fecharSelects} from './components/SkCustomSelect/SkCustomSelect.js';
-export {SkDatePicker} from './components/SkDatePicker/SkDatePicker.js';
-export {SkSearchModal} from './components/SkSearchModal/SkSearchModal.js';
-export {SkFiltroColuna, CONDICOES as CONDICOES_FILTRO} from './components/SkFiltroColuna/SkFiltroColuna.js';
-export {SkFileGallery, ICONE_POR_TIPO, TIPOS_IMAGEM} from './components/SkFileGallery/SkFileGallery.js';
-export {SkFiltroLateral} from './components/SkFiltroLateral/SkFiltroLateral.js';
-export {SkDataGrid} from './components/SkDataGrid/SkDataGrid.js';
-export {SkGridColumnConfig} from './components/SkGridColumnConfig/SkGridColumnConfig.js';
-export {SkGridToolbar} from './components/SkGridToolbar/SkGridToolbar.js';
+export {Toast, show as toastShow, dismiss as toastDismiss} from './components/toast/toast.js';
+export {Tooltip} from './components/tooltip/tooltip.js';
+export {ConfirmDialog} from './components/confirm-dialog/confirm-dialog.js';
+export {Pagination} from './components/pagination/pagination.js';
+export {InfoCard} from './components/info-card/info-card.js';
+export {renderBadge, BADGE_VARIANTS} from './components/badge/badge.js';
+export {CustomSelect, closeAll as closeAllSelects} from './components/custom-select/custom-select.js';
+export {MultiSelect} from './components/multi-select/multi-select.js';
+export {DatePicker} from './components/date-picker/date-picker.js';
+export {SearchModal} from './components/search-modal/search-modal.js';
+export {ColumnFilter, FILTER_CONDITIONS} from './components/column-filter/column-filter.js';
+export {FileGallery, FILE_TYPE_ICONS, IMAGE_TYPES} from './components/file-gallery/file-gallery.js';
+export {FilterPanel} from './components/filter-panel/filter-panel.js';
+export {DataGrid} from './components/data-grid/data-grid.js';
+export {LazySections} from './components/lazy-sections/lazy-sections.js';
+export {GridColumnConfig} from './components/grid-column-config/grid-column-config.js';
+export {FieldLayoutEditor, FIELD_LAYOUT_PROPERTIES} from './components/field-layout-editor/field-layout-editor.js';
+export {GridToolbar} from './components/grid-toolbar/grid-toolbar.js';
 export {
-    SkFormToolbar,
-    renderizarEsquerda as formToolbarEsquerda,
-    renderizarDireita as formToolbarDireita,
-    renderizarMenuAcoes as formToolbarMenuAcoes
-} from './components/SkFormToolbar/SkFormToolbar.js';
+    FormToolbar,
+    renderLeft as renderFormToolbarLeft,
+    renderRight as renderFormToolbarRight,
+    renderActionsMenu as renderFormToolbarMenu
+} from './components/form-toolbar/form-toolbar.js';
 export {
-    SkCamposDinamicos,
-    montar as montarCamposDinamicos,
-    montarCampo as montarCampoDinamico,
-    wire as wireCamposDinamicos,
-    campoDescricaoPadrao,
-    formatarDataExibicao
-} from './components/SkCamposDinamicos/SkCamposDinamicos.js';
-export {SkTree} from './components/SkTree/SkTree.js';
-export {SkTreeDragDrop} from './components/SkTree/SkTreeDragDrop.js';
-export {SkPlanningTimeline, diffDias, somarDias} from './components/SkPlanningTimeline/SkPlanningTimeline.js';
-export {SkPlanningTimelineDragDrop} from './components/SkPlanningTimeline/SkPlanningTimelineDragDrop.js';
-export {SkAgendaTecnicos} from './components/SkAgendaTecnicos/SkAgendaTecnicos.js';
-export {SkAgendaTecnicosDragDrop} from './components/SkAgendaTecnicos/SkAgendaTecnicosDragDrop.js';
-export {SkTreeEstrutura} from './components/SkTree/SkTreeEstrutura.js';
-export {SkTreeResizer} from './components/SkTree/SkTreeResizer.js';
+    DynamicFields,
+    renderFields as renderDynamicFields,
+    renderField as renderDynamicField,
+    wire as wireDynamicFields,
+    defaultDescriptionField,
+    formatDisplayDate
+} from './components/dynamic-fields/dynamic-fields.js';
+export {DynamicPanel, normalizeLayout, groupFields} from './components/dynamic-panel/dynamic-panel.js';
+export {Tree} from './components/tree/tree.js';
+export {TreeDragDrop} from './components/tree/tree-drag-drop.js';
+export {PlanningTimeline, diffDays, addDays} from './components/planning-timeline/planning-timeline.js';
+export {PlanningTimelineDragDrop} from './components/planning-timeline/planning-timeline-drag-drop.js';
+export {ResourceSchedule} from './components/resource-schedule/resource-schedule.js';
+export {ResourceScheduleDragDrop} from './components/resource-schedule/resource-schedule-drag-drop.js';
+export {DayBoard} from './components/day-board/day-board.js';
+export {DayBoardDragDrop} from './components/day-board/day-board-drag-drop.js';
+export {TreeStructure} from './components/tree/tree-structure.js';
+export {TreeResizer} from './components/tree/tree-resizer.js';
+export {ColorPicker} from './components/color-picker/color-picker.js';
+export {
+    isValidHex,
+    normalizeHex,
+    hexToRgba,
+    rgbaToHex,
+    rgbToHsv,
+    hsvToRgb,
+    hexToHsv,
+    hsvToHex
+} from './components/color-picker/color-utils.js';
+export {
+    DEFAULT_COLOR_PALETTE,
+    DEFAULT_RECENT_STORAGE_KEY,
+    getRecentColors,
+    addRecentColor,
+    clearRecentColors
+} from './components/color-picker/color-palette.js';
 
-export {icone, ICONES, registrarIcone, renderizarIcones} from './icons/index.js';
+export {iconSvg, ICONS, registerIcon, renderIcons} from './icons/index.js';
 export {escapeHtml, escapeAttr} from './internal/dom.js';
 
 /** Versao da biblioteca, util para log/diagnostico no console do addon. */

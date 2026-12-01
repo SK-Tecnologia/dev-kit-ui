@@ -1,0 +1,146 @@
+/**
+ * confirm-dialog.css - popup de confirmacao / bloqueio (confirm-dialog.js).
+ */
+
+.dk-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--dk-z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.4);
+    box-sizing: border-box;
+}
+
+.dk-confirm-overlay.dk-hidden {
+    display: none;
+}
+
+.dk-confirm-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--dk-surface);
+    border: 1px solid var(--dk-border-soft);
+    border-radius: var(--dk-radius-xl);
+    box-shadow: var(--dk-shadow-soft);
+    overflow: hidden;
+    font-family: var(--dk-font-display);
+}
+
+.dk-confirm-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 28px 28px 20px;
+}
+
+.dk-confirm-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+}
+
+.dk-confirm-icon svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    stroke-width: 2;
+}
+
+.dk-confirm-icon--danger {
+    background: var(--dk-danger-bg);
+    color: var(--dk-danger);
+}
+
+.dk-confirm-icon--warning {
+    background: var(--dk-warning-bg);
+    color: var(--dk-warning);
+}
+
+.dk-confirm-icon--info {
+    background: var(--dk-info-bg);
+    color: var(--dk-info);
+}
+
+.dk-confirm-title {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.3;
+}
+
+.dk-confirm-message {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--dk-text-muted);
+    line-height: 1.5;
+}
+
+.dk-confirm-actions {
+    display: flex;
+    justify-content: stretch;
+    gap: 10px;
+    padding: 14px 20px;
+    background: var(--dk-bg);
+    border-top: 1px solid var(--dk-border-soft);
+}
+
+.dk-confirm-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.dk-confirm-btn:active {
+    transform: scale(0.97);
+}
+
+.dk-confirm-btn.dk-hidden {
+    display: none;
+}
+
+.dk-confirm-btn-ghost {
+    background: var(--dk-surface);
+    border-color: var(--dk-border);
+    color: #475569;
+}
+
+.dk-confirm-btn-ghost:hover {
+    background: var(--dk-bg);
+    border-color: #cbd5e1;
+}
+
+.dk-confirm-btn-primary {
+    background: var(--dk-brand);
+    color: #fff;
+}
+
+.dk-confirm-btn-primary:hover {
+    background: var(--dk-brand-hover);
+}
+
+.dk-confirm-btn-danger {
+    background: var(--dk-danger);
+    color: #fff;
+}
+
+.dk-confirm-btn-danger:hover {
+    background: var(--dk-danger-hover);
+}

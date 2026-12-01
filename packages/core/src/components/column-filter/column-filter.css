@@ -1,0 +1,207 @@
+/**
+ * column-filter.css
+ * ----------------------------------------------------------------------------
+ * Popover de filtro por coluna (ver column-filter.js).
+ *
+ * Portado de components/SkFiltroColuna/SkFiltroColuna.css do addon. Mudou:
+ *   - prefixo `.sfc-*` -> `.dk-column-filter-*`;
+ *   - toda cor literal (#fff, #e2e8f0, #94a3b8, #1e293b, #334155, #cbd5e1...)
+ *     virou token `--dk-*`; o z-index literal 1000 virou --dk-z-dropdown;
+ *   - as regras que dependiam da `.form-input` definida no CSS da TELA passaram
+ *     a mirar a `.dk-form-input` que o proprio pacote traz (amarra #3).
+ */
+
+.dk-column-filter {
+    position: fixed;
+    z-index: var(--dk-z-dropdown);
+    display: flex;
+    flex-direction: column;
+    max-height: min(420px, calc(100vh - 32px));
+    overflow: hidden;
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius);
+    background: var(--dk-surface);
+    box-shadow: var(--dk-shadow-pop);
+    font-family: var(--dk-font-sans);
+    font-size: 0.8125rem;
+    color: var(--dk-text);
+}
+
+/* ------------------------------------------------------------------ header */
+
+.dk-column-filter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--dk-border-soft);
+    font-weight: 700;
+}
+
+.dk-column-filter-title strong {
+    font-weight: 800;
+}
+
+.dk-column-filter-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--dk-text-faint);
+    cursor: pointer;
+}
+
+.dk-column-filter-close:hover {
+    background: var(--dk-border-soft);
+    color: var(--dk-text);
+}
+
+.dk-column-filter-close .dk-icon {
+    width: 15px;
+    height: 15px;
+}
+
+/* ------------------------------------------------------------------- corpo */
+
+.dk-column-filter-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 12px 14px;
+    overflow-y: auto;
+}
+
+.dk-column-filter-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dk-column-filter-label {
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--dk-text-faint);
+}
+
+.dk-column-filter .dk-form-input {
+    height: 34px;
+    font-size: 0.8125rem;
+}
+
+/* -------------------------------------------------------------- lista */
+
+.dk-column-filter-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 2px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.dk-column-filter-item:hover {
+    background: var(--dk-bg);
+}
+
+.dk-column-filter-item--all {
+    margin-bottom: 2px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--dk-border-soft);
+    font-weight: 700;
+}
+
+.dk-column-filter-item-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dk-column-filter-item-count {
+    flex-shrink: 0;
+    color: var(--dk-text-faint);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.dk-column-filter-list {
+    display: flex;
+    flex-direction: column;
+    max-height: 160px;
+    overflow-y: auto;
+}
+
+.dk-column-filter-empty {
+    margin: 4px 0;
+    color: var(--dk-text-faint);
+    font-size: 0.75rem;
+}
+
+.dk-column-filter-count {
+    margin: 2px 0 0;
+    color: var(--dk-text-faint);
+    font-size: 0.75rem;
+}
+
+/* ------------------------------------------------------------------ rodape */
+
+.dk-column-filter-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 12px 14px;
+    border-top: 1px solid var(--dk-border-soft);
+}
+
+.dk-column-filter-btn {
+    padding: 6px 4px;
+    border: none;
+    background: transparent;
+    color: var(--dk-brand-hover);
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dk-column-filter-btn:hover {
+    text-decoration: underline;
+}
+
+.dk-column-filter-btn:disabled {
+    color: var(--dk-border);
+    cursor: not-allowed;
+    text-decoration: none;
+}
+
+.dk-column-filter-btn--primary {
+    padding: 8px 18px;
+    border: 1px solid var(--dk-brand-dark);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-brand-dark);
+    color: #fff;
+}
+
+.dk-column-filter-btn--primary:hover {
+    border-color: #334155;
+    background: #334155;
+    text-decoration: none;
+}
+
+.dk-column-filter-btn--primary:disabled {
+    border-color: var(--dk-border);
+    background: var(--dk-border);
+    color: var(--dk-surface);
+}

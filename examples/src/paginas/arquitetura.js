@@ -18,16 +18,18 @@ const DECISOES = [
         n: 2,
         titulo: 'Três formatos de saída, um código-fonte',
         tabela: [
-            ['dist/sk-ui.js', 'ESM', 'React, Vite, Next, Webpack'],
-            ['dist/sk-ui.cjs', 'CommonJS', 'Node, ferramentas legadas, Jest'],
-            ['dist/sk-ui.global.js', 'IIFE', 'Addon Sankhya (<code>&lt;script src&gt;</code>)'],
-            ['dist/sk-ui.css', 'CSS', 'ambos'],
+            ['dist/dev-kit-ui.js', 'ESM', 'React, Vite, Next, Webpack'],
+            ['dist/dev-kit-ui.cjs', 'CommonJS', 'Node, ferramentas legadas, Jest'],
+            ['dist/dev-kit-ui.global.js', 'IIFE', 'Addon Sankhya (<code>&lt;script src&gt;</code>)'],
+            ['dist/dev-kit-ui.css', 'CSS', 'ambos'],
             ['dist/types/', '.d.ts', 'autocomplete e type-check']
         ],
         corpo: [
-            'O build IIFE publica os globais <code>window.SkToast</code>, <code>window.SkConfirmDialog</code>, … — '
-                + '<strong>exatamente os nomes que as telas do addon já usam</strong>. Essa é a decisão que torna a migração barata: '
-                + 'trocar 23 tags <code>&lt;script&gt;</code> por uma só, sem reescrever controller.',
+            'O build IIFE publica os globais <code>window.Toast</code>, <code>window.ConfirmDialog</code>, … — '
+                + 'os nomes do addon <strong>sem o prefixo <code>Sk</code></strong> e sem apelidos de compatibilidade. Migrar uma tela é '
+                + 'trocar 23 tags <code>&lt;script&gt;</code> por uma só e atualizar nos controllers os nomes antigos — de global '
+                + '<strong>e</strong> de método/opção, porque a API foi traduzida (§10). Tudo também fica agregado em '
+                + '<code>window.DevKitUI</code>, com os ícones em <code>DevKitUI.icons</code> e as funções de cor em <code>DevKitUI.colorUtils</code>.',
             '<code>src/global.js</code> importa de <code>./index.js</code> (e não dos componentes diretamente) para que o CSS emitido '
                 + 'pelos dois builds seja idêntico — caso contrário o arquivo global sairia sem os tokens e as classes base.'
         ]
@@ -37,7 +39,7 @@ const DECISOES = [
         titulo: 'Tipos por JSDoc, não TypeScript',
         corpo: [
             'O código é JavaScript com JSDoc; o <code>.d.ts</code> é gerado por <code>tsc --allowJs --emitDeclarationOnly</code>.',
-            'Ainda faltam ~13.000 linhas para portar, incluindo arquivos de 1.000+ linhas. Converter tudo para TS multiplicaria o custo '
+            'Quando a decisão foi tomada faltavam ~13.000 linhas para portar, incluindo arquivos de 1.000+ linhas. Converter tudo para TS multiplicaria o custo '
                 + 'e o risco de regressão de um porte que, de resto, é quase cópia. JSDoc entrega autocomplete e tipos publicados sem '
                 + 'transformar o porte em reescrita.'
         ],
@@ -47,12 +49,12 @@ const DECISOES = [
         n: 4,
         titulo: 'Tokens CSS, não cores literais',
         corpo: [
-            '<code>src/styles/tokens.css</code> é a fonte única. Nenhum componente usa cor literal — sempre <code>var(--sk-*)</code>. '
+            '<code>src/styles/tokens.css</code> é a fonte única. Nenhum componente usa cor literal — sempre <code>var(--dk-*)</code>. '
                 + 'Ver <a href="#/tokens">Tokens</a>.',
             'Na origem, os mesmos <code>--mms-*</code> estavam <strong>duplicados no topo dos 7 CSS de tela</strong>, e o '
                 + '<code>#00e277</code> aparecia hardcoded dentro de componentes.'
         ],
-        codigo: '--sk-brand: var(--mms-brand, #22c55e);'
+        codigo: '--dk-brand: var(--mms-brand, #22c55e);'
     },
     {
         n: 5,
@@ -63,15 +65,15 @@ const DECISOES = [
                 + 'e <code>lucide@latest</code> significa que um release de terceiro pode mudar o visual do produto sem aviso. '
                 + 'Ver <a href="#/icones">Ícones</a>.',
             '<strong>Tailwind foi retirado do core.</strong> A decisão original era mantê-lo em build-time com <code>preflight</code> '
-                + 'desligado; o primeiro componente portado que usa utilitárias (<a href="#/sk-custom-select">SkCustomSelect</a>) mostrou o furo: '
+                + 'desligado; o primeiro componente portado que usa utilitárias (<a href="#/custom-select">CustomSelect</a>) mostrou o furo: '
                 + 'as classes que o markup usa são <code>hidden</code>, <code>relative</code>, <code>w-full</code>, <code>truncate</code>, '
                 + '<code>flex-1</code>, <code>bg-white</code>… Emitir essas classes no CSS de uma biblioteca é despejar nomes genéricos no '
                 + 'namespace global de quem a consome.',
-            'As duas saídas eram <code>prefix: "sk-"</code> no Tailwind ou CSS próprio. Ambas exigem reescrever o mesmo markup, mas a '
+            'As duas saídas eram <code>prefix: "dk-"</code> no Tailwind ou CSS próprio. Ambas exigem reescrever o mesmo markup, mas a '
                 + 'segunda não carrega uma dependência de build. Então: <strong>cada componente traz o próprio CSS, com classes '
                 + 'prefixadas</strong>.'
         ],
-        porque: 'Consequência para os próximos portes: as ~33 utilitárias do SkDataGrid e as 16 do SkTree viram CSS do componente. '
+        porque: 'Consequência para os próximos portes: as ~33 utilitárias do DataGrid e as 16 do Tree viram CSS do componente. '
             + 'É trabalho mecânico e o resultado é um CSS menor e auditável.'
     },
     {
@@ -81,7 +83,7 @@ const DECISOES = [
             '<code>.form-input</code>, <code>.form-label</code>, <code>.custom-scrollbar</code>, <code>.checkbox-custom</code>: a origem '
                 + 'usava essas classes dentro dos componentes mas as definia no CSS de cada <em>tela</em>. '
                 + '<strong>Um componente que só fica certo se a tela trouxer o CSS dele não é reusável.</strong>',
-            '<code>src/styles/base.css</code> define as versões <code>.sk-*</code> e mantém os nomes antigos como alias, para o markup '
+            '<code>src/styles/base.css</code> define as versões <code>.dk-*</code> e mantém os nomes antigos como alias, para o markup '
                 + 'existente do addon não quebrar durante a transição.'
         ]
     },
@@ -89,10 +91,17 @@ const DECISOES = [
         n: 7,
         titulo: 'A fronteira core × sankhya',
         corpo: [
-            'Fica em <code>@sk-ui/sankhya</code> o que conhece o modelo de dados do ERP '
+            'Fica em <code>@sk-tecnologia/dev-kit-ui-sankhya</code> o que conhece o modelo de dados do ERP '
                 + '(<code>MTL_TELA</code>/<code>MTL_TELAABA</code>/<code>MTL_TELACAMPO</code>) ou exige um <code>ApiService</code> com '
                 + 'métodos específicos.',
-            'Eles continuam usando o core (grid, toolbar, tokens) — só não são publicados como parte dele. O core precisa servir um '
+            'O plano punha ali <code>PainelDinamico</code>, <code>ScreenConfigModal</code>, <code>VinculoConfigModal</code> e '
+                + '<code>VinculoGenericoController</code>. No porte, a regra foi aplicada ao <strong>código</strong>, não ao componente: '
+                + 'o que conhecia o ERP era só a ponta (a chamada ao <code>ApiService</code> e o formato da resposta). Cortada a ponta, o resto '
+                + 'entrou no core como <a href="#/dynamic-panel">DynamicPanel</a>, <a href="#/field-layout-editor">FieldLayoutEditor</a> e '
+                + '<a href="#/lazy-sections">LazySections</a>. Em <code>@sk-tecnologia/dev-kit-ui-sankhya</code> ficam os <strong>adaptadores</strong> '
+                + 'do formato do ERP (<code>codMap</code>/<code>codMapPai</code>, tipos <code>PESQUISA</code>/<code>INTEIRO</code>, '
+                + '<code>{cod, desc}</code>, <code>SEQUENCIA</code>) e o <a href="#/nivel-icones">NivelIcones</a>.',
+            'O pacote continua usando o core (grid, toolbar, tokens) — só não é publicado como parte dele. O core precisa servir um '
                 + 'projeto React que não tem Sankhya nenhum atrás; contrabandear o contrato do ERP para dentro dele tornaria a fronteira '
                 + 'invisível e, em pouco tempo, inexistente.'
         ]
@@ -102,9 +111,9 @@ const DECISOES = [
         titulo: 'Sem binding reativo — e o que isso significa em React',
         corpo: [
             'O core não observa nada: <code>mount()</code> reconstrói via <code>innerHTML</code>. O wrapper React traduz isso para '
-                + '"re-mount quando as props mudarem" (<code>useSkComponent</code>), que é o contrato que um componente React precisa '
+                + '"re-mount quando as props mudarem" (<code>useComponent</code>), que é o contrato que um componente React precisa '
                 + 'oferecer. Ver <a href="#/react">Wrappers React</a>.',
-            '<strong>Exceção deliberada:</strong> <a href="#/sk-info-card">SkInfoCard</a> com <code>children</code> usa '
+            '<strong>Exceção deliberada:</strong> <a href="#/info-card">InfoCard</a> com <code>children</code> usa '
                 + '<code>createPortal</code> para o React renderizar o corpo de verdade dentro do chassi desenhado pelo core — '
                 + 'sem innerHTML, preservando estado e eventos. Esse é o padrão a seguir quando um componente portado tiver slot de conteúdo.'
         ]
@@ -113,10 +122,27 @@ const DECISOES = [
         n: 9,
         titulo: 'Z-index em um lugar só',
         corpo: [
-            '<code>--sk-z-dropdown: 10000</code>, <code>--sk-z-tooltip: 10001</code>, <code>--sk-z-modal: 10020</code>, '
-                + '<code>--sk-z-toast: 10050</code>. Na origem esses números estavam espalhados por arquivo. Centralizados, dá para '
+            '<code>--dk-z-dropdown: 10000</code>, <code>--dk-z-tooltip: 10001</code>, <code>--dk-z-modal: 10020</code>, '
+                + '<code>--dk-z-toast: 10050</code>. Na origem esses números estavam espalhados por arquivo. Centralizados, dá para '
                 + 'auditar as sobreposições de uma vez e o host pode deslocar a faixa inteira se precisar conviver com o z-index de outro app.'
         ]
+    },
+    {
+        n: 10,
+        titulo: 'API pública em inglês',
+        corpo: [
+            'Depois do porte, toda a API pública foi traduzida: nomes de componente (<code>Paginador</code> → <code>Pagination</code>, '
+                + '<code>FiltroColuna</code> → <code>ColumnFilter</code>, <code>FiltroLateral</code> → <code>FilterPanel</code>, '
+                + '<code>CamposDinamicos</code> → <code>DynamicFields</code>, <code>AgendaTecnicos</code> → <code>ResourceSchedule</code>, '
+                + '<code>TreeEstrutura</code> → <code>TreeStructure</code>), pastas e arquivos em kebab-case, métodos (<code>destroy</code>, '
+                + '<code>open</code>/<code>close</code>, <code>isOpen</code>, <code>init</code>, <code>getValues</code>), opções, callbacks '
+                + '<code>on*</code>, enums (<code>\'date\' | \'datetime\' | \'time\'</code>), classes <code>.dk-&lt;componente&gt;-*</code> '
+                + 'e ícones (<code>iconSvg</code>, <code>ICONS</code>, <code>registerIcon</code>, <code>renderIcons</code>).',
+            'Comentários, documentação e textos exibidos ao usuário continuam em português. As regras e as tabelas de nome antigo → novo '
+                + 'estão em <code>docs/CONVENCOES.md</code>, que vale para todo componente novo.'
+        ],
+        porque: 'O mesmo componente serve um app React, onde a convenção de props é inglês; a mistura (<code>options.linhas</code> ao lado '
+            + 'de <code>onRowSelect</code>) obrigava quem consome a decorar qual nome estava em qual língua.'
     }
 ];
 
@@ -134,7 +160,7 @@ export default {
                 titulo: 'Arquitetura e decisões',
                 lead: 'Cada seção registra uma decisão e o motivo dela, para que uma mudança futura seja uma '
                     + '<strong>escolha consciente e não um acidente</strong>.',
-                badges: [badge('9 decisões'), badge('espelha docs/ARQUITETURA.md', 'info')]
+                badges: [badge(DECISOES.length + ' decisões'), badge('espelha docs/ARQUITETURA.md', 'info')]
             }),
 
             ...DECISOES.map((d) => secao(d.n + '. ' + d.titulo,

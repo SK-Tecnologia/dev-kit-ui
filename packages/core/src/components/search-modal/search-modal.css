@@ -1,0 +1,212 @@
+/**
+ * search-modal.css
+ * ----------------------------------------------------------------------------
+ * Na origem este arquivo era VAZIO: o componente ligava eventos num markup
+ * fixo que morava na tela (MMS_ArvoreAtivos.html) e era estilizado so por
+ * utilitarias Tailwind. Agora que o componente constroi o proprio DOM
+ * (amarra #2), o estilo precisa vir junto - estas regras sao a traducao
+ * daquelas utilitarias para classes proprias (amarra #4).
+ */
+
+.dk-search-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--dk-z-modal);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 64px 16px 16px;
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.dk-search-modal-overlay.dk-hidden {
+    display: none;
+}
+
+.dk-search-modal-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 680px;
+    max-height: calc(100vh - 128px);
+    border-radius: var(--dk-radius-lg);
+    background: var(--dk-surface);
+    box-shadow: var(--dk-shadow-pop);
+    overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ header */
+
+.dk-search-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--dk-border-soft);
+}
+
+.dk-search-modal-title {
+    flex: 1;
+    margin: 0;
+    font-family: var(--dk-font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--dk-text);
+}
+
+.dk-search-modal-close {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border: 0;
+    border-radius: var(--dk-radius-sm);
+    background: transparent;
+    color: var(--dk-text-muted);
+    cursor: pointer;
+}
+
+.dk-search-modal-close:hover {
+    background: var(--dk-border-soft);
+    color: var(--dk-text);
+}
+
+.dk-search-modal-close .dk-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* ------------------------------------------------------------------- busca */
+
+.dk-search-modal-search {
+    position: relative;
+    padding: 12px 20px;
+}
+
+.dk-search-modal-search-icon {
+    position: absolute;
+    top: 50%;
+    left: 32px;
+    transform: translateY(-50%);
+    display: flex;
+    color: var(--dk-text-faint);
+    pointer-events: none;
+}
+
+.dk-search-modal-search-icon .dk-icon {
+    width: 17px;
+    height: 17px;
+}
+
+.dk-search-modal-input.dk-form-input {
+    width: 100%;
+    padding-left: 38px;
+}
+
+/* ------------------------------------------------------------------ tabela */
+
+.dk-search-modal-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    border-top: 1px solid var(--dk-border-soft);
+}
+
+.dk-search-modal-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dk-search-modal-th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 9px 24px;
+    text-align: left;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--dk-text-faint);
+    background: var(--dk-bg);
+    border-bottom: 1px solid var(--dk-border);
+    white-space: nowrap;
+}
+
+.dk-search-modal-th--code {
+    width: 180px;
+}
+
+.dk-search-modal-th--action {
+    width: 112px;
+}
+
+.dk-search-modal-row {
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.dk-search-modal-row:hover,
+.dk-search-modal-row:focus-visible {
+    background: var(--dk-brand-light);
+    outline: none;
+}
+
+.dk-search-modal-td {
+    padding: 11px 24px;
+    border-bottom: 1px solid var(--dk-border-soft);
+    vertical-align: middle;
+}
+
+.dk-search-modal-td--code {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    color: var(--dk-text-muted);
+}
+
+.dk-search-modal-code {
+    font-weight: 700;
+    color: var(--dk-text);
+}
+
+.dk-search-modal-hidden-id {
+    margin-top: 2px;
+    font-size: 0.625rem;
+    color: var(--dk-text-faint);
+}
+
+.dk-search-modal-td--description {
+    color: var(--dk-text);
+    font-weight: 500;
+}
+
+.dk-search-modal-td--action {
+    text-align: right;
+}
+
+/* O botao "Selecionar" so aparece na linha sob o cursor - na origem isso era
+   `opacity-0 group-hover:opacity-100` do Tailwind. Ele e decorativo: quem
+   captura o clique e a linha inteira, entao nao e um <button>. */
+.dk-search-modal-select-btn {
+    display: inline-block;
+    padding: 3px 11px;
+    border: 1px solid var(--dk-brand-light);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-surface);
+    color: var(--dk-brand-hover);
+    font-size: 0.75rem;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+.dk-search-modal-row:hover .dk-search-modal-select-btn,
+.dk-search-modal-row:focus-visible .dk-search-modal-select-btn {
+    opacity: 1;
+}
+
+.dk-search-modal-empty {
+    padding: 32px 24px;
+    text-align: center;
+    color: var(--dk-text-faint);
+    font-size: 0.875rem;
+}

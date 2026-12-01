@@ -1,4 +1,4 @@
-import {ICONES, icone, SkToast} from '@sk-ui/core';
+import {ICONS, iconSvg, Toast} from '@sk-tecnologia/dev-kit-ui';
 import {h, p, nota, secao, sub, badge, cabecalho, demo, codigo, tabelaMetodos, lista} from '../ui.js';
 
 /** Aliases de nome Ionicons aceitos pelo registry — espelha o ALIAS do core. */
@@ -12,7 +12,12 @@ const ALIASES = [
     ['trash-outline', 'trash-2'], ['settings-outline', 'settings'],
     ['ellipsis-vertical', 'more-vertical'], ['print-outline', 'printer'],
     ['download-outline', 'download'], ['funnel-outline', 'filter'],
-    ['document-text-outline', 'file-text'], ['list-outline', 'clipboard-list']
+    ['document-text-outline', 'file-text'], ['list-outline', 'clipboard-list'],
+    ['people', 'users'], ['people-outline', 'users'], ['locate-outline', 'locate'],
+    ['star-outline', 'star'], ['layers-outline', 'layers'], ['id-card-outline', 'id-card'],
+    ['construct', 'wrench'], ['construct-outline', 'wrench'], ['chatbox', 'message-square'],
+    ['chatbox-outline', 'message-square'], ['chatbox-ellipses-outline', 'message-square-more'],
+    ['cash', 'banknote'], ['cash-outline', 'banknote'], ['grid-outline', 'grid'], ['layout-grid', 'grid']
 ];
 
 export default {
@@ -23,19 +28,19 @@ export default {
     resumo: 'Registry de SVG inline — sem CDN, sem Lucide, sem Ionicons.',
 
     render() {
-        const nomes = Object.keys(ICONES).sort();
+        const nomes = Object.keys(ICONS).sort();
 
         const grade = h('div.doc-icones', ...nomes.map((nome) => {
-            const btn = h('button.doc-icone', {type: 'button', title: 'copiar nome'},
-                h('span', {html: icone(nome)}),
-                h('span.doc-icone-nome', {texto: nome})
+            const btn = h('button.doc-iconSvg', {type: 'button', title: 'copiar nome'},
+                h('span', {html: iconSvg(nome)}),
+                h('span.doc-iconSvg-nome', {texto: nome})
             );
             btn.addEventListener('click', async () => {
                 try {
                     await navigator.clipboard.writeText(nome);
-                    SkToast.success('Copiado', "icone('" + nome + "')");
+                    Toast.success('Copiado', "iconSvg('" + nome + "')");
                 } catch (e) {
-                    SkToast.info('Nome do ícone', nome);
+                    Toast.info('Nome do ícone', nome);
                 }
             });
             return btn;
@@ -43,9 +48,9 @@ export default {
 
         const tamanhos = h('div.doc-linha', {style: 'align-items:center;gap:18px'},
             ...['16px', '20px', '24px', '32px', '48px'].map((t) => h('span', {
-                style: 'display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--sk-brand)',
-                html: icone('settings', {tamanho: t})
-                    + '<small style="color:var(--sk-text-faint);font-size:11px">' + t + '</small>'
+                style: 'display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--dk-brand)',
+                html: iconSvg('settings', {size: t})
+                    + '<small style="color:var(--dk-text-faint);font-size:11px">' + t + '</small>'
             }))
         );
 
@@ -73,43 +78,43 @@ export default {
 
             secao('Catálogo',
                 p('Clique num ícone para copiar o nome.'),
-                demo({titulo: 'ICONES — ' + nomes.length + ' glifos', conteudo: grade, codigo: `
-import {icone, ICONES} from '@sk-ui/core';
+                demo({titulo: 'ICONS — ' + nomes.length + ' glifos', conteudo: grade, codigo: `
+import {iconSvg, ICONS} from '@sk-tecnologia/dev-kit-ui';
 
 // String pronta para concatenar em innerHTML:
-el.innerHTML = icone('calendar');
-el.innerHTML = icone('settings', {classe: 'minha-classe', tamanho: '18px'});
+el.innerHTML = iconSvg('calendar');
+el.innerHTML = iconSvg('settings', {className: 'minha-classe', size: '18px'});
 
 // Ícone desconhecido devolve '' — nunca quebra o render de quem chamou.
-icone('nao-existe');   // → ''
+iconSvg('nao-existe');   // → ''
 
-Object.keys(ICONES);   // os nomes disponíveis
+Object.keys(ICONS);   // os nomes disponíveis
 `})
             ),
 
             secao('Tamanho e cor',
                 p('O SVG usa <code>currentColor</code>: a cor vem do <code>color</code> do elemento pai. '
-                    + 'O tamanho padrão vem da classe <code>.sk-icon</code> e pode ser sobrescrito por <code>opts.tamanho</code>.'),
-                demo({titulo: 'opts.tamanho', conteudo: tamanhos, codigo: `
-icone('settings', {tamanho: '32px'})
-icone('settings', {tamanho: 32})       // número vira px
+                    + 'O tamanho padrão vem da classe <code>.dk-icon</code> e pode ser sobrescrito por <code>opts.size</code>.'),
+                demo({titulo: 'opts.size', conteudo: tamanhos, codigo: `
+iconSvg('settings', {size: '32px'})
+iconSvg('settings', {size: 32})       // número vira px
 
 /* Cor: herdada do pai, via currentColor */
-.meu-botao { color: var(--sk-brand); }
+.meu-botao { color: var(--dk-brand); }
 `})
             ),
 
             secao('Estender sem fork',
-                p('<code>registrarIcone()</code> deixa o consumidor acrescentar glifos próprios — o que evita o pedido de '
+                p('<code>registerIcon()</code> deixa o consumidor acrescentar glifos próprios — o que evita o pedido de '
                     + '"adiciona esse ícone na lib" virar um release.'),
                 codigo(`
-import {registrarIcone, icone} from '@sk-ui/core';
+import {registerIcon, iconSvg} from '@sk-tecnologia/dev-kit-ui';
 
 // Conteúdo INTERNO do <svg> (paths, circles…), em viewBox 0 0 24 24:
-registrarIcone('turbina',
+registerIcon('turbina',
     '<circle cx="12" cy="12" r="3"/><path d="M12 9V2"/><path d="m15 14 6 3"/><path d="m9 14-6 3"/>');
 
-icone('turbina');   // já disponível em qualquer componente que use o registry
+iconSvg('turbina');   // já disponível em qualquer componente que use o registry
 `),
                 nota('Use <code>stroke-width: 2</code>, <code>viewBox="0 0 24 24"</code> e nenhum <code>fill</code>/<code>stroke</code> literal, '
                     + 'para o glifo novo acompanhar o traçado e a cor dos demais.')
@@ -117,14 +122,14 @@ icone('turbina');   // já disponível em qualquer componente que use o registry
 
             secao('API',
                 tabelaMetodos([
-                    {nome: "icone(nome, opts?)", retorno: 'string', desc: 'SVG como string. <code>opts.classe</code> acrescenta classes (a <code>.sk-icon</code> vem sempre); <code>opts.tamanho</code> fixa largura e altura inline.'},
-                    {nome: 'ICONES', retorno: 'Record&lt;string, string&gt;', desc: 'Mapa nome → conteúdo interno do <code>&lt;svg&gt;</code>.'},
-                    {nome: 'registrarIcone(nome, conteudoSvg)', desc: 'Registra ou substitui um glifo.'},
-                    {nome: 'renderizarIcones(raiz?)', desc: 'Troca, dentro da raiz, todo elemento marcado com <code>data-sk-icon="nome"</code> pelo SVG. Também converte markup legado (<code>data-lucide</code>, <code>&lt;ion-icon&gt;</code>).'}
+                    {nome: "iconSvg(nome, opts?)", retorno: 'string', desc: 'SVG como string. <code>opts.className</code> acrescenta classes (a <code>.dk-icon</code> vem sempre); <code>opts.size</code> fixa largura e altura inline.'},
+                    {nome: 'ICONS', retorno: 'Record&lt;string, string&gt;', desc: 'Mapa nome → conteúdo interno do <code>&lt;svg&gt;</code>.'},
+                    {nome: 'registerIcon(nome, conteudoSvg)', desc: 'Registra ou substitui um glifo.'},
+                    {nome: 'renderIcons(raiz?)', desc: 'Troca, dentro da raiz, todo elemento marcado com <code>data-dk-icon="nome"</code> pelo SVG. Também converte markup legado (<code>data-lucide</code>, <code>&lt;ion-icon&gt;</code>).'}
                 ]),
-                nota('<code>renderizarIcones()</code> existe <strong>para a migração</strong>, não para código novo: ela é o equivalente ao '
+                nota('<code>renderIcons()</code> existe <strong>para a migração</strong>, não para código novo: ela é o equivalente ao '
                     + '<code>lucide.createIcons()</code> que os componentes chamavam depois de cada <code>innerHTML</code>. '
-                    + 'Em código novo, chame <code>icone()</code> direto.', {tipo: 'aviso'})
+                    + 'Em código novo, chame <code>iconSvg()</code> direto.', {tipo: 'aviso'})
             ),
 
             secao('Aliases aceitos',
@@ -139,7 +144,7 @@ icone('turbina');   // já disponível em qualquer componente que use o registry
                         h('tbody', ...ALIASES.map(([de, para]) => h('tr',
                             h('td.doc-tabela-nome', {texto: de}),
                             h('td.doc-tabela-tipo', {texto: para}),
-                            h('td', {html: icone(para), style: 'color:var(--sk-text-muted)'})
+                            h('td', {html: iconSvg(para), style: 'color:var(--dk-text-muted)'})
                         )))
                     )
                 )

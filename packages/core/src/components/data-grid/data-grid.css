@@ -1,0 +1,412 @@
+/**
+ * data-grid.css
+ * ----------------------------------------------------------------------------
+ * Grade de leitura (ver data-grid.js).
+ *
+ * Portado de components/SkDataGrid/SkDataGrid.css do addon. Mudou:
+ *   - prefixo `.vinculos-grid-*` -> `.dk-data-grid-*`. O nome antigo era o da
+ *     TELA de origem (abas de vinculo), nao o do componente;
+ *   - as ~33 utilitarias Tailwind que o markup usava viraram regra propria -
+ *     este e o componente que motivou tirar o Tailwind do core
+ *     (ARQUITETURA.md §5);
+ *   - cor literal -> token `--dk-*`;
+ *   - `body.vinculos-col-resizing` virou `body.dk-data-grid-resizing`.
+ */
+
+.dk-data-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--dk-font-sans);
+    font-size: 0.8125rem;
+    color: var(--dk-text);
+}
+
+/* Durante o arrasto de coluna: sem seleção de texto e cursor de resize na
+   página inteira, não só sobre o handle. */
+body.dk-data-grid-resizing {
+    cursor: col-resize;
+    user-select: none;
+}
+
+/* ---------------------------------------------------------------- cabeçalho */
+
+.dk-data-grid thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.dk-data-grid-th {
+    position: relative;
+    padding: 0;
+    text-align: left;
+    vertical-align: middle;
+    background: var(--dk-bg);
+    border-bottom: 1px solid var(--dk-border);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--dk-text-faint);
+    white-space: nowrap;
+}
+
+.dk-data-grid-th-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+    padding: 9px 10px;
+}
+
+.dk-data-grid-th-row > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* O rótulo é um <button> para a ordenação ser acessível por teclado, mas não
+   pode parecer um botão. */
+.dk-data-grid-sort {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.dk-data-grid-sort > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dk-data-grid-sort:hover {
+    color: var(--dk-text);
+}
+
+.dk-data-grid-sort--active {
+    color: var(--dk-brand);
+}
+
+/* O ícone de ordenação só aparece no hover enquanto a coluna não está
+   ordenada — senão toda a faixa de cabeçalho vira um campo de setas. */
+.dk-data-grid-sort-icon {
+    display: flex;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+.dk-data-grid-sort-icon .dk-icon {
+    width: 12px;
+    height: 12px;
+}
+
+.dk-data-grid-th:hover .dk-data-grid-sort-icon,
+.dk-data-grid-sort--active .dk-data-grid-sort-icon {
+    opacity: 1;
+}
+
+.dk-data-grid-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--dk-text-faint);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.12s ease, color 0.12s ease;
+}
+
+.dk-data-grid-filter-btn .dk-icon {
+    width: 12px;
+    height: 12px;
+}
+
+.dk-data-grid-th:hover .dk-data-grid-filter-btn,
+.dk-data-grid-filter-btn--active {
+    opacity: 1;
+}
+
+/* Funil aceso: a coluna está filtrada. É o único indicador de que a grade não
+   está mostrando tudo. */
+.dk-data-grid-filter-btn--active {
+    background: var(--dk-brand-light);
+    color: var(--dk-brand);
+}
+
+.dk-data-grid-filter-btn:hover {
+    color: var(--dk-brand);
+}
+
+.dk-data-grid-th--select,
+.dk-data-grid-th--config {
+    width: 36px;
+    padding: 0 8px;
+    text-align: center;
+}
+
+.dk-data-grid-th--actions {
+    width: auto;
+}
+
+/* Coluna "fantasma" no fim: absorve a sobra quando o container é mais largo
+   que a soma das colunas, em vez de esticar a última coluna real. */
+.dk-data-grid-th--flex,
+.dk-data-grid-td--flex {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+}
+
+.dk-data-grid-config-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--dk-text-faint);
+    cursor: pointer;
+}
+
+.dk-data-grid-config-btn:hover {
+    background: var(--dk-border-soft);
+    color: var(--dk-brand);
+}
+
+.dk-data-grid-config-btn .dk-icon {
+    width: 14px;
+    height: 14px;
+}
+
+/* -------------------------------------------------------- resize de coluna */
+
+.dk-data-grid-resize {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 7px;
+    height: 100%;
+    cursor: col-resize;
+    user-select: none;
+}
+
+.dk-data-grid-resize::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: 3px;
+    width: 1px;
+    height: 60%;
+    background: var(--dk-border);
+    transition: background-color 0.12s ease;
+}
+
+.dk-data-grid-resize:hover::after,
+body.dk-data-grid-resizing .dk-data-grid-resize::after {
+    background: var(--dk-brand);
+}
+
+/* ------------------------------------------------- reordenar coluna (drag) */
+
+.dk-data-grid-th--draggable {
+    cursor: grab;
+}
+
+.dk-data-grid-th--dragging {
+    opacity: 0.4;
+}
+
+.dk-data-grid-th--drag-before {
+    box-shadow: inset 2px 0 0 0 var(--dk-brand);
+}
+
+.dk-data-grid-th--drag-after {
+    box-shadow: inset -2px 0 0 0 var(--dk-brand);
+}
+
+/* ------------------------------------------------------------------ linhas */
+
+.dk-data-grid-tr {
+    cursor: pointer;
+    transition: background-color 0.1s ease;
+}
+
+.dk-data-grid-tr:hover {
+    background: var(--dk-bg);
+}
+
+.dk-data-grid-tr--selected {
+    background: var(--dk-brand-light);
+}
+
+.dk-data-grid-tr--selected:hover {
+    background: var(--dk-brand-light);
+}
+
+.dk-data-grid-td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--dk-border-soft);
+    vertical-align: middle;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dk-data-grid-td--select {
+    width: 36px;
+    padding: 0 8px;
+    text-align: center;
+}
+
+.dk-data-grid-empty {
+    padding: 40px 12px;
+    text-align: center;
+    color: var(--dk-text-faint);
+    font-size: 0.8125rem;
+}
+
+/* ------------------------------------------------------------ edição inline */
+
+.dk-data-grid-cell-input {
+    width: 100%;
+    height: 26px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    outline: none;
+}
+
+.dk-data-grid-cell-input:hover {
+    border-color: var(--dk-border);
+    background: var(--dk-surface);
+}
+
+.dk-data-grid-cell-input:focus {
+    border-color: var(--dk-brand);
+    background: var(--dk-surface);
+    box-shadow: 0 0 0 2px var(--dk-brand-light);
+}
+
+/* ------------------------------------------------------------ ações da linha */
+
+.dk-data-grid-td--actions {
+    width: 1%;
+    padding: 4px 8px;
+    white-space: nowrap;
+}
+
+.dk-data-grid-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+}
+
+.dk-data-grid-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--dk-text-faint);
+    cursor: pointer;
+}
+
+.dk-data-grid-action-btn .dk-icon {
+    width: 15px;
+    height: 15px;
+}
+
+.dk-data-grid-action-btn:hover {
+    background: var(--dk-border-soft);
+    color: var(--dk-brand);
+}
+
+.dk-data-grid-action-btn--danger:hover {
+    background: var(--dk-danger-bg);
+    color: var(--dk-danger);
+}
+
+/* ------------------------------------------------------------------ totais */
+
+.dk-data-grid-tr-total {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+}
+
+.dk-data-grid-td--total {
+    padding: 9px 10px;
+    border-top: 2px solid var(--dk-border);
+    border-bottom: none;
+    background: var(--dk-bg);
+    font-weight: 800;
+    color: var(--dk-text);
+    white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- modo simples */
+
+/* Linhas mais altas e limpas, sem a faixa de cabeçalho cinza. */
+.dk-data-grid--plain {
+    height: 100%;
+}
+
+.dk-data-grid--plain .dk-data-grid-th {
+    background: var(--dk-surface);
+    border-bottom: 1px solid var(--dk-border);
+}
+
+.dk-data-grid--plain .dk-data-grid-td {
+    padding: 13px 12px;
+    font-size: 0.875rem;
+}
+
+.dk-data-grid--plain .dk-data-grid-tr {
+    border-bottom: 1px solid var(--dk-border-soft);
+}
+
+/* O table{height:100%} do modo simples precisa de alguém para absorver a
+   sobra: sem isso, poucas linhas eram esticadas até preencher o host. Todas
+   as linhas de dados ficam com height:0 e a filler (sem este opt-out) recebe
+   100% da sobra. */
+.dk-data-grid--plain thead,
+.dk-data-grid--plain tfoot,
+.dk-data-grid--plain .dk-data-grid-tr,
+.dk-data-grid--plain .dk-data-grid-empty {
+    height: 0;
+}
+
+.dk-data-grid-tr-filler {
+    height: auto;
+}
+
+.dk-data-grid-tr-filler td {
+    padding: 0;
+    border: none;
+}

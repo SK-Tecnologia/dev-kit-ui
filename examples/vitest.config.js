@@ -24,8 +24,8 @@ export default defineConfig({
     },
     resolve: {
         alias: [
-            {find: '@sk-ui/core/sk-ui.css', replacement: resolve(core, 'src/styles/index.css')},
-            {find: '@sk-ui/core', replacement: resolve(core, 'src/index.js')}
+            {find: '@sk-tecnologia/dev-kit-ui/dev-kit-ui.css', replacement: resolve(core, 'src/styles/index.css')},
+            {find: '@sk-tecnologia/dev-kit-ui', replacement: resolve(core, 'src/index.js')}
         ]
     }
 });

@@ -1,0 +1,110 @@
+/**
+ * toast.css - toast de rodape (toast.js).
+ * Portado de components/SkToast/SkToast.css do addon; cores literais trocadas
+ * pelos tokens de styles/tokens.css.
+ */
+
+.dk-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: var(--dk-z-toast);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 320px;
+    max-width: min(440px, calc(100vw - 48px));
+    padding: 16px 44px 16px 16px;
+    background: var(--dk-surface);
+    border-radius: var(--dk-radius-lg);
+    box-shadow: var(--dk-shadow-pop);
+    border: 1px solid var(--dk-border);
+    border-left: 6px solid var(--dk-brand);
+    font-family: var(--dk-font-display);
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.dk-toast--enter,
+.dk-toast--leave {
+    transform: translateY(96px);
+    opacity: 0;
+}
+
+.dk-toast--success { border-left-color: var(--dk-brand); }
+.dk-toast--error { border-left-color: var(--dk-danger); }
+.dk-toast--warning { border-left-color: var(--dk-warning); }
+.dk-toast--info { border-left-color: var(--dk-info); }
+
+/* Icone: so contorno, sem preenchimento; glifo maior pra destaque. */
+.dk-toast-icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dk-toast--success .dk-toast-icon { color: var(--dk-success); }
+.dk-toast--error .dk-toast-icon { color: var(--dk-danger); }
+.dk-toast--warning .dk-toast-icon { color: var(--dk-warning); }
+.dk-toast--info .dk-toast-icon { color: var(--dk-info); }
+
+.dk-toast-icon svg {
+    width: 30px;
+    height: 30px;
+    stroke-width: 2.25;
+}
+
+.dk-toast-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.dk-toast-title {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--dk-text);
+    line-height: 1.25;
+}
+
+.dk-toast-msg {
+    margin: 4px 0 0;
+    font-size: 0.8125rem;
+    color: var(--dk-text-muted);
+    line-height: 1.4;
+}
+
+.dk-toast-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--dk-border);
+    background: transparent;
+    color: var(--dk-text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--dk-radius-sm);
+    padding: 0;
+}
+
+.dk-toast-close:hover {
+    color: var(--dk-text);
+    border-color: #cbd5e1;
+    background: var(--dk-bg);
+}
+
+.dk-toast-close svg {
+    width: 16px;
+    height: 16px;
+}

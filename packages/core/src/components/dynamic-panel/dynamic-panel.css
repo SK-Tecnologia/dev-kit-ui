@@ -1,0 +1,218 @@
+/**
+ * dynamic-panel.css - abas x secoes x campos (dynamic-panel.js). Os campos
+ * em si sao estilizados por dynamic-fields.css.
+ */
+
+.dk-dynamic-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: var(--dk-font-sans);
+    color: var(--dk-text);
+}
+
+/* --- barra de abas (modo 'tabs') --------------------------------------- */
+
+.dk-dynamic-panel-tabs {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--dk-border);
+}
+
+.dk-dynamic-panel-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    margin-bottom: -1px;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--dk-text-muted);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.dk-dynamic-panel-tab:hover {
+    color: var(--dk-text);
+    background: var(--dk-bg);
+}
+
+.dk-dynamic-panel-tab:focus-visible {
+    outline: 2px solid var(--dk-brand);
+    outline-offset: -2px;
+}
+
+.dk-dynamic-panel-tab--active {
+    color: var(--dk-brand);
+    border-bottom-color: var(--dk-brand);
+}
+
+.dk-dynamic-panel-tab-icon {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex-shrink: 0;
+}
+
+.dk-dynamic-panel-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* --- secoes (grupos no modo 'tabs', abas no modo 'sections') ----------- */
+
+.dk-dynamic-panel-section {
+    background: var(--dk-surface);
+    border: 1px solid var(--dk-border-soft);
+    border-radius: var(--dk-radius-lg);
+    box-shadow: var(--dk-shadow-soft);
+    overflow: hidden;
+}
+
+.dk-dynamic-panel-section-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--dk-border-soft);
+    font: inherit;
+    color: var(--dk-text);
+    text-align: left;
+}
+
+button.dk-dynamic-panel-section-header {
+    cursor: pointer;
+}
+
+button.dk-dynamic-panel-section-header:hover {
+    background: var(--dk-bg);
+}
+
+button.dk-dynamic-panel-section-header:focus-visible {
+    outline: 2px solid var(--dk-brand);
+    outline-offset: -2px;
+}
+
+.dk-dynamic-panel-section--collapsed .dk-dynamic-panel-section-header {
+    border-bottom-color: transparent;
+}
+
+.dk-dynamic-panel-section-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    color: var(--dk-brand);
+}
+
+.dk-dynamic-panel-section-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dk-dynamic-panel-section-chevron {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    color: var(--dk-text-faint);
+    transition: transform 0.15s ease;
+}
+
+.dk-dynamic-panel-section--collapsed .dk-dynamic-panel-section-chevron {
+    transform: rotate(-90deg);
+}
+
+.dk-dynamic-panel-section-body {
+    padding: 12px 14px;
+}
+
+.dk-dynamic-panel-section-body[hidden] {
+    display: none;
+}
+
+/* --- estados ------------------------------------------------------------ */
+
+.dk-dynamic-panel-empty {
+    margin: 0;
+    padding: 20px 16px;
+    font-size: 0.8rem;
+    color: var(--dk-text-muted);
+    text-align: center;
+}
+
+.dk-dynamic-panel-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 20px 16px;
+    font-size: 0.8rem;
+    color: var(--dk-text-muted);
+    border-radius: var(--dk-radius);
+}
+
+.dk-dynamic-panel-state--error {
+    color: var(--dk-danger);
+    background: var(--dk-danger-bg);
+}
+
+.dk-dynamic-panel-state-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+
+.dk-dynamic-panel-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--dk-border);
+    border-top-color: var(--dk-brand);
+    border-radius: 50%;
+    animation: dkDynamicPanelSpin 0.7s linear infinite;
+}
+
+.dk-dynamic-panel-retry {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid currentColor;
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-surface);
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dk-dynamic-panel-retry .dk-icon {
+    width: 0.85rem;
+    height: 0.85rem;
+}
+
+@keyframes dkDynamicPanelSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dk-dynamic-panel-spinner,
+    .dk-dynamic-panel-section-chevron {
+        animation: none;
+        transition: none;
+    }
+}

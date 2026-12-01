@@ -1,32 +1,32 @@
 import {afterEach, describe, expect, test, vi} from 'vitest';
 import {act, fireEvent, render, screen} from '@testing-library/react';
 import {useRef, useState} from 'react';
-import {useSkConfirm, useSkToast, useSkTooltip, useSkTreeResizer} from '../src/hooks.js';
+import {useConfirm, useToast, useTooltip, useTreeResizer} from '../src/hooks.js';
 
 afterEach(() => {
     vi.useRealTimers();
 });
 
-describe('useSkToast', () => {
+describe('useToast', () => {
     test('devolve a API do core e mostra o toast', () => {
         function Host() {
-            const toast = useSkToast();
+            const toast = useToast();
             return <button onClick={() => toast.success('Salvo', 'ok')}>mostrar</button>;
         }
         render(<Host />);
 
         fireEvent.click(screen.getByRole('button'));
 
-        const el = document.getElementById('sk-mms-toast');
+        const el = document.getElementById('dk-toast');
         expect(el).not.toBe(null);
-        expect(el.querySelector('.sk-toast-title').textContent).toBe('Salvo');
+        expect(el.querySelector('.dk-toast-title').textContent).toBe('Salvo');
     });
 
     test('a referência é estável entre renders', () => {
         const vistos = [];
         function Host() {
             const [, setN] = useState(0);
-            vistos.push(useSkToast());
+            vistos.push(useToast());
             return <button onClick={() => setN((n) => n + 1)}>re-render</button>;
         }
         render(<Host />);
@@ -38,11 +38,11 @@ describe('useSkToast', () => {
     });
 });
 
-describe('useSkConfirm', () => {
+describe('useConfirm', () => {
     test('abre o diálogo e resolve true no confirmar', async () => {
         let resultado = null;
         function Host() {
-            const confirmar = useSkConfirm();
+            const confirmar = useConfirm();
             return (
                 <button onClick={async () => {
                     resultado = await confirmar({title: 'Excluir?'});
@@ -54,11 +54,11 @@ describe('useSkConfirm', () => {
         render(<Host />);
 
         fireEvent.click(screen.getByText('perguntar'));
-        const overlay = document.getElementById('sk-confirm-dialog-overlay');
-        expect(overlay.classList.contains('sk-hidden')).toBe(false);
+        const overlay = document.querySelector('[data-dk-confirm-dialog]');
+        expect(overlay.classList.contains('dk-hidden')).toBe(false);
 
         await act(async () => {
-            overlay.querySelector('[data-act="confirmar"]').click();
+            overlay.querySelector('[data-action="confirm"]').click();
         });
 
         expect(resultado).toBe(true);
@@ -67,7 +67,7 @@ describe('useSkConfirm', () => {
     test('resolve false no cancelar', async () => {
         let resultado = null;
         function Host() {
-            const confirmar = useSkConfirm();
+            const confirmar = useConfirm();
             return <button onClick={async () => {
                 resultado = await confirmar({});
             }}>perguntar</button>;
@@ -76,17 +76,34 @@ describe('useSkConfirm', () => {
 
         fireEvent.click(screen.getByText('perguntar'));
         await act(async () => {
-            document.querySelector('[data-act="cancelar"]').click();
+            document.querySelector('[data-action="cancel"]').click();
         });
 
         expect(resultado).toBe(false);
+    });
+
+    test('desmontar com o diálogo aberto fecha e resolve false', async () => {
+        let promessa = null;
+        function Host() {
+            const confirmar = useConfirm();
+            return <button onClick={() => {
+                promessa = confirmar({});
+            }}>perguntar</button>;
+        }
+        const {unmount} = render(<Host />);
+
+        fireEvent.click(screen.getByText('perguntar'));
+        unmount();
+
+        expect(await promessa).toBe(false);
+        expect(document.querySelector('[data-dk-confirm-dialog]').classList.contains('dk-hidden')).toBe(true);
     });
 
     test('a função é estável entre renders', () => {
         const vistos = [];
         function Host() {
             const [, setN] = useState(0);
-            vistos.push(useSkConfirm());
+            vistos.push(useConfirm());
             return <button onClick={() => setN((n) => n + 1)}>re-render</button>;
         }
         render(<Host />);
@@ -99,12 +116,12 @@ describe('useSkConfirm', () => {
     });
 });
 
-describe('useSkTooltip', () => {
+describe('useTooltip', () => {
     test('habilita o tooltip enquanto montado', () => {
         vi.useFakeTimers();
         function Host() {
-            useSkTooltip({atrasoMs: 100});
-            return <span data-sk-tooltip="dica">alvo</span>;
+            useTooltip({delayMs: 100});
+            return <span data-dk-tooltip="dica">alvo</span>;
         }
         render(<Host />);
 
@@ -113,34 +130,57 @@ describe('useSkTooltip', () => {
             vi.advanceTimersByTime(100);
         });
 
-        const balao = document.querySelector('.sk-tooltip');
-        expect(balao.classList.contains('sk-tooltip--visivel')).toBe(true);
+        const balao = document.querySelector('.dk-tooltip');
+        expect(balao.classList.contains('dk-tooltip--visible')).toBe(true);
         expect(balao.textContent).toBe('dica');
     });
 
     test('desmontar remove o balão e desliga', () => {
         vi.useFakeTimers();
         function Host() {
-            useSkTooltip({atrasoMs: 10});
-            return <span data-sk-tooltip="dica">alvo</span>;
+            useTooltip({delayMs: 10});
+            return <span data-dk-tooltip="dica">alvo</span>;
         }
         const {unmount} = render(<Host />);
         fireEvent.mouseOver(screen.getByText('alvo'), {clientX: 10, clientY: 10});
         act(() => {
             vi.advanceTimersByTime(10);
         });
-        expect(document.querySelector('.sk-tooltip')).not.toBe(null);
+        expect(document.querySelector('.dk-tooltip')).not.toBe(null);
 
         unmount();
 
-        expect(document.querySelector('.sk-tooltip')).toBe(null);
+        expect(document.querySelector('.dk-tooltip')).toBe(null);
     });
 
-    test('ativo: false não liga nada', () => {
+    test('regressão: o primeiro unmount não desliga para os outros', () => {
+        vi.useFakeTimers();
+        function A() {
+            useTooltip({delayMs: 10});
+            return null;
+        }
+        function B() {
+            useTooltip({delayMs: 10});
+            return <span data-dk-tooltip="dica">alvo</span>;
+        }
+        const a = render(<A />);
+        render(<B />);
+
+        a.unmount();
+
+        fireEvent.mouseOver(screen.getByText('alvo'), {clientX: 10, clientY: 10});
+        act(() => {
+            vi.advanceTimersByTime(10);
+        });
+        const balao = document.querySelector('.dk-tooltip');
+        expect(balao?.classList.contains('dk-tooltip--visible')).toBe(true);
+    });
+
+    test('enabled: false não liga nada', () => {
         vi.useFakeTimers();
         function Host() {
-            useSkTooltip({ativo: false, atrasoMs: 10});
-            return <span data-sk-tooltip="dica">alvo</span>;
+            useTooltip({enabled: false, delayMs: 10});
+            return <span data-dk-tooltip="dica">alvo</span>;
         }
         render(<Host />);
 
@@ -149,14 +189,14 @@ describe('useSkTooltip', () => {
             vi.advanceTimersByTime(100);
         });
 
-        expect(document.querySelector('.sk-tooltip')).toBe(null);
+        expect(document.querySelector('.dk-tooltip')).toBe(null);
     });
 
     test('sem opções, usa o atraso padrão', () => {
         vi.useFakeTimers();
         function Host() {
-            useSkTooltip();
-            return <span data-sk-tooltip="dica">alvo</span>;
+            useTooltip();
+            return <span data-dk-tooltip="dica">alvo</span>;
         }
         render(<Host />);
 
@@ -164,26 +204,26 @@ describe('useSkTooltip', () => {
         act(() => {
             vi.advanceTimersByTime(1499);
         });
-        expect(document.querySelector('.sk-tooltip')?.classList.contains('sk-tooltip--visivel')).toBeFalsy();
+        expect(document.querySelector('.dk-tooltip')?.classList.contains('dk-tooltip--visible')).toBeFalsy();
 
         act(() => {
             vi.advanceTimersByTime(1);
         });
-        expect(document.querySelector('.sk-tooltip').classList.contains('sk-tooltip--visivel')).toBe(true);
+        expect(document.querySelector('.dk-tooltip').classList.contains('dk-tooltip--visible')).toBe(true);
     });
 });
 
-describe('useSkTreeResizer', () => {
+describe('useTreeResizer', () => {
     /** Host com painel + trilho, igual ao uso documentado. */
     function Split({storageKey = 'teste.largura', ...resto}) {
-        const painelRef = useRef(null);
-        const trilhoRef = useRef(null);
+        const panelRef = useRef(null);
+        const handleRef = useRef(null);
         const [largura, setLargura] = useState(null);
-        useSkTreeResizer({painelRef, trilhoRef, storageKey, onChange: setLargura, ...resto});
+        useTreeResizer({panelRef, handleRef, storageKey, onChange: setLargura, ...resto});
         return (
             <div style={{display: 'flex'}}>
-                <aside ref={painelRef} data-testid="painel" />
-                <div ref={trilhoRef} data-testid="trilho" className="sk-tree-resizer-trilho" />
+                <aside ref={panelRef} data-testid="painel" />
+                <div ref={handleRef} data-testid="trilho" className="dk-tree-resizer-handle" />
                 <span data-testid="largura">{largura ?? '—'}</span>
             </div>
         );
@@ -198,12 +238,12 @@ describe('useSkTreeResizer', () => {
     });
 
     test('usa o padrão customizado', () => {
-        const {getByTestId} = render(<Split larguraPadrao={280} larguraMin={100} larguraMax={400} />);
+        const {getByTestId} = render(<Split defaultWidth={280} minWidth={100} maxWidth={400} />);
         expect(getByTestId('painel').style.width).toBe('280px');
     });
 
     test('arrastar o trilho redimensiona', () => {
-        const {getByTestId} = render(<Split larguraPadrao={300} larguraMin={100} larguraMax={600} />);
+        const {getByTestId} = render(<Split defaultWidth={300} minWidth={100} maxWidth={600} />);
         const painel = getByTestId('painel');
         // jsdom não faz layout: o retângulo acompanha o style que o resizer
         // acabou de aplicar (é o que o browser faria, e o mouseup lê daqui
@@ -222,7 +262,7 @@ describe('useSkTreeResizer', () => {
     });
 
     test('desmontar solta os listeners', () => {
-        const {getByTestId, unmount} = render(<Split larguraPadrao={300} larguraMin={100} larguraMax={600} />);
+        const {getByTestId, unmount} = render(<Split defaultWidth={300} minWidth={100} maxWidth={600} />);
         const painel = getByTestId('painel');
         const trilho = getByTestId('trilho');
         painel.getBoundingClientRect = () => {
@@ -239,9 +279,9 @@ describe('useSkTreeResizer', () => {
 
     test('sem refs preenchidas, não quebra', () => {
         function Vazio() {
-            const painelRef = useRef(null);
-            const trilhoRef = useRef(null);
-            useSkTreeResizer({painelRef, trilhoRef});
+            const panelRef = useRef(null);
+            const handleRef = useRef(null);
+            useTreeResizer({panelRef, handleRef});
             return <div />;
         }
         expect(() => render(<Vazio />)).not.toThrow();

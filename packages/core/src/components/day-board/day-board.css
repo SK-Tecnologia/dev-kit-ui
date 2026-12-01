@@ -1,0 +1,412 @@
+/**
+ * day-board.css
+ * ----------------------------------------------------------------------------
+ * Quadro "uma coluna por dia" com cartoes, chips e paleta de recursos (ver
+ * day-board.js).
+ *
+ * Portado de components/SkQuadroDiario/SkQuadroDiario.css do addon. Mudou:
+ * cor literal -> token, classes em ingles com prefixo `dk-day-board-`
+ * (`--dragging`, `--drop-target`, `--selected`, `--highlighted`, `--warning`).
+ * Larguras das colunas em custom properties sobrescreviveis:
+ * `--dk-day-board-column-width`, `--dk-day-board-backlog-width`,
+ * `--dk-day-board-sidebar-width`.
+ */
+
+.dk-day-board {
+    --dk-day-board-column-width: 230px;
+    --dk-day-board-backlog-width: 250px;
+    --dk-day-board-sidebar-width: 240px;
+    display: flex;
+    gap: 10px;
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    font-family: var(--dk-font-sans);
+}
+
+.dk-day-board-sidebar {
+    flex: 0 0 var(--dk-day-board-sidebar-width);
+    width: var(--dk-day-board-sidebar-width);
+    overflow-y: auto;
+    padding: 10px 0 10px 10px;
+    box-sizing: border-box;
+}
+
+.dk-day-board-columns {
+    flex: 1 1 auto;
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    min-width: 0;
+    padding: 10px;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+
+/* ----------------------------------------------------------------- colunas */
+
+.dk-day-board-column {
+    flex: 0 0 var(--dk-day-board-column-width);
+    width: var(--dk-day-board-column-width);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border: 1px solid var(--dk-border-soft);
+    border-radius: var(--dk-radius);
+    background: var(--dk-bg);
+    transition: background-color 0.1s ease, outline-color 0.1s ease;
+}
+
+.dk-day-board-column--backlog {
+    flex-basis: var(--dk-day-board-backlog-width);
+    width: var(--dk-day-board-backlog-width);
+    border-color: var(--dk-warning-bg);
+    background: var(--dk-warning-bg);
+}
+
+.dk-day-board-column--weekend {
+    background: var(--dk-border-soft);
+}
+
+.dk-day-board-column--drop-target {
+    outline: 2px dashed var(--dk-brand);
+    outline-offset: -2px;
+    background: var(--dk-brand-light);
+}
+
+.dk-day-board-column-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 6px 6px;
+    border-bottom: 1px solid var(--dk-border-soft);
+}
+
+.dk-day-board-column--backlog .dk-day-board-column-header {
+    align-items: flex-start;
+    padding-left: 12px;
+}
+
+.dk-day-board-column-top {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--dk-text-faint);
+}
+
+.dk-day-board-column-day {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--dk-text);
+}
+
+.dk-day-board-column--today .dk-day-board-column-day {
+    color: var(--dk-brand-hover);
+}
+
+.dk-day-board-column-footer {
+    margin-top: 2px;
+    font-size: 0.625rem;
+    font-weight: 700;
+    color: var(--dk-text-faint);
+}
+
+.dk-day-board-column-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 80px;
+    padding: 8px;
+    overflow-y: auto;
+}
+
+.dk-day-board-empty {
+    padding: 16px 4px;
+    text-align: center;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--dk-text-faint);
+}
+
+/* ---------------------------------------------------------------- cartões */
+
+.dk-day-board-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px;
+    border: 1px solid var(--dk-border-soft);
+    border-radius: 10px;
+    background: var(--dk-surface);
+    box-shadow: var(--dk-shadow-soft);
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.dk-day-board-card[draggable="true"] {
+    cursor: grab;
+}
+
+.dk-day-board-card:hover {
+    transform: translateY(-1px);
+    border-color: var(--dk-border);
+}
+
+.dk-day-board-card--dragging,
+.dk-day-board-palette-item--dragging {
+    opacity: 0.5;
+}
+
+.dk-day-board-card--selected {
+    outline: 2px solid var(--dk-brand-hover);
+    outline-offset: 1px;
+}
+
+.dk-day-board-card--drop-target {
+    outline: 2px dashed var(--dk-brand);
+    outline-offset: 1px;
+    background: var(--dk-brand-light);
+}
+
+.dk-day-board-card-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+/* A cor da tag e do ponto de status vem do DADO (do registro), não do tema —
+   por isso continuam inline no JS. */
+.dk-day-board-card-tag {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 6px;
+    color: var(--dk-surface);
+    font-size: 0.625rem;
+    font-weight: 800;
+}
+
+.dk-day-board-card-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--dk-text);
+}
+
+.dk-day-board-card-subtitle {
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    color: var(--dk-text-muted);
+}
+
+.dk-day-board-card-badges,
+.dk-day-board-card-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.dk-day-board-card-chips {
+    min-height: 22px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--dk-border);
+}
+
+.dk-day-board-chips-empty {
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: var(--dk-text-faint);
+}
+
+.dk-day-board-card-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.625rem;
+    font-weight: 700;
+    color: var(--dk-text-muted);
+}
+
+.dk-day-board-status-dot {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+/* ----------------------------------------------------------------- badges */
+
+.dk-day-board-badge {
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-size: 0.625rem;
+    font-weight: 700;
+    background: var(--dk-border-soft);
+    color: var(--dk-text-muted);
+}
+
+.dk-day-board-badge--success {
+    background: var(--dk-brand-light);
+    color: var(--dk-success);
+}
+
+.dk-day-board-badge--danger {
+    background: var(--dk-danger-bg);
+    color: var(--dk-danger-hover);
+}
+
+.dk-day-board-badge--warning {
+    background: var(--dk-warning-bg);
+    color: var(--dk-warning);
+}
+
+.dk-day-board-badge--info {
+    background: var(--dk-info-bg);
+    color: var(--dk-info);
+}
+
+/* ------------------------------------------------------------------- chips */
+
+.dk-day-board-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+    padding: 1px 4px 1px 2px;
+    border-radius: 999px;
+    background: var(--dk-border-soft);
+    color: var(--dk-text);
+    font-size: 0.6875rem;
+    font-weight: 600;
+}
+
+.dk-day-board-chip--highlighted {
+    background: var(--dk-brand-light);
+    color: var(--dk-success);
+}
+
+/* Alerta vence o destaque: é o que o usuário precisa ver primeiro. */
+.dk-day-board-chip--warning {
+    background: var(--dk-danger-bg);
+    color: var(--dk-danger-hover);
+}
+
+.dk-day-board-chip-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 110px;
+    padding-left: 2px;
+}
+
+.dk-day-board-chip-btn,
+.dk-day-board-chip-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font-size: 12px;
+}
+
+.dk-day-board-chip-btn {
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.dk-day-board-chip-btn:hover,
+.dk-day-board-chip-btn:focus-visible {
+    opacity: 1;
+}
+
+.dk-day-board-chip--highlighted .dk-day-board-star {
+    fill: currentColor;
+}
+
+/* ----------------------------------------------------------------- paleta */
+
+.dk-day-board-palette {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--dk-font-sans);
+}
+
+.dk-day-board-palette-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--dk-border-soft);
+    border-radius: 10px;
+    background: var(--dk-surface);
+    box-shadow: var(--dk-shadow-soft);
+    cursor: grab;
+}
+
+.dk-day-board-palette-item:hover {
+    border-color: var(--dk-brand);
+}
+
+.dk-day-board-palette-item--disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+
+.dk-day-board-palette-item--disabled:hover {
+    border-color: var(--dk-border-soft);
+}
+
+.dk-day-board-palette-grip {
+    flex-shrink: 0;
+    display: inline-flex;
+    font-size: 16px;
+    color: var(--dk-text-faint);
+}
+
+.dk-day-board-palette-texts {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.dk-day-board-palette-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--dk-text);
+}
+
+.dk-day-board-palette-subtitle {
+    font-size: 0.625rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--dk-text-faint);
+}
+
+.dk-day-board-palette-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.dk-day-board-palette-info {
+    white-space: nowrap;
+    font-size: 0.625rem;
+    font-weight: 700;
+    color: var(--dk-text-muted);
+}

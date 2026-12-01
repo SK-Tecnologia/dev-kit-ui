@@ -1,21 +1,23 @@
 {
-  "name": "@sk-ui/react",
+  "name": "@sk-tecnologia/dev-kit-ui-react",
   "version": "0.1.0",
-  "description": "Wrappers React finos sobre @sk-ui/core.",
-  "license": "UNLICENSED",
+  "description": "Wrappers React finos sobre @sk-tecnologia/dev-kit-ui.",
+  "license": "MIT",
   "type": "module",
   "files": [
     "dist",
-    "src"
+    "src",
+    "README.md",
+    "LICENSE"
   ],
-  "main": "./dist/sk-ui-react.cjs",
-  "module": "./dist/sk-ui-react.js",
+  "main": "./dist/dev-kit-ui-react.cjs",
+  "module": "./dist/dev-kit-ui-react.js",
   "types": "./dist/types/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
-      "import": "./dist/sk-ui-react.js",
-      "require": "./dist/sk-ui-react.cjs"
+      "import": "./dist/dev-kit-ui-react.js",
+      "require": "./dist/dev-kit-ui-react.cjs"
     },
     "./package.json": "./package.json"
   },
@@ -24,10 +26,11 @@
     "types": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:cov": "vitest run --coverage"
+    "test:cov": "vitest run --coverage",
+    "prepack": "cp ../../LICENSE ."
   },
   "dependencies": {
-    "@sk-ui/core": "0.1.0"
+    "@sk-tecnologia/dev-kit-ui": "0.1.0"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -46,6 +49,25 @@
     "vitest": "^2.1.9"
   },
   "publishConfig": {
-    "access": "restricted"
-  }
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SK-Tecnologia/dev-kit-ui.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://github.com/SK-Tecnologia/dev-kit-ui#readme",
+  "bugs": {
+    "url": "https://github.com/SK-Tecnologia/dev-kit-ui/issues"
+  },
+  "keywords": [
+    "ui",
+    "components",
+    "vanilla-js",
+    "react",
+    "sankhya",
+    "addon",
+    "dev-kit-ui"
+  ]
 }

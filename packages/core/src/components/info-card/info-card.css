@@ -1,0 +1,56 @@
+/**
+ * info-card.css - card branco "icone + titulo + corpo" (info-card.js).
+ */
+
+.dk-info-card {
+    background: var(--dk-surface);
+    border: 1px solid var(--dk-border-soft);
+    border-radius: var(--dk-radius-lg);
+    box-shadow: var(--dk-shadow-soft);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.dk-info-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--dk-border-soft);
+}
+
+.dk-info-card-title {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.dk-info-card-icon {
+    width: 1rem;
+    height: 1rem;
+    color: #00a857;
+    flex-shrink: 0;
+}
+
+.dk-info-card-actions {
+    flex-shrink: 0;
+}
+
+.dk-info-card-body {
+    padding: 14px 16px;
+    font-size: 0.8rem;
+    color: #475569;
+}
+
+.dk-info-card-body:empty::before,
+.dk-info-card-body.dk-info-card-body--empty::before {
+    content: attr(data-empty-text);
+    color: var(--dk-text-faint);
+    font-style: italic;
+}

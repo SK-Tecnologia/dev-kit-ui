@@ -1,0 +1,89 @@
+name: Release
+
+# Dispara ao empurrar uma tag vX.Y.Z (a mesma versao dos package.json).
+#   git tag v0.1.0 && git push origin v0.1.0
+#
+# Faz tres coisas:
+#   1. publica @sk-tecnologia/dev-kit-ui e @sk-tecnologia/dev-kit-ui-react no
+#      GitHub Packages (npm.pkg.github.com);
+#   2. grava o dist/ dos dois pacotes num commit da branch `cdn` e cria a tag
+#      `cdn-X.Y.Z`, que o jsDelivr serve como CDN:
+#      https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-X.Y.Z/core/dev-kit-ui.global.js
+#   3. cria a GitHub Release com os arquivos do dist anexados.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: "@sk-tecnologia"
+
+      - name: Conferir versao da tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          for p in packages/core packages/react; do
+            PKG=$(node -p "require('./$p/package.json').version")
+            if [ "$PKG" != "$VERSION" ]; then
+              echo "::error::$p/package.json esta em $PKG, a tag e $VERSION"; exit 1
+            fi
+          done
+
+      - run: npm ci
+      - run: npm run check
+
+      - name: Publicar no GitHub Packages
+        run: |
+          npm publish -w packages/core
+          npm publish -w packages/react
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publicar dist na branch cdn (jsDelivr)
+        run: |
+          rm -rf /tmp/cdn && mkdir -p /tmp/cdn
+          cp -r packages/core/dist /tmp/cdn/core
+          cp -r packages/react/dist /tmp/cdn/react
+          cp LICENSE /tmp/cdn/
+          printf '# dev-kit-ui %s (CDN)\n\nGerado pelo workflow Release a partir de `v%s`. Nao edite.\n' "$VERSION" "$VERSION" > /tmp/cdn/README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin cdn >/dev/null; then
+            git fetch origin cdn
+            git switch cdn
+          else
+            git switch --orphan cdn
+          fi
+          git rm -rq --ignore-unmatch . || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/cdn/. .
+          git add -A
+          git commit -m "cdn: v$VERSION"
+          git tag "cdn-$VERSION"
+          git push origin cdn "cdn-$VERSION"
+
+      - name: Criar GitHub Release
+        run: |
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes \
+            /tmp/cdn/core/dev-kit-ui.global.js \
+            /tmp/cdn/core/dev-kit-ui.global.css \
+            /tmp/cdn/core/dev-kit-ui.css \
+            /tmp/cdn/core/dev-kit-ui.js
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

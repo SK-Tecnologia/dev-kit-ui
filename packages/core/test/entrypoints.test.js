@@ -8,30 +8,37 @@ import {describe, expect, test} from 'vitest';
 import * as core from '../src/index.js';
 
 const COMPONENTES = [
-    'SkToast',
-    'SkTooltip',
-    'SkConfirmDialog',
-    'SkPaginador',
-    'SkInfoCard',
-    'SkCustomSelect',
-    'SkDatePicker',
-    'SkSearchModal',
-    'SkFiltroColuna',
-    'SkFileGallery',
-    'SkFiltroLateral',
-    'SkDataGrid',
-    'SkGridColumnConfig',
-    'SkGridToolbar',
-    'SkFormToolbar',
-    'SkCamposDinamicos',
-    'SkTree',
-    'SkTreeDragDrop',
-    'SkPlanningTimeline',
-    'SkPlanningTimelineDragDrop',
-    'SkAgendaTecnicos',
-    'SkAgendaTecnicosDragDrop',
-    'SkTreeEstrutura',
-    'SkTreeResizer'
+    'Toast',
+    'Tooltip',
+    'ConfirmDialog',
+    'Pagination',
+    'InfoCard',
+    'CustomSelect',
+    'DatePicker',
+    'SearchModal',
+    'ColumnFilter',
+    'FileGallery',
+    'FilterPanel',
+    'DataGrid',
+    'GridColumnConfig',
+    'GridToolbar',
+    'FormToolbar',
+    'DynamicFields',
+    'Tree',
+    'TreeDragDrop',
+    'PlanningTimeline',
+    'PlanningTimelineDragDrop',
+    'ResourceSchedule',
+    'ResourceScheduleDragDrop',
+    'DayBoard',
+    'DayBoardDragDrop',
+    'TreeStructure',
+    'TreeResizer',
+    'MultiSelect',
+    'ColorPicker',
+    'FieldLayoutEditor',
+    'LazySections',
+    'DynamicPanel'
 ];
 
 describe('índice ESM', () => {
@@ -40,8 +47,13 @@ describe('índice ESM', () => {
     });
 
     test('exporta os utilitários públicos', () => {
-        ['icone', 'ICONES', 'registrarIcone', 'renderizarIcones', 'escapeHtml', 'escapeAttr', 'fecharSelects',
-            'CONDICOES_FILTRO', 'ICONE_POR_TIPO', 'TIPOS_IMAGEM']
+        ['iconSvg', 'ICONS', 'registerIcon', 'renderIcons', 'escapeHtml', 'escapeAttr', 'closeAllSelects',
+            'renderDynamicFields', 'renderDynamicField', 'wireDynamicFields', 'defaultDescriptionField',
+            'formatDisplayDate', 'normalizeLayout', 'groupFields', 'FIELD_LAYOUT_PROPERTIES',
+            'DEFAULT_COLOR_PALETTE', 'DEFAULT_RECENT_STORAGE_KEY', 'diffDays', 'addDays',
+            'FILTER_CONDITIONS', 'FILE_TYPE_ICONS', 'IMAGE_TYPES',
+            'renderFormToolbarLeft', 'renderFormToolbarRight', 'renderFormToolbarMenu',
+            'renderBadge', 'BADGE_VARIANTS']
             .forEach((nome) => expect(core[nome], nome).toBeDefined());
     });
 
@@ -52,16 +64,40 @@ describe('índice ESM', () => {
 });
 
 describe('globais do IIFE', () => {
-    test('publica cada componente em window e no namespace SkUI', async () => {
+    test('publica cada componente em window e no namespace DevKitUI', async () => {
         await import('../src/global.js');
 
         COMPONENTES.forEach((nome) => {
             expect(window[nome], 'window.' + nome).toBeDefined();
-            expect(window.SkUI[nome], 'SkUI.' + nome).toBeDefined();
+            expect(window.DevKitUI[nome], 'DevKitUI.' + nome).toBeDefined();
             expect(window[nome]).toBe(core[nome]);
         });
 
-        expect(window.SkUI.VERSION).toBe(core.VERSION);
-        expect(window.SkUI.icones.icone).toBe(core.icone);
+        expect(window.DevKitUI.VERSION).toBe(core.VERSION);
+        expect(window.DevKitUI.icons.iconSvg).toBe(core.iconSvg);
+    });
+
+    test('publica os utilitários ESM em namespaces do DevKitUI, sem poluir window', async () => {
+        await import('../src/global.js');
+        const ns = window.DevKitUI;
+        const esperado = {
+            select: ['closeAllSelects'],
+            formToolbar: ['renderFormToolbarLeft', 'renderFormToolbarRight', 'renderFormToolbarMenu'],
+            badge: ['renderBadge', 'BADGE_VARIANTS'],
+            dynamicFields: ['renderDynamicFields', 'renderDynamicField', 'wireDynamicFields',
+                'defaultDescriptionField', 'formatDisplayDate'],
+            layout: ['normalizeLayout', 'groupFields', 'FIELD_LAYOUT_PROPERTIES'],
+            colorUtils: ['DEFAULT_COLOR_PALETTE', 'DEFAULT_RECENT_STORAGE_KEY', 'getRecentColors'],
+            filters: ['FILTER_CONDITIONS'],
+            files: ['FILE_TYPE_ICONS', 'IMAGE_TYPES'],
+            dates: ['diffDays', 'addDays'],
+            dom: ['escapeHtml', 'escapeAttr']
+        };
+        Object.keys(esperado).forEach((grupo) => {
+            esperado[grupo].forEach((nome) => {
+                expect(ns[grupo][nome], 'DevKitUI.' + grupo + '.' + nome).toBe(core[nome]);
+                expect(window[nome], 'window.' + nome).toBeUndefined();
+            });
+        });
     });
 });

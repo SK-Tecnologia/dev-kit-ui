@@ -1,4 +1,4 @@
-import {SkToast} from '@sk-ui/core';
+import {Toast} from '@sk-tecnologia/dev-kit-ui';
 import {h, p, nota, secao, sub, badge, cabecalho, demo, codigo, lista} from '../ui.js';
 
 /**
@@ -6,18 +6,18 @@ import {h, p, nota, secao, sub, badge, cabecalho, demo, codigo, lista} from '../
  * lado com o arquivo.
  */
 const GRUPOS = [
-    ['Marca', ['--sk-brand', '--sk-brand-hover', '--sk-brand-light', '--sk-brand-dark', '--sk-brand-gray', '--sk-accent']],
-    ['Superfícies', ['--sk-bg', '--sk-surface', '--sk-border', '--sk-border-soft']],
-    ['Texto', ['--sk-text', '--sk-text-muted', '--sk-text-faint']],
-    ['Estados', ['--sk-danger', '--sk-danger-hover', '--sk-danger-bg', '--sk-warning', '--sk-warning-bg', '--sk-info', '--sk-info-bg', '--sk-success']]
+    ['Marca', ['--dk-brand', '--dk-brand-hover', '--dk-brand-light', '--dk-brand-dark', '--dk-brand-gray', '--dk-accent']],
+    ['Superfícies', ['--dk-bg', '--dk-surface', '--dk-border', '--dk-border-soft']],
+    ['Texto', ['--dk-text', '--dk-text-muted', '--dk-text-faint']],
+    ['Estados', ['--dk-danger', '--dk-danger-hover', '--dk-danger-bg', '--dk-warning', '--dk-warning-bg', '--dk-info', '--dk-info-bg', '--dk-success']]
 ];
 
 const NAO_COR = [
-    ['Sombras', ['--sk-shadow-soft', '--sk-shadow-glow', '--sk-shadow-pop']],
-    ['Raios', ['--sk-radius-sm', '--sk-radius', '--sk-radius-lg', '--sk-radius-xl']],
-    ['Métricas de formulário', ['--sk-campo-h', '--sk-campo-w', '--sk-label-col', '--sk-lookup-cod-w']],
-    ['Tipografia', ['--sk-font-sans', '--sk-font-display']],
-    ['Empilhamento', ['--sk-z-dropdown', '--sk-z-tooltip', '--sk-z-modal', '--sk-z-toast']]
+    ['Sombras', ['--dk-shadow-soft', '--dk-shadow-glow', '--dk-shadow-pop']],
+    ['Raios', ['--dk-radius-sm', '--dk-radius', '--dk-radius-lg', '--dk-radius-xl']],
+    ['Métricas de formulário', ['--dk-campo-h', '--dk-campo-w', '--dk-label-col', '--dk-lookup-cod-w']],
+    ['Tipografia', ['--dk-font-sans', '--dk-font-display']],
+    ['Empilhamento', ['--dk-z-dropdown', '--dk-z-tooltip', '--dk-z-modal', '--dk-z-toast']]
 ];
 
 function lerToken(nome) {
@@ -53,20 +53,20 @@ export default {
             }))
         ));
 
-        // Palco: trocar --sk-brand em :root e ver os componentes (e a propria
+        // Palco: trocar --dk-brand em :root e ver os componentes (e a propria
         // casca da documentacao) reagirem. E a prova de que nenhum componente
         // usa cor literal.
         const corInput = h('input.doc-controle-campo', {type: 'color', value: '#22c55e'});
         const btnRestaurar = h('button.doc-chip', {type: 'button', texto: '↻ restaurar'});
 
         const aplicar = (hex) => {
-            document.documentElement.style.setProperty('--sk-brand', hex);
-            document.documentElement.style.setProperty('--sk-brand-hover', escurecer(hex, 0.18));
-            document.documentElement.style.setProperty('--sk-brand-light', clarear(hex, 0.84));
+            document.documentElement.style.setProperty('--dk-brand', hex);
+            document.documentElement.style.setProperty('--dk-brand-hover', escurecer(hex, 0.18));
+            document.documentElement.style.setProperty('--dk-brand-light', clarear(hex, 0.84));
             relerTodos();
         };
         const restaurar = () => {
-            ['--sk-brand', '--sk-brand-hover', '--sk-brand-light']
+            ['--dk-brand', '--dk-brand-hover', '--dk-brand-light']
                 .forEach((n) => document.documentElement.style.removeProperty(n));
             corInput.value = '#22c55e';
             relerTodos();
@@ -77,18 +77,18 @@ export default {
         btnRestaurar.addEventListener('click', restaurar);
 
         const btnToast = h('button.doc-btn.doc-btn--primario', {type: 'button', texto: 'disparar um toast'});
-        btnToast.addEventListener('click', () => SkToast.success('Tema aplicado', 'O componente leu o token novo.'));
+        btnToast.addEventListener('click', () => Toast.success('Tema aplicado', 'O componente leu o token novo.'));
 
         const palco = h('div',
             h('div.doc-linha',
                 h('label.doc-controle',
-                    h('span.doc-controle-rotulo', {texto: '--sk-brand'}),
+                    h('span.doc-controle-rotulo', {texto: '--dk-brand'}),
                     corInput
                 ),
                 btnToast,
                 h('button.doc-btn', {type: 'button', texto: 'botão secundário'})
             ),
-            h('p', {style: 'margin:14px 0 0;font-size:12.5px;color:var(--sk-text-muted)',
+            h('p', {style: 'margin:14px 0 0;font-size:12.5px;color:var(--dk-text-muted)',
                 html: 'A casca desta documentação também usa os tokens — por isso ela muda junto. '
                     + 'Nenhum componente da biblioteca usa cor literal.'})
         );
@@ -98,9 +98,9 @@ export default {
                 grupo: 'Fundação',
                 titulo: 'Tokens CSS',
                 lead: '<code>src/styles/tokens.css</code> é a fonte única. Todo token é sobrescrevível pelo host: basta redeclarar em '
-                    + '<code>:root</code> — ou em qualquer ancestral — depois de importar o <code>sk-ui.css</code>.',
+                    + '<code>:root</code> — ou em qualquer ancestral — depois de importar o <code>dev-kit-ui.css</code>.',
                 badges: [
-                    badge('--sk-*', 'info'),
+                    badge('--dk-*', 'info'),
                     badge('fallback para --mms-*'),
                     badge('nenhuma cor literal nos componentes', 'ok')
                 ]
@@ -111,29 +111,29 @@ export default {
                 demo({titulo: 'sobrescrita de token em :root', conteudo: palco, acoes: [btnRestaurar],
                     codigo: `
 /* No app React — uma vez, depois de importar o CSS da lib: */
-@import '@sk-ui/core/sk-ui.css';
+@import '@sk-tecnologia/dev-kit-ui/dev-kit-ui.css';
 
 :root {
-    --sk-brand: #0ea5e9;
-    --sk-brand-hover: #0284c7;
-    --sk-brand-light: #e0f2fe;
+    --dk-brand: #0ea5e9;
+    --dk-brand-hover: #0284c7;
+    --dk-brand-light: #e0f2fe;
 }
 
 /* Escopo local também funciona — o token é herdado: */
 .painel-critico {
-    --sk-brand: var(--sk-danger);
+    --dk-brand: var(--dk-danger);
 }
 `})
             ),
 
             secao('Compatibilidade com o addon',
                 p('Cada token tem fallback para o <code>--mms-*</code> equivalente:'),
-                codigo(`--sk-brand: var(--mms-brand, #22c55e);`),
+                codigo(`--dk-brand: var(--mms-brand, #22c55e);`),
                 p('Com isso, uma tela do addon que já define <code>--mms-brand</code> continua mandando na cor durante a migração, '
                     + 'sem alteração nenhuma. Na origem, os mesmos <code>--mms-*</code> estavam <strong>duplicados no topo dos 7 CSS de tela</strong>.'),
                 nota('<strong>Divergência herdada, ainda não resolvida.</strong> O valor real em uso nos <code>--mms-brand</code> das telas é '
                     + '<code>#22c55e</code>, mas a skill <code>mms-design-system</code> do addon documenta <code>#00e277</code> como cor de marca. '
-                    + 'Os dois estão expostos (<code>--sk-brand</code> e <code>--sk-accent</code>) até alguém decidir qual é a marca — '
+                    + 'Os dois estão expostos (<code>--dk-brand</code> e <code>--dk-accent</code>) até alguém decidir qual é a marca — '
                     + 'é decisão de design, não de engenharia.', {tipo: 'aviso'})
             ),
 
@@ -158,16 +158,16 @@ export default {
                 p('Na origem esses números estavam espalhados por arquivo. Centralizados, dá para auditar as sobreposições de uma vez '
                     + '— e o host pode deslocar a faixa inteira se precisar conviver com o z-index de outro app.'),
                 lista([
-                    '<code>--sk-z-dropdown: 10000</code> — lista do <a href="#/sk-custom-select">SkCustomSelect</a>, popup do <a href="#/sk-date-picker">SkDatePicker</a>.',
-                    '<code>--sk-z-tooltip: 10001</code> — <a href="#/sk-tooltip">SkTooltip</a>, logo acima dos dropdowns.',
-                    '<code>--sk-z-modal: 10020</code> — overlay do <a href="#/sk-confirm-dialog">SkConfirmDialog</a>.',
-                    '<code>--sk-z-toast: 10050</code> — <a href="#/sk-toast">SkToast</a>, acima de tudo: é o que confirma a ação que fechou o modal.'
+                    '<code>--dk-z-dropdown: 10000</code> — lista do <a href="#/custom-select">CustomSelect</a>, popup do <a href="#/date-picker">DatePicker</a>.',
+                    '<code>--dk-z-tooltip: 10001</code> — <a href="#/tooltip">Tooltip</a>, logo acima dos dropdowns.',
+                    '<code>--dk-z-modal: 10020</code> — overlay do <a href="#/confirm-dialog">ConfirmDialog</a>.',
+                    '<code>--dk-z-toast: 10050</code> — <a href="#/toast">Toast</a>, acima de tudo: é o que confirma a ação que fechou o modal.'
                 ])
             ),
 
             secao('Classes de chassi',
-                p('<code>src/styles/base.css</code> traz <code>.sk-form-input</code>, <code>.sk-form-label</code>, '
-                    + '<code>.sk-custom-scrollbar</code> e <code>.sk-checkbox-custom</code>, com os nomes antigos mantidos como alias.'),
+                p('<code>src/styles/base.css</code> traz <code>.dk-form-input</code>, <code>.dk-form-label</code>, '
+                    + '<code>.dk-custom-scrollbar</code> e <code>.dk-checkbox-custom</code>, com os nomes antigos mantidos como alias.'),
                 nota('A origem usava essas classes <em>dentro</em> dos componentes mas as definia no CSS de cada <strong>tela</strong>. '
                     + 'Um componente que só fica certo se a tela trouxer o CSS dele não é reusável — por isso elas vêm junto no pacote.')
             )

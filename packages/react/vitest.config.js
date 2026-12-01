@@ -8,7 +8,7 @@ export default defineConfig({
         // build prévio e refletir a árvore de trabalho.
         alias: [
             {
-                find: '@sk-ui/core',
+                find: '@sk-tecnologia/dev-kit-ui',
                 replacement: resolve(import.meta.dirname, '../core/src/index.js')
             }
         ]

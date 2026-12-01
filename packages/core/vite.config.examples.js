@@ -24,16 +24,16 @@ export default defineConfig({
     resolve: {
         /**
          * Array (e nao objeto) porque a ORDEM importa: o alias do .css precisa
-         * ser avaliado antes do alias do pacote, senao '@sk-ui/core/sk-ui.css'
-         * vira '<...>/src/index.js/sk-ui.css'.
+         * ser avaliado antes do alias do pacote, senao '@sk-tecnologia/dev-kit-ui/dev-kit-ui.css'
+         * vira '<...>/src/index.js/dev-kit-ui.css'.
          */
         alias: [
             {
-                find: '@sk-ui/core/sk-ui.css',
+                find: '@sk-tecnologia/dev-kit-ui/dev-kit-ui.css',
                 replacement: resolve(import.meta.dirname, 'src/styles/index.css')
             },
             {
-                find: '@sk-ui/core',
+                find: '@sk-tecnologia/dev-kit-ui',
                 replacement: resolve(import.meta.dirname, 'src/index.js')
             }
         ]

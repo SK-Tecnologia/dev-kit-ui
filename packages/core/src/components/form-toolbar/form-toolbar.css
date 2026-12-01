@@ -1,0 +1,38 @@
+/**
+ * form-toolbar.css
+ * ----------------------------------------------------------------------------
+ * Faixa de botoes de formulario (ver form-toolbar.js).
+ *
+ * Quase tudo que este componente precisa mora em internal/menu.css, que ele
+ * compartilha com o GridToolbar: o botao-icone (`.dk-toolbar-btn`, antes
+ * duplicado como `.mms-toolbar-icon-btn` e `.dk-form-toolbar-icon-btn` com
+ * regras praticamente iguais) e o menu de acoes. O que sobra aqui e so o
+ * layout da faixa - que na origem morava no CSS da TELA.
+ */
+
+.dk-form-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-family: var(--dk-font-sans);
+}
+
+.dk-form-toolbar-left,
+.dk-form-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* A navegação entre registros lida como um bloco só: as setas ficam coladas,
+   separadas dos botões de ação vizinhos. */
+.dk-form-toolbar-left .dk-toolbar-btn[data-action="first"] {
+    margin-left: 4px;
+}
+
+.dk-form-toolbar-left .dk-toolbar-btn[data-action="last"] {
+    margin-right: 4px;
+}

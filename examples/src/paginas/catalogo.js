@@ -7,54 +7,65 @@ const ONDAS = [
     {
         nome: 'Onda 0 — fatia vertical',
         feita: true,
-        itens: ['SkToast', 'SkTooltip', 'SkConfirmDialog', 'SkPaginador', 'SkInfoCard'],
+        itens: ['Toast', 'Tooltip', 'ConfirmDialog', 'Pagination', 'InfoCard'],
         porque: 'Validar a esteira inteira — build ESM + IIFE + CSS + <code>.d.ts</code>, wrapper React, playgrounds — antes do volume.'
     },
     {
         nome: 'Onda 1 — formulário',
         feita: true,
-        itens: ['SkCustomSelect', 'SkDatePicker', 'SkTreeEstrutura', 'SkTreeResizer'],
+        itens: ['CustomSelect', 'DatePicker', 'TreeStructure', 'TreeResizer'],
         porque: 'Sem amarra e com alto reuso. Foi esta onda que derrubou a decisão de manter Tailwind no build.'
     },
     {
         nome: 'Onda 2 — listagem',
         feita: true,
-        itens: ['SkFiltroColuna', 'SkFiltroLateral', 'SkGridColumnConfig', 'SkDataGrid', 'SkFileGallery'],
-        porque: 'Portar os três que o <code>SkDataGrid</code> consome <strong>antes</strong> dele. O grid é o item mais caro de toda a migração.'
+        itens: ['ColumnFilter', 'FilterPanel', 'GridColumnConfig', 'DataGrid', 'FileGallery'],
+        porque: 'Portar os três que o <code>DataGrid</code> consome <strong>antes</strong> dele. O grid é o item mais caro de toda a migração.'
     },
     {
         nome: 'Onda 3 — toolbars e campos',
         feita: true,
-        itens: ['SkGridToolbar', 'SkFormToolbar', 'SkCamposDinamicos'],
-        porque: 'As duas toolbars compartilham o menu num arquivo só, e o <code>SkCamposDinamicos</code> '
+        itens: ['GridToolbar', 'FormToolbar', 'DynamicFields'],
+        porque: 'As duas toolbars compartilham o menu num arquivo só, e o <code>DynamicFields</code> '
             + 'desatou a amarra #3 — ele era o último componente do core preso a CSS de tela.'
     },
     {
         nome: 'Onda 4 — refactor de amarra',
         feita: true,
-        itens: ['SkSearchModal', 'SkTree', 'SkTreeDragDrop', 'SkPlanningTimeline', 'SkPlanningTimelineDragDrop', 'SkAgendaTecnicos', 'SkAgendaTecnicosDragDrop'],
+        itens: ['SearchModal', 'Tree', 'TreeDragDrop', 'PlanningTimeline', 'PlanningTimelineDragDrop', 'ResourceSchedule', 'ResourceScheduleDragDrop'],
         porque: 'A amarra #1 caiu: nenhum componente gera mais <code>onclick="window.XxxCtrl…"</code>. '
             + 'O par render/decisão foi mantido — os DragDrop ficaram só com a decisão, sem DOM.'
     },
     {
-        nome: 'Onda 5 — @sk-ui/sankhya',
+        nome: 'Onda 5 — o que era "produto Sankhya", agora genérico',
+        feita: true,
+        itens: ['DynamicPanel', 'FieldLayoutEditor', 'LazySections', 'MultiSelect', 'ColorPicker'],
+        porque: 'O plano era levar <code>PainelDinamico</code>, <code>ScreenConfigModal</code>, <code>VinculoConfigModal</code> e '
+            + '<code>VinculoGenericoController</code> para <code>@sk-tecnologia/dev-kit-ui-sankhya</code>. Cortada a ponta que falava com o ERP, '
+            + 'o resto era UI genérica e entrou no core. Junto vieram dois que estavam no código morto: '
+            + '<code>FilterMultiSelect</code> e o trio de cor (<code>ColorPickerPopover</code>/<code>ColorPalette</code>/<code>ColorUtils</code>).'
+    },
+    {
+        nome: 'Próximo — @sk-tecnologia/dev-kit-ui-sankhya',
         feita: false,
-        itens: ['SkPainelDinamico', 'SkScreenConfigModal', 'SkVinculoConfigModal', 'SkVinculoGenericoController', 'NivelIcones'],
-        porque: 'Os que conhecem o modelo de dados do ERP. Continuam usando o core — só não são publicados como parte dele.'
+        itens: ['NivelIcones'],
+        porque: 'O catálogo de ícones de nível (chave <code>MMS_TRDNIV.ICONE</code>) e os <strong>adaptadores</strong> que traduzem '
+            + 'o formato do ERP (<code>codMap</code>/<code>codMapPai</code>, tipos <code>PESQUISA</code>/<code>INTEIRO</code>, '
+            + 'item <code>{cod, desc}</code>, <code>SEQUENCIA</code> como chave) para as opções do core.'
     }
 ];
 
 const AMARRAS = [
     ['#1', 'Globais da tela em handlers inline',
-        '<strong>Resolvida.</strong> <code>SkTree</code>, <code>SkPlanningTimeline</code> e '
-        + '<code>SkAgendaTecnicos</code> geravam <code>onclick="window.MmsArvoreAtivosCtrl.algo(…)"</code>; '
+        '<strong>Resolvida.</strong> <code>Tree</code>, <code>PlanningTimeline</code> e '
+        + '<code>ResourceSchedule</code> geravam <code>onclick="window.MmsArvoreAtivosCtrl.algo(…)"</code>; '
         + 'agora é delegação no container, com <code>data-*</code> carregando a identidade.'],
     ['#2', 'Markup fixo exigido na tela',
-        '<strong>Resolvida.</strong> O <code>SkSearchModal</code> exigia 5 ids no HTML da tela, duplicados em 5 '
+        '<strong>Resolvida.</strong> O <code>SearchModal</code> exigia 5 ids no HTML da tela, duplicados em 5 '
         + 'arquivos; agora constrói o próprio DOM em <code>document.body</code>.'],
     ['#3', 'CSS definido fora de components/',
         '<strong>Resolvida.</strong> Eram 14 classes usadas no JS mas definidas no CSS das <em>telas</em>; '
-        + 'a última caiu com o <code>SkCamposDinamicos</code>, que não tinha CSS próprio nenhum.'],
+        + 'a última caiu com o <code>DynamicFields</code>, que não tinha CSS próprio nenhum.'],
     ['#4', 'CDN em runtime e utilitárias Tailwind',
         '<strong>Resolvida.</strong> Ícones inline em <code>src/icons/</code> e nenhum Tailwind no core — '
         + 'ver <a href="#/arquitetura">Arquitetura §5</a>. A regra agora vale para todo porte novo.']
@@ -109,19 +120,19 @@ export default {
                     badge(portados.length + ' portados', 'ok'),
                     badge(pendentes.length + ' pendentes', 'pendente'),
                     badge(mortos.length + ' a descartar', 'neutro'),
-                    badge('ondas 0 a 4 concluídas', 'ok')
+                    badge('ondas 0 a 5 concluídas', 'ok')
                 ]
             }),
 
             nota('Só os <strong>' + portados.length + ' portados</strong> têm demo ao vivo. '
-                + 'Os ' + pendentes.length + ' pendentes têm página com funcionalidade, tamanho, amarra a desatar e onda de porte — '
-                + 'o código deles é script clássico, preso a global da tela, utilitária Tailwind e ícone por CDN, '
-                + 'que é exatamente o que o porte desata.'),
+                + 'O que não foi portado (' + pendentes.length + ' pendente, ' + mortos.length + ' descartados) tem página com '
+                + 'funcionalidade, tamanho e destino, para o acompanhamento não depender de abrir o addon. '
+                + 'Os nomes abaixo são os <strong>atuais</strong> da lib; o nome de origem de cada um está nas notas de porte da página.'),
 
             secao('Os ' + todas.filter((pg) => pg.status !== 'doc').length + ' componentes',
                 tabela('Portados', portados),
                 tabela('Pendentes', pendentes),
-                tabela('Código morto', mortos)
+                tabela('Descartados (código morto sobreposto)', mortos)
             ),
 
             secao('As 4 amarras',
@@ -179,16 +190,19 @@ export default {
                         )
                     )
                 ),
-                nota('O catálogo lista <strong>31 pastas</strong>, mas apenas <strong>18 componentes genéricos</strong> têm destino '
-                    + '<code>@sk-ui/core</code> — os outros 13 são 5 de produto Sankhya e 8 de código morto. '
-                    + 'É por isso que "9 de 18" e "9 de 31" aparecem nas duas contagens.')
+                nota('Das <strong>31 pastas</strong> da origem, <strong>26 foram para o core</strong>: os 18 genéricos previstos, '
+                    + 'os 4 que o levantamento chamava de "produto Sankhya" e 4 do código morto. Na lib, esses 26 viraram '
+                    + '<strong>23 componentes</strong> — os 18 mais <code>MultiSelect</code>, <code>ColorPicker</code>, '
+                    + '<code>FieldLayoutEditor</code> (que funde dois), <code>LazySections</code> e <code>DynamicPanel</code>. '
+                    + 'Sobram <strong>1 pendente</strong> em <code>@sk-tecnologia/dev-kit-ui-sankhya</code> (<code>NivelIcones</code>) e '
+                    + '<strong>4 descartados</strong>, sobrepostos por componentes vivos.')
             ),
 
             secao('Faxina na origem',
-                p('Pode rodar a qualquer momento, em paralelo às ondas: apagar do addon os 8 componentes mortos, '
-                    + 'e abrir item separado para reescrever <a href="#/sk-color-utils">SkColorUtils</a> + '
-                    + '<a href="#/sk-color-picker-popover">SkColorPickerPopover</a> direto no core — '
-                    + 'são úteis e não têm equivalente vivo.')
+                p('Pode rodar a qualquer momento: apagar do addon os 8 componentes mortos. Os 4 reaproveitáveis já têm '
+                    + 'equivalente no core — <a href="#/multi-select">MultiSelect</a> (de <code>FilterMultiSelect</code>) e '
+                    + '<a href="#/color-picker">ColorPicker</a> + funções de cor (de <code>ColorPickerPopover</code>, '
+                    + '<code>ColorPalette</code> e <code>ColorUtils</code>).')
             )
         );
     }

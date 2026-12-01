@@ -4,97 +4,97 @@
  * As classes "de chassi" que hoje vivem no CSS de cada tela do addon
  * (.form-input, .form-label, .custom-scrollbar, .checkbox-custom) e que varios
  * componentes USAM mas nao DEFINEM - a amarra #3 do levantamento. Aqui elas
- * ganham o prefixo sk- e passam a viajar junto com a biblioteca.
+ * ganham o prefixo dk- e passam a viajar junto com a biblioteca.
  *
  * Os nomes antigos (.form-input etc.) continuam funcionando como alias para
  * nao quebrar o markup existente do addon durante a migracao; um projeto novo
- * (React) deve usar so os .sk-*.
+ * (React) deve usar so os .dk-*.
  */
 
-.sk-form-input,
+.dk-form-input,
 .form-input {
     width: 100%;
-    height: var(--sk-campo-h);
-    min-height: var(--sk-campo-h);
-    max-height: var(--sk-campo-h);
+    height: var(--dk-campo-h);
+    min-height: var(--dk-campo-h);
+    max-height: var(--dk-campo-h);
     box-sizing: border-box;
-    border: 1px solid var(--sk-border);
-    border-radius: var(--sk-radius);
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius);
     padding: 0 1rem;
     font-size: 0.875rem;
     font-weight: 500;
-    line-height: calc(var(--sk-campo-h) - 2px);
-    color: var(--sk-brand-dark);
+    line-height: calc(var(--dk-campo-h) - 2px);
+    color: var(--dk-brand-dark);
     outline: none;
     transition: all 0.2s;
-    background-color: var(--sk-surface);
+    background-color: var(--dk-surface);
     appearance: none;
     -webkit-appearance: none;
     margin: 0;
     box-shadow: none;
-    font-family: var(--sk-font-display);
+    font-family: var(--dk-font-display);
 }
 
-.sk-form-input:focus,
+.dk-form-input:focus,
 .form-input:focus {
-    border-color: var(--sk-brand);
+    border-color: var(--dk-brand);
     box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.3);
 }
 
-.sk-form-input:disabled,
-.sk-form-input[readonly]:not(.custom-select-trigger),
+.dk-form-input:disabled,
+.dk-form-input[readonly]:not(.dk-custom-select-trigger),
 .form-input:disabled,
-.form-input[readonly]:not(.custom-select-trigger) {
-    background: var(--sk-bg);
-    color: var(--sk-text-muted);
+.form-input[readonly]:not(.dk-custom-select-trigger) {
+    background: var(--dk-bg);
+    color: var(--dk-text-muted);
     cursor: not-allowed;
     opacity: 1;
     box-shadow: none;
 }
 
-select.sk-form-input,
+select.dk-form-input,
 select.form-input {
     padding-right: 2rem;
 }
 
-.sk-form-label,
+.dk-form-label,
 .form-label {
     display: block;
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--sk-text-faint);
+    color: var(--dk-text-faint);
     text-transform: uppercase;
     letter-spacing: 0.02em;
     margin-bottom: 0.375rem;
 }
 
-.sk-scrollbar::-webkit-scrollbar,
+.dk-scrollbar::-webkit-scrollbar,
 .custom-scrollbar::-webkit-scrollbar {
     width: 6px;
     height: 6px;
 }
 
-.sk-scrollbar::-webkit-scrollbar-track,
+.dk-scrollbar::-webkit-scrollbar-track,
 .custom-scrollbar::-webkit-scrollbar-track {
     background: transparent;
 }
 
-.sk-scrollbar::-webkit-scrollbar-thumb,
+.dk-scrollbar::-webkit-scrollbar-thumb,
 .custom-scrollbar::-webkit-scrollbar-thumb {
     background: #cbd5e1;
     border-radius: 10px;
 }
 
-.sk-scrollbar::-webkit-scrollbar-thumb:hover,
+.dk-scrollbar::-webkit-scrollbar-thumb:hover,
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: var(--sk-text-faint);
+    background: var(--dk-text-faint);
 }
 
-.sk-checkbox,
+.dk-checkbox,
 .checkbox-custom {
     appearance: none;
     -webkit-appearance: none;
-    background-color: var(--sk-surface);
+    background-color: var(--dk-surface);
     margin: 0;
     width: 1.25rem;
     height: 1.25rem;
@@ -104,28 +104,28 @@ select.form-input {
     place-content: center;
     cursor: pointer;
     transition: all 0.2s;
-    accent-color: var(--sk-brand) !important;
+    accent-color: var(--dk-brand) !important;
 }
 
-.sk-checkbox::before,
+.dk-checkbox::before,
 .checkbox-custom::before {
     content: "";
     width: 0.65em;
     height: 0.65em;
     transform: scale(0);
     transition: 120ms transform ease-in-out;
-    box-shadow: inset 1em 1em var(--sk-surface);
+    box-shadow: inset 1em 1em var(--dk-surface);
     transform-origin: center;
     clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
 }
 
-.sk-checkbox:checked,
+.dk-checkbox:checked,
 .checkbox-custom:checked {
-    background-color: var(--sk-brand);
-    border-color: var(--sk-brand);
+    background-color: var(--dk-brand);
+    border-color: var(--dk-brand);
 }
 
-.sk-checkbox:checked::before,
+.dk-checkbox:checked::before,
 .checkbox-custom:checked::before {
     transform: scale(1);
 }
@@ -134,7 +134,7 @@ select.form-input {
  * Icone inline da biblioteca (substitui <i data-lucide> + <ion-icon>).
  * Tamanho herdado por font-size/width do contexto, cor por currentColor.
  */
-.sk-icon {
+.dk-icon {
     display: inline-block;
     width: 1em;
     height: 1em;
@@ -147,6 +147,6 @@ select.form-input {
     stroke-linejoin: round;
 }
 
-.sk-hidden {
+.dk-hidden {
     display: none !important;
 }

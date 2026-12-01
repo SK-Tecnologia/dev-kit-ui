@@ -7,12 +7,12 @@ import {afterEach, beforeEach} from 'vitest';
 /**
  * `localStorage` não chega aos testes: o Node 26 reserva o nome globalmente e
  * só o ativa com `--localstorage-file`, e o ambiente jsdom do Vitest não
- * sobrescreve o global já existente pelo do jsdom. SkTreeResizer persiste a
+ * sobrescreve o global já existente pelo do jsdom. TreeResizer persiste a
  * largura nele, então instalamos um Storage em memória — determinístico e
  * limpo a cada teste, o que é melhor que o real de qualquer forma.
  *
  * O caminho "localStorage indisponível" (modo privado, cookies bloqueados)
- * é coberto à parte, em SkTreeResizer.test.js.
+ * é coberto à parte, em tree-resizer.test.js.
  */
 if (typeof globalThis.localStorage === 'undefined') {
     const mapa = new Map();

@@ -1,0 +1,242 @@
+/**
+ * filter-panel.css
+ * ----------------------------------------------------------------------------
+ * Painel lateral colapsavel de "Filtros rapidos" (ver filter-panel.js).
+ *
+ * Portado de components/SkFiltroLateral/SkFiltroLateral.css do addon. Mudou:
+ *   - prefixo uniforme `.dk-filter-panel-*` (na origem metade das classes era
+ *     `.dk-filtro-*`, que colide com o ColumnFilter);
+ *   - cor literal -> token;
+ *   - a familia `.mms-lookup-*`, que vinha do CSS da TELA, virou
+ *     `.dk-filter-panel-lookup-*` aqui (amarra #3).
+ */
+
+/* O painel preenche a altura TODA da coluna lateral — não é um cartão do
+   tamanho do próprio conteúdo. Sem borda/sombra: encosta nos limites da área
+   reservada em vez de flutuar. `overflow: hidden` garante que, se o conteúdo
+   for alto demais, quem rola é o corpo, e o painel nunca passa do espaço
+   disponível. */
+.dk-filter-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--dk-surface);
+    font-family: var(--dk-font-sans);
+}
+
+/* "Aplicar" fixo no TOPO, fora da área com scroll — por flex-shrink, não por
+   position: sticky. Escuro de propósito: o verde fica para os botões de ação
+   do rodapé. */
+.dk-filter-panel-apply {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    height: 42px;
+    margin: 16px 16px 0;
+    border: none;
+    border-radius: var(--dk-radius);
+    background: var(--dk-brand-dark);
+    color: #fff;
+    font-family: var(--dk-font-display);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.dk-filter-panel-apply:hover {
+    background: #334155;
+}
+
+.dk-filter-panel-apply:active {
+    transform: scale(0.98);
+}
+
+.dk-filter-panel-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 8px;
+}
+
+/* ------------------------------------------------------------------ seção */
+
+.dk-filter-panel-section {
+    border-bottom: 1px solid var(--dk-border-soft);
+}
+
+.dk-filter-panel-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: calc(100% - 32px);
+    margin: 0 16px;
+    padding: 16px 0 12px;
+    border: none;
+    border-bottom: 2px solid var(--dk-brand);
+    background: none;
+    font-family: var(--dk-font-display);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--dk-brand-dark);
+    cursor: pointer;
+}
+
+.dk-filter-panel-section-chevron {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--dk-brand);
+    transition: transform 0.2s ease;
+}
+
+.dk-filter-panel-section-chevron .dk-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.dk-filter-panel-section--collapsed .dk-filter-panel-section-chevron {
+    transform: rotate(-90deg);
+}
+
+.dk-filter-panel-section-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px 16px 18px;
+}
+
+.dk-filter-panel-section--collapsed .dk-filter-panel-section-body {
+    display: none;
+}
+
+/* ------------------------------------------------------------------ campos */
+
+.dk-filter-panel-field {
+    width: 100%;
+}
+
+/* Rótulo dentro do painel é minúscula e peso normal — não a maiúscula cinza da
+   `.dk-form-label` do resto da tela. Escopado aqui, para não mexer na global. */
+.dk-filter-panel .dk-form-label {
+    text-transform: none;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--dk-text-muted);
+}
+
+.dk-filter-panel-required {
+    color: var(--dk-danger);
+}
+
+/* Dt. Inicial / Dt. Final lado a lado, não empilhados. */
+.dk-filter-panel-field--period {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.dk-filter-panel-date-field {
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ------------------------------------------------------------------ lookup */
+
+/* Duas caixas separadas (código + descrição), cada uma com borda própria — é
+   o mesmo visual do lookup da Árvore de Ativos. */
+.dk-filter-panel-lookup {
+    display: flex;
+    gap: 6px;
+}
+
+.dk-filter-panel-lookup-code {
+    position: relative;
+    flex: 0 0 90px;
+    width: 90px;
+}
+
+.dk-filter-panel-lookup-code .dk-form-input {
+    width: 100%;
+    padding-left: 30px;
+}
+
+.dk-filter-panel-lookup-btn {
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    z-index: 1;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--dk-text-faint);
+    cursor: pointer;
+}
+
+.dk-filter-panel-lookup-btn:hover {
+    color: var(--dk-brand);
+}
+
+.dk-filter-panel-lookup-btn .dk-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.dk-filter-panel-lookup-description {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: var(--dk-bg);
+    cursor: default;
+}
+
+/* ------------------------------------------------------------------ rodapé */
+
+.dk-filter-panel-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--dk-border-soft);
+}
+
+.dk-filter-panel-footer-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius);
+    background: var(--dk-surface);
+    font-family: var(--dk-font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--dk-brand-dark);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.dk-filter-panel-footer-btn .dk-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--dk-brand);
+}
+
+.dk-filter-panel-footer-btn:hover {
+    background: var(--dk-brand-light);
+    border-color: var(--dk-brand);
+}

@@ -1,13 +1,13 @@
 /**
  * internal/menu.js
  * ----------------------------------------------------------------------------
- * Menu suspenso de "Ações", compartilhado pelo SkGridToolbar e pelo
- * SkFormToolbar.
+ * Menu suspenso de "Ações", compartilhado pelo GridToolbar e pelo
+ * FormToolbar.
  *
  * Existe porque o plano de migracao (docs/MIGRACAO.md, onda 3) pede: "As duas
  * toolbars compartilham as classes `.mms-toolbar-menu*` - unificar em um unico
- * arquivo de menu no core". Na origem, o SkFormToolbar dependia do CSS do
- * SkGridToolbar para o menu dele nao sair sem estilo, e isso so funcionava
+ * arquivo de menu no core". Na origem, o FormToolbar dependia do CSS do
+ * GridToolbar para o menu dele nao sair sem estilo, e isso so funcionava
  * porque as telas carregavam os dois arquivos. Numa biblioteca, um componente
  * que so fica certo se OUTRO componente foi importado e uma armadilha.
  *
@@ -15,45 +15,49 @@
  */
 import './menu.css';
 import {escapeHtml, escapeAttr} from './dom.js';
+import {iconSvg} from '../icons/index.js';
+
+/** Texto padrao do menu sem itens. */
+export const MENU_EMPTY_TEXT = 'Nenhuma ação cadastrada';
 
 /**
- * @typedef {Object} SkMenuItem
+ * @typedef {Object} MenuItem
  * @property {string|number} id
- * @property {string} descricao
+ * @property {string} label
  */
 
 /**
  * HTML da lista do menu (sem o botao que a abre).
  *
- * @param {SkMenuItem[]=} itens
- * @param {string=} textoVazio
+ * @param {MenuItem[]=} items
+ * @param {string=} emptyText
  * @returns {string}
  */
-export function renderItensMenu(itens, textoVazio) {
-    const lista = itens || [];
+export function renderMenuItems(items, emptyText) {
+    const lista = items || [];
     if (!lista.length) {
-        return '<div class="sk-toolbar-menu-vazio">'
-            + escapeHtml(textoVazio || 'Nenhuma ação cadastrada') + '</div>';
+        return '<div class="dk-toolbar-menu-empty">'
+            + escapeHtml(emptyText || MENU_EMPTY_TEXT) + '</div>';
     }
     return lista.map((item) =>
-        '<button type="button" class="sk-toolbar-menu-item" data-menu-item="'
-        + escapeAttr(item.id) + '">' + escapeHtml(item.descricao) + '</button>'
+        '<button type="button" class="dk-toolbar-menu-item" role="menuitem" data-menu-item="'
+        + escapeAttr(item.id) + '">' + escapeHtml(item.label) + '</button>'
     ).join('');
 }
 
 /**
  * HTML do menu inteiro, ja envolvido no wrapper posicionado.
  *
- * @param {{itens?: SkMenuItem[], aberto?: boolean, textoVazio?: string}} opts
+ * @param {{items?: MenuItem[], open?: boolean, emptyText?: string}} opts
  * @returns {string}
  */
 export function renderMenu(opts) {
     const o = opts || {};
-    if (!o.aberto) {
+    if (!o.open) {
         return '';
     }
-    return '<div class="sk-toolbar-menu" role="menu">'
-        + renderItensMenu(o.itens, o.textoVazio)
+    return '<div class="dk-toolbar-menu" role="menu">'
+        + renderMenuItems(o.items, o.emptyText)
         + '</div>';
 }
 
@@ -61,14 +65,50 @@ export function renderMenu(opts) {
  * Resolve o item clicado a partir do alvo do evento.
  *
  * @param {Event} ev
- * @param {SkMenuItem[]=} itens
- * @returns {SkMenuItem|null}
+ * @param {MenuItem[]=} items
+ * @returns {MenuItem|null}
  */
-export function itemDoEvento(ev, itens) {
+export function menuItemFromEvent(ev, items) {
     const btn = ev.target.closest('[data-menu-item]');
     if (!btn) {
         return null;
     }
     const id = btn.getAttribute('data-menu-item');
-    return (itens || []).find((i) => String(i.id) === id) || null;
+    return (items || []).find((i) => String(i.id) === id) || null;
+}
+
+/**
+ * Contador exibido no canto do botao-icone (`badge` dos `extraButtons` das
+ * toolbars). `null`/`undefined`/`''`/`0`/`false` nao desenham nada; numero acima de
+ * 99 vira "99+".
+ *
+ * @param {number|string=} badge
+ * @returns {string}
+ */
+export function renderButtonBadge(badge) {
+    if (badge == null || badge === '' || badge === false || badge === 0) {
+        return '';
+    }
+    const texto = typeof badge === 'number' && badge > 99 ? '99+' : String(badge);
+    return '<span class="dk-toolbar-btn-badge">' + escapeHtml(texto) + '</span>';
+}
+
+/**
+ * Botao-icone das toolbars (`.dk-toolbar-btn`), com tooltip, variante,
+ * disabled, atributos extras e contador opcional.
+ *
+ * @param {{action: string, icon: string, title?: string, variant?: string,
+ *   disabled?: boolean, badge?: number|string, attrs?: string}} b
+ * @returns {string}
+ */
+export function renderToolbarButton(b) {
+    const mod = b.variant ? ' dk-toolbar-btn--' + escapeAttr(b.variant) : '';
+    const title = b.title || '';
+    const badge = renderButtonBadge(b.badge);
+    return '<button type="button" class="dk-toolbar-btn' + mod + (badge ? ' dk-toolbar-btn--has-badge' : '') + '" '
+        + 'data-action="' + escapeAttr(b.action) + '" '
+        + (b.attrs || '')
+        + 'data-dk-tooltip="' + escapeAttr(title) + '" aria-label="' + escapeAttr(title) + '"'
+        + (b.disabled ? ' disabled' : '') + '>'
+        + iconSvg(b.icon) + badge + '</button>';
 }

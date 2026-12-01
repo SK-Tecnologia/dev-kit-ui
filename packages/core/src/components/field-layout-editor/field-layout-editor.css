@@ -1,0 +1,834 @@
+/**
+ * field-layout-editor.css
+ * ----------------------------------------------------------------------------
+ * Editor de layout de campos em tela cheia (ver field-layout-editor.js).
+ *
+ * Visual de referencia: telas "Configuracao da Tela" / "Configuracao das Abas
+ * de Vinculo" do addon (cards flutuantes sobre fundo claro, chips coloridos
+ * por tipo de campo). Reescrito do zero: as duas telas duplicavam ~800 linhas
+ * de CSS com cor literal; aqui tudo sai de tokens --dk-*.
+ *
+ * As cores dos chips sao variaveis do proprio componente, sobrescreviveis pelo
+ * host sem tocar nos tokens globais.
+ */
+
+.dk-field-layout-editor {
+    --dk-field-layout-editor-chip: var(--dk-brand-gray);
+    --dk-field-layout-editor-chip-required: var(--dk-danger-hover);
+    --dk-field-layout-editor-chip-readonly: var(--dk-warning);
+    --dk-field-layout-editor-chip-text: var(--dk-surface);
+
+    position: fixed;
+    inset: 0;
+    z-index: var(--dk-z-modal);
+    box-sizing: border-box;
+    padding: 16px;
+    background: var(--dk-bg);
+    font-family: var(--dk-font-sans);
+    font-size: 0.8125rem;
+    color: var(--dk-text);
+}
+
+.dk-field-layout-editor *,
+.dk-field-layout-editor *::before,
+.dk-field-layout-editor *::after {
+    box-sizing: border-box;
+}
+
+.dk-field-layout-editor [hidden] {
+    display: none !important;
+}
+
+.dk-field-layout-editor .dk-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.dk-field-layout-editor-page {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+/* ---------------------------------------------------------------- cards */
+
+.dk-field-layout-editor-header,
+.dk-field-layout-editor-sidebar,
+.dk-field-layout-editor-main,
+.dk-field-layout-editor-panel {
+    background: var(--dk-surface);
+    border: 1px solid var(--dk-border-soft);
+    box-shadow: var(--dk-shadow-soft);
+}
+
+/* --------------------------------------------------------------- header */
+
+.dk-field-layout-editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+    padding: 12px 20px;
+    border-radius: var(--dk-radius-xl);
+}
+
+.dk-field-layout-editor-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.dk-field-layout-editor-titles {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.dk-field-layout-editor-titles h2 {
+    margin: 0;
+    font-family: var(--dk-font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--dk-text);
+}
+
+.dk-field-layout-editor-subtitle {
+    font-size: 0.75rem;
+    color: var(--dk-text-faint);
+}
+
+.dk-field-layout-editor-header-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* -------------------------------------------------------------- botoes */
+
+.dk-field-layout-editor-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 88px;
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-surface);
+    color: var(--dk-text-muted);
+    font: inherit;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.dk-field-layout-editor-btn:hover:not(:disabled) {
+    border-color: var(--dk-brand);
+    color: var(--dk-brand-hover);
+}
+
+.dk-field-layout-editor-btn--primary {
+    border-color: var(--dk-brand);
+    background: var(--dk-brand);
+    color: var(--dk-surface);
+    box-shadow: var(--dk-shadow-glow);
+}
+
+.dk-field-layout-editor-btn--primary:hover:not(:disabled) {
+    border-color: var(--dk-brand-hover);
+    background: var(--dk-brand-hover);
+    color: var(--dk-surface);
+}
+
+.dk-field-layout-editor-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.dk-field-layout-editor-back,
+.dk-field-layout-editor-icon-btn,
+.dk-field-layout-editor-panel-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: var(--dk-radius-sm);
+    background: transparent;
+    color: var(--dk-text-muted);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.dk-field-layout-editor-back:hover,
+.dk-field-layout-editor-icon-btn:hover:not(:disabled),
+.dk-field-layout-editor-panel-close:hover {
+    background: var(--dk-border-soft);
+    color: var(--dk-text);
+}
+
+.dk-field-layout-editor-icon-btn:disabled,
+.dk-field-layout-editor-icon-btn[aria-disabled="true"] {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.dk-field-layout-editor-link {
+    align-self: flex-start;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--dk-brand-dark);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.dk-field-layout-editor-link:hover:not(:disabled) {
+    color: var(--dk-brand-hover);
+}
+
+/* ----------------------------------------------------------------- corpo */
+
+.dk-field-layout-editor-body {
+    display: flex;
+    flex: 1;
+    gap: 12px;
+    min-height: 0;
+}
+
+.dk-field-layout-editor-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+    width: 320px;
+    padding: 16px;
+    overflow-y: auto;
+    border-radius: var(--dk-radius-xl);
+}
+
+.dk-field-layout-editor-sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.dk-field-layout-editor-sidebar h3 {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--dk-text);
+}
+
+.dk-field-layout-editor-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+    color: var(--dk-text-faint);
+}
+
+.dk-field-layout-editor-search:focus-within {
+    border-color: var(--dk-brand);
+}
+
+.dk-field-layout-editor-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    color: var(--dk-text);
+}
+
+.dk-field-layout-editor-sidebar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dk-field-layout-editor-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--dk-radius-xl);
+}
+
+/* ----------------------------------------------------------------- abas */
+
+.dk-field-layout-editor-tabs-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    padding: 4px 12px 0;
+    border-bottom: 1px solid var(--dk-border-soft);
+}
+
+.dk-field-layout-editor-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.dk-field-layout-editor-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.dk-field-layout-editor-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--dk-text-muted);
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.dk-field-layout-editor-tab:hover {
+    color: var(--dk-text);
+}
+
+.dk-field-layout-editor-tab--active {
+    border-bottom-color: var(--dk-brand);
+    color: var(--dk-brand-hover);
+    font-weight: 700;
+}
+
+.dk-field-layout-editor-tab--hidden {
+    opacity: 0.55;
+}
+
+.dk-field-layout-editor-tab-suffix {
+    font-weight: 400;
+    font-style: italic;
+}
+
+.dk-field-layout-editor-tabs-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    margin-left: 6px;
+    padding-left: 8px;
+    border-left: 1px solid var(--dk-border);
+}
+
+.dk-field-layout-editor-tabs-actions:empty {
+    display: none;
+}
+
+/* ---------------------------------------------------------------- canvas */
+
+.dk-field-layout-editor-canvas {
+    flex: 1;
+    padding: 20px 24px;
+    overflow-y: auto;
+}
+
+.dk-field-layout-editor-state {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--dk-text-faint);
+}
+
+.dk-field-layout-editor-state--error {
+    color: var(--dk-danger);
+    font-weight: 600;
+}
+
+.dk-field-layout-editor-empty {
+    margin: 0;
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--dk-text-faint);
+}
+
+.dk-field-layout-editor-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.dk-field-layout-editor-group-title {
+    margin-bottom: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--dk-text-muted);
+}
+
+.dk-field-layout-editor-group-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ---------------------------------------------------------------- chips */
+
+.dk-field-layout-editor-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-field-layout-editor-chip);
+    color: var(--dk-field-layout-editor-chip-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: filter 0.15s, box-shadow 0.15s;
+}
+
+.dk-field-layout-editor-chip:hover {
+    filter: brightness(1.08);
+}
+
+.dk-field-layout-editor-chip--required {
+    background: var(--dk-field-layout-editor-chip-required);
+}
+
+.dk-field-layout-editor-chip--readonly {
+    background: var(--dk-field-layout-editor-chip-readonly);
+}
+
+.dk-field-layout-editor-chip--picked,
+.dk-field-layout-editor-chip-wrap--selected .dk-field-layout-editor-chip {
+    box-shadow: 0 0 0 2px var(--dk-brand-dark);
+}
+
+.dk-field-layout-editor-chip-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.dk-field-layout-editor-chip-meta {
+    font-size: 0.72rem;
+    font-weight: 500;
+    opacity: 0.75;
+}
+
+.dk-field-layout-editor-chip-wrap {
+    position: relative;
+    display: inline-flex;
+    min-width: 180px;
+    max-width: 100%;
+    border-radius: var(--dk-radius-sm);
+    cursor: grab;
+}
+
+.dk-field-layout-editor-chip-actions {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    display: none;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--dk-brand-dark);
+    box-shadow: var(--dk-shadow-pop);
+    transform: translateY(-50%);
+}
+
+.dk-field-layout-editor-chip-wrap:hover .dk-field-layout-editor-chip-actions,
+.dk-field-layout-editor-chip-wrap:focus-within .dk-field-layout-editor-chip-actions {
+    display: flex;
+}
+
+.dk-field-layout-editor-chip-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: none;
+    color: var(--dk-surface);
+    cursor: pointer;
+}
+
+.dk-field-layout-editor-chip-actions .dk-icon {
+    width: 13px;
+    height: 13px;
+}
+
+.dk-field-layout-editor-chip-actions button:hover {
+    background: color-mix(in srgb, var(--dk-surface) 20%, transparent);
+}
+
+/* ------------------------------------------------------- drag and drop */
+
+.dk-field-layout-editor-dragging {
+    opacity: 0.45;
+}
+
+.dk-field-layout-editor-chip-wrap.dk-field-layout-editor-drop-before {
+    box-shadow: -4px 0 0 0 var(--dk-brand);
+}
+
+.dk-field-layout-editor-chip-wrap.dk-field-layout-editor-drop-after {
+    box-shadow: 4px 0 0 0 var(--dk-brand);
+}
+
+.dk-field-layout-editor-tab.dk-field-layout-editor-drop-before {
+    box-shadow: inset 3px 0 0 0 var(--dk-brand);
+}
+
+.dk-field-layout-editor-tab.dk-field-layout-editor-drop-after {
+    box-shadow: inset -3px 0 0 0 var(--dk-brand);
+}
+
+.dk-field-layout-editor-tab.dk-field-layout-editor-drop-over {
+    border-bottom-color: var(--dk-brand);
+    background: var(--dk-brand-light);
+    color: var(--dk-brand-hover);
+}
+
+.dk-field-layout-editor-canvas.dk-field-layout-editor-drop-over,
+.dk-field-layout-editor-sidebar.dk-field-layout-editor-drop-over {
+    outline: 2px dashed var(--dk-brand);
+    outline-offset: -8px;
+    background: color-mix(in srgb, var(--dk-brand) 6%, var(--dk-surface));
+}
+
+/* ---------------------------------------------------- barra da aba ativa */
+
+.dk-field-layout-editor-tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+}
+
+.dk-field-layout-editor-tab-bar-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.dk-field-layout-editor-tab-bar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    height: 36px;
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-border-soft);
+    color: var(--dk-brand-hover);
+}
+
+.dk-field-layout-editor-tab-bar-texts {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.dk-field-layout-editor-tab-bar-texts strong {
+    overflow: hidden;
+    font-size: 0.9rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dk-field-layout-editor-tab-bar-texts span {
+    font-size: 0.75rem;
+    color: var(--dk-text-muted);
+}
+
+.dk-field-layout-editor-tab-bar-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Propriedades proprias do host (tabProperties com {key, type}). */
+.dk-field-layout-editor-tab-bar-props {
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px 20px;
+    padding-top: 10px;
+    border-top: 1px solid var(--dk-border-soft);
+}
+
+.dk-field-layout-editor-icon-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.dk-field-layout-editor-icon-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-surface);
+    color: var(--dk-text-muted);
+    cursor: pointer;
+}
+
+.dk-field-layout-editor-icon-option .dk-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.dk-field-layout-editor-icon-option:hover,
+.dk-field-layout-editor-icon-option--selected {
+    border-color: var(--dk-brand);
+    color: var(--dk-brand-hover);
+}
+
+.dk-field-layout-editor-icon-option--selected {
+    background: var(--dk-brand-light);
+}
+
+/* ------------------------------------------------- painel de propriedades */
+
+.dk-field-layout-editor-panel {
+    position: relative;
+    flex-shrink: 0;
+    padding: 14px 52px 16px 20px;
+    border-radius: var(--dk-radius-xl);
+}
+
+.dk-field-layout-editor-panel-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+}
+
+.dk-field-layout-editor-panel-title {
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.dk-field-layout-editor-panel-title code {
+    margin-left: 4px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--dk-text-faint);
+}
+
+.dk-field-layout-editor-panel-rows {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px 20px;
+}
+
+.dk-field-layout-editor-prop {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 180px;
+}
+
+.dk-field-layout-editor-prop-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--dk-text-muted);
+}
+
+.dk-field-layout-editor-prop--check {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: 36px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dk-field-layout-editor .dk-form-input {
+    width: 100%;
+    height: 36px;
+}
+
+.dk-field-layout-editor .dk-field-layout-editor-prop-textarea {
+    height: auto;
+    min-height: 72px;
+    padding: 6px 10px;
+    resize: vertical;
+}
+
+/* ------------------------------------------------------------- erro */
+
+.dk-field-layout-editor-error {
+    flex-shrink: 0;
+    padding: 0 20px;
+    font-weight: 600;
+    color: var(--dk-danger);
+}
+
+/* --------------------------------------------------------- dialogo */
+
+.dk-field-layout-editor-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: color-mix(in srgb, var(--dk-text) 45%, transparent);
+}
+
+.dk-field-layout-editor-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    border-radius: var(--dk-radius);
+    background: var(--dk-surface);
+    box-shadow: var(--dk-shadow-pop);
+}
+
+.dk-field-layout-editor-dialog .dk-field-layout-editor-prop {
+    min-width: 0;
+}
+
+.dk-field-layout-editor-dialog .dk-field-layout-editor-icon-gallery {
+    margin-bottom: 0;
+}
+
+.dk-field-layout-editor-dialog-message {
+    margin: 0;
+    font-weight: 600;
+    color: var(--dk-text);
+}
+
+.dk-field-layout-editor-dialog-detail {
+    margin: 0;
+    color: var(--dk-text-muted);
+}
+
+.dk-field-layout-editor-btn--danger {
+    border-color: var(--dk-danger);
+    background: var(--dk-danger);
+    box-shadow: none;
+}
+
+.dk-field-layout-editor-btn--danger:hover:not(:disabled) {
+    border-color: var(--dk-danger-hover);
+    background: var(--dk-danger-hover);
+}
+
+.dk-field-layout-editor-dialog-error {
+    font-weight: 600;
+    color: var(--dk-danger);
+}
+
+.dk-field-layout-editor-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.dk-field-layout-editor-source-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.dk-field-layout-editor-source {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 12px;
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-surface);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dk-field-layout-editor-source:hover {
+    border-color: var(--dk-brand);
+}
+
+.dk-field-layout-editor-source--selected {
+    border-color: var(--dk-brand);
+    background: var(--dk-brand-light);
+}
+
+.dk-field-layout-editor-source-label {
+    font-weight: 700;
+}
+
+.dk-field-layout-editor-source-desc {
+    font-size: 0.75rem;
+    color: var(--dk-text-muted);
+}
+
+/* ----------------------------------------------------------- telas estreitas */
+
+@media (max-width: 720px) {
+    .dk-field-layout-editor {
+        padding: 8px;
+    }
+
+    .dk-field-layout-editor-body {
+        flex-direction: column;
+    }
+
+    .dk-field-layout-editor-sidebar {
+        width: auto;
+        max-height: 35vh;
+    }
+}

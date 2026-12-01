@@ -1,0 +1,423 @@
+/**
+ * grid-column-config.css
+ * ----------------------------------------------------------------------------
+ * Modal "Configuração da grade" (ver grid-column-config.js).
+ *
+ * Portado de components/SkGridColumnConfig/SkGridColumnConfig.css do addon.
+ * Mudou: prefixo `.sgc-*` -> `.dk-grid-column-config-*`, cor literal -> token,
+ * z-index literal -> --dk-z-modal, e as classes de drag ganharam o prefixo
+ * `dk-` (`.drag-antes`/`.drag-depois`/`.drag-over`/`.arrastando` sao genericas
+ * demais para sair de uma biblioteca).
+ */
+
+.dk-grid-column-config-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--dk-z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.dk-grid-column-config {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 920px;
+    max-height: calc(100vh - 48px);
+    overflow: hidden;
+    border-radius: var(--dk-radius-lg);
+    background: var(--dk-surface);
+    box-shadow: var(--dk-shadow-pop);
+    font-family: var(--dk-font-sans);
+    font-size: 0.8125rem;
+    color: var(--dk-text);
+}
+
+/* ------------------------------------------------------------------ header */
+
+.dk-grid-column-config-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--dk-border-soft);
+}
+
+.dk-grid-column-config-titles {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.dk-grid-column-config-titles h3 {
+    margin: 0;
+    font-family: var(--dk-font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dk-text);
+}
+
+.dk-grid-column-config-subtitle {
+    margin-top: 2px;
+    font-size: 0.75rem;
+    color: var(--dk-text-faint);
+}
+
+.dk-grid-column-config-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: var(--dk-radius-sm);
+    background: transparent;
+    color: var(--dk-text-faint);
+    cursor: pointer;
+}
+
+.dk-grid-column-config-close:hover {
+    background: var(--dk-border-soft);
+    color: var(--dk-text);
+}
+
+.dk-grid-column-config-close .dk-icon {
+    width: 17px;
+    height: 17px;
+}
+
+/* ------------------------------------------------------------------- corpo */
+
+.dk-grid-column-config-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 20px;
+}
+
+.dk-grid-column-config-state {
+    padding: 48px 0;
+    text-align: center;
+    color: var(--dk-text-faint);
+}
+
+.dk-grid-column-config-state--error {
+    color: var(--dk-danger);
+}
+
+/* ------------------------------------------------------------------ seção */
+
+.dk-grid-column-config-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 4px 0 12px;
+    border: none;
+    background: none;
+    font-family: var(--dk-font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--dk-text);
+    cursor: pointer;
+}
+
+.dk-grid-column-config-section-chevron {
+    display: flex;
+    color: var(--dk-text-faint);
+    transition: transform 0.2s ease;
+}
+
+.dk-grid-column-config-section-chevron .dk-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.dk-grid-column-config-section--collapsed .dk-grid-column-config-section-chevron {
+    transform: rotate(-90deg);
+}
+
+.dk-grid-column-config-section--collapsed .dk-grid-column-config-section-body {
+    display: none;
+}
+
+.dk-grid-column-config-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    color: var(--dk-text-muted);
+    cursor: pointer;
+}
+
+.dk-grid-column-config-checkbox:has(input:disabled) {
+    color: var(--dk-text-faint);
+    cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------- duas listas */
+
+/* As duas listas crescem igual; as colunas de botão têm largura fixa. É um
+   grid, e não flex, para as listas ficarem exatamente do mesmo tamanho. */
+.dk-grid-column-config-dual {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.dk-grid-column-config-column {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.dk-grid-column-config-column-title {
+    margin-bottom: 6px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--dk-text-faint);
+}
+
+.dk-grid-column-config-search {
+    position: relative;
+    margin-bottom: 6px;
+}
+
+.dk-grid-column-config-search > span {
+    position: absolute;
+    top: 50%;
+    left: 8px;
+    transform: translateY(-50%);
+    display: flex;
+    color: var(--dk-text-faint);
+    pointer-events: none;
+}
+
+.dk-grid-column-config-search .dk-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.dk-grid-column-config-search input {
+    width: 100%;
+    height: 32px;
+    padding: 0 10px 0 28px;
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-surface);
+    font: inherit;
+    font-size: 0.78125rem;
+    color: var(--dk-text);
+    outline: none;
+}
+
+.dk-grid-column-config-search input:focus {
+    border-color: var(--dk-brand);
+    box-shadow: 0 0 0 3px var(--dk-brand-light);
+}
+
+.dk-grid-column-config-list {
+    flex: 1 1 auto;
+    height: 260px;
+    overflow-y: auto;
+    padding: 4px;
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-bg);
+}
+
+.dk-grid-column-config-list.dk-grid-column-config-list--drag-over {
+    border-color: var(--dk-brand);
+    background: var(--dk-brand-light);
+}
+
+.dk-grid-column-config-empty {
+    padding: 20px 8px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--dk-text-faint);
+}
+
+/* -------------------------------------------------------------------- item */
+
+.dk-grid-column-config-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 8px;
+    margin-bottom: 2px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: var(--dk-surface);
+    cursor: pointer;
+    user-select: none;
+}
+
+.dk-grid-column-config-item:hover {
+    border-color: var(--dk-border);
+}
+
+.dk-grid-column-config-item--active {
+    border-color: var(--dk-brand);
+    background: var(--dk-brand-light);
+    color: var(--dk-brand-hover);
+    font-weight: 600;
+}
+
+.dk-grid-column-config-item-grip {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--dk-text-faint);
+    cursor: grab;
+}
+
+.dk-grid-column-config-item-grip .dk-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.dk-grid-column-config-item-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dk-grid-column-config-item.dk-grid-column-config-item--dragging {
+    opacity: 0.4;
+}
+
+/* Indicador de onde o item vai cair, antes ou depois do alvo. */
+.dk-grid-column-config-item.dk-grid-column-config-item--drag-before {
+    box-shadow: inset 0 2px 0 0 var(--dk-brand);
+}
+
+.dk-grid-column-config-item.dk-grid-column-config-item--drag-after {
+    box-shadow: inset 0 -2px 0 0 var(--dk-brand);
+}
+
+/* ----------------------------------------------------------------- botões */
+
+.dk-grid-column-config-buttons {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+}
+
+.dk-grid-column-config-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-surface);
+    color: var(--dk-text-muted);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.dk-grid-column-config-btn-icon:hover:not(:disabled) {
+    border-color: var(--dk-brand);
+    background: var(--dk-brand-light);
+    color: var(--dk-brand);
+}
+
+.dk-grid-column-config-btn-icon:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.dk-grid-column-config-btn-icon .dk-icon {
+    width: 15px;
+    height: 15px;
+}
+
+/* ------------------------------------------------------------------ rodapé */
+
+.dk-grid-column-config-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 14px 20px;
+    border-top: 1px solid var(--dk-border-soft);
+    background: var(--dk-bg);
+}
+
+.dk-grid-column-config-footer-right {
+    display: flex;
+    gap: 8px;
+}
+
+.dk-grid-column-config-btn {
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-surface);
+    font-family: var(--dk-font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--dk-text-muted);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.dk-grid-column-config-btn:hover:not(:disabled) {
+    background: var(--dk-border-soft);
+    color: var(--dk-text);
+}
+
+.dk-grid-column-config-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.dk-grid-column-config-btn--brand {
+    border-color: var(--dk-brand);
+    background: var(--dk-surface);
+    color: var(--dk-brand-hover);
+}
+
+.dk-grid-column-config-btn--brand:hover:not(:disabled) {
+    background: var(--dk-brand-light);
+    color: var(--dk-brand-hover);
+}
+
+.dk-grid-column-config-btn--dark {
+    border-color: var(--dk-brand-dark);
+    background: var(--dk-brand-dark);
+    color: #fff;
+}
+
+.dk-grid-column-config-btn--dark:hover:not(:disabled) {
+    border-color: #334155;
+    background: #334155;
+    color: #fff;
+}
+
+@media (max-width: 860px) {
+    /* Em tela estreita, as duas listas empilham e as colunas de botão viram
+       faixas horizontais entre elas. */
+    .dk-grid-column-config-dual {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dk-grid-column-config-buttons {
+        flex-direction: row;
+        justify-content: center;
+    }
+}

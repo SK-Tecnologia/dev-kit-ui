@@ -1,4 +1,4 @@
-import {VERSION} from '@sk-ui/core';
+import {VERSION} from '@sk-tecnologia/dev-kit-ui';
 import {h, p, nota, secao, sub, badge, cabecalho, codigo, lista} from '../ui.js';
 
 /** Preenchido pelo registry para evitar import circular entre páginas. */
@@ -23,14 +23,14 @@ export default {
         return h('article.doc-pagina',
             cabecalho({
                 grupo: 'Começar',
-                titulo: 'sk-ui',
+                titulo: 'dev-kit-ui',
                 lead: 'Biblioteca de componentes de UI da SK Tecnologia. O núcleo é <strong>vanilla JS, zero dependências de runtime</strong>, '
                     + 'e serve dois consumidores muito diferentes pelo mesmo código-fonte.',
                 badges: [
                     badge('v' + VERSION, 'ok'),
                     badge(componentes.length + ' componentes portados'),
                     badge('zero dependência de runtime', 'info'),
-                    badge('ondas 0, 1 e 2 concluídas', 'ok')
+                    badge('ondas 0 a 5 concluídas', 'ok')
                 ]
             }),
 
@@ -41,13 +41,14 @@ export default {
                     h('div.doc-card',
                         h('span.doc-card-nome', {texto: 'Addon Sankhya'}),
                         h('span.doc-card-desc', {html: 'Add-on Studio HTML5, script clássico. Um único '
-                            + '<code>&lt;script src="sk-ui.global.js"&gt;</code> publica os mesmos globais '
-                            + '<code>window.Sk*</code> que as telas já usam — nenhum controller precisa ser reescrito.'}),
-                        h('span.doc-card-rodape', badge('IIFE', 'neutro'), badge('window.SkUI', 'neutro'))
+                            + '<code>&lt;script src="dev-kit-ui.global.js"&gt;</code> publica os componentes '
+                            + 'em <code>window</code> sem o prefixo <code>Sk</code> (<code>window.SkToast</code> → <code>window.Toast</code>), '
+                            + 'agregados em <code>window.DevKitUI</code> — ícones em <code>DevKitUI.icons</code>.'}),
+                        h('span.doc-card-rodape', badge('IIFE', 'neutro'), badge('window.DevKitUI', 'neutro'))
                     ),
                     h('div.doc-card',
                         h('span.doc-card-nome', {texto: 'Projeto React'}),
-                        h('span.doc-card-desc', {html: 'ESM via <code>@sk-ui/react</code>, com wrappers finos que embrulham o core '
+                        h('span.doc-card-desc', {html: 'ESM via <code>@sk-tecnologia/dev-kit-ui-react</code>, com wrappers finos que embrulham o core '
                             + 'no ciclo de vida do React (re-mount quando as props mudam, limpeza no unmount).'}),
                         h('span.doc-card-rodape', badge('ESM', 'neutro'), badge('hooks', 'neutro'))
                     )
@@ -57,12 +58,12 @@ export default {
             secao('Instalação',
                 codigo([
                     {rotulo: 'react', codigo: `
-npm install @sk-ui/core @sk-ui/react
+npm install @sk-tecnologia/dev-kit-ui @sk-tecnologia/dev-kit-ui-react
 `},
                     {rotulo: 'addon sankhya', codigo: `
 # Copie o dist para dentro do addon:
 cp -r packages/core/dist/ \\
-      ../modulo-manutecao-skms-all-addon/vc/src/main/webapp/components/sk-ui/
+      ../modulo-manutecao-skms-all-addon/vc/src/main/webapp/components/dev-kit-ui/
 
 # Ou use o script do repositório:
 ./tools/sync-addon.sh
@@ -70,7 +71,7 @@ cp -r packages/core/dist/ \\
                     {rotulo: 'desenvolvimento', codigo: `
 npm install
 npm run build          # core (esm + cjs + iife + css + .d.ts) e react
-npm run dev:docs       # esta documentação         → http://localhost:5182
+npm run dev:examples   # esta documentação         → http://localhost:5182
 npm run dev:vanilla    # playground sem framework  → http://localhost:5180
 npm run dev:react      # playground React          → http://localhost:5181
 npm test               # Vitest + jsdom, nos 3 pacotes
@@ -89,18 +90,18 @@ npm run check          # build + testes + smoke do bundle IIFE
                         )),
                         h('tbody',
                             h('tr',
-                                h('td.doc-tabela-nome', {texto: '@sk-ui/core'}),
+                                h('td.doc-tabela-nome', {texto: '@sk-tecnologia/dev-kit-ui'}),
                                 h('td', {html: 'Componentes vanilla + <a href="#/tokens">tokens CSS</a> + <a href="#/icones">registry de ícones</a> inline. Builds ESM, CJS e IIFE.'}),
                                 h('td', badge('v' + VERSION, 'ok'))
                             ),
                             h('tr',
-                                h('td.doc-tabela-nome', {texto: '@sk-ui/react'}),
-                                h('td', {html: '<a href="#/react">Wrappers React</a>: 4 componentes e 4 hooks sobre o core.'}),
+                                h('td.doc-tabela-nome', {texto: '@sk-tecnologia/dev-kit-ui-react'}),
+                                h('td', {html: '<a href="#/react">Wrappers React</a>: 17 componentes e 12 hooks sobre o core.'}),
                                 h('td', badge('v' + VERSION, 'ok'))
                             ),
                             h('tr',
-                                h('td.doc-tabela-nome', {texto: '@sk-ui/sankhya'}),
-                                h('td', {html: 'Reservado para os componentes que dependem do modelo de dados do ERP (<code>MTL_TELA</code>…).'}),
+                                h('td.doc-tabela-nome', {texto: '@sk-tecnologia/dev-kit-ui-sankhya'}),
+                                h('td', {html: 'Reservado para os adaptadores do formato do ERP (<code>MTL_TELA</code>, <code>codMap</code>, <code>{cod, desc}</code>…) e o catálogo <a href="#/nivel-icones">NivelIcones</a>.'}),
                                 h('td', badge('vazio', 'pendente'))
                             )
                         )
@@ -119,6 +120,9 @@ npm run check          # build + testes + smoke do bundle IIFE
                     + '<code>modulo-manutecao-skms-all-addon</code>: 31 pastas, ~15.100 linhas, das quais 23 componentes estavam vivos. '
                     + 'Eles já seguiam um contrato uniforme — <code>options</code> + <code>mount(el)</code>, callbacks para fora, '
                     + 'nenhum conhecimento de Angular — e é essa disciplina que tornou a extração viável.'),
+                nota('A API pública é toda em <strong>inglês</strong> (componentes, métodos, opções, callbacks <code>on*</code>, '
+                    + 'enums e classes <code>.dk-*</code>); comentários, documentação e textos de tela seguem em português. '
+                    + 'As regras e as tabelas de nome antigo → novo estão em <code>docs/CONVENCOES.md</code>.'),
                 nota('Esta documentação aponta para o <strong>fonte</strong> dos pacotes, não para <code>dist/</code>: '
                     + 'editar um componente recarrega a página na hora.')
             ),

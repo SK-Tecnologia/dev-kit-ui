@@ -1,0 +1,68 @@
+/**
+ * build-llms.mjs
+ * ----------------------------------------------------------------------------
+ * Gera os arquivos de documentacao para IAs (convencao https://llmstxt.org):
+ *   - llms.txt       indice curto com links para cada documento
+ *   - llms-full.txt  README + CONVENCOES + toda a referencia docs/api/*.md num
+ *                    arquivo so, para colar no contexto de um assistente
+ * e copia os dois para packages/core/ (vao junto no pacote npm, entao quem
+ * instala a lib tem a referencia em node_modules/@sk-tecnologia/dev-kit-ui/).
+ *
+ *   node tools/build-llms.mjs
+ */
+import fs from 'node:fs';
+import {dirname, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const ler = (p) => fs.readFileSync(resolve(raiz, p), 'utf8').trim();
+const REPO = 'https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/';
+
+const apis = fs.readdirSync(resolve(raiz, 'docs/api')).filter((f) => f.endsWith('.md')).sort();
+const resumo = (arq) => {
+    const linha = ler('docs/api/' + arq).split('\n').find((l) => l.startsWith('> '));
+    return linha ? linha.slice(2).trim() : '';
+};
+const titulo = (arq) => ler('docs/api/' + arq).split('\n')[0].replace(/^#\s*/, '');
+
+const indice = [
+    '# dev-kit-ui',
+    '',
+    '> Biblioteca de componentes de UI vanilla JS (zero dependencias de runtime) da SK Tecnologia, com wrappers React. '
+        + 'Pacotes @sk-tecnologia/dev-kit-ui (core) e @sk-tecnologia/dev-kit-ui-react no GitHub Packages; bundle IIFE '
+        + '(window.Toast, window.DataGrid...) servido pelo jsDelivr para uso com <script>. API publica em ingles; '
+        + 'componentes genericos (sem regra de dominio) com o padrao new X(options) + mount(el) + destroy().',
+    '',
+    'Leia primeiro AGENTS.md (como usar e como contribuir) e docs/CONVENCOES.md (regras de nome e de API).',
+    '',
+    '## Guias',
+    '',
+    '- [README](' + REPO + 'README.md): instalacao (npm e CDN), uso rapido em ESM, React e script classico',
+    '- [AGENTS.md](' + REPO + 'AGENTS.md): instrucoes para assistentes de IA',
+    '- [Convencoes](' + REPO + 'docs/CONVENCOES.md): API em ingles, ciclo de vida, nomes de opcoes e callbacks',
+    '- [Arquitetura](' + REPO + 'docs/ARQUITETURA.md): builds, tokens CSS, icones, fronteira de pacotes',
+    '- [Migracao](' + REPO + 'docs/MIGRACAO.md): como trocar os componentes Sk* de um addon Sankhya pela lib',
+    '',
+    '## Referencia de componentes',
+    '',
+    ...apis.map((a) => '- [' + titulo(a) + '](' + REPO + 'docs/api/' + a + '): ' + resumo(a)),
+    ''
+].join('\n');
+
+const completo = [
+    indice,
+    '\n---\n',
+    ler('README.md'),
+    '\n---\n',
+    ler('AGENTS.md'),
+    '\n---\n',
+    ler('docs/CONVENCOES.md'),
+    ...apis.map((a) => '\n---\n\n' + ler('docs/api/' + a))
+].join('\n') + '\n';
+
+for (const destino of ['.', 'packages/core']) {
+    fs.writeFileSync(resolve(raiz, destino, 'llms.txt'), indice);
+    fs.writeFileSync(resolve(raiz, destino, 'llms-full.txt'), completo);
+}
+console.log('llms.txt e llms-full.txt gerados (' + apis.length + ' referencias, '
+    + Math.round(completo.length / 1024) + ' KB)');

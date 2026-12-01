@@ -1,0 +1,229 @@
+/**
+ * tree.css
+ * ----------------------------------------------------------------------------
+ * Arvore hierarquica (ver tree.js).
+ *
+ * Portado de components/SkTree/SkTree.css do addon, mas a maior parte deste
+ * arquivo e NOVA: na origem o visual da linha estava em ~16 utilitarias
+ * Tailwind no markup gerado, e so o icone de nivel e o drag-over tinham CSS
+ * de verdade.
+ */
+
+.dk-tree-node {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-bottom: 1px solid var(--dk-border-soft);
+}
+
+.dk-tree-node:last-child {
+    border-bottom: 0;
+}
+
+.dk-tree-children {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* ------------------------------------------------------------------ linha */
+
+/* A indentação vem de uma custom property por linha, e não de um
+   `style="padding-left:Npx"` montado no JS: assim o host consegue mudar o
+   passo da hierarquia pelo CSS. */
+.dk-tree-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px 10px calc(var(--dk-tree-indent, 0px) + 12px);
+    border-left: 3px solid transparent;
+    font-family: var(--dk-font-sans);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.dk-tree-row:hover {
+    background: var(--dk-bg);
+}
+
+.dk-tree-row--group {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.dk-tree-row--selected,
+.dk-tree-row--selected:hover {
+    background: var(--dk-brand-light);
+    border-left-color: var(--dk-brand);
+}
+
+/* Modificadores de status (options.statusClass mapeia status -> um destes).
+   O host pode criar os próprios: `.dk-tree-row--<modificador>`. */
+.dk-tree-row--muted {
+    opacity: 0.5;
+}
+
+.dk-tree-row--danger .dk-tree-code,
+.dk-tree-row--danger .dk-tree-label,
+.dk-tree-row--danger .dk-tree-icon {
+    color: var(--dk-danger);
+}
+
+.dk-tree-row--warning .dk-tree-code,
+.dk-tree-row--warning .dk-tree-label,
+.dk-tree-row--warning .dk-tree-icon {
+    color: #d97706;
+}
+
+/* ---------------------------------------------------------------- chevron */
+
+/* A área é reservada mesmo sem chevron: sem isso, folha e nó com filhos
+   desalinham. */
+.dk-tree-chevron-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+}
+
+.dk-tree-chevron {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--dk-text-faint);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.dk-tree-chevron:hover {
+    background: var(--dk-brand-light);
+    color: var(--dk-brand);
+}
+
+.dk-tree-chevron--open {
+    transform: rotate(90deg);
+}
+
+.dk-tree-chevron .dk-icon {
+    width: 14px;
+    height: 14px;
+}
+
+/* ------------------------------------------------------------------ ícone */
+
+.dk-tree-icon {
+    display: block;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: var(--dk-text-muted);
+    fill: currentColor;
+}
+
+.dk-tree-icon--placeholder {
+    border-radius: 999px;
+    background: var(--dk-border);
+}
+
+/* ---------------------------------------------------------------- rótulos */
+
+.dk-tree-labels {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.dk-tree-code {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--dk-text-muted);
+}
+
+.dk-tree-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    color: var(--dk-text-muted);
+}
+
+.dk-tree-row--group .dk-tree-label {
+    font-weight: 700;
+    color: var(--dk-text);
+}
+
+.dk-tree-row--leaf .dk-tree-label {
+    font-weight: 500;
+}
+
+/* ------------------------------------------------------------------ badge */
+
+.dk-tree-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    margin-left: 8px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 0.625rem;
+    font-weight: 700;
+}
+
+.dk-tree-badge--danger { background: var(--dk-danger); }
+.dk-tree-badge--warning { background: var(--dk-warning); }
+.dk-tree-badge--info { background: var(--dk-brand); }
+.dk-tree-badge--success { background: var(--dk-success, #16a34a); }
+.dk-tree-badge--neutral { background: var(--dk-text-faint); }
+
+/* ----------------------------------------------------------- drag and drop */
+
+.dk-tree-node--dragging {
+    opacity: 0.5;
+}
+
+/* Contorno tracejado no nó-alvo — mesmo vocabulário visual do drop no
+   GridColumnConfig. */
+.dk-tree-node--drop-target > .dk-tree-row {
+    background: var(--dk-brand-light);
+    border-left-color: var(--dk-brand);
+    outline: 2px dashed var(--dk-brand);
+    outline-offset: -2px;
+}
+
+/* Arrastando sobre a área vazia do container: soltar ali move para a raiz.
+   A classe vai no container do host (a árvore não tem raiz própria). */
+.dk-tree--drop-root {
+    outline: 2px dashed var(--dk-brand);
+    outline-offset: -2px;
+}
+
+.dk-tree-row:focus-visible {
+    outline: 2px solid var(--dk-brand);
+    outline-offset: -2px;
+}
+
+/* ------------------------------------------------------------------ vazio */
+
+.dk-tree-empty {
+    padding: 24px 16px;
+    text-align: center;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--dk-text-faint);
+}

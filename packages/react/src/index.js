@@ -1,29 +1,73 @@
 /**
- * @sk-ui/react
+ * @sk-tecnologia/dev-kit-ui-react
  * ----------------------------------------------------------------------------
- * Wrappers React finos sobre @sk-ui/core. Nenhuma logica de UI mora aqui: o
+ * Wrappers React finos sobre @sk-tecnologia/dev-kit-ui. Nenhuma logica de UI mora aqui: o
  * comportamento e exatamente o do core, so embrulhado no ciclo de vida do
  * React (montagem por ref, re-mount quando as props mudam, limpeza no unmount).
  *
+ * Todo componente do core tem contrapartida aqui - componente React para o
+ * que desenha num container, hook para o que e global, modal/popover ou
+ * controller sem UI. O mapa completo esta em ./cobertura.js e e cobrado por
+ * teste.
+ *
  * O CSS nao e importado automaticamente - importe uma vez no seu app:
- *   import '@sk-ui/core/sk-ui.css';
+ *   import '@sk-tecnologia/dev-kit-ui/dev-kit-ui.css';
  */
-export {SkPaginador} from './SkPaginador.jsx';
-export {SkInfoCard} from './SkInfoCard.jsx';
-export {SkSelect} from './SkSelect.jsx';
-export {SkDateInput} from './SkDateInput.jsx';
-export {useSkToast, useSkTooltip, useSkConfirm, useSkTreeResizer} from './hooks.js';
-export {useSkComponent} from './internal/useSkComponent.js';
+export {Pagination} from './Pagination.jsx';
+export {InfoCard} from './InfoCard.jsx';
+export {Badge} from './Badge.jsx';
+export {Select} from './Select.jsx';
+export {MultiSelect} from './MultiSelect.jsx';
+export {DateInput} from './DateInput.jsx';
+export {DataGrid} from './DataGrid.jsx';
+export {LazySections} from './LazySections.jsx';
+export {FileGallery} from './FileGallery.jsx';
+export {FilterPanel} from './FilterPanel.jsx';
+export {GridToolbar} from './GridToolbar.jsx';
+export {FormToolbar} from './FormToolbar.jsx';
+export {DynamicFields} from './DynamicFields.jsx';
+export {DynamicPanel} from './DynamicPanel.jsx';
+export {Tree} from './Tree.jsx';
+export {PlanningTimeline} from './PlanningTimeline.jsx';
+export {ResourceSchedule} from './ResourceSchedule.jsx';
+export {DayBoard} from './DayBoard.jsx';
+export {ColorInput} from './ColorInput.jsx';
+export {
+    useToast,
+    useTooltip,
+    useConfirm,
+    useTreeResizer,
+    useSearchModal,
+    useColumnFilter,
+    useGridColumnConfig,
+    useFieldLayoutEditor,
+    useTreeDragDrop,
+    usePlanningTimelineDragDrop,
+    useResourceScheduleDragDrop,
+    useDayBoardDragDrop,
+    useColorPicker
+} from './hooks.js';
+export {useComponent} from './internal/useComponent.js';
 
 // Reexporta o core para quem precisar da API imperativa direto.
 export {
-    SkToast,
-    SkTooltip,
-    SkConfirmDialog,
-    SkCustomSelect,
-    SkDatePicker,
-    SkTreeEstrutura,
-    SkTreeResizer,
-    icone,
-    registrarIcone
-} from '@sk-ui/core';
+    Toast,
+    Tooltip,
+    ConfirmDialog,
+    CustomSelect,
+    DatePicker,
+    TreeStructure,
+    TreeResizer,
+    SearchModal,
+    ColumnFilter,
+    GridColumnConfig,
+    FieldLayoutEditor,
+    TreeDragDrop,
+    PlanningTimelineDragDrop,
+    ResourceScheduleDragDrop,
+    DayBoardDragDrop,
+    ColorPicker,
+    iconSvg,
+    registerIcon,
+    renderBadge
+} from '@sk-tecnologia/dev-kit-ui';

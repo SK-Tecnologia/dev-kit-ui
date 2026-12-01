@@ -11,13 +11,13 @@ export default defineConfig({
         sourcemap: true,
         lib: {
             entry: resolve(import.meta.dirname, 'src/index.js'),
-            name: 'SkUIReact',
+            name: 'DevKitUIReact',
             formats: ['es', 'cjs'],
-            fileName: (format) => (format === 'es' ? 'sk-ui-react.js' : 'sk-ui-react.cjs')
+            fileName: (format) => (format === 'es' ? 'dev-kit-ui-react.js' : 'dev-kit-ui-react.cjs')
         },
         rollupOptions: {
             // React e o core ficam de fora do bundle: quem consome ja os tem.
-            external: ['react', 'react-dom', 'react/jsx-runtime', '@sk-ui/core']
+            external: ['react', 'react-dom', 'react/jsx-runtime', '@sk-tecnologia/dev-kit-ui']
         }
     }
 });

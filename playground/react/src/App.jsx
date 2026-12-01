@@ -1,9 +1,9 @@
 import {useRef, useState} from 'react';
 import {
-    SkPaginador, SkInfoCard, SkSelect, SkDateInput,
-    useSkToast, useSkTooltip, useSkConfirm, useSkTreeResizer
-} from '@sk-ui/react';
-import '@sk-ui/core/sk-ui.css';
+    Pagination, InfoCard, Select, DateInput,
+    useToast, useTooltip, useConfirm, useTreeResizer
+} from '@sk-tecnologia/dev-kit-ui-react';
+import '@sk-tecnologia/dev-kit-ui/dev-kit-ui.css';
 
 const estiloBtn = {
     height: 36,
@@ -28,15 +28,15 @@ const estiloTitulo = {
 };
 
 const SITUACOES = [
-    {valor: 'A', texto: 'Ativo'},
-    {valor: 'I', texto: 'Inativo'},
-    {valor: 'R', texto: 'Em reforma'}
+    {value: 'A', label: 'Ativo'},
+    {value: 'I', label: 'Inativo'},
+    {value: 'R', label: 'Em reforma'}
 ];
 
 export default function App() {
-    const toast = useSkToast();
-    const confirmar = useSkConfirm();
-    useSkTooltip({atrasoMs: 600});
+    const toast = useToast();
+    const confirmar = useConfirm();
+    useTooltip({delayMs: 600});
 
     const [pagina, setPagina] = useState(1);
     const [tamanhoPagina, setTamanhoPagina] = useState(10);
@@ -47,13 +47,13 @@ export default function App() {
     const painelRef = useRef(null);
     const trilhoRef = useRef(null);
     const [largura, setLargura] = useState(null);
-    useSkTreeResizer({
-        painelRef,
-        trilhoRef,
-        storageKey: 'sk-ui.playground-react.largura',
-        larguraPadrao: 240,
-        larguraMin: 140,
-        larguraMax: 480,
+    useTreeResizer({
+        panelRef: painelRef,
+        handleRef: trilhoRef,
+        storageKey: 'dev-kit-ui.playground-react.largura',
+        defaultWidth: 240,
+        minWidth: 140,
+        maxWidth: 480,
         onChange: setLargura
     });
 
@@ -72,7 +72,7 @@ export default function App() {
     return (
         <div style={{padding: 32, fontFamily: 'Inter, sans-serif', color: '#0f172a', maxWidth: 760}}>
             <h1 style={{fontFamily: 'Poppins, sans-serif', fontSize: '1.25rem', margin: '0 0 4px'}}>
-                sk-ui · playground React
+                dev-kit-ui · playground React
             </h1>
             <p style={{margin: '0 0 28px', color: '#64748b', fontSize: '0.875rem'}}>
                 Os mesmos componentes do playground vanilla, consumidos como React.
@@ -84,26 +84,26 @@ export default function App() {
                     <button style={estiloBtn} onClick={() => toast.success('Salvo', 'Registro gravado.')}>toast success</button>
                     <button style={estiloBtn} onClick={() => toast.error('Erro', 'Falha ao salvar.')}>toast error</button>
                     <button style={estiloBtn} onClick={aoExcluir}>confirmar exclusão</button>
-                    <button style={estiloBtn} data-sk-tooltip="Tooltip da biblioteca, não o title do browser.">
+                    <button style={estiloBtn} data-dk-tooltip="Tooltip da biblioteca, não o title do browser.">
                         passe o mouse
                     </button>
                 </div>
             </section>
 
             <section style={estiloSecao}>
-                <h2 style={estiloTitulo}>SkSelect · SkDateInput</h2>
+                <h2 style={estiloTitulo}>Select · DateInput</h2>
                 <div style={{display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'flex-end'}}>
                     <div style={{width: 220}}>
-                        <label className="sk-form-label">Situação</label>
-                        <SkSelect value={situacao} onChange={setSituacao} options={SITUACOES} aria-label="Situação" />
+                        <label className="dk-form-label">Situação</label>
+                        <Select value={situacao} onChange={setSituacao} options={SITUACOES} aria-label="Situação" />
                     </div>
                     <div style={{width: 220}}>
-                        <label className="sk-form-label">Data</label>
-                        <SkDateInput value={data} onChange={setData} tipo="DATA" />
+                        <label className="dk-form-label">Data</label>
+                        <DateInput value={data} onChange={setData} type="date" />
                     </div>
                     <div style={{width: 220}}>
-                        <label className="sk-form-label">Data e hora</label>
-                        <SkDateInput value={dataHora} onChange={setDataHora} tipo="DATA_HORA" />
+                        <label className="dk-form-label">Data e hora</label>
+                        <DateInput value={dataHora} onChange={setDataHora} type="datetime" />
                     </div>
                 </div>
                 <p style={{marginTop: 10, fontSize: '0.8125rem', color: '#64748b'}}>
@@ -112,22 +112,22 @@ export default function App() {
             </section>
 
             <section style={estiloSecao}>
-                <h2 style={estiloTitulo}>SkInfoCard</h2>
-                <SkInfoCard icone="info" titulo="Conflitos de agenda">
+                <h2 style={estiloTitulo}>InfoCard</h2>
+                <InfoCard icon="info" title="Conflitos de agenda">
                     <p style={{margin: 0}}>
                         Este corpo é <strong>JSX de verdade</strong> renderizado por portal dentro do
                         card — o core desenha só o chassi.
                     </p>
-                </SkInfoCard>
+                </InfoCard>
             </section>
 
             <section style={estiloSecao}>
-                <h2 style={estiloTitulo}>SkPaginador</h2>
-                <SkPaginador
-                    pagina={pagina}
-                    tamanhoPagina={tamanhoPagina}
+                <h2 style={estiloTitulo}>Pagination</h2>
+                <Pagination
+                    page={pagina}
+                    pageSize={tamanhoPagina}
                     total={137}
-                    onMudarPagina={({pagina: p, tamanhoPagina: t}) => {
+                    onPageChange={({page: p, pageSize: t}) => {
                         setPagina(p);
                         setTamanhoPagina(t);
                     }}
@@ -135,12 +135,12 @@ export default function App() {
             </section>
 
             <section style={estiloSecao}>
-                <h2 style={estiloTitulo}>useSkTreeResizer</h2>
+                <h2 style={estiloTitulo}>useTreeResizer</h2>
                 <div style={{display: 'flex', height: 180, border: '1px solid #e2e8f0', borderRadius: 12, overflow: 'hidden', background: '#fff'}}>
                     <div ref={painelRef} style={{background: '#f8fafc', padding: 12, fontSize: '.8125rem', overflow: 'auto'}}>
                         Painel redimensionável
                     </div>
-                    <div ref={trilhoRef} className="sk-tree-resizer-trilho" />
+                    <div ref={trilhoRef} className="dk-tree-resizer-handle" />
                     <div style={{flex: 1, padding: 12, fontSize: '.8125rem', color: '#64748b'}}>
                         Largura atual: <strong>{largura ? largura + 'px' : '—'}</strong>
                     </div>

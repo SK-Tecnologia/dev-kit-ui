@@ -10,7 +10,7 @@
  * teste, `npm run check` pega.
  */
 import {describe, it, expect, beforeEach, afterEach, vi} from 'vitest';
-import * as core from '@sk-ui/core';
+import * as core from '@sk-tecnologia/dev-kit-ui';
 import {PAGINAS, porId, agrupadas, ORDEM_GRUPOS} from '../src/registry.js';
 
 describe('registry', () => {
@@ -19,7 +19,7 @@ describe('registry', () => {
         // componente nao exige vir aqui mexer num contador, mas documenta-lo
         // continua obrigatorio - e o teste abaixo que cobra isso.
         PAGINAS.filter((pg) => pg.status === 'portado').forEach((pg) => {
-            expect(core[pg.nome], pg.nome + ' não está exportado em @sk-ui/core').toBeDefined();
+            expect(core[pg.nome], pg.nome + ' não está exportado em @sk-tecnologia/dev-kit-ui').toBeDefined();
         });
     });
 
@@ -28,7 +28,7 @@ describe('registry', () => {
         // alguem procurar o componente no site e nao achar.
         //
         // `tambemDocumenta` existe para os controllers de arrasto: um
-        // SkTreeDragDrop sozinho nao rende uma pagina - ele so faz sentido
+        // TreeDragDrop sozinho nao rende uma pagina - ele so faz sentido
         // junto do componente que serve, e e la que esta documentado.
         const documentados = new Set();
         PAGINAS.filter((pg) => pg.status === 'portado').forEach((pg) => {
@@ -37,7 +37,9 @@ describe('registry', () => {
         });
 
         const semPagina = Object.keys(core)
-            .filter((nome) => /^Sk[A-Z]/.test(nome))
+            // componentes sao os exports em PascalCase (fica de fora VERSION,
+            // ICONS, CONDICOES_FILTRO e demais constantes)
+            .filter((nome) => /^[A-Z][a-z]/.test(nome))
             .filter((nome) => !documentados.has(nome));
 
         expect(semPagina).toEqual([]);
@@ -60,12 +62,17 @@ describe('registry', () => {
         const porStatus = (s) => PAGINAS.filter((pg) => pg.status === s).length;
 
         expect(porStatus('pendente')).toBeGreaterThan(0);
-        expect(porStatus('morto')).toBe(8);
+        // Eram 8 mortos; 4 deles foram reescritos no core (FilterMultiSelect ->
+        // MultiSelect; ColorPalette, ColorPickerPopover e ColorUtils -> ColorPicker
+        // + funcoes de cor) e viraram paginas 'portado'. Ficam os 4 sobrepostos
+        // por componente vivo: Table, ModalDialog, Alert, FilterSelect.
+        expect(porStatus('morto')).toBe(4);
 
-        // O catalogo fala em 31 pastas; passamos disso porque alguns arquivos
-        // irmaos (SkTreeDragDrop, os DragDrop de timeline/agenda, NivelIcones,
-        // SkTreeEstrutura, SkTreeResizer) saem de pastas compartilhadas e
-        // ganham pagina propria.
+        // O catalogo fala em 31 pastas. Alguns arquivos irmaos (NivelIcones,
+        // TreeStructure, TreeResizer) saem de pastas compartilhadas e ganham
+        // pagina propria; em compensacao, 8 entradas da origem foram fundidas
+        // em 5 componentes novos (ex.: ScreenConfigModal + VinculoConfigModal
+        // -> FieldLayoutEditor). A conta hoje fecha em 31.
         const componentes = PAGINAS.filter((pg) => pg.status !== 'doc');
         expect(componentes.length).toBeGreaterThanOrEqual(31);
     });
@@ -93,7 +100,7 @@ describe('registry', () => {
     });
 
     it('porId encontra e devolve undefined para id desconhecido', () => {
-        expect(porId('sk-toast').nome).toBe('SkToast');
+        expect(porId('toast').nome).toBe('Toast');
         expect(porId('nao-existe')).toBeUndefined();
     });
 

@@ -2,11 +2,11 @@
  * docs.css
  * ----------------------------------------------------------------------------
  * Chassi do site de documentacao. TODAS as classes daqui usam o prefixo `doc-`
- * de proposito: o site carrega o sk-ui.css de verdade (os componentes precisam
- * dele), entao nenhuma classe do site pode colidir com uma classe `.sk-*` da
+ * de proposito: o site carrega o dev-kit-ui.css de verdade (os componentes precisam
+ * dele), entao nenhuma classe do site pode colidir com uma classe `.dk-*` da
  * biblioteca nem mascarar um bug de CSS do componente.
  *
- * As cores do site reaproveitam os tokens da lib (--sk-*), por dois motivos:
+ * As cores do site reaproveitam os tokens da lib (--dk-*), por dois motivos:
  * o site fica consistente com os componentes de graca, e a pagina "Tokens"
  * consegue mostrar o efeito de trocar um token ao vivo - inclusive na propria
  * casca da documentacao.
@@ -16,11 +16,11 @@
 
 body {
     margin: 0;
-    font-family: var(--sk-font-sans);
+    font-family: var(--dk-font-sans);
     font-size: 14px;
     line-height: 1.6;
-    color: var(--sk-text);
-    background: var(--sk-bg);
+    color: var(--dk-text);
+    background: var(--dk-bg);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -30,10 +30,10 @@ body {
     top: 0;
     z-index: 100;
     padding: 10px 16px;
-    background: var(--sk-brand);
+    background: var(--dk-brand);
     color: #fff;
     font-weight: 600;
-    border-radius: 0 0 var(--sk-radius-sm) 0;
+    border-radius: 0 0 var(--dk-radius-sm) 0;
 }
 .doc-skip:focus { left: 0; }
 
@@ -50,7 +50,7 @@ body {
     padding: 0 18px;
     background: rgba(255, 255, 255, 0.86);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--sk-border);
+    border-bottom: 1px solid var(--dk-border);
 }
 
 .doc-burger {
@@ -61,12 +61,12 @@ body {
     height: 34px;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--sk-border);
-    border-radius: var(--sk-radius-sm);
-    background: var(--sk-surface);
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-surface);
     cursor: pointer;
 }
-.doc-burger span { display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--sk-text); }
+.doc-burger span { display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--dk-text); }
 
 .doc-logo {
     display: flex;
@@ -81,15 +81,15 @@ body {
     width: 28px;
     height: 28px;
     border-radius: 9px;
-    background: var(--sk-brand);
+    background: var(--dk-brand);
     color: #fff;
-    font-family: var(--sk-font-display);
+    font-family: var(--dk-font-display);
     font-weight: 700;
     font-size: 13px;
     letter-spacing: -0.03em;
 }
 .doc-logo-nome {
-    font-family: var(--sk-font-display);
+    font-family: var(--dk-font-display);
     font-weight: 600;
     font-size: 15px;
     letter-spacing: -0.01em;
@@ -97,8 +97,8 @@ body {
 .doc-logo-versao {
     padding: 1px 7px;
     border-radius: 999px;
-    background: var(--sk-border-soft);
-    color: var(--sk-text-muted);
+    background: var(--dk-border-soft);
+    color: var(--dk-text-muted);
     font-size: 11px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -109,25 +109,25 @@ body {
     max-width: 320px;
     height: 34px;
     padding: 0 12px;
-    border: 1px solid var(--sk-border);
-    border-radius: var(--sk-radius-sm);
-    background: var(--sk-surface);
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-surface);
     font: inherit;
     font-size: 13px;
-    color: var(--sk-text);
+    color: var(--dk-text);
     outline: none;
 }
-.doc-busca:focus { border-color: var(--sk-brand); box-shadow: 0 0 0 3px var(--sk-brand-light); }
-.doc-busca::placeholder { color: var(--sk-text-faint); }
+.doc-busca:focus { border-color: var(--dk-brand); box-shadow: 0 0 0 3px var(--dk-brand-light); }
+.doc-busca::placeholder { color: var(--dk-text-faint); }
 
 .doc-topbar-sep { flex: 1; }
 .doc-topbar-link {
-    color: var(--sk-text-muted);
+    color: var(--dk-text-muted);
     text-decoration: none;
     font-size: 13px;
     font-weight: 500;
 }
-.doc-topbar-link:hover { color: var(--sk-brand); }
+.doc-topbar-link:hover { color: var(--dk-brand); }
 
 /* ------------------------------------------------------------------- shell */
 
@@ -145,19 +145,19 @@ body {
     height: calc(100vh - 56px);
     overflow-y: auto;
     padding: 20px 12px 48px;
-    border-right: 1px solid var(--sk-border);
-    background: var(--sk-surface);
+    border-right: 1px solid var(--dk-border);
+    background: var(--dk-surface);
 }
 
 .doc-nav-grupo {
     margin: 0 0 6px;
     padding: 14px 10px 4px;
-    font-family: var(--sk-font-display);
+    font-family: var(--dk-font-display);
     font-size: 10.5px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--sk-text-faint);
+    color: var(--dk-text-faint);
 }
 .doc-nav-grupo:first-child { padding-top: 0; }
 
@@ -167,25 +167,25 @@ body {
     gap: 8px;
     padding: 6px 10px;
     margin-bottom: 1px;
-    border-radius: var(--sk-radius-sm);
-    color: var(--sk-text);
+    border-radius: var(--dk-radius-sm);
+    color: var(--dk-text);
     text-decoration: none;
     font-size: 13px;
     font-weight: 500;
     border-left: 2px solid transparent;
 }
-.doc-nav-item:hover { background: var(--sk-border-soft); }
+.doc-nav-item:hover { background: var(--dk-border-soft); }
 .doc-nav-item[aria-current='page'] {
-    background: var(--sk-brand-light);
-    border-left-color: var(--sk-brand);
-    color: var(--sk-brand-hover);
+    background: var(--dk-brand-light);
+    border-left-color: var(--dk-brand);
+    color: var(--dk-brand-hover);
     font-weight: 600;
 }
 .doc-nav-item-nome { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .doc-nav-vazio {
     padding: 10px;
-    color: var(--sk-text-faint);
+    color: var(--dk-text-faint);
     font-size: 12.5px;
 }
 
@@ -204,11 +204,11 @@ body {
     font-weight: 600;
     letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: var(--sk-brand);
+    color: var(--dk-brand);
 }
 .doc-h1 {
     margin: 0 0 10px;
-    font-family: var(--sk-font-display);
+    font-family: var(--dk-font-display);
     font-size: 30px;
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -218,16 +218,16 @@ body {
     margin: 0 0 18px;
     font-size: 15.5px;
     line-height: 1.65;
-    color: var(--sk-text-muted);
+    color: var(--dk-text-muted);
     max-width: 68ch;
 }
 .doc-lead code, .doc-prosa code, .doc-tabela code, .doc-nota code {
     padding: 1px 5px;
     border-radius: 5px;
-    background: var(--sk-border-soft);
+    background: var(--dk-border-soft);
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 0.86em;
-    color: var(--sk-brand-dark);
+    color: var(--dk-brand-dark);
 }
 
 .doc-meta {
@@ -236,7 +236,7 @@ body {
     gap: 6px;
     margin: 0 0 30px;
     padding: 0 0 22px;
-    border-bottom: 1px solid var(--sk-border);
+    border-bottom: 1px solid var(--dk-border);
 }
 
 .doc-badge {
@@ -249,14 +249,14 @@ body {
     font-size: 11.5px;
     font-weight: 600;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    background: var(--sk-border-soft);
-    color: var(--sk-text-muted);
+    background: var(--dk-border-soft);
+    color: var(--dk-text-muted);
     white-space: nowrap;
 }
-.doc-badge--ok { background: var(--sk-brand-light); color: var(--sk-brand-hover); }
-.doc-badge--pendente { background: var(--sk-warning-bg); color: #c2410c; }
-.doc-badge--info { background: var(--sk-info-bg); color: #1d4ed8; }
-.doc-badge--neutro { background: var(--sk-border-soft); color: var(--sk-text-muted); }
+.doc-badge--ok { background: var(--dk-brand-light); color: var(--dk-brand-hover); }
+.doc-badge--pendente { background: var(--dk-warning-bg); color: #c2410c; }
+.doc-badge--info { background: var(--dk-info-bg); color: #1d4ed8; }
+.doc-badge--neutro { background: var(--dk-border-soft); color: var(--dk-text-muted); }
 
 /* --------------------------------------------------------------- secoes */
 
@@ -266,7 +266,7 @@ body {
     align-items: baseline;
     gap: 10px;
     margin: 0 0 4px;
-    font-family: var(--sk-font-display);
+    font-family: var(--dk-font-display);
     font-size: 17px;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -275,17 +275,17 @@ body {
     content: '';
     flex: 1;
     height: 1px;
-    background: var(--sk-border);
+    background: var(--dk-border);
 }
 .doc-h3 {
     margin: 22px 0 8px;
-    font-family: var(--sk-font-display);
+    font-family: var(--dk-font-display);
     font-size: 14px;
     font-weight: 600;
 }
 .doc-prosa {
     margin: 0 0 14px;
-    color: var(--sk-text-muted);
+    color: var(--dk-text-muted);
     max-width: 72ch;
 }
 .doc-prosa:last-child { margin-bottom: 0; }
@@ -295,23 +295,23 @@ body {
     gap: 10px;
     margin: 0 0 16px;
     padding: 11px 14px;
-    border-radius: var(--sk-radius-sm);
-    border-left: 3px solid var(--sk-info);
-    background: var(--sk-info-bg);
+    border-radius: var(--dk-radius-sm);
+    border-left: 3px solid var(--dk-info);
+    background: var(--dk-info-bg);
     color: #1e3a8a;
     font-size: 13px;
     line-height: 1.6;
 }
-.doc-nota--aviso { border-left-color: var(--sk-warning); background: var(--sk-warning-bg); color: #7c2d12; }
+.doc-nota--aviso { border-left-color: var(--dk-warning); background: var(--dk-warning-bg); color: #7c2d12; }
 .doc-nota-rotulo { font-weight: 700; white-space: nowrap; }
 
 /* ----------------------------------------------------------------- demo */
 
 .doc-demo {
     margin: 0 0 16px;
-    border: 1px solid var(--sk-border);
-    border-radius: var(--sk-radius);
-    background: var(--sk-surface);
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius);
+    background: var(--dk-surface);
     overflow: hidden;
 }
 .doc-demo-barra {
@@ -320,8 +320,8 @@ body {
     gap: 10px;
     height: 38px;
     padding: 0 8px 0 14px;
-    border-bottom: 1px solid var(--sk-border-soft);
-    background: linear-gradient(180deg, #fff, var(--sk-bg));
+    border-bottom: 1px solid var(--dk-border-soft);
+    background: linear-gradient(180deg, #fff, var(--dk-bg));
 }
 .doc-demo-titulo {
     flex: 1;
@@ -329,7 +329,7 @@ body {
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: var(--sk-text-faint);
+    color: var(--dk-text-faint);
 }
 .doc-demo-palco {
     padding: 24px;
@@ -337,10 +337,10 @@ body {
 }
 .doc-demo-palco--xadrez {
     background-image:
-        linear-gradient(45deg, var(--sk-border-soft) 25%, transparent 25%),
-        linear-gradient(-45deg, var(--sk-border-soft) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, var(--sk-border-soft) 75%),
-        linear-gradient(-45deg, transparent 75%, var(--sk-border-soft) 75%);
+        linear-gradient(45deg, var(--dk-border-soft) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--dk-border-soft) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--dk-border-soft) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--dk-border-soft) 75%);
     background-size: 16px 16px;
     background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
@@ -348,28 +348,28 @@ body {
 .doc-chip {
     height: 25px;
     padding: 0 11px;
-    border: 1px solid var(--sk-border);
+    border: 1px solid var(--dk-border);
     border-radius: 999px;
-    background: var(--sk-surface);
-    color: var(--sk-text-muted);
+    background: var(--dk-surface);
+    color: var(--dk-text-muted);
     font: inherit;
     font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
 }
-.doc-chip:hover { border-color: var(--sk-brand); color: var(--sk-brand); }
+.doc-chip:hover { border-color: var(--dk-brand); color: var(--dk-brand); }
 .doc-chip[aria-pressed='true'] {
-    background: var(--sk-brand-light);
-    border-color: var(--sk-brand);
-    color: var(--sk-brand-hover);
+    background: var(--dk-brand-light);
+    border-color: var(--dk-brand);
+    color: var(--dk-brand-hover);
 }
 
 /* ---------------------------------------------------------------- codigo */
 
 .doc-codigo {
     margin: 0;
-    border-top: 1px solid var(--sk-border-soft);
+    border-top: 1px solid var(--dk-border-soft);
     background: #0f172a;
     overflow: hidden;
 }
@@ -408,7 +408,7 @@ body {
 /* ------------------------------------------------------------------ log */
 
 .doc-log {
-    border-top: 1px solid var(--sk-border-soft);
+    border-top: 1px solid var(--dk-border-soft);
     background: #0b1220;
 }
 .doc-log-barra {
@@ -458,8 +458,8 @@ body {
     grid-template-columns: repeat(auto-fit, minmax(176px, 1fr));
     gap: 12px 16px;
     padding: 14px 18px;
-    border-top: 1px solid var(--sk-border-soft);
-    background: var(--sk-bg);
+    border-top: 1px solid var(--dk-border-soft);
+    background: var(--dk-bg);
 }
 .doc-controle { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .doc-controle-rotulo {
@@ -467,32 +467,32 @@ body {
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--sk-text-faint);
+    color: var(--dk-text-faint);
     font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
 .doc-controle-campo {
     height: 32px;
     padding: 0 9px;
-    border: 1px solid var(--sk-border);
-    border-radius: var(--sk-radius-sm);
-    background: var(--sk-surface);
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-surface);
     font: inherit;
     font-size: 13px;
-    color: var(--sk-text);
+    color: var(--dk-text);
 }
-.doc-controle-campo:focus { outline: none; border-color: var(--sk-brand); box-shadow: 0 0 0 3px var(--sk-brand-light); }
+.doc-controle-campo:focus { outline: none; border-color: var(--dk-brand); box-shadow: 0 0 0 3px var(--dk-brand-light); }
 .doc-controle--bool { flex-direction: row; align-items: center; gap: 8px; }
-.doc-controle--bool .doc-controle-rotulo { text-transform: none; letter-spacing: 0; font-size: 12.5px; color: var(--sk-text); }
+.doc-controle--bool .doc-controle-rotulo { text-transform: none; letter-spacing: 0; font-size: 12.5px; color: var(--dk-text); }
 .doc-controle input[type='color'] { height: 32px; padding: 2px; cursor: pointer; }
-.doc-controle input[type='range'] { accent-color: var(--sk-brand); }
+.doc-controle input[type='range'] { accent-color: var(--dk-brand); }
 
 /* --------------------------------------------------------------- tabela */
 
 .doc-tabela-wrap {
     margin: 0 0 16px;
-    border: 1px solid var(--sk-border);
-    border-radius: var(--sk-radius);
-    background: var(--sk-surface);
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius);
+    background: var(--dk-surface);
     overflow-x: auto;
 }
 .doc-tabela { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -503,28 +503,28 @@ body {
     font-weight: 600;
     letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: var(--sk-text-faint);
-    background: var(--sk-bg);
-    border-bottom: 1px solid var(--sk-border);
+    color: var(--dk-text-faint);
+    background: var(--dk-bg);
+    border-bottom: 1px solid var(--dk-border);
     white-space: nowrap;
 }
 .doc-tabela td {
     padding: 10px 14px;
-    border-bottom: 1px solid var(--sk-border-soft);
+    border-bottom: 1px solid var(--dk-border-soft);
     vertical-align: top;
-    color: var(--sk-text-muted);
+    color: var(--dk-text-muted);
 }
 .doc-tabela tr:last-child td { border-bottom: 0; }
 .doc-tabela tr:hover td { background: #fcfdfe; }
 .doc-tabela-nome {
-    color: var(--sk-text);
+    color: var(--dk-text);
     font-weight: 600;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 12.5px;
     white-space: nowrap;
 }
 .doc-tabela-tipo {
-    color: var(--sk-info);
+    color: var(--dk-info);
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 12px;
     white-space: nowrap;
@@ -532,13 +532,13 @@ body {
 .doc-tabela-padrao {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 12px;
-    color: var(--sk-text-faint);
+    color: var(--dk-text-faint);
     white-space: nowrap;
 }
 .doc-tabela-obrig {
     display: inline-block;
     margin-left: 5px;
-    color: var(--sk-danger);
+    color: var(--dk-danger);
     font-weight: 700;
 }
 
@@ -555,24 +555,24 @@ body {
     flex-direction: column;
     gap: 5px;
     padding: 14px;
-    border: 1px solid var(--sk-border);
-    border-radius: var(--sk-radius);
-    background: var(--sk-surface);
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius);
+    background: var(--dk-surface);
     color: inherit;
     text-decoration: none;
 }
-a.doc-card:hover { border-color: var(--sk-brand); box-shadow: var(--sk-shadow-soft); }
+a.doc-card:hover { border-color: var(--dk-brand); box-shadow: var(--dk-shadow-soft); }
 .doc-card-nome {
-    font-family: var(--sk-font-display);
+    font-family: var(--dk-font-display);
     font-weight: 600;
     font-size: 14px;
 }
-.doc-card-desc { font-size: 12.5px; color: var(--sk-text-muted); line-height: 1.55; }
+.doc-card-desc { font-size: 12.5px; color: var(--dk-text-muted); line-height: 1.55; }
 .doc-card-rodape { margin-top: auto; padding-top: 8px; display: flex; gap: 5px; flex-wrap: wrap; }
 
-.doc-lista { margin: 0 0 14px; padding-left: 20px; color: var(--sk-text-muted); }
+.doc-lista { margin: 0 0 14px; padding-left: 20px; color: var(--dk-text-muted); }
 .doc-lista li { margin-bottom: 5px; }
-.doc-lista strong { color: var(--sk-text); }
+.doc-lista strong { color: var(--dk-text); }
 
 /* ------------------------------------------------------- utilidades demo */
 
@@ -581,34 +581,34 @@ a.doc-card:hover { border-color: var(--sk-brand); box-shadow: var(--sk-shadow-so
 .doc-btn {
     height: 34px;
     padding: 0 14px;
-    border: 1px solid var(--sk-border);
+    border: 1px solid var(--dk-border);
     border-radius: 10px;
-    background: var(--sk-surface);
-    font-family: var(--sk-font-display);
+    background: var(--dk-surface);
+    font-family: var(--dk-font-display);
     font-size: 12.5px;
     font-weight: 600;
-    color: var(--sk-text);
+    color: var(--dk-text);
     cursor: pointer;
 }
-.doc-btn:hover { border-color: var(--sk-brand); color: var(--sk-brand); }
-.doc-btn--primario { background: var(--sk-brand); border-color: var(--sk-brand); color: #fff; }
-.doc-btn--primario:hover { background: var(--sk-brand-hover); border-color: var(--sk-brand-hover); color: #fff; }
+.doc-btn:hover { border-color: var(--dk-brand); color: var(--dk-brand); }
+.doc-btn--primario { background: var(--dk-brand); border-color: var(--dk-brand); color: #fff; }
+.doc-btn--primario:hover { background: var(--dk-brand-hover); border-color: var(--dk-brand-hover); color: #fff; }
 
 .doc-split {
     display: flex;
     height: 190px;
-    border: 1px solid var(--sk-border);
-    border-radius: var(--sk-radius);
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius);
     overflow: hidden;
-    background: var(--sk-surface);
+    background: var(--dk-surface);
 }
-.doc-split-painel { background: var(--sk-bg); padding: 12px; font-size: 13px; overflow: auto; }
-.doc-split-corpo { flex: 1; padding: 12px; font-size: 13px; color: var(--sk-text-muted); }
+.doc-split-painel { background: var(--dk-bg); padding: 12px; font-size: 13px; overflow: auto; }
+.doc-split-corpo { flex: 1; padding: 12px; font-size: 13px; color: var(--dk-text-muted); }
 
 .doc-saida {
     margin: 0;
     padding: 14px 16px;
-    border-radius: var(--sk-radius-sm);
+    border-radius: var(--dk-radius-sm);
     background: #0f172a;
     color: #a7f3d0;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -624,9 +624,9 @@ a.doc-card:hover { border-color: var(--sk-brand); box-shadow: var(--sk-shadow-so
     align-items: center;
     gap: 10px;
     padding: 8px 10px;
-    border: 1px solid var(--sk-border);
-    border-radius: var(--sk-radius-sm);
-    background: var(--sk-surface);
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-surface);
 }
 .doc-swatch-cor {
     width: 30px;
@@ -641,11 +641,11 @@ a.doc-card:hover { border-color: var(--sk-brand); box-shadow: var(--sk-shadow-so
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 11.5px;
     font-weight: 600;
-    color: var(--sk-text);
+    color: var(--dk-text);
     overflow: hidden;
     text-overflow: ellipsis;
 }
-.doc-swatch-valor { display: block; font-size: 11px; color: var(--sk-text-faint); font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.doc-swatch-valor { display: block; font-size: 11px; color: var(--dk-text-faint); font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
 .doc-icones { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
 .doc-icone {
@@ -654,18 +654,18 @@ a.doc-card:hover { border-color: var(--sk-brand); box-shadow: var(--sk-shadow-so
     align-items: center;
     gap: 7px;
     padding: 12px 6px;
-    border: 1px solid var(--sk-border);
-    border-radius: var(--sk-radius-sm);
-    background: var(--sk-surface);
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-surface);
     cursor: pointer;
     font: inherit;
 }
-.doc-icone:hover { border-color: var(--sk-brand); color: var(--sk-brand); }
-.doc-icone .sk-icon { width: 22px; height: 22px; }
+.doc-icone:hover { border-color: var(--dk-brand); color: var(--dk-brand); }
+.doc-icone .dk-icon { width: 22px; height: 22px; }
 .doc-icone-nome {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 10px;
-    color: var(--sk-text-muted);
+    color: var(--dk-text-muted);
     text-align: center;
     word-break: break-all;
     line-height: 1.35;
@@ -691,7 +691,7 @@ a.doc-card:hover { border-color: var(--sk-brand); box-shadow: var(--sk-shadow-so
         width: 258px;
         transform: translateX(-100%);
         transition: transform 0.18s ease;
-        box-shadow: var(--sk-shadow-pop);
+        box-shadow: var(--dk-shadow-pop);
     }
     .doc-sidebar.doc-sidebar--aberta { transform: none; }
     .doc-main { padding: 26px 20px 80px; }

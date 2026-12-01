@@ -5,7 +5,7 @@ export default defineConfig({
         name: 'core',
         environment: 'jsdom',
         // localStorage só existe em jsdom com uma origem de verdade; em
-        // about:blank (o default) o acesso devolve undefined, e SkTreeResizer
+        // about:blank (o default) o acesso devolve undefined, e TreeResizer
         // persiste a largura nele.
         environmentOptions: {jsdom: {url: 'http://localhost/'}},
         include: ['test/**/*.test.js'],

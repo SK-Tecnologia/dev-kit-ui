@@ -5,16 +5,29 @@
 import {describe, expect, test} from 'vitest';
 import * as pacote from '../src/index.js';
 
-const COMPONENTES = ['SkPaginador', 'SkInfoCard', 'SkSelect', 'SkDateInput'];
-const HOOKS = ['useSkToast', 'useSkTooltip', 'useSkConfirm', 'useSkTreeResizer', 'useSkComponent'];
+const COMPONENTES = [
+    'Pagination', 'InfoCard', 'Select', 'DateInput', 'DataGrid', 'FileGallery', 'FilterPanel',
+    'GridToolbar', 'FormToolbar', 'DynamicFields', 'Tree', 'PlanningTimeline', 'ResourceSchedule',
+    'MultiSelect', 'LazySections', 'ColorInput', 'DynamicPanel', 'Badge', 'DayBoard'
+];
+const HOOKS = [
+    'useToast', 'useTooltip', 'useConfirm', 'useTreeResizer', 'useSearchModal', 'useColumnFilter',
+    'useGridColumnConfig', 'useTreeDragDrop', 'usePlanningTimelineDragDrop', 'useResourceScheduleDragDrop',
+    'useFieldLayoutEditor', 'useColorPicker', 'useComponent', 'useDayBoardDragDrop'
+];
 const REEXPORTS_DO_CORE = [
-    'SkToast', 'SkTooltip', 'SkConfirmDialog', 'SkCustomSelect',
-    'SkDatePicker', 'SkTreeEstrutura', 'SkTreeResizer', 'icone', 'registrarIcone'
+    'Toast', 'Tooltip', 'ConfirmDialog', 'CustomSelect',
+    'DatePicker', 'TreeStructure', 'TreeResizer', 'SearchModal', 'ColumnFilter', 'GridColumnConfig',
+    'TreeDragDrop', 'PlanningTimelineDragDrop', 'ResourceScheduleDragDrop', 'DayBoardDragDrop',
+    'FieldLayoutEditor', 'ColorPicker',
+    'iconSvg', 'registerIcon', 'renderBadge'
 ];
 
 describe('índice', () => {
     test.each(COMPONENTES)('exporta o componente %s', (nome) => {
-        expect(typeof pacote[nome]).toBe('function');
+        // forwardRef devolve objeto; os demais são função.
+        expect(['function', 'object']).toContain(typeof pacote[nome]);
+        expect(pacote[nome]).toBeTruthy();
     });
 
     test.each(HOOKS)('exporta o hook %s', (nome) => {

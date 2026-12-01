@@ -2,13 +2,13 @@
  * icons/index.js
  * ----------------------------------------------------------------------------
  * Registry de icones INLINE - resolve a amarra #4 do levantamento: hoje o
- * addon carrega DUAS bibliotecas de icone por CDN (Lucide via
+ * addon carrega DUAS bibliotecas de iconSvg por CDN (Lucide via
  * <script src="https://unpkg.com/lucide@latest"> e Ionicons via
  * <script type="module" src=".../ionicons.esm.js">) e os componentes misturam
  * <i data-lucide="..."> com <ion-icon name="...">.
  *
  * Aqui os glifos viram string SVG embutida no bundle: funciona offline, sob
- * CSP restritiva, e sem o flash de icone vazio enquanto o CDN nao respondeu.
+ * CSP restritiva, e sem o flash de iconSvg vazio enquanto o CDN nao respondeu.
  * Tracado/viewBox identicos aos do Lucide (24x24, stroke currentColor,
  * stroke-width 2) para o visual nao mudar em relacao ao addon.
  *
@@ -16,9 +16,10 @@
  * ALIAS (chevron-back -> chevron-left, etc.), entao markup antigo continua
  * valendo.
  */
+import {escapeAttr} from '../internal/dom.js';
 
-/** @type {Record<string, string>} conteudo interno do <svg> por nome de icone */
-export const ICONES = {
+/** @type {Record<string, string>} conteudo interno do <svg> por nome de iconSvg */
+export const ICONS = {
     'check': '<path d="M20 6 9 17l-5-5"/>',
     'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     'alert-circle': '<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
@@ -30,6 +31,13 @@ export const ICONES = {
     'chevron-right': '<path d="m9 18 6-6-6-6"/>',
     'chevron-down': '<path d="m6 9 6 6 6-6"/>',
     'chevron-up': '<path d="m18 15-6-6-6 6"/>',
+    'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+    'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    'arrow-up': '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+    'arrow-down': '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+    'eye': '<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>',
+    'eye-off': '<path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M14.08 14.08a3 3 0 1 1-4.16-4.16"/><path d="m2 2 20 20"/>',
+    'pipette': '<path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/>',
     'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
     'trash-2': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>',
     'refresh-cw': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
@@ -49,8 +57,6 @@ export const ICONES = {
     'check-circle': '<path d="M21.8 10A10 10 0 1 1 17 3.3"/><path d="m9 11 3 3L22 4"/>',
     'image': '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
     'upload': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
-    'arrow-up': '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
-    'arrow-down': '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
     'chevrons-up': '<path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/>',
     'chevrons-up-down': '<path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>',
     'chevrons-down': '<path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/>',
@@ -59,7 +65,21 @@ export const ICONES = {
     'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
     'skip-back': '<polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/>',
     'skip-forward': '<polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/>',
-    'file-plus': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="M9 15h6"/>'
+    'file-plus': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="M9 15h6"/>',
+    // Icones comuns em telas de cadastro/planejamento (lacuna L7 da migracao).
+    'locate': '<line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/>',
+    'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    'star': '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    // Preenchido: o fill no proprio elemento vence o `fill: none` herdado do .dk-icon.
+    'star-filled': '<polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    'layers': '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+    'id-card': '<path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/>',
+    'wrench': '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    'message-square': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    'message-square-more': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/>',
+    'banknote': '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+    // Grade 2x2 (Lucide `layout-grid`), o equivalente visual do `grid-outline` do Ionicons.
+    'grid': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>'
 };
 
 /** Nomes Ionicons/legados que os componentes do addon ainda passam. */
@@ -86,77 +106,106 @@ const ALIAS = {
     'download-outline': 'download',
     'funnel-outline': 'filter',
     'document-text-outline': 'file-text',
-    'list-outline': 'clipboard-list'
+    'list-outline': 'clipboard-list',
+    // Sinonimos Lucide/descritivos dos icones acima.
+    'people': 'users',
+    'construct': 'wrench',
+    'chatbox': 'message-square',
+    'cash': 'banknote',
+    'layout-grid': 'grid',
+    // Nomes Ionicons gravados em layouts de tela (abas, cards).
+    'locate-outline': 'locate',
+    'people-outline': 'users',
+    'star-outline': 'star',
+    'layers-outline': 'layers',
+    'id-card-outline': 'id-card',
+    'construct-outline': 'wrench',
+    'chatbox-outline': 'message-square',
+    'chatbox-ellipses-outline': 'message-square-more',
+    'cash-outline': 'banknote',
+    'grid-outline': 'grid'
 };
 
 /**
- * Registra (ou substitui) um icone - deixa o consumidor acrescentar o glifo
+ * Registra (ou substitui) um iconSvg - deixa o consumidor acrescentar o glifo
  * dele sem fork da biblioteca.
  *
  * @param {string} nome
  * @param {string} conteudoSvg conteudo interno do <svg> (paths, circles, ...)
  */
-export function registrarIcone(nome, conteudoSvg) {
-    ICONES[nome] = conteudoSvg;
+export function registerIcon(nome, conteudoSvg) {
+    ICONS[nome] = conteudoSvg;
 }
 
 /**
- * @param {string} nome nome do icone (ou alias Ionicons)
+ * @param {string} nome nome do iconSvg (ou alias Ionicons)
  * @returns {string|null} nome canonico, ou null se desconhecido
  */
 function resolver(nome) {
     if (!nome) {
         return null;
     }
-    if (ICONES[nome]) {
+    if (ICONS[nome]) {
         return nome;
     }
     const alias = ALIAS[nome];
-    return alias && ICONES[alias] ? alias : null;
+    return alias && ICONS[alias] ? alias : null;
 }
 
 /**
- * Devolve o SVG do icone como string, pronto pra concatenar em innerHTML.
+ * Devolve o SVG do iconSvg como string, pronto pra concatenar em innerHTML.
  * Icone desconhecido devolve '' (nunca quebra o render de quem chamou).
  *
+ * `className` e `size` sao escapados (entram em atributo). `size` numerico
+ * vira px; texto com caractere que sairia da declaracao CSS (`;`, `:`,
+ * chaves, aspas, `<>`) e ignorado. Os nomes antigos `classe`/`tamanho`
+ * continuam aceitos como alias.
+ *
  * @param {string} nome
- * @param {{classe?: string, tamanho?: string|number}=} opts
+ * @param {{className?: string, size?: string|number}=} opts
  * @returns {string}
  */
-export function icone(nome, opts) {
+export function iconSvg(nome, opts) {
     const canonico = resolver(nome);
     if (!canonico) {
         return '';
     }
     const o = opts || {};
-    const classe = o.classe ? 'sk-icon ' + o.classe : 'sk-icon';
-    const tamanho = o.tamanho == null
-        ? ''
-        : ' style="width:' + o.tamanho + ';height:' + o.tamanho + '"';
-    return '<svg class="' + classe + '" viewBox="0 0 24 24" aria-hidden="true"' + tamanho + '>'
-        + ICONES[canonico]
+    const extra = o.className != null ? o.className : o.classe;
+    const bruto = o.size != null ? o.size : o.tamanho;
+    const classe = extra ? 'dk-icon ' + escapeAttr(extra) : 'dk-icon';
+
+    let estilo = '';
+    if (bruto != null && bruto !== '') {
+        const medida = typeof bruto === 'number' ? bruto + 'px' : String(bruto).trim();
+        if (medida && !/[;:{}"'<>\\]/.test(medida)) {
+            estilo = ' style="width:' + escapeAttr(medida) + ';height:' + escapeAttr(medida) + '"';
+        }
+    }
+    return '<svg class="' + classe + '" viewBox="0 0 24 24" aria-hidden="true"' + estilo + '>'
+        + ICONS[canonico]
         + '</svg>';
 }
 
 /**
- * Troca, dentro de uma raiz, todo elemento marcado com data-sk-icon="nome"
+ * Troca, dentro de uma raiz, todo elemento marcado com data-dk-icon="nome"
  * pelo SVG correspondente. Equivalente ao lucide.createIcons({nodes}) que os
  * componentes chamavam depois de cada innerHTML - util quando o HTML veio de
- * um template do consumidor em vez de icone().
+ * um template do consumidor em vez de iconSvg().
  *
  * Tambem aceita o markup legado <i data-lucide="nome"> e <ion-icon name="nome">
  * para facilitar a migracao de telas existentes.
  *
  * @param {ParentNode=} raiz default: document
  */
-export function renderizarIcones(raiz) {
+export function renderIcons(raiz) {
     const escopo = raiz || document;
-    const seletor = '[data-sk-icon],[data-lucide],ion-icon[name]';
+    const seletor = '[data-dk-icon],[data-lucide],ion-icon[name]';
     escopo.querySelectorAll(seletor).forEach((el) => {
-        const nome = el.getAttribute('data-sk-icon')
+        const nome = el.getAttribute('data-dk-icon')
             || el.getAttribute('data-lucide')
             || el.getAttribute('name');
-        const svg = icone(nome, {classe: el.getAttribute('class') || ''});
+        const svg = iconSvg(nome, {className: el.getAttribute('class') || ''});
         if (!svg) {
             return;
         }
@@ -164,4 +213,4 @@ export function renderizarIcones(raiz) {
     });
 }
 
-export default {ICONES, icone, registrarIcone, renderizarIcones};
+export default {ICONS, iconSvg, registerIcon, renderIcons};

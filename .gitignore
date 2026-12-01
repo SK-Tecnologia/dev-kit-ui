@@ -12,3 +12,15 @@ coverage/
 examples/dist/
 examples/dist/
 .turbo/
+
+# Codigo legado do addon de origem (referencia local, nao versionar)
+docs/components/
+
+# Gerados no pack do pacote core
+packages/core/docs/
+packages/core/LICENSE
+packages/react/LICENSE
+packages/core/llms*.txt
+
+# Config local do Claude Code
+.claude/settings.local.json

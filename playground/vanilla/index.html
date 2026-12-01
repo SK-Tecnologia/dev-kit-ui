@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>sk-ui · playground vanilla</title>
+    <title>dev-kit-ui · playground vanilla</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
@@ -35,11 +35,11 @@
     </style>
 </head>
 <body>
-    <h1>sk-ui · playground vanilla</h1>
+    <h1>dev-kit-ui · playground vanilla</h1>
     <p class="sub">Mesmo caminho de consumo do addon Sankhya: nenhum framework, nenhum CDN de Tailwind/Lucide/Ionicons.</p>
 
     <section>
-        <h2>SkToast</h2>
+        <h2>Toast</h2>
         <div class="linha">
             <button class="demo-btn" data-toast="success">success</button>
             <button class="demo-btn" data-toast="error">error</button>
@@ -49,7 +49,7 @@
     </section>
 
     <section>
-        <h2>SkConfirmDialog</h2>
+        <h2>ConfirmDialog</h2>
         <div class="linha">
             <button class="demo-btn" data-confirm="warning">warning</button>
             <button class="demo-btn" data-confirm="danger">danger</button>
@@ -58,30 +58,30 @@
     </section>
 
     <section>
-        <h2>SkTooltip</h2>
+        <h2>Tooltip</h2>
         <div class="linha">
-            <button class="demo-btn" data-sk-tooltip="Aparece depois de 600ms parado aqui.">passe o mouse e espere</button>
+            <button class="demo-btn" data-dk-tooltip="Aparece depois de 600ms parado aqui.">passe o mouse e espere</button>
         </div>
     </section>
 
     <section>
-        <h2>SkCustomSelect</h2>
+        <h2>CustomSelect</h2>
         <p class="sub" style="margin-bottom:10px">
             O <code>&lt;select&gt;</code> original continua sendo a fonte da verdade — escolher
             dispara <code>change</code> nele. Teclado: setas, Enter, Esc, Home/End.
         </p>
         <div class="linha" id="selectDemo">
             <div class="campo">
-                <label class="sk-form-label" for="selSituacao">Situação</label>
-                <select class="sk-form-input" id="selSituacao">
+                <label class="dk-form-label" for="selSituacao">Situação</label>
+                <select class="dk-form-input" id="selSituacao">
                     <option value="A">Ativo</option>
                     <option value="I" selected>Inativo</option>
                     <option value="R">Em reforma</option>
                 </select>
             </div>
             <div class="campo">
-                <label class="sk-form-label" for="selBloqueado">Campo protegido</label>
-                <select class="sk-form-input" id="selBloqueado" disabled>
+                <label class="dk-form-label" for="selBloqueado">Campo protegido</label>
+                <select class="dk-form-input" id="selBloqueado" disabled>
                     <option>Somente leitura</option>
                 </select>
             </div>
@@ -89,151 +89,151 @@
     </section>
 
     <section>
-        <h2>SkDatePicker</h2>
+        <h2>DatePicker</h2>
         <div class="linha">
             <div class="campo">
-                <label class="sk-form-label" for="dtData">DATA</label>
-                <div class="sk-input-cal-wrap">
+                <label class="dk-form-label" for="dtData">date</label>
+                <div class="dk-input-cal-wrap">
                     <input type="text" id="dtData" placeholder="dd/mm/aaaa">
-                    <button type="button" class="sk-btn-cal" id="btnDtData"></button>
+                    <button type="button" class="dk-btn-cal" id="btnDtData"></button>
                 </div>
             </div>
             <div class="campo">
-                <label class="sk-form-label" for="dtDataHora">DATA_HORA</label>
-                <div class="sk-input-cal-wrap">
+                <label class="dk-form-label" for="dtDataHora">datetime</label>
+                <div class="dk-input-cal-wrap">
                     <input type="text" id="dtDataHora" placeholder="dd/mm/aaaa hh:mm">
-                    <button type="button" class="sk-btn-cal" id="btnDtDataHora"></button>
+                    <button type="button" class="dk-btn-cal" id="btnDtDataHora"></button>
                 </div>
             </div>
             <div class="campo">
-                <label class="sk-form-label" for="dtHora">HORA</label>
-                <div class="sk-input-cal-wrap">
+                <label class="dk-form-label" for="dtHora">time</label>
+                <div class="dk-input-cal-wrap">
                     <input type="text" id="dtHora" placeholder="hh:mm">
-                    <button type="button" class="sk-btn-cal" id="btnDtHora"></button>
+                    <button type="button" class="dk-btn-cal" id="btnDtHora"></button>
                 </div>
             </div>
         </div>
     </section>
 
     <section>
-        <h2>SkInfoCard</h2>
+        <h2>InfoCard</h2>
         <div id="cardDemo"></div>
     </section>
 
     <section>
-        <h2>SkPaginador</h2>
+        <h2>Pagination</h2>
         <div id="paginadorDemo"></div>
     </section>
 
     <section>
-        <h2>SkTreeResizer</h2>
+        <h2>TreeResizer</h2>
         <p class="sub" style="margin-bottom:10px">Arraste o trilho; duplo clique restaura o padrão. A largura fica no localStorage.</p>
         <div class="demo-split">
             <div class="demo-painel" id="demoPainel">Painel redimensionável</div>
-            <div class="sk-tree-resizer-trilho" id="demoTrilho"></div>
+            <div class="dk-tree-resizer-handle" id="demoTrilho"></div>
             <div class="demo-conteudo">Conteúdo ao lado. Largura atual: <strong id="demoLargura">—</strong></div>
         </div>
     </section>
 
     <section>
-        <h2>SkTreeEstrutura</h2>
-        <p class="sub" style="margin-bottom:10px">Puro, sem DOM — saída de <code>construirArvore</code> + <code>recalcularGrauSequencia</code>:</p>
+        <h2>TreeStructure</h2>
+        <p class="sub" style="margin-bottom:10px">Puro, sem DOM — saída de <code>buildTree</code> + <code>recalculateDepthAndOrder</code>:</p>
         <pre id="arvoreDemo"></pre>
     </section>
 
     <script type="module">
         import {
-            SkToast, SkTooltip, SkConfirmDialog, SkInfoCard, SkPaginador,
-            SkCustomSelect, SkDatePicker, SkTreeEstrutura, SkTreeResizer,
-            icone, VERSION
-        } from '@sk-ui/core';
+            Toast, Tooltip, ConfirmDialog, InfoCard, Pagination,
+            CustomSelect, DatePicker, TreeStructure, TreeResizer,
+            iconSvg, VERSION
+        } from '@sk-tecnologia/dev-kit-ui';
 
-        console.log('sk-ui', VERSION);
+        console.log('dev-kit-ui', VERSION);
 
-        SkTooltip.iniciar({atrasoMs: 600});
+        Tooltip.init({delayMs: 600});
 
         document.querySelectorAll('[data-toast]').forEach((btn) => {
             btn.addEventListener('click', () => {
                 const tipo = btn.getAttribute('data-toast');
-                SkToast[tipo]('Título do ' + tipo, 'Mensagem de exemplo do toast ' + tipo + '.');
+                Toast[tipo]('Título do ' + tipo, 'Mensagem de exemplo do toast ' + tipo + '.');
             });
         });
 
-        const dialog = new SkConfirmDialog();
+        const dialog = new ConfirmDialog();
         document.querySelectorAll('[data-confirm]').forEach((btn) => {
             btn.addEventListener('click', async () => {
                 const type = btn.getAttribute('data-confirm');
-                const ok = await dialog.show({
+                const ok = await dialog.open({
                     type,
                     title: type === 'danger' ? 'Excluir registro?' : 'Confirmação',
                     message: 'Esta ação de exemplo não faz nada de verdade.',
                     onlyOk: type === 'info'
                 });
-                SkToast.info('Resultado', 'O diálogo resolveu ' + ok + '.');
+                Toast.info('Resultado', 'O diálogo resolveu ' + ok + '.');
             });
         });
 
-        // SkCustomSelect: o change vem do <select> original, nunca do widget.
-        SkCustomSelect(document.getElementById('selectDemo'));
+        // CustomSelect: o change vem do <select> original, nunca do widget.
+        CustomSelect(document.getElementById('selectDemo'));
         document.getElementById('selSituacao').addEventListener('change', (e) => {
-            SkToast.success('Situação', 'Novo valor do <select>: ' + e.target.value);
+            Toast.success('Situação', 'Novo valor do <select>: ' + e.target.value);
         });
 
-        // SkDatePicker: o ícone do botão vem do registry inline da lib.
+        // DatePicker: o ícone do botão vem do registry inline da lib.
         ['btnDtData', 'btnDtDataHora', 'btnDtHora'].forEach((id) => {
-            document.getElementById(id).innerHTML = icone('calendar');
+            document.getElementById(id).innerHTML = iconSvg('calendar');
         });
-        const datePicker = new SkDatePicker();
-        datePicker.attachTo('dtData', 'DATA');
-        datePicker.attachTo('dtDataHora', 'DATA_HORA');
-        datePicker.attachTo('dtHora', 'HORA');
+        const datePicker = new DatePicker();
+        datePicker.attachTo('dtData', 'date');
+        datePicker.attachTo('dtDataHora', 'datetime');
+        datePicker.attachTo('dtHora', 'time');
 
-        new SkInfoCard(document.getElementById('cardDemo')).mount({
-            icone: 'info',
-            titulo: 'Conflitos de agenda',
-            corpoHtml: '<p style="margin:0">Nenhum conflito encontrado para o período selecionado.</p>'
-        });
+        new InfoCard({
+            icon: 'info',
+            title: 'Conflitos de agenda',
+            bodyHtml: '<p style="margin:0">Nenhum conflito encontrado para o período selecionado.</p>'
+        }).mount(document.getElementById('cardDemo'));
 
         const paginadorEl = document.getElementById('paginadorDemo');
-        const paginador = new SkPaginador({
-            pagina: 1,
-            tamanhoPagina: 10,
+        const paginador = new Pagination({
+            page: 1,
+            pageSize: 10,
             total: 137,
-            onMudarPagina: (e) => {
-                SkToast.info('Paginação', 'Página ' + e.pagina + ', ' + e.tamanhoPagina + ' por página.');
+            onPageChange: (e) => {
+                Toast.info('Paginação', 'Página ' + e.page + ', ' + e.pageSize + ' por página.');
                 paginador.mount(paginadorEl);
             }
         });
         paginador.mount(paginadorEl);
 
         const larguraEl = document.getElementById('demoLargura');
-        new SkTreeResizer({
-            painel: '#demoPainel',
-            trilho: '#demoTrilho',
-            storageKey: 'sk-ui.playground.larguraPainel',
-            larguraPadrao: 240,
-            larguraMin: 140,
-            larguraMax: 480,
+        new TreeResizer({
+            panel: '#demoPainel',
+            handle: '#demoTrilho',
+            storageKey: 'dev-kit-ui.playground.larguraPainel',
+            defaultWidth: 240,
+            minWidth: 140,
+            maxWidth: 480,
             onChange: (px) => { larguraEl.textContent = px + 'px'; }
-        }).iniciar();
+        }).init();
 
-        const estrutura = new SkTreeEstrutura();
+        const estrutura = new TreeStructure();
         const nos = [
-            {codMap: 1, codMapPai: null, sequencia: 2, codigo: 'B', descricao: 'Fábrica Sul'},
-            {codMap: 2, codMapPai: null, sequencia: 1, codigo: 'A', descricao: 'Fábrica Norte'},
-            {codMap: 3, codMapPai: 2, sequencia: 2, codigo: 'A2', descricao: 'Linha 2'},
-            {codMap: 4, codMapPai: 2, sequencia: 1, codigo: 'A1', descricao: 'Linha 1'},
-            {codMap: 5, codMapPai: 4, sequencia: 1, codigo: 'A1.1', descricao: 'Prensa'}
+            {id: 1, parentId: null, order: 2, code: 'B', label: 'Fábrica Sul'},
+            {id: 2, parentId: null, order: 1, code: 'A', label: 'Fábrica Norte'},
+            {id: 3, parentId: 2, order: 2, code: 'A2', label: 'Linha 2'},
+            {id: 4, parentId: 2, order: 1, code: 'A1', label: 'Linha 1'},
+            {id: 5, parentId: 4, order: 1, code: 'A1.1', label: 'Prensa'}
         ];
-        const raizes = estrutura.construirArvore(nos);
-        estrutura.recalcularGrauSequencia(raizes);
+        const raizes = estrutura.buildTree(nos);
+        estrutura.recalculateDepthAndOrder(raizes);
         const desenhar = (lista, nivel = 0) => lista.map((n) =>
-            '  '.repeat(nivel) + '• ' + n.codigo + ' — ' + n.descricao
-            + '  (grau ' + n.grau + ', seq ' + n.sequencia + ')\n'
-            + desenhar(n.filhos, nivel + 1)
+            '  '.repeat(nivel) + '• ' + n.code + ' — ' + n.label
+            + '  (depth ' + n.depth + ', order ' + n.order + ')\n'
+            + desenhar(n.children, nivel + 1)
         ).join('');
         document.getElementById('arvoreDemo').textContent = desenhar(raizes)
-            + '\nfiltro "prensa" → ' + JSON.stringify(estrutura.coletarVisiveisPorFiltro(nos, 'prensa'));
+            + '\nfiltro "prensa" → ' + JSON.stringify(estrutura.collectVisibleByFilter(nos, 'prensa'));
     </script>
 </body>
 </html>

@@ -1,0 +1,61 @@
+/**
+ * pagination.css - faixa "< anterior / X-Y de Z / proximo > / tamanho de
+ * pagina" (pagination.js).
+ */
+
+.dk-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 4px;
+}
+
+.dk-pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--dk-border);
+    border-radius: 10px;
+    background: var(--dk-surface);
+    color: var(--dk-brand-dark);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.dk-pagination-btn svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.dk-pagination-btn:hover:not(:disabled) {
+    background: var(--dk-brand-light);
+    border-color: var(--dk-brand);
+    color: var(--dk-brand);
+}
+
+.dk-pagination-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.dk-pagination-info {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--dk-text-muted);
+    white-space: nowrap;
+}
+
+.dk-pagination-size {
+    width: auto;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    padding: 0 1.75rem 0 0.75rem !important;
+    font-size: 0.8125rem !important;
+}

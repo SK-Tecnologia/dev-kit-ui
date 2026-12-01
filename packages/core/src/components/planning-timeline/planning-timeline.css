@@ -1,0 +1,201 @@
+/**
+ * planning-timeline.css
+ * ----------------------------------------------------------------------------
+ * Grid de planejamento (ver planning-timeline.js).
+ *
+ * Portado de components/SkPlanningTimeline/SkPlanningTimeline.css do addon.
+ * Mudou: cor literal -> token, `.dragging` -> `.dk-planning-timeline-bar--dragging`
+ * e `.drag-over` -> `.dk-planning-timeline-cell--drop-target`, aplicada no dragover
+ * (classes em ingles com prefixo
+ * `dk-planning-timeline-`), e `--barra-cor` ganhou o
+ * prefixo `--dk-`.
+ */
+
+/* Um único grid para cabeçalho e todas as linhas — é o que garante que a
+   coluna N de uma linha tenha exatamente a mesma largura da coluna N de
+   outra. Ver o cabeçalho do .js para o raciocínio completo. */
+.dk-planning-timeline-grid {
+    position: relative;
+    display: grid;
+    font-family: var(--dk-font-sans);
+}
+
+/* ------------------------------------------------------------- cabeçalho */
+
+/* Cada célula do cabeçalho é sticky individualmente: não há mais um <div> por
+   linha para carregar o sticky, como na versão de grids separados. */
+.dk-planning-timeline-header-col {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 4px;
+    border-left: 1px solid var(--dk-border);
+    border-bottom: 1px solid var(--dk-border);
+    background: var(--dk-surface);
+}
+
+.dk-planning-timeline-header-day {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--dk-text-faint);
+}
+
+.dk-planning-timeline-header-date {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--dk-text);
+}
+
+.dk-planning-timeline-header-col.dk-planning-timeline-weekend {
+    background: var(--dk-bg);
+}
+
+.dk-planning-timeline-header-col.dk-planning-timeline-today .dk-planning-timeline-header-date {
+    color: var(--dk-brand-hover);
+}
+
+/* --------------------------------------------------------------- células */
+
+.dk-planning-timeline-cell {
+    box-sizing: border-box;
+    min-width: 0;
+    border-left: 1px solid var(--dk-border);
+    border-bottom: 1px solid var(--dk-border);
+    cursor: pointer;
+    transition: background-color 0.1s ease;
+}
+
+.dk-planning-timeline-cell:hover {
+    background: var(--dk-bg);
+}
+
+.dk-planning-timeline-cell.dk-planning-timeline-weekend {
+    background: #fafbfc;
+}
+
+.dk-planning-timeline-cell--highlighted {
+    background: var(--dk-bg);
+}
+
+/* A coluna de hoje é marcada por inteiro — cabeçalho e todas as células —, no
+   MESMO verde da linha selecionada da árvore, e não num tom de destaque
+   genérico. */
+.dk-planning-timeline-header-col.dk-planning-timeline-today,
+.dk-planning-timeline-cell.dk-planning-timeline-today {
+    background: var(--dk-brand-light);
+}
+
+.dk-planning-timeline-cell--drop-target {
+    outline: 2px dashed var(--dk-brand);
+    outline-offset: -2px;
+    background: var(--dk-brand-light);
+}
+
+/* ---------------------------------------------------------------- barras */
+
+.dk-planning-timeline-bar {
+    /* Preenche quase a altura da linha: como pill fixo de 28px sobrava muito
+       fundo de célula em volta e a cor ficava pouco perceptível. */
+    align-self: stretch;
+    margin: 3px 2px;
+    /* min-width:0 é essencial agora que cabeçalho, células e barras de TODAS
+       as linhas dividem o mesmo grid: sem isso, um rótulo longo numa barra de
+       um dia influenciaria a largura da coluna para o grid inteiro. O
+       overflow:hidden abaixo já deveria bastar pela spec, mas o min-width
+       explícito não deixa margem para diferença entre navegadores. */
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+    border-radius: 6px;
+    overflow: hidden;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: grab;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.dk-planning-timeline-bar:hover {
+    z-index: 2;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+}
+
+.dk-planning-timeline-bar--dragging {
+    opacity: 0.5;
+}
+
+/* variant 'muted' (era "sem OS"): fundo branco + faixa lateral, texto neutro — para não
+   competir com o "tíquete" colorido de quem já virou OS de verdade. O
+   `!important` sobrescreve o `background` inline que o JS aplica com a cor do
+   status (ele é publicado mesmo aqui, para a mesma variável servir às duas
+   variantes). */
+.dk-planning-timeline-bar--muted {
+    background: var(--dk-surface) !important;
+    border: 1px solid var(--dk-border);
+    border-left: 3px solid var(--dk-planning-timeline-bar-color, var(--dk-text-faint));
+    color: var(--dk-text-muted);
+}
+
+/* variant 'outline' (era "com OS"): mesmo tíquete, mas o texto assume a cor do status — continua óbvio
+   qual é o status só pela cor, e fica evidente a diferença para o 'muted'. */
+.dk-planning-timeline-bar--outline {
+    background: var(--dk-surface);
+    border: 1px solid var(--dk-border);
+    border-left: 3px solid var(--dk-planning-timeline-bar-color, var(--dk-text-muted));
+    color: var(--dk-planning-timeline-bar-color, var(--dk-text));
+    font-weight: 700;
+}
+
+.dk-planning-timeline-bar--selected {
+    outline: 2px solid var(--dk-brand-hover);
+    outline-offset: 1px;
+}
+
+.dk-planning-timeline-bar-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* O aviso fica por cima de qualquer variante de barra, com cor própria. */
+.dk-planning-timeline-bar-warning {
+    display: flex;
+    flex-shrink: 0;
+    color: #eab308;
+}
+
+.dk-planning-timeline-bar-warning .dk-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.dk-planning-timeline-bar-count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    font-size: 0.6875rem;
+}
+
+.dk-planning-timeline-bar--muted .dk-planning-timeline-bar-count,
+.dk-planning-timeline-bar--outline .dk-planning-timeline-bar-count {
+    background: var(--dk-border-soft);
+}

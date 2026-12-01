@@ -1,0 +1,60 @@
+/**
+ * badge.css
+ * ----------------------------------------------------------------------------
+ * Etiqueta de status (ver badge.js). Cada variante so define as duas
+ * variaveis `--dk-badge-color` e `--dk-badge-bg`; a regra base as consome.
+ * Para uma cor propria, redefina as variaveis numa classe do host ou passe
+ * `color`/`background` em renderBadge (vira style inline).
+ */
+
+.dk-badge {
+    --dk-badge-color: var(--dk-text-muted);
+    --dk-badge-bg: var(--dk-border-soft);
+
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 2px 8px;
+    border: 1px solid color-mix(in srgb, var(--dk-badge-color) 25%, transparent);
+    border-radius: 999px;
+    background: var(--dk-badge-bg);
+    color: var(--dk-badge-color);
+    font-family: var(--dk-font-sans);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+.dk-badge--neutral {
+    --dk-badge-color: var(--dk-text-muted);
+    --dk-badge-bg: var(--dk-border-soft);
+}
+
+.dk-badge--info {
+    --dk-badge-color: var(--dk-info);
+    --dk-badge-bg: var(--dk-info-bg);
+}
+
+.dk-badge--success {
+    --dk-badge-color: var(--dk-success);
+    --dk-badge-bg: var(--dk-success-bg, var(--dk-brand-light));
+}
+
+.dk-badge--warning {
+    --dk-badge-color: var(--dk-warning);
+    --dk-badge-bg: var(--dk-warning-bg);
+}
+
+.dk-badge--danger {
+    --dk-badge-color: var(--dk-danger);
+    --dk-badge-bg: var(--dk-danger-bg);
+}
+
+.dk-badge--brand {
+    --dk-badge-color: var(--dk-brand-hover);
+    --dk-badge-bg: var(--dk-brand-light);
+}

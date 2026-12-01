@@ -7,7 +7,7 @@ export default defineConfig({
     server: {port: 5180, open: true},
     resolve: {
         alias: {
-            '@sk-ui/core': resolve(import.meta.dirname, 'src/index.js')
+            '@sk-tecnologia/dev-kit-ui': resolve(import.meta.dirname, 'src/index.js')
         }
     }
 });

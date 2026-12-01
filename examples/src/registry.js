@@ -8,7 +8,7 @@
  *   {id, nome, grupo, status, resumo, render() -> HTMLElement, destruir?()}
  *
  * `status` dirige o selo na navegacao e os contadores das paginas de indice:
- *   'portado'  - esta no @sk-ui/core, tem demo ao vivo
+ *   'portado'  - esta no @sk-tecnologia/dev-kit-ui, tem demo ao vivo
  *   'pendente' - levantado, ainda vive no addon
  *   'morto'    - leftover a descartar da origem
  *   'doc'      - pagina de texto (visao geral, tokens, catalogo...)
@@ -18,42 +18,50 @@ import catalogo, {estado as estadoCatalogo} from './paginas/catalogo.js';
 import arquitetura from './paginas/arquitetura.js';
 import tokens from './paginas/tokens.js';
 import icones from './paginas/icones.js';
+import badgePagina from './paginas/badge.js';
 import react from './paginas/react.js';
 
-import skToast from './paginas/sk-toast.js';
-import skTooltip from './paginas/sk-tooltip.js';
-import skConfirmDialog from './paginas/sk-confirm-dialog.js';
-import skInfoCard from './paginas/sk-info-card.js';
-import skPaginador from './paginas/sk-paginador.js';
-import skCustomSelect from './paginas/sk-custom-select.js';
-import skDatePicker from './paginas/sk-date-picker.js';
-import skTreeEstrutura from './paginas/sk-tree-estrutura.js';
-import skTreeResizer from './paginas/sk-tree-resizer.js';
-import skSearchModal from './paginas/sk-search-modal.js';
-import skFiltroColuna from './paginas/sk-filtro-coluna.js';
-import skFiltroLateral from './paginas/sk-filtro-lateral.js';
-import skDataGrid from './paginas/sk-data-grid.js';
-import skGridColumnConfig from './paginas/sk-grid-column-config.js';
-import skFileGallery from './paginas/sk-file-gallery.js';
-import skGridToolbar from './paginas/sk-grid-toolbar.js';
-import skFormToolbar from './paginas/sk-form-toolbar.js';
-import skCamposDinamicos from './paginas/sk-campos-dinamicos.js';
-import skTree from './paginas/sk-tree.js';
-import skPlanningTimeline from './paginas/sk-planning-timeline.js';
-import skAgendaTecnicos from './paginas/sk-agenda-tecnicos.js';
+import toast from './paginas/toast.js';
+import tooltip from './paginas/tooltip.js';
+import confirmDialog from './paginas/confirm-dialog.js';
+import infoCard from './paginas/info-card.js';
+import pagination from './paginas/pagination.js';
+import customSelect from './paginas/custom-select.js';
+import datePicker from './paginas/date-picker.js';
+import treeStructure from './paginas/tree-structure.js';
+import treeResizer from './paginas/tree-resizer.js';
+import searchModal from './paginas/search-modal.js';
+import columnFilter from './paginas/column-filter.js';
+import filterPanel from './paginas/filter-panel.js';
+import dataGrid from './paginas/data-grid.js';
+import gridColumnConfig from './paginas/grid-column-config.js';
+import fileGallery from './paginas/file-gallery.js';
+import gridToolbar from './paginas/grid-toolbar.js';
+import formToolbar from './paginas/form-toolbar.js';
+import dynamicFields from './paginas/dynamic-fields.js';
+import tree from './paginas/tree.js';
+import planningTimeline from './paginas/planning-timeline.js';
+import resourceSchedule from './paginas/resource-schedule.js';
+import dayBoard from './paginas/day-board.js';
+import multiSelect from './paginas/multi-select.js';
+import colorPicker from './paginas/color-picker.js';
+import fieldLayoutEditor from './paginas/field-layout-editor.js';
+import lazySections from './paginas/lazy-sections.js';
+import dynamicPanel from './paginas/dynamic-panel.js';
 
 import {paginasPendentes} from './paginas/pendentes.js';
 
-/** Paginas com demo ao vivo — os componentes ja no @sk-ui/core. */
+/** Paginas com demo ao vivo — os componentes ja no @sk-tecnologia/dev-kit-ui. */
 const PORTADOS = [
-    skToast, skTooltip, skConfirmDialog,
-    skInfoCard, skPaginador,
-    skCustomSelect, skDatePicker,
-    skTreeEstrutura, skTreeResizer,
-    skSearchModal,
-    skDataGrid, skFiltroColuna, skFiltroLateral, skGridColumnConfig, skFileGallery,
-    skGridToolbar, skFormToolbar, skCamposDinamicos,
-    skTree, skPlanningTimeline, skAgendaTecnicos
+    toast, tooltip, confirmDialog,
+    infoCard, pagination,
+    customSelect, datePicker,
+    treeStructure, treeResizer,
+    searchModal,
+    dataGrid, columnFilter, filterPanel, gridColumnConfig, fileGallery,
+    gridToolbar, formToolbar, dynamicFields,
+    tree, planningTimeline, resourceSchedule, dayBoard,
+    multiSelect, colorPicker, fieldLayoutEditor, lazySections, dynamicPanel
 ];
 
 /**
@@ -77,7 +85,7 @@ export const ORDEM_GRUPOS = [
 
 export const PAGINAS = [
     visaoGeral, catalogo, arquitetura,
-    tokens, icones, react,
+    tokens, icones, badgePagina, react,
     ...PORTADOS,
     ...paginasPendentes
 ];

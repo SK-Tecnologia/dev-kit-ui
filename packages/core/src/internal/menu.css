@@ -4,165 +4,190 @@
  * Menu de "Ações" compartilhado pelas toolbars (ver internal/menu.js).
  *
  * Portado das classes `.mms-toolbar-menu*` que moravam em
- * components/SkGridToolbar/SkGridToolbar.css e das quais o SkFormToolbar
+ * components/grid-toolbar/grid-toolbar.css e das quais o FormToolbar
  * dependia sem declarar. Cores literais viraram token, e o z-index literal 40
- * virou --sk-z-dropdown.
+ * virou --dk-z-dropdown.
  */
 
 /* O wrapper precisa ser o contexto de posicionamento do menu. A origem usava
    a utilitária `relative` do Tailwind aqui - esta classe a substitui. */
-.sk-toolbar-menu-wrap {
+.dk-toolbar-menu-wrap {
     position: relative;
     display: inline-flex;
 }
 
-.sk-toolbar-menu {
+.dk-toolbar-menu {
     position: absolute;
     top: 48px;
     right: 0;
-    z-index: var(--sk-z-dropdown);
+    z-index: var(--dk-z-dropdown);
     min-width: 200px;
     padding: 6px;
-    border: 1px solid var(--sk-border-soft);
-    border-radius: var(--sk-radius);
-    background: var(--sk-surface);
+    border: 1px solid var(--dk-border-soft);
+    border-radius: var(--dk-radius);
+    background: var(--dk-surface);
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
 }
 
-.sk-toolbar-menu-item {
+.dk-toolbar-menu-item {
     display: block;
     width: 100%;
     padding: 8px 12px;
     border: none;
-    border-radius: var(--sk-radius-sm);
+    border-radius: var(--dk-radius-sm);
     background: none;
     text-align: left;
     font-family: inherit;
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--sk-text-muted);
+    color: var(--dk-text-muted);
     cursor: pointer;
 }
 
-.sk-toolbar-menu-item:hover {
-    background: var(--sk-brand-light);
-    color: var(--sk-brand);
+.dk-toolbar-menu-item:hover {
+    background: var(--dk-brand-light);
+    color: var(--dk-brand);
 }
 
-.sk-toolbar-menu-vazio {
+.dk-toolbar-menu-empty {
     padding: 8px 12px;
     font-size: 0.75rem;
-    color: var(--sk-text-faint);
+    color: var(--dk-text-faint);
 }
 
 /* ---------------------------------------------------------------------------
  * Botao-icone das toolbars. Mora aqui porque as DUAS toolbars usam o mesmo
- * botao (na origem eram `.mms-toolbar-icon-btn` e `.sk-form-toolbar-icon-btn`,
+ * botao (na origem eram `.mms-toolbar-icon-btn` e `.dk-form-toolbar-icon-btn`,
  * com regras praticamente iguais duplicadas nos dois arquivos).
  * ------------------------------------------------------------------------ */
 
-.sk-toolbar-btn {
+.dk-toolbar-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     width: 36px;
     height: 36px;
-    border: 1px solid var(--sk-border);
+    border: 1px solid var(--dk-border);
     border-radius: 10px;
-    background: var(--sk-surface);
-    color: var(--sk-brand-dark);
+    background: var(--dk-surface);
+    color: var(--dk-brand-dark);
     cursor: pointer;
     transition: background-color 0.15s ease, border-color 0.15s ease,
         color 0.15s ease, transform 0.15s ease;
 }
 
-.sk-toolbar-btn .sk-icon {
+.dk-toolbar-btn .dk-icon {
     width: 1.1rem;
     height: 1.1rem;
 }
 
-.sk-toolbar-btn:hover {
-    background: var(--sk-bg);
+.dk-toolbar-btn:hover {
+    background: var(--dk-bg);
     border-color: #bbf7d0;
-    color: var(--sk-brand);
+    color: var(--dk-brand);
     transform: scale(1.05);
 }
 
-.sk-toolbar-btn:active {
+.dk-toolbar-btn:active {
     transform: scale(0.95);
 }
 
-.sk-toolbar-btn:disabled {
+.dk-toolbar-btn:disabled {
     opacity: 0.35;
     cursor: not-allowed;
     pointer-events: none;
     transform: none;
 }
 
-/* Adicionar em destaque. No SkGridToolbar era azul-escuro (--sk-brand-dark) e
-   no SkFormToolbar era verde (--sk-brand) — a divergência vem da origem e foi
-   preservada, via modificador explícito em vez de seletor por data-acao. */
-.sk-toolbar-btn--destaque-escuro {
-    background: var(--sk-brand-dark);
-    border-color: var(--sk-brand-dark);
+/* Contador no canto do botao (ex.: quantidade de filtros ativos). */
+.dk-toolbar-btn--has-badge {
+    position: relative;
+}
+
+.dk-toolbar-btn-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border: 2px solid var(--dk-surface);
+    border-radius: 999px;
+    background: var(--dk-danger);
+    color: #fff;
+    font-family: var(--dk-font-sans);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 14px;
+    text-align: center;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+/* Adicionar em destaque. No GridToolbar era azul-escuro (--dk-brand-dark) e
+   no FormToolbar era verde (--dk-brand) — a divergência vem da origem e foi
+   preservada, via modificador explícito em vez de seletor por data-action. */
+.dk-toolbar-btn--primary-dark {
+    background: var(--dk-brand-dark);
+    border-color: var(--dk-brand-dark);
     color: #fff;
 }
 
-.sk-toolbar-btn--destaque-escuro:hover {
+.dk-toolbar-btn--primary-dark:hover {
     background: #334155;
     border-color: #334155;
     color: #fff;
 }
 
-.sk-toolbar-btn--destaque {
-    background: var(--sk-brand);
-    border-color: var(--sk-brand);
+.dk-toolbar-btn--primary {
+    background: var(--dk-brand);
+    border-color: var(--dk-brand);
     color: #fff;
 }
 
-.sk-toolbar-btn--destaque:hover {
-    background: var(--sk-brand-hover);
-    border-color: var(--sk-brand-hover);
+.dk-toolbar-btn--primary:hover {
+    background: var(--dk-brand-hover);
+    border-color: var(--dk-brand-hover);
     color: #fff;
 }
 
-.sk-toolbar-btn--perigo:hover {
-    background: var(--sk-danger-bg);
+.dk-toolbar-btn--danger:hover {
+    background: var(--dk-danger-bg);
     border-color: #fecaca;
-    color: var(--sk-danger);
+    color: var(--dk-danger);
 }
 
 /* Botao de texto (o "Salvar"). Na origem reaproveitava `.sc-btn.sc-btn-dark`
-   do SkScreenConfigModal - outra dependencia nao declarada entre componentes. */
-.sk-toolbar-btn-texto {
+   do ScreenConfigModal - outra dependencia nao declarada entre componentes. */
+.dk-toolbar-btn-text {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     height: 36px;
     padding: 0 18px;
-    border: 1px solid var(--sk-brand-dark);
+    border: 1px solid var(--dk-brand-dark);
     border-radius: 10px;
-    background: var(--sk-brand-dark);
+    background: var(--dk-brand-dark);
     color: #fff;
-    font-family: var(--sk-font-display);
+    font-family: var(--dk-font-display);
     font-size: 0.8125rem;
     font-weight: 800;
     cursor: pointer;
     transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
-.sk-toolbar-btn-texto:hover {
+.dk-toolbar-btn-text:hover {
     background: #334155;
     border-color: #334155;
 }
 
-.sk-toolbar-btn-texto:active {
+.dk-toolbar-btn-text:active {
     transform: scale(0.95);
 }
 
-.sk-toolbar-btn-texto:disabled {
+.dk-toolbar-btn-text:disabled {
     opacity: 0.35;
     cursor: not-allowed;
     pointer-events: none;
