@@ -24,3 +24,6 @@ packages/core/llms*.txt
 
 # Config local do Claude Code
 .claude/settings.local.json
+
+# pacote da skill para upload manual no claude.ai
+claude-plugin/*.zip

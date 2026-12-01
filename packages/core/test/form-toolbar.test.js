@@ -352,11 +352,12 @@ describe('FormToolbar', () => {
     });
 
     describe('icons (lacuna L2)', () => {
-        it('sem icons, o toggleMode usa clipboard-list nos dois modos', () => {
-            const padrao = renderLeft({...BASE, formMode: true});
+        it('sem icons, o toggleMode usa lista na grade e seta de voltar no formulário', () => {
+            const form = renderLeft({...BASE, formMode: true});
             const grade = renderLeft({...BASE, formMode: false});
             const svg = (html) => html.match(/data-action="toggleMode"[^>]*>(<svg[\s\S]*?<\/svg>)/)[1];
-            expect(svg(padrao)).toBe(svg(grade));
+            expect(svg(form)).toContain('m12 19-7-7 7-7');
+            expect(svg(grade)).toContain('M8 6h13');
         });
 
         it('icons.toGrid/toForm trocam o ícone do toggleMode por estado', () => {
@@ -431,5 +432,12 @@ describe('extraButtons: position e active', () => {
         expect(inicio).toHaveBeenCalledTimes(1);
         expect(fim).not.toHaveBeenCalled();
         t.destroy();
+    });
+    it('hideSave e hideMenu escondem Salvar e o menu mesmo com hasForm', () => {
+        const el = document.createElement('div');
+        new FormToolbar({hasForm: true, formMode: true, hideSave: true, hideMenu: true}).mount(el);
+        expect(el.querySelector('[data-action="save"]')).toBeNull();
+        expect(el.querySelector('[data-action="toggleMenu"]')).toBeNull();
+        expect(el.querySelector('[data-action="toggleMode"]')).not.toBeNull();
     });
 });

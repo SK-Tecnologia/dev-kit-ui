@@ -8,6 +8,7 @@ Leia primeiro AGENTS.md (como usar e como contribuir) e docs/CONVENCOES.md (regr
 
 - [README](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/README.md): instalacao (npm e CDN), uso rapido em ESM, React e script classico
 - [AGENTS.md](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/AGENTS.md): instrucoes para assistentes de IA
+- [Guia de telas](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/GUIA-TELAS.md): passo a passo de uma tela de cadastro com o CrudScreen (front, campos dinamicos, preferencias, backend Sankhya)
 - [Convencoes](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/CONVENCOES.md): API em ingles, ciclo de vida, nomes de opcoes e callbacks
 - [Arquitetura](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/ARQUITETURA.md): builds, tokens CSS, icones, fronteira de pacotes
 - [Migracao](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/MIGRACAO.md): como trocar os componentes Sk* de um addon Sankhya pela lib
@@ -18,6 +19,7 @@ Leia primeiro AGENTS.md (como usar e como contribuir) e docs/CONVENCOES.md (regr
 - [ColorPicker](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/color-picker.md): Popover de seleção de cor livre (quadrado saturação/brilho, matiz, opacidade, hex, conta-gotas e "Últimas cores"), ancorado num elemento; acompanha funções puras de conversão de cor e da paleta de recentes.
 - [ColumnFilter](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/column-filter.md): Popover "Filtrar: {coluna}" ancorado num elemento (o funil do cabeçalho), com uma condição (contém, igual, maior que, está vazio…) e uma lista de valores distintos com contagem, busca e "Selecionar todos" — combinadas por E.
 - [ConfirmDialog](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/confirm-dialog.md): Diálogo modal de confirmação/aviso que devolve uma `Promise<boolean>`.
+- [CrudScreen](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/crud-screen.md): Tela de cadastro completa num componente: listagem (filtros laterais, faixa de ações, grade, paginação) e cadastro (resumo, formulário dinâmico, abas de vínculo) no mesmo card, com as configurações de grade, formulário e abas prontas e persistidas.
 - [CustomSelect](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/custom-select.md): Troca visualmente um `<select class="dk-form-input">` existente por um dropdown estilizado; o `<select>` original continua no DOM como fonte da verdade.
 - [DataGrid](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/data-grid.md): Grade de leitura com colunas configuráveis: redimensionar com persistência, ordenar por clique, filtro por coluna (funil estilo Excel), edição numérica inline, seleção simples e múltipla, ações por linha, linha de totais e reordenação de coluna por arrasto.
 - [DatePicker](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/date-picker.md): Calendário popup para um `<input type="text">` existente, nos modos `date` (dd/mm/aaaa), `datetime` (dd/mm/aaaa hh:mm) e `time` (hh:mm), com máscara de digitação.
@@ -25,6 +27,7 @@ Leia primeiro AGENTS.md (como usar e como contribuir) e docs/CONVENCOES.md (regr
 - [DynamicFields](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/dynamic-fields.md): Grupos de campos de formulário montados a partir de configuração (texto, lookup com lupa, lista, data/hora, número, textarea, checkbox), com o objeto de dados mutado no lugar a cada alteração.
 - [DynamicPanel](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/dynamic-panel.md): Painel de abas × grupos × campos montado a partir de um layout (o mesmo formato que o FieldLayoutEditor edita), em modo de abas ou de seções; os campos são desenhados pelo DynamicFields.
 - [FieldLayoutEditor](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/field-layout-editor.md): Editor de layout de campos em tela cheia: abas, campos visíveis (chips arrastáveis) e ocultos ("Campos disponíveis"), propriedades do campo e criação/renomeação/exclusão de abas; devolve o layout no formato que o DynamicPanel consome.
+- [field-schema](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/field-schema.md): Carregamento dinâmico de campos: funções puras que juntam o esquema (o que os campos são, vindo do servidor) com o layout salvo (como o usuário quer ver), mais o store padrão das configurações e a validação de obrigatórios.
 - [FileGallery](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/file-gallery.md): Mosaico de cartões para uma lista de arquivos: imagem vira miniatura, os demais tipos viram ícone colorido por extensão; clicar seleciona, o botão próprio baixa.
 - [FilterPanel](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/filter-panel.md): Painel lateral de "Filtros rápidos" dirigido por configuração: seções em accordion com campos, botão "Aplicar" no topo e botões de rodapé.
 - [FormToolbar](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/form-toolbar.md): Faixa de botões de formulário estilo ERP: alternar grade/formulário, CRUD, navegação entre registros, engrenagem e menu "Ações".
@@ -33,10 +36,12 @@ Leia primeiro AGENTS.md (como usar e como contribuir) e docs/CONVENCOES.md (regr
 - [Ícones (registro) e utilitários de escape](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/icons.md): Registro de ícones SVG **inline** (traçado Lucide 24×24, `stroke: currentColor`) — sem CDN, funciona offline e sob CSP restritiva — mais os utilitários `escapeHtml`/`escapeAttr` usados por todos os componentes para montar HTML com segurança.
 - [InfoCard](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/info-card.md): Card genérico "ícone + título + corpo", com área de ações no cabeçalho; o corpo é HTML pronto do host.
 - [LazySections](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/lazy-sections.md): Lista de cards recolhíveis, cada um com uma [DataGrid](data-grid.md) somente leitura cujos dados são carregados sob demanda no primeiro expandir (com estados carregando/erro/tentar novamente e descarte de respostas atrasadas).
+- [LinkedTabs](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/linked-tabs.md): Abas de vínculo de um registro (itens, apontamentos, documentos...): carga sob demanda, contador no título e, quando a aba tem `save`, CRUD completo com grade ↔ formulário, incluir, duplicar, excluir, salvar e navegar.
 - [MultiSelect](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/multi-select.md): Dropdown de seleção múltipla: gatilho com resumo (ou chips) e lista com checkbox por item, "Selecionar todos" e busca opcional.
 - [Pagination](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/pagination.md): Paginador "‹ anterior · X–Y de Z · próximo ›" com seletor de registros por página; só avisa a intenção via `onPageChange`.
 - [PlanningTimeline](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/planning-timeline.md): Grid "linhas × colunas de data" com barras arrastáveis (a metade direita de uma tela de planejamento/Gantt), num único CSS Grid; acompanha o controller `PlanningTimelineDragDrop` (move a barra preservando a duração) e os utilitários de data `diffDays`/`addDays`.
 - [ResourceSchedule](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/resource-schedule.md): Grid "recursos × colunas" com N cartões empilháveis por célula, coluna-balde de pendentes (backlog), capacidade por célula e arrastar-e-soltar; acompanha o controller `ResourceScheduleDragDrop`.
+- [Adaptadores Sankhya](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/sankhya-adapters.md): Funções puras que traduzem o formato da plataforma Sankhya (dicionário de dados, motor de telas `MTL_TELA*`, `ServiceProxy` e respostas dos controllers dos addons) para as opções dos componentes do core — [CrudScreen](crud-screen.md), [LinkedTabs](linked-tabs.md), [DynamicPanel](dynamic-panel.md), [FieldLayoutEditor](field-layout-editor.md), [DataGrid](data-grid.md), [FilterPanel](filter-panel.md), [SearchModal](search-modal.md) — e de volta.
 - [SearchModal](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/search-modal.md): Modal de pesquisa "lupa": campo de busca + lista código/descrição; o clique numa linha devolve o item a quem abriu.
 - [Toast](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/toast.md): Aviso flutuante no rodapé esquerdo da tela (ícone + título + mensagem + X), que fecha sozinho.
 - [Tooltip](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/tooltip.md): Balão de dica customizado que substitui o `title` nativo, ligado por delegação a qualquer elemento com `data-dk-tooltip`.
@@ -118,7 +123,7 @@ git commit -am "Release 0.2.0" && git tag v0.2.0 && git push origin main v0.2.0
 | --- | --- |
 | `@sk-tecnologia/dev-kit-ui` | Componentes vanilla + tokens CSS + registry de ícones inline (`iconSvg`, `ICONS`, `registerIcon`, `renderIcons`). Builds ESM, CJS e IIFE. |
 | `@sk-tecnologia/dev-kit-ui-react` | Wrappers React de **todos** os componentes do core — componentes (`<DataGrid/>`, `<DynamicPanel/>`…) e hooks (`useToast`, `useFieldLayoutEditor`…). |
-| `@sk-tecnologia/dev-kit-ui-sankhya` | Reservado para os adaptadores do formato Sankhya (dicionário, `MTL_TELA`…) e o catálogo de ícones de nível. Ainda vazio — ver o [README dele](packages/sankhya/README.md). |
+| `@sk-tecnologia/dev-kit-ui-sankhya` | Adaptadores do formato Sankhya (tipos do dicionário, `MTL_TELA*`, abas de vínculo, pesquisa, chamadas serializadas ao `ServiceProxy`) para alimentar `CrudScreen`/`LinkedTabs`/`DynamicPanel`. Ver o [README dele](packages/sankhya/README.md). |
 
 ## Estado atual (v0.1.0)
 
@@ -132,7 +137,8 @@ git commit -am "Release 0.2.0" && git tag v0.2.0 && git push origin main v0.2.0
 | Listagem | `DataGrid` · `ColumnFilter` · `FilterPanel` · `GridColumnConfig` · `FileGallery` · `LazySections` |
 | Toolbars | `GridToolbar` · `FormToolbar` |
 | Modais | `SearchModal` |
-| Formulário dinâmico | `DynamicFields` · `DynamicPanel` · `FieldLayoutEditor` |
+| Formulário dinâmico | `DynamicFields` · `DynamicPanel` · `FieldLayoutEditor` (+ carregamento dinâmico: `mergeSchemaLayout`, `toLayoutOverrides`, `createLocalStore`) |
+| Telas prontas (0.2.0) | `CrudScreen` (listagem + cadastro + configurações) · `LinkedTabs` (abas de vínculo com CRUD) |
 | Árvore | `Tree` · `TreeStructure` · `TreeResizer` · `TreeDragDrop` |
 | Planejamento | `PlanningTimeline` · `ResourceSchedule` (+ `PlanningTimelineDragDrop`, `ResourceScheduleDragDrop`) |
 
@@ -275,6 +281,7 @@ Três detalhes do ambiente, resolvidos em `test/setup.js` de cada pacote (vale l
 
 ## Documentação
 
+- [`docs/GUIA-TELAS.md`](docs/GUIA-TELAS.md) — **passo a passo de uma tela de cadastro** com o `CrudScreen`: front, abas de vínculo, campos dinâmicos do dicionário, preferências por usuário e o backend Sankhya.
 - [`docs/MELHORIAS.md`](docs/MELHORIAS.md) — melhorias propostas a partir da migração do addon.
 - [`docs/api/`](docs/api/) — **referência de cada componente**: opções, métodos, eventos, React, CSS, acessibilidade e armadilhas.
 - [`AGENTS.md`](AGENTS.md) — como usar e contribuir, escrito para assistentes de IA (Claude, Copilot, Cursor). [`llms.txt`](llms.txt) é o índice e [`llms-full.txt`](llms-full.txt) a documentação inteira num arquivo, para colar no contexto.
@@ -327,11 +334,23 @@ import {DataGrid, useToast} from '@sk-tecnologia/dev-kit-ui-react';
 
 O GitHub Packages exige token **até para instalar**: o projeto consumidor precisa de um `.npmrc` (modelo em `.npmrc.example`) e de `GITHUB_TOKEN` com `read:packages`.
 
+## Tela de cadastro: comece pelo CrudScreen
+
+Para uma tela "listagem + cadastro" (o padrão dos addons) use `CrudScreen` (`docs/api/crud-screen.md`) em vez de montar DataGrid + FilterPanel + FormToolbar + DynamicPanel à mão. Ele já traz:
+- listagem com filtros (botão com contador), grade, paginação e duplo clique para abrir;
+- cadastro com formulário dinâmico (`loadSchema` → campos do servidor fundidos com o layout salvo, ver `docs/api/field-schema.md`), navegação, incluir/duplicar/excluir/salvar com validação de obrigatórios;
+- abas de vínculo (`linkedTabs` → `LinkedTabs`, `docs/api/linked-tabs.md`) com CRUD por aba;
+- as três configurações (colunas, formulário, abas) persistidas num `store` `{get, set}` (padrão: localStorage).
+
+Backend Sankhya: os adaptadores do formato do ERP ficam em `@sk-tecnologia/dev-kit-ui-sankhya` (`docs/api/sankhya-adapters.md`).
+
+**Passo a passo completo (front + backend Sankhya, campos dinâmicos, preferências): `docs/GUIA-TELAS.md`.**
+
 ## Padrões que todo componente segue
 
 | Tipo | Ciclo de vida | Exemplos |
 | --- | --- | --- |
-| Desenha num container | `const c = new X(options); c.mount(el); ...; c.destroy()` | DataGrid, Tree, FilterPanel, Pagination |
+| Desenha num container | `const c = new X(options); c.mount(el); ...; c.destroy()` | DataGrid, Tree, FilterPanel, Pagination, LinkedTabs, CrudScreen |
 | Modal/popover no `body` | `const m = new X(); m.open(options); m.close(); m.isOpen(); m.destroy()` | SearchModal, ColumnFilter, GridColumnConfig, FieldLayoutEditor, ColorPicker |
 | Controller sem UI | `new X(options)` + métodos + `connect(componente)` | TreeDragDrop, PlanningTimelineDragDrop |
 | Objeto global | métodos estáticos | `Toast.success(title, msg)`, `Tooltip.init()` |
@@ -481,6 +500,316 @@ Todo componente do core tem par no `@sk-tecnologia/dev-kit-ui-react` (mapa em `p
 ## 5. Testes
 
 Todo componente novo entra com teste unitário no core **e** no React, e com página no site de exemplos.
+
+---
+
+# Guia: tela de cadastro com o CrudScreen
+
+Passo a passo para montar uma tela "listagem + cadastro" com a `@sk-tecnologia/dev-kit-ui`: front (CrudScreen e componentes), campos dinâmicos vindos do dicionário, preferências por usuário e o backend Sankhya que sustenta tudo isso.
+
+**Tela de referência:** Apontamento de OS no addon `modulo-manutecao-skms-all-addon-2`
+- front: `vc/src/main/webapp/html5/MMS_ApontamentoOs/MMS_ApontamentoOs.js`, cerca de 420 linhas, todas de configuração e regra de negócio;
+- backend: `model/src/main/java/br/com/sktecnologia/mms/services/` (`CamposDinamicos*`, `PreferenciaTelaService`, `AbasGenericasConfig`, `ApontamentoOsService`).
+
+Referências por componente: [crud-screen](api/crud-screen.md) · [linked-tabs](api/linked-tabs.md) · [field-schema](api/field-schema.md) · [sankhya-adapters](api/sankhya-adapters.md).
+
+---
+
+## 1. Como a tela é montada
+
+```
+┌ CrudScreen ──────────────────────────────────────────────────────────────┐
+│ FilterPanel │  título / subtítulo                                        │
+│ (lateral,   │  ┌ card ───────────────────────────────────────────────┐   │
+│  botão de   │  │ FormToolbar  [filtros][abrir/voltar][+][nav][🗑][✓]… ⚙│   │
+│  filtros)   │  │ LISTAGEM: DataGrid  +  Pagination                    │   │
+│             │  │ CADASTRO: renderHeader (resumo)                      │   │
+│             │  │           DynamicPanel (formulário do esquema)       │   │
+│             │  │           LinkedTabs (abas de vínculo, CRUD por aba) │   │
+│             │  └──────────────────────────────────────────────────────┘   │
+└──────────────────────────────────────────────────────────────────────────┘
+store {get, set}  →  'grid' (colunas) · 'form' (layout) · 'linkedTabs' (abas)
+```
+
+| Engrenagem | Onde | Abre | Grava |
+| --- | --- | --- | --- |
+| Listagem | faixa principal | GridColumnConfig | `store.set('grid')` (marcando "para os demais usuários", também no global) |
+| Cadastro | faixa principal | FieldLayoutEditor do formulário e/ou das abas (menu quando há os dois) | `store.set('form')` / `store.set('linkedTabs')` ou `linkedTabs.editor.save` |
+
+Regra de ouro: **a tela só declara dados, regras e chamadas de rede**. Layout, toolbar, navegação, validação de obrigatórios, lupa, confirmação de exclusão, toasts e as configurações são do componente.
+
+---
+
+## 2. Passo a passo no front
+
+### Passo 1: carregar a lib
+
+**Addon Sankhya** (script clássico). No `.include` vai o CSS; no `.body`, os scripts, **antes** dos da tela. Os launchers precisam do invólucro `<ignored>…</ignored>`.
+
+```html
+<!-- launcher/MINHA_TELA.include -->
+<ignored>
+    <link rel="stylesheet" href="components/dev-kit-ui/dev-kit-ui.global.css"></link>
+    <link rel="stylesheet" href="html5/MINHA_TELA/MINHA_TELA.css"></link>
+</ignored>
+
+<!-- launcher/MINHA_TELA.body -->
+<ignored>
+    <script type="text/javascript" src="components/dev-kit-ui/dev-kit-ui.global.js"></script>
+    <script type="text/javascript" src="components/dev-kit-ui/dev-kit-ui-sankhya.global.js"></script>
+    <script type="text/javascript" src="html5/MINHA_TELA/services/MinhaTelaApiService.js"></script>
+</ignored>
+```
+
+Os bundles chegam ao addon por `tools/sync-dev-kit-ui.sh --local <lib>` ou `--cdn <versão>`. O script copia `dev-kit-ui.global.*` e `dev-kit-ui-sankhya.global.js` e grava um `VERSION.txt`.
+
+**ESM/React:**
+
+```js
+import {CrudScreen} from '@sk-tecnologia/dev-kit-ui';
+import '@sk-tecnologia/dev-kit-ui/dev-kit-ui.css';
+// React: import {CrudScreen} from '@sk-tecnologia/dev-kit-ui-react';
+```
+
+### Passo 2: HTML da tela
+
+Um container só. O CrudScreen é dono dele inteiro.
+
+```html
+<div class="flex flex-col h-screen overflow-hidden">
+    <div class="flex-1 overflow-auto min-h-0" id="minhaTela"></div>
+</div>
+```
+
+### Passo 3: fila de chamadas ao servidor (Sankhya)
+
+O `ServiceProxy` **recusa duas chamadas simultâneas**, e a lib carrega abas e listas sob demanda. Por isso, passe todas as chamadas da tela por uma fila:
+
+```js
+function proxySerializado(proxy) {
+    var fila = Promise.resolve();
+    return {
+        callService: function () {
+            var args = arguments;
+            var chamada = fila.then(function () { return proxy.callService.apply(proxy, args); });
+            fila = chamada.catch(function () {});
+            return chamada;
+        }
+    };
+}
+var proxy = proxySerializado(ServiceProxy);
+var api = new MinhaTelaApiService(proxy);   // o ApiService da tela usa o mesmo proxy
+```
+
+`DevKitUISankhya.createServiceCaller(proxy, 'addon@ControllerSP')` também enfileira e já devolve o `responseBody.body`, transformando os erros em `Error(message)`. Use o **mesmo** `proxy` em todo lugar.
+
+### Passo 4: listagem
+
+```js
+var COLUNAS = [
+    {field: 'NUMOS', label: 'Número'},
+    {field: 'STATUS', label: 'Status', html: true, format: function (l) { return renderStatus(l.STATUS); }},
+    {field: 'DTABERTURA', label: 'Abertura', format: function (l) { return formatarData(l.DTABERTURA); }}
+];
+var FILTROS = [{title: 'Filtros rápidos', fields: [
+    {field: 'status', label: 'Situação', type: 'list', options: [{value: 'AB', label: 'Aberta'}]},
+    {field: 'dtAbertura', label: 'Período', type: 'period'}      // devolve dtAberturaStart / dtAberturaEnd
+]}];
+
+function carregarLista(q) {                                      // q = {page, pageSize, filters, signal}
+    return api.listar({status: q.filters.status, pagina: q.page, tamanhoPagina: q.pageSize})
+        .then(function (corpo) { return {rows: corpo.linhas || [], total: corpo.total || 0}; });
+}
+```
+
+- `format` + `html: true` é o caminho para badges; escape o que vier de dado (`DevKitUI.dom.escapeHtml`).
+- Datas do FilterPanel chegam como `dd/mm/aaaa`. Converta para ISO no host se o backend pedir.
+
+### Passo 5: cadastro (resumo + formulário)
+
+- **Só resumo, sem formulário** (caso do Apontamento): use `loadRecord` + `renderHeader`.
+- **Formulário dinâmico:** passe `loadSchema` (ver passo 7) e `saveRecord`. O CrudScreen monta o DynamicPanel, valida os obrigatórios e chama `saveRecord(data, {isNew})`.
+
+```js
+loadRecord: function (row) { return api.buscar(row.NUMOS); },       // registro completo
+renderHeader: function (el, ctx) { el.innerHTML = htmlDoResumo(ctx.record); },
+saveRecord: function (data, ctx) { return api.salvar(data); },      // devolva o registro salvo
+deleteRecords: function (rows) { return api.excluir(rows); },        // confirmação é da lib
+validate: function (data) { return data.FIM < data.INICIO ? 'Fim antes do início' : null; }
+```
+
+Sem `saveRecord`, não há Adicionar nem Salvar na faixa principal. `allowAdd: false` esconde Adicionar e Duplicar.
+
+### Passo 6: abas de vínculo (LinkedTabs)
+
+Cada aba declara campos e funções. O registro aberto chega em `ctx.context`.
+
+```js
+var ABA_ITENS = {
+    id: 'ITENS', title: 'Itens', icon: 'layers', order: 1, expanded: true,
+    fields: camposDaAba,                                // do esquema (passo 7) ou fixos
+    getRowKey: function (l) { return l.SEQUENCIA; },
+    load: function (ctx) { return api.listarItens(ctx.context.NUMOS); },
+    newRow: function () { return {QTD: 1}; },
+    validate: function (row) { return null; },
+    save: function (row, ctx) { return api.salvarItem(ctx.context.NUMOS, row); },
+    remove: function (rows, ctx) { return api.excluirItens(ctx.context.NUMOS, rows); }
+};
+var ABA_DOCS = {                                       // corpo próprio (galeria etc.)
+    id: 'DOCS', title: 'Documentos', icon: 'file-text',
+    render: function (el, ctx) { /* monta; ctx.setCount(n); */ return {reload: fn, destroy: fn}; }
+};
+```
+
+```js
+linkedTabs: {
+    display: 'cards',                       // ou 'tabs'
+    tabs: [ABA_DOCS],                       // fixas
+    loadTabs: carregarAbas,                 // dinâmicas: abas do esquema + abas genéricas do servidor
+    editor: {searchSources, listSourceFields, onCreateTab, allowCreateWithoutSource: true,
+             save: salvarConfiguracaoAbas}  // grava fora do store (ex.: genéricas no servidor)
+}
+```
+
+- Aba sem `save` é somente leitura.
+- Com `save`, a aba tem grade e formulário, com incluir, duplicar, excluir, salvar e navegar.
+- O formulário da aba é "alinhado" por padrão (rótulo à esquerda). Use `fieldLayout: 'grid'` para colunas.
+- A engrenagem das abas fica na **faixa principal** do cadastro (`configureIn: 'tabs'` devolve para dentro das abas).
+
+### Passo 7: campos dinâmicos (dicionário)
+
+O backend devolve o esquema por aba do dicionário (`obterEsquema`). O adaptador converte, e a tela só aplica configuração:
+
+```js
+function camposDaTabela(tabela) {
+    return api.obterEsquema(tabela).then(function (corpo) {
+        return DevKitUISankhya.schemaFromRenderizarTela(corpo.abas || []).fields
+            .filter(function (f) { return f.visible !== false && !CAMPOS_OCULTOS[f.field]; })   // chave do registro
+            .map(function (f) {
+                var c = Object.assign({}, f);
+                delete c.tab;
+                if (CAMPOS_TRAVADOS[c.field]) { c.readOnly = true; }                         // regra da tela
+                if (FORMATOS[c.field]) { c.format = FORMATOS[c.field]; }                     // apresentação
+                if (c.type === 'lookup' && !c.readOnly) {
+                    c.title = 'Pesquisa: ' + c.label;
+                    c.search = function (termo) {                                            // lupa genérica
+                        return api.pesquisarCampo(tabela, c.field, termo).then(DevKitUISankhya.toSearchItems);
+                    };
+                }
+                return c;
+            });
+    });
+}
+```
+
+- **Do dicionário vêm:** tipo, rótulo, obrigatório, somente leitura, opções de lista, lupa (`campoDescricao` diz onde vem a descrição) e aba.
+- **Ficam na tela só:** campos a esconder (chave), campos travados por regra, formatos de exibição e as regras (`validate`, `onFieldChange`).
+- **Ao gravar**, mande os campos do esquema. O backend aceita só as colunas editáveis do dicionário.
+- **Converta** inteiro e lupa numérica para número e vazio para `null` (função `valorParaGravar` do Apontamento).
+- **Cache:** guarde o esquema numa variável (uma chamada por tela). O CrudScreen chama `loadTabs` a cada registro aberto.
+
+### Passo 8: preferências por usuário
+
+```js
+var preferencias = DevKitUISankhya.createServerStore({
+    call: DevKitUISankhya.createServiceCaller(proxy, 'addon@PreferenciaTelaControllerSP'),
+    screen: 'MINHA_TELA',
+    fallback: DevKitUI.schema.createLocalStore('minha-tela')    // migra o que estava no navegador
+});
+// new CrudScreen({..., storageKey: 'minha-tela', store: preferencias})
+```
+
+Sem `store`, as configurações ficam no `localStorage` (`dk-<storageKey>:<chave>`).
+
+### Passo 9: montar
+
+```js
+var tela = new CrudScreen({
+    title: 'Minha tela', subtitle: '...', storageKey: 'minha-tela', store: preferencias,
+    getRowKey: function (l) { return l.NUMOS; },
+    columns: COLUNAS, filters: FILTROS, filtersOpen: true, loadList: carregarLista,
+    loadRecord: carregarRegistro, renderHeader: renderizarResumo,
+    linkedTabs: {display: 'cards', tabs: [ABA_DOCS], loadTabs: carregarAbas, editor: {...}},
+    confirmDialog: new ConfirmDialog(),
+    onError: function (m) { Toast.error('Minha tela', m); },
+    onSuccess: function (m) { Toast.success('Minha tela', m); }
+});
+tela.mount(document.getElementById('minhaTela'));
+```
+
+Métodos úteis: `reload()`, `openRecord(row)`, `backToList()`, `getRecord()`, `tela.linkedTabs.reload('ITENS')`.
+
+---
+
+## 3. Backend Sankhya (addon)
+
+As peças abaixo estão no addon de referência e são genéricas. Para outro addon, copie e troque o pacote.
+
+| Peça | Papel |
+| --- | --- |
+| `MTL_TELACONFIG` (`datadictionary/screens/`) | Configuração da tela em JSON por `TELA + ESCOPO (U/G) + CODUSU + CHAVE`. U = preferências do usuário; G = padrão global e configuração da tela (ex.: `abasGenericas`). |
+| `TelaConfigRepository` | `buscar`, `gravar` (MERGE) e `excluir` na `MTL_TELACONFIG`. |
+| `PreferenciaTelaService` (`PreferenciaTelaControllerSP`) | `obterPreferencias` (usuário > global), `salvarPreferencia`, `restaurarPreferencia`. Usuário sempre da sessão (`UsuarioSessao`). Global só para diretor, gerente, supervisor ou SUP. |
+| `DicionarioCamposRepository` | Lê `TDDCAM`, `TDDPCO` (requerido, readOnly, visivel, UITabName), `TDDOPC` e `TDDLGC`/`TDDINS` (ligações). |
+| `LookupDinamicoRegistry` | Lupas que o dicionário não cobre: vários campos para a mesma tabela (a Sankhya guarda **uma ligação por par de tabelas**) e filtro fixo (ex.: `TIPO = 'D'`). |
+| `CamposDinamicosCatalogo` (`@Component`) | Monta o esquema, resolve a lupa (registro > dicionário) e diz as `colunasEditaveis(tabela)`. Lista `TABELAS_PERMITIDAS`. |
+| `CamposDinamicosService` (`CamposDinamicosControllerSP`) | Endpoints `obterEsquema({tabela})` e `pesquisar({tabela, campo, termo})`. |
+| `AbasGenericasConfig` (`@Component`) | Abas genéricas em JSON na `MTL_TELACONFIG`, no lugar de `MTL_TELA*`. Importa uma vez o que existia nas `MTL_*`. |
+
+### Para liberar uma tabela nova
+
+1. Garanta o dicionário completo no `metadados.xml`:
+   - `dataType`, `required`, `readOnly`;
+   - `fieldOptions` em LISTA;
+   - `targetInstance` em PESQUISA;
+   - `UITabName`;
+   - descrição.
+2. Acrescente a tabela em `CamposDinamicosCatalogo.TABELAS_PERMITIDAS`.
+3. Registre em `LookupDinamicoRegistry` as lupas que o dicionário não resolve (mesma tabela de destino em vários campos, filtro fixo, descrição vinda de outra tabela).
+4. No endpoint de gravação da tela, filtre a linha por `catalogo.colunasEditaveis(tabela)` mais a chave, e aplique as regras de negócio (usuário da sessão, status, vínculos).
+5. Escreva testes no padrão de `CamposDinamicosCatalogoTest` e `ApontamentoOsServiceTest`.
+
+### ⚠ Armadilha do Add-on Studio
+
+**Todo método não privado de uma classe `@Controller` vira serviço chamável pelo front**, porque o gerador cria um endpoint no `*SPBean`. Por isso:
+
+- no controller, deixe `public` só os endpoints; o resto `private`;
+- coloque regra e montagem em classes `@Component` (sem endpoint), injetadas com `@Inject`;
+- tipo aninhado (`Classe.Interna`) em assinatura não privada de controller quebra a geração do bean (`cannot find symbol`);
+- confira depois do build: `grep "public void" model/ejbsrc/**/<Nome>ControllerSPBean.java`.
+
+---
+
+## 4. Checklist de uma tela nova
+
+- [ ] Launchers com `<ignored>`, CSS no `.include`, scripts da lib antes dos da tela.
+- [ ] Um container no HTML; `tela.mount(...)` no `init`.
+- [ ] Proxy serializado e o mesmo proxy em todas as chamadas.
+- [ ] `columns`, `filters` e `loadList` (`{rows, total}`).
+- [ ] `getRowKey` quando a chave não é `id`.
+- [ ] Cadastro: `loadRecord` + `renderHeader`, e/ou `loadSchema` + `saveRecord`.
+- [ ] Abas: `load`; para editar, também `save` e `remove`; `render` para corpo próprio.
+- [ ] Campos dinâmicos: esquema do backend + configuração da tela (ocultos, travados, formatos).
+- [ ] `store: createServerStore(...)` com `fallback` local.
+- [ ] Backend: tabela em `TABELAS_PERMITIDAS`, lupas especiais registradas, gravação filtrada pelo dicionário.
+- [ ] Controllers só com endpoints públicos.
+- [ ] `npm run test:front`, testes Java, deploy e roteiro no navegador:
+  - listar, filtrar, abrir;
+  - incluir, salvar, excluir em cada aba;
+  - lupas;
+  - as três engrenagens, conferindo a `MTL_TELACONFIG`.
+
+## 5. Problemas comuns
+
+| Sintoma | Causa | Correção |
+| --- | --- | --- |
+| Toast "Chamada concorrente" ou dados que não chegam | Duas chamadas ao `ServiceProxy` ao mesmo tempo | Proxy serializado (passo 3). |
+| CSS da lib não aplica | Launcher sem `<ignored>` | Recolocar o invólucro. |
+| Data aparece como `Dec 5, 2026 12:00:00 AM` | Data do JSON-RPC sem formato | Campo com `type: 'date'` (a lib formata) ou `format` próprio. |
+| Lupa sem descrição | `campoDescricao` ausente | Registrar em `LookupDinamicoRegistry` com o campo de descrição da listagem. |
+| Campo salvo some | Coluna fora das editáveis do dicionário (readOnly, calculada) | Ajustar o dicionário ou o filtro do endpoint. |
+| `cannot find symbol` em `*SPBean` no build | Tipo aninhado em método não privado de `@Controller` | Tornar o método `private` ou movê-lo para um `@Component`. |
+| Endpoint inesperado exposto | Método não privado no `@Controller` | Idem. |
 
 ---
 
@@ -1001,6 +1330,194 @@ Não há callbacks: o resultado vem pela Promise.
 - O listener de Escape fica em `document` na fase de captura. Quando um diálogo trata a tecla, chama `preventDefault()` e `stopImmediatePropagation()`: outros handlers de Escape da tela (um modal por baixo, atalhos) **não** recebem aquele Escape. Sem diálogo aberto, nada é interceptado.
 - `title`/`message` são texto; HTML aparece escapado, e `\n` na mensagem não quebra linha (o CSS não usa `white-space: pre-line`).
 - Se o host limpar o `body`, o overlay da instância volta no próximo `open()`.
+
+---
+
+# CrudScreen
+
+> Tela de cadastro completa num componente: listagem (filtros laterais, faixa de ações, grade, paginação) e cadastro (resumo, formulário dinâmico, abas de vínculo) no mesmo card, com as configurações de grade, formulário e abas prontas e persistidas.
+
+**Pacote:** `@sk-tecnologia/dev-kit-ui` · **React:** `<CrudScreen/>` · **Global (addon/CDN):** `window.CrudScreen` (também `window.DevKitUI.CrudScreen`)
+
+Compõe: [DataGrid](data-grid.md), [Pagination](pagination.md), [FilterPanel](filter-panel.md), [FormToolbar](form-toolbar.md), [DynamicPanel](dynamic-panel.md), [LinkedTabs](linked-tabs.md), [GridColumnConfig](grid-column-config.md), [FieldLayoutEditor](field-layout-editor.md), [SearchModal](search-modal.md), [ConfirmDialog](confirm-dialog.md) e [Toast](toast.md). O carregamento dinâmico dos campos usa [field-schema](field-schema.md).
+
+## Quando usar
+- Toda tela "listagem + cadastro" (o padrão das telas de addon): o componente já entrega navegação entre registros, incluir/duplicar/excluir/salvar, filtros com contador, paginação e as três engrenagens.
+- Campos vindos do servidor (dicionário de dados): passe `loadSchema` e o formulário se monta sozinho, respeitando o layout que o usuário configurou.
+- **Não use** quando a tela não tem listagem (ex.: árvore + formulário): componha [DynamicPanel](dynamic-panel.md) + [LinkedTabs](linked-tabs.md) direto.
+
+## Uso rápido
+### ESM
+```js
+import {CrudScreen} from '@sk-tecnologia/dev-kit-ui';
+import '@sk-tecnologia/dev-kit-ui/dev-kit-ui.css';
+
+const tela = new CrudScreen({
+    title: 'Pedidos',
+    subtitle: 'Pedidos de venda',
+    storageKey: 'pedidos',                         // configurações em localStorage: dk-pedidos:grid|form|linkedTabs
+    columns: [{field: 'id', label: 'Número'}, {field: 'clienteNome', label: 'Cliente'}],
+    filters: [{title: 'Filtros', fields: [{field: 'status', label: 'Status', type: 'list', options: STATUS}]}],
+    loadList: ({page, pageSize, filters, signal}) => api.listar({page, pageSize, ...filters}),   // {rows, total}
+    loadSchema: () => api.campos(),                // {fields, tabs?} - carregamento dinâmico
+    newRecord: () => ({status: 'A'}),
+    saveRecord: (data, {isNew}) => api.salvar(data),           // devolve o registro salvo
+    deleteRecords: (rows) => api.excluir(rows.map((r) => r.id)),
+    lookups: {cliente: {search: (term) => api.clientes(term), descriptionField: 'clienteNome'}},
+    recordTitle: (r, {isNew}) => (isNew ? 'Novo pedido' : 'Pedido ' + r.id),
+    linkedTabs: {
+        tabs: [{id: 'itens', title: 'Itens', icon: 'layers', fields: CAMPOS_ITEM,
+            load: ({context}) => api.itens(context.id),
+            save: (row, {context, isNew}) => api.salvarItem(context.id, row),
+            remove: (rows, {context}) => api.excluirItens(context.id, rows)}]
+    }
+});
+tela.mount(document.getElementById('tela'));
+```
+### React
+```jsx
+import {useMemo, useRef} from 'react';
+import {CrudScreen} from '@sk-tecnologia/dev-kit-ui-react';
+import '@sk-tecnologia/dev-kit-ui/dev-kit-ui.css';
+
+function Pedidos() {
+    const tela = useRef(null);
+    const abas = useMemo(() => ({tabs: [{id: 'itens', title: 'Itens', fields: CAMPOS_ITEM, load, save, remove}]}), []);
+    return <CrudScreen ref={tela} title="Pedidos" storageKey="pedidos" columns={COLUNAS}
+                       loadList={api.listar} loadSchema={api.campos} saveRecord={api.salvar}
+                       linkedTabs={abas} />;
+}
+```
+### Script clássico (CDN / addon)
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.2.0/core/dev-kit-ui.global.css">
+<script src="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.2.0/core/dev-kit-ui.global.js"></script>
+<div id="tela"></div>
+<script>
+    new CrudScreen({
+        title: 'Pedidos', storageKey: 'pedidos', columns: COLUNAS,
+        loadList: function (q) { return api.listar(q); },
+        schema: {fields: [{field: 'cliente', label: 'Cliente', required: true}]},
+        saveRecord: function (data) { return api.salvar(data); }
+    }).mount(document.getElementById('tela'));
+</script>
+```
+
+## Opções
+### Geral
+| Opção | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `title` / `subtitle` | `string` | — | Cabeçalho da listagem. |
+| `storageKey` | `string` | `'crud-screen'` | Namespace do store padrão e prefixo da largura das colunas (`<storageKey>-list`). |
+| `store` | `{get(key), set(key, value)}` | `createLocalStore(storageKey)` | Onde as configurações ficam. Métodos devolvem valor ou Promise. Chaves: `'grid'`, `'form'`, `'linkedTabs'`. |
+| `getRowKey` | `(row) => string\|number` | `row.id` | Chave do registro (comparada como texto). |
+| `keyFields` | `string[]` | `['id']` | Campos apagados ao duplicar. |
+| `texts` | `Object` | `CrudScreen.DEFAULT_TEXTS` | Textos (mensagens, títulos das configurações). |
+| `searchModal` / `confirmDialog` | instância | criadas sob demanda | Compartilhe as da tela, se já existirem. |
+| `onError` / `onSuccess` | `(message) => void` | `Toast.error` / `Toast.success` | Como avisar o usuário. |
+
+### Listagem
+| Opção | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `columns` | `DataGridColumn[]` | `[]` | Colunas padrão (a configuração salva reordena/oculta). |
+| `loadList` | `({page, pageSize, filters, signal}) => {rows, total} \| rows[] \| Promise` | — | Carga paginada. Resposta atrasada é descartada. Sem ela, usa `rows`. |
+| `rows` | `Object[]` | — | Linhas fixas (sem `loadList`). |
+| `pageSize` / `pageSizes` | `number` / `number[]` | `20` / padrão do Pagination | |
+| `filters` | `{title, fields}[]` | — | Seções do [FilterPanel](filter-panel.md). Liga a lateral e o botão de filtros (início da faixa, com contador). |
+| `initialFilters` / `filtersOpen` | `Object` / `boolean` | `{}` / `false` | |
+| `multiSelect` | `boolean` | `false` | Checkbox por linha; Excluir age nos marcados. |
+| `gridOptions` | `DataGridOptions` | — | Repassadas à grade (ex.: `rowActions`, `totals`). |
+| `configureGrid` | `boolean` | `true` | `false` esconde a engrenagem da listagem. |
+| `allowGridSharing` | `boolean \| (ctx) => boolean \| Promise` | `store.canShare()` ou `false` | Habilita o checkbox "Mostrar apenas as colunas selecionadas para os demais usuários". Marcado, grava também `store.set("grid", cfg, {scope: "global"})`. |
+
+### Cadastro
+| Opção | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `loadSchema` | `(ctx) => FieldSchema \| Promise` | — | Campos dinâmicos. Chamado **uma vez** (no primeiro cadastro aberto) e fundido com o layout salvo ([mergeSchemaLayout](field-schema.md)). |
+| `schema` | `FieldSchema` | — | Esquema fixo (sem `loadSchema`). |
+| `layout` | `{tabs}` | — | Layout pronto (vira esquema; o usuário ainda pode configurar). |
+| `formMode` | `'sections' \| 'tabs'` | `'sections'` | Modo do [DynamicPanel](dynamic-panel.md). |
+| `loadRecord` | `(row, ctx) => Object \| Promise` | cópia da linha | Busca o registro completo ao abrir. |
+| `newRecord` | `(ctx) => Object \| Promise` | `{}` | Valores iniciais de um registro novo. |
+| `saveRecord` | `(data, ctx) => Object \| void \| Promise` | — | Sem ela, não há Adicionar. O objeto devolvido vira o registro aberto. `ctx.isNew` diz se é inclusão. |
+| `deleteRecords` | `(rows, ctx) => void \| Promise` | — | Sem ela, não há Excluir. Sempre pede confirmação. |
+| `validate` | `(data, ctx) => string \| null` | — | Mensagem = inválido (depois da checagem de obrigatórios). |
+| `lookups` | `{[field]: {search(term, ctx), descriptionField?, title?, debounceMs?}}` | — | Pesquisa dos campos `lookup` (formulário e abas). `search` devolve `{code, description}[]` (ou `{value, label}`). O campo do esquema também pode trazer `search` próprio. |
+| `onFieldChange` | `(field, value, ctx) => boolean \| void` | — | Devolver `true` redesenha o formulário (campo dependente). |
+| `renderHeader` | `(el, ctx) => {destroy?} \| void` | — | Resumo do registro no topo do cadastro (ex.: título + badges). |
+| `recordTitle` | `(record, ctx) => string` | — | Alternativa simples ao `renderHeader`. |
+| `configureForm` | `boolean` | `true` | `false` esconde a engrenagem do cadastro. |
+| `formEditor` | `{tabIcons?, properties?, texts?, save?}` | — | Repassado ao FieldLayoutEditor do formulário. `save(tabs, ctx)` substitui o `store.set('form')` (mesmo contrato do `linkedTabs.editor.save`). |
+| `allowAdd` | `boolean` | `true` | `false` esconde Adicionar/Duplicar. |
+| `menuItems` / `onMenuItemClick` | `{id, label}[] \| (ctx) => []` / `(item, ctx)` | — | Menu "Ações" (só aparece com `menuItems`). |
+| `extraButtons` | `Array \| (ctx) => Array` | — | Botões extras da faixa (formato do FormToolbar). |
+| `onRecordOpen` / `onModeChange` / `onRowSelect` / `onFiltersApply` | callbacks | — | Ver Eventos. |
+
+### Abas de vínculo (`linkedTabs`)
+| Campo | Tipo | Descrição |
+| --- | --- | --- |
+| `tabs` | `LinkedTab[]` | Abas fixas (ver [LinkedTabs](linked-tabs.md)). O registro aberto chega como `context`. |
+| `loadTabs` | `(ctx) => LinkedTab[] \| Promise` | Abas dinâmicas (ex.: abas genéricas configuradas no servidor), somadas às fixas a cada registro aberto. |
+| `display` | `'tabs' \| 'cards'` | Visual (padrão `'tabs'`). |
+| `showOnNew` | `boolean` | Mostrar as abas num registro ainda não salvo (padrão `false`). |
+| `configure` | `boolean` | `false` esconde a engrenagem das abas. |
+| `configureIn` | `'toolbar' \| 'tabs'` | Onde fica a engrenagem das abas: `'toolbar'` (padrão) = na faixa principal do cadastro (com formulário configurável também, ela abre um menu "Configurar formulário / Configurar abas"); `'tabs'` = em cada aba. |
+| `editor` | `{tabIcons?, onCreateTab?, searchSources?, listSourceFields?, allowCreateWithoutSource?, save?, onSave?}` | Repassado ao FieldLayoutEditor `perTab` (criar aba a partir de uma origem). `save(tabs, ctx)` substitui o `store.set('linkedTabs')`: recebe as abas **completas** do editor (chaves do host como `_source` preservadas) e `ctx.overrides`; use para gravar no servidor. Depois dele, `loadTabs` roda de novo. |
+| `lookups`, `getRowKey`, `gridOptions`, `readOnly`, `texts`, `onTabChange`, `onCountChange`, `onRowOpen` | | Repassados ao LinkedTabs. |
+
+## Configurações (as três engrenagens)
+| Onde | Abre | Salva em | Formato |
+| --- | --- | --- | --- |
+| Listagem | GridColumnConfig | `store.set('grid')` | `{columns: [{field, order, visible}], showOnlySelected}`. Arrastar cabeçalho também grava. |
+| Cadastro | FieldLayoutEditor `shared` | `store.set('form')` | `toLayoutOverrides(layout)`: abas e campos só com apresentação. |
+| Abas de vínculo | FieldLayoutEditor `perTab` | `store.set('linkedTabs')` | `{tabs: [{id, title, icon, order, visible, fields}]}`. Aba com `render` entra sem editor de campos (só título, ícone, ocultar). |
+
+## Métodos
+| Método | Retorno | Descrição |
+| --- | --- | --- |
+| `mount(el)` | `void` | Monta; na primeira vez lê o store e carrega a listagem. Repetir só redesenha. |
+| `reload()` | `Promise<void>` | Recarrega a listagem. No cadastro, marca para recarregar ao voltar. |
+| `openRecord(row)` | `Promise<boolean>` | Abre o cadastro (chama `loadRecord` e, na primeira vez, `loadSchema`). |
+| `newRecord()` | `Promise<boolean>` | Cadastro em branco. |
+| `save()` | `Promise<boolean>` | Lê o formulário, valida e chama `saveRecord`. |
+| `deleteSelected()` | `Promise<boolean>` | Exclui o aberto (cadastro) ou os selecionados (listagem), com confirmação. |
+| `backToList()` | `Promise<void>` | Volta para a listagem. |
+| `applyFilters(values)` / `getFilters()` / `toggleFilters(open?)` | | Filtros. |
+| `openGridConfig()` / `openFormConfig()` / `openLinkedTabsConfig()` | | As configurações. |
+| `getMode()` | `'list' \| 'form'` | |
+| `getRecord()` / `getValues()` / `isNewRecord()` | | Registro aberto (objeto mutado), valores lidos agora, inclusão? |
+| `getColumns()` / `getLayout()` / `getLinkedTabs(incluirOcultas?)` | | Configuração em uso. |
+| `linkedTabs` | `LinkedTabs \| null` | Instância das abas (ex.: `tela.linkedTabs.reload('itens')`). |
+| `store` | store | O store em uso. |
+| `destroy()` | `void` | Desmonta tudo e limpa o container. |
+
+`ctx` (último argumento dos callbacks): `{screen, record, isNew, mode, filters}`.
+
+## Eventos (callbacks)
+| Callback | Argumentos | Quando |
+| --- | --- | --- |
+| `onModeChange` | `('list' \| 'form', ctx)` | Troca entre listagem e cadastro. |
+| `onRecordOpen` | `(record, ctx)` | Registro aberto (não dispara em `newRecord`). |
+| `onRowSelect` | `(row \| null, ctx)` | Clique numa linha. |
+| `onFiltersApply` | `(values)` | "Aplicar" nos filtros. |
+| `onError` / `onSuccess` | `(message)` | Falhas e confirmações (salvar, excluir, carga). |
+
+## React
+- Props = opções. Funções (`loadList`, `saveRecord`, `renderHeader`...) são estáveis: arrow inline não recarrega nada.
+- Objetos com funções dentro (`linkedTabs`, `lookups`, `filters`, `columns` com `format`) são **dados**: memoize-os (`useMemo`) para não redesenhar a cada render.
+- `ref` expõe `{instance, reload, openRecord, newRecord, backToList, save, getRecord, getMode, getValues}`.
+
+## CSS
+- Raiz `.dk-crud-screen` (`data-mode="list|form"`, `--filters-open`); `.dk-crud-screen-filters`, `-main`, `-header`, `-title`, `-subtitle`, `-card`, `-toolbar`, `-list`, `-form`, `-record-header`, `-record-title`, `-panel`, `-linked`, `-pagination`.
+- Variável: `--dk-crud-screen-filters-w` (largura da lateral, padrão 360px). Abaixo de 900px a lateral empilha.
+
+## Armadilhas
+- O registro aberto (`getRecord()`) é **mutado** pelo formulário (contrato do DynamicFields): campos de data viram texto `dd/mm/aaaa`.
+- `loadSchema` roda uma vez por instância; para recarregar o esquema, crie outra instância.
+- Só a configuração de **apresentação** é salva: tipo, opções e obrigatoriedade de origem vêm sempre do esquema. O usuário pode tornar um campo obrigatório, nunca o contrário.
+- As abas de vínculo não aparecem em registro novo (o pai ainda não tem chave), salvo `showOnNew`.
+- Sem `saveRecord` o cadastro é somente leitura: a faixa mantém navegação e Atualizar, sem Adicionar/Salvar.
+- `store.get` que rejeita é tratado como "sem configuração"; `store.set` que rejeita mantém o editor aberto com a mensagem.
 
 ---
 
@@ -1797,6 +2314,7 @@ function Cabecalho({registro}) {
 - `ref` expõe `{instance, getValues()}`. `className`/`style` no container.
 
 ## CSS
+- **Formulário alinhado** (desde 0.2.0): a classe `.dk-dynamic-fields--aligned` num ancestral põe um campo por linha, com o rótulo numa coluna à esquerda (`--dk-label-col`, padrão 200px) alinhado à direita. Abaixo de 640px empilha.
 - `.dk-dynamic-fields-group`, `-group-title`, `-group-fields`, `.dk-dynamic-fields-field` (com `data-field-name`), `.dk-dynamic-fields-required`, `.dk-dynamic-fields-textarea`, `.dk-dynamic-fields-checkbox` (wrapper do `boolean`), `.dk-dynamic-fields-readonly` (wrapper de data/checkbox só leitura), lookup `.dk-dynamic-fields-lookup` (+ `--readonly`), `-lookup-code`, `-lookup-btn`, `-lookup-description`, vazio `.dk-dynamic-fields-empty`.
 - Variáveis (em `tokens.css`): `--dk-campo-w` (largura do campo, padrão 360px, herda `--mms-campo-w`) e `--dk-lookup-cod-w` (largura do código do lookup, padrão 110px, herda `--mms-lookup-cod-w`).
 - Tokens: `--dk-brand`/`--dk-brand-light`, `--dk-danger` (asterisco), `--dk-bg` (somente leitura), `--dk-border-soft`, `--dk-text-muted`/`--dk-text-faint`, `--dk-font-display`.
@@ -2158,6 +2676,84 @@ Outras chaves do campo (inclusive propriedades customizadas) são preservadas.
 
 ---
 
+# field-schema
+
+> Carregamento dinâmico de campos: funções puras que juntam o esquema (o que os campos são, vindo do servidor) com o layout salvo (como o usuário quer ver), mais o store padrão das configurações e a validação de obrigatórios.
+
+**Pacote:** `@sk-tecnologia/dev-kit-ui` · **React:** reexportadas pelo pacote React · **Global (addon/CDN):** `window.DevKitUI.schema.*` (não ficam soltas em `window`)
+
+Exports: `mergeSchemaLayout`, `normalizeSchema`, `toLayoutOverrides`, `validateRequired`, `createLocalStore`, `isTruthyFlag`, `LAYOUT_FIELD_PROPERTIES`.
+
+## Quando usar
+- Montar um [DynamicPanel](dynamic-panel.md) com campos que vêm do dicionário de dados e um layout que o usuário edita no [FieldLayoutEditor](field-layout-editor.md).
+- Guardar configuração de tela (colunas, layout, abas) com a mesma interface, local ou no servidor.
+- O [CrudScreen](crud-screen.md) já usa tudo isto; use direto ao compor a tela à mão.
+
+## Uso rápido
+```js
+import {mergeSchemaLayout, toLayoutOverrides, createLocalStore, DynamicPanel, FieldLayoutEditor}
+    from '@sk-tecnologia/dev-kit-ui';
+
+const store = createLocalStore('pedidos');
+const schema = await api.campos();                 // {fields, tabs?}
+let layout = mergeSchemaLayout(schema, await store.get('form'));
+const painel = new DynamicPanel({layout, data});
+painel.mount(el);
+
+new FieldLayoutEditor().open({
+    load: (done) => done(layout.tabs),
+    save: async (novo, ok) => {
+        await store.set('form', toLayoutOverrides(novo));
+        layout = mergeSchemaLayout(schema, await store.get('form'));
+        painel.options.layout = layout;
+        painel.mount(el);
+        ok();
+    }
+});
+```
+No script clássico: `DevKitUI.schema.mergeSchemaLayout(...)`.
+
+## Funções
+| Função | Retorno | Descrição |
+| --- | --- | --- |
+| `mergeSchemaLayout(schema, saved?, opts?)` | `{tabs}` | Ver regras abaixo. `opts`: `{defaultTabId?: 'main', defaultTabTitle?: 'Dados'}`. Não muta as entradas. |
+| `normalizeSchema(schema)` | `{fields, tabs}` | Aceita `fields[]` ou `{fields, tabs}`; descarta campo sem `field` e repetido (vale o primeiro); ids viram texto. |
+| `toLayoutOverrides(layout, opts?)` | `{tabs}` | Reduz ao que vale persistir: aba `{id, title, icon, order, visible}` e campo `{field, label, order, visible, group, required, readOnly, defaultValue}`. `opts.keepTabKeys` / `keepFieldKeys` mantêm chaves extras. |
+| `validateRequired(fields, data)` | `{field, label}[]` | Obrigatórios vazios (`null`, `undefined`, texto em branco), ignorando ocultos e somente leitura. |
+| `createLocalStore(namespace)` | `{get, set, remove}` | localStorage em `dk-<namespace>:<chave>`, JSON, métodos async. Falha de storage nunca lança (`get` → `null`). |
+| `isTruthyFlag(value)` | `boolean` | `true`, `'S'`, `'Y'`, `1`, `'1'`, `'true'`. |
+| `LAYOUT_FIELD_PROPERTIES` | `string[]` | `['label', 'order', 'visible', 'group', 'defaultValue']`: o que o layout sobrescreve. |
+
+### `FieldSchema`
+```js
+{
+    tabs: [{id, title?, icon?, order?}],            // opcional
+    fields: [{
+        field, label?, type?,                         // tipo do DynamicFields
+        required?, readOnly?,                         // de origem (o layout não relaxa)
+        options?, group?, order?, defaultValue?,
+        visible?,                                     // só quando NÃO há layout salvo
+        tab?,                                         // aba de origem (padrão: a primeira)
+        descriptionField?, search?                    // lookup
+    }]
+}
+```
+
+## Regras da fusão (`mergeSchemaLayout`)
+1. **Sem layout salvo:** abas do esquema (ou uma aba padrão); cada campo na sua `tab`, com o `visible` do esquema.
+2. **Com layout salvo:** abas e ordem do layout; aba nova do esquema vai para o fim.
+3. Campo do esquema que o layout não conhece entra **oculto** na aba de origem (aparece em "Campos disponíveis").
+4. Campo do layout que saiu do esquema é **descartado**.
+5. `type`, `options` e demais chaves vêm sempre do esquema; o layout sobrescreve só `LAYOUT_FIELD_PROPERTIES`.
+6. `required`/`readOnly` = esquema **ou** layout (o layout só aperta).
+7. `order` é renumerado (base 1) entre os visíveis de cada aba; ocultos ficam com `order: null`, no fim.
+
+## Armadilhas
+- O layout salvo é o que o usuário vê; esquema que muda de tipo no servidor muda na tela na hora (o tipo nunca é salvo).
+- `createLocalStore` guarda por navegador. Para configuração por usuário/global, implemente `{get, set}` sobre o servidor ([adaptador Sankhya](sankhya-adapters.md)).
+
+---
+
 # FileGallery
 
 > Mosaico de cartões para uma lista de arquivos: imagem vira miniatura, os demais tipos viram ícone colorido por extensão; clicar seleciona, o botão próprio baixa.
@@ -2500,6 +3096,8 @@ function Faixa({registros}) {
 | `hideAdd` | `boolean` | `false` | Esconde Adicionar **e** Duplicar. |
 | `hideDelete` | `boolean` | `false` | Esconde Excluir. |
 | `hideConfig` | `boolean` | `false` | Esconde a engrenagem (só `=== true` esconde). |
+| `hideSave` | `boolean` | `false` | Esconde Salvar mesmo com `hasForm` (desde 0.2.0). |
+| `hideMenu` | `boolean` | `false` | Esconde o menu "Ações" mesmo com `hasForm` (desde 0.2.0). |
 | `menuOpen` | `boolean` | `false` | Menu "Ações" aberto. |
 | `menuItems` | `Array<{id, label}>` | `[]` | Itens do menu; vazio mostra `labels.menuEmpty`. |
 | `actions` | `FormToolbarActions` | `{}` | Mapa ação → callback (abaixo). |
@@ -2528,7 +3126,7 @@ new FormToolbar({
 
 | Botão | Aparece quando | Habilitado quando |
 | --- | --- | --- |
-| `toggleMode` (`clipboard-list`) | `!readOnly && hasForm` | sempre (tooltip `toGrid` em formulário, `toForm` em grade) |
+| `toggleMode` (`list` na grade, `arrow-left` no formulário; até 0.1.x `clipboard-list`) | `!readOnly && hasForm` | sempre (tooltip `toGrid` em formulário, `toForm` em grade) |
 | `add` (`plus`, `primary`) | `!readOnly && !hideAdd` | sempre |
 | `first` / `previous` | `!readOnly && hasForm` | `formMode && currentIndex > 0` |
 | `next` | `!readOnly && hasForm` | `formMode && currentIndex < total` |
@@ -3265,6 +3863,135 @@ new LazySections({
 
 ---
 
+# LinkedTabs
+
+> Abas de vínculo de um registro (itens, apontamentos, documentos...): carga sob demanda, contador no título e, quando a aba tem `save`, CRUD completo com grade ↔ formulário, incluir, duplicar, excluir, salvar e navegar.
+
+**Pacote:** `@sk-tecnologia/dev-kit-ui` · **React:** `<LinkedTabs/>` · **Global (addon/CDN):** `window.LinkedTabs` (também `window.DevKitUI.LinkedTabs`)
+
+## Quando usar
+- As listas ligadas ao registro aberto num cadastro ("Recursos do Ativo", "Apontamentos" da OS), cada uma com a própria consulta.
+- Uma aba com corpo próprio (galeria de arquivos, gráfico): use `render`.
+- Já vem pronto dentro do [CrudScreen](crud-screen.md) (`linkedTabs`); use direto em telas sem listagem.
+- **Não use** para seções de campos do próprio registro: use [DynamicPanel](dynamic-panel.md).
+
+## Uso rápido
+### ESM
+```js
+import {LinkedTabs} from '@sk-tecnologia/dev-kit-ui';
+import '@sk-tecnologia/dev-kit-ui/dev-kit-ui.css';
+
+const abas = new LinkedTabs({
+    context: {numOs: 10},
+    tabs: [
+        {id: 'horas', title: 'Apontamentos', icon: 'clock',
+         fields: [{field: 'DATA', label: 'Data', type: 'date', required: true},
+                  {field: 'DEFEITO', label: 'Defeito', type: 'lookup'}],
+         load: ({context, signal}) => api.listar(context.numOs, {signal}),
+         save: (row, {isNew, context}) => api.salvar(context.numOs, row),
+         remove: (rows, {context}) => api.excluir(rows),
+         newRow: () => ({DATA: hoje()}),
+         validate: (row) => (row.FIM < row.INICIO ? 'Fim antes do início' : null)},
+        {id: 'docs', title: 'Documentos', icon: 'file-text',
+         render: (el, ctx) => { const g = new FileGallery({items}); g.mount(el); ctx.setCount(items.length); return g; }}
+    ],
+    lookups: {DEFEITO: {search: (term) => api.defeitos(term), descriptionField: 'DESCRDEFEITO'}},
+    onConfigure: (tab) => abrirEditorDeAbas()
+});
+abas.mount(document.getElementById('abas'));
+
+abas.setContext({numOs: 11});      // outro registro: zera e recarrega as abertas
+```
+### React
+```jsx
+import {LinkedTabs} from '@sk-tecnologia/dev-kit-ui-react';
+
+<LinkedTabs context={os} tabs={ABAS} lookups={LOOKUPS} onConfigure={abrirEditor} />
+```
+### Script clássico (CDN / addon)
+```html
+<script src="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.2.0/core/dev-kit-ui.global.js"></script>
+<script>
+    new LinkedTabs({context: {id: 1}, tabs: [{id: 'a', title: 'Itens', load: function () { return []; }}]})
+        .mount(document.getElementById('abas'));
+</script>
+```
+
+## Opções
+| Opção | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `tabs` | `LinkedTab[]` | `[]` | Abas (tabela abaixo). Estado preservado por `id` entre mounts. |
+| `context` | `*` | — | Registro pai; chega em toda chamada (`ctx.context`). Troque com `setContext`. |
+| `display` | `'tabs' \| 'cards'` | `'tabs'` | Barra de abas (uma aberta) ou cards recolhíveis (várias abertas). |
+| `activeTab` | `string` | primeira | Aba ativa inicial. |
+| `lookups` | `{[field]: {search, descriptionField?, title?, debounceMs?}}` | — | Pesquisa dos campos `lookup` no formulário. |
+| `readOnly` | `boolean` | `false` | Todas somente leitura. |
+| `getRowKey` | `(row) => key` | `row.id` | Chave padrão das linhas (a aba pode ter a sua). |
+| `gridOptions` | `DataGridOptions` | — | Repassadas a todas as grades (a aba soma as suas). |
+| `plainGrid` | `boolean` | `true` | Grade no visual "catálogo". |
+| `fieldLayout` | `'aligned' \| 'grid'` | `'aligned'` | Formulário da aba: `aligned` = um campo por linha com o rótulo à esquerda; `grid` = campos em colunas. A aba pode ter o seu. |
+| `booleanValues` / `fieldTexts` | | | Repassados ao DynamicFields do formulário. |
+| `searchModal` / `confirmDialog` | instância | criadas sob demanda | |
+| `texts` | `Object` | `LinkedTabs.DEFAULT_TEXTS` | |
+| `onConfigure` | `(tab) => void` | — | Mostra a engrenagem na faixa de cada aba. |
+| `onTabChange`, `onToggle`, `onCountChange`, `onRowSelect`, `onRowOpen`, `onError`, `onSuccess` | | | Ver Eventos. |
+
+`LinkedTab`:
+
+| Campo | Tipo | Descrição |
+| --- | --- | --- |
+| `id` | `string\|number` | Identidade (texto). |
+| `title` / `subtitle` / `icon` | `string` | `subtitle` aparece no modo `cards`. |
+| `visible` / `order` | `boolean` / `number` | |
+| `fields` | `Field[]` | Campos (formato do layout: DynamicField + `order`/`visible`/`group`). Viram colunas (visíveis) e o formulário. Campo pode trazer `search`, `descriptionField`, `format`, `defaultWidth`. |
+| `columns` | `DataGridColumn[]` | Colunas explícitas (senão, derivadas de `fields`). `load` também pode devolver `columns`. |
+| `load` | `({context, tab, signal}) => rows \| {rows, count?, columns?} \| Promise` | Roda ao abrir a aba (uma vez, até `reload`). |
+| `save` | `(row, {isNew, context, tab}) => Object \| void \| Promise` | Liga o CRUD. |
+| `remove` | `(rows, {context, tab}) => void \| Promise` | Liga Excluir (com confirmação). |
+| `newRow` | `({context, tab}) => Object` | Valores iniciais. |
+| `validate` | `(row, ctx) => string \| null` | Mensagem = inválido. |
+| `onFieldChange` | `(field, value, ctx) => boolean \| void` | `true` redesenha o formulário. |
+| `readOnly` / `allowAdd` / `multiSelect` | `boolean` | |
+| `render` | `(el, {context, tab, setCount, reload}) => {destroy?, reload?} \| void` | Corpo próprio (sem faixa de ações). |
+| `getRowKey`, `gridOptions`, `emptyText`, `keyFields`, `labels`, `extraButtons`, `menuItems`, `onMenuItemClick`, `savedText` | | Ajustes por aba. |
+| `expanded` | `boolean` | Modo `cards`: aberto no primeiro mount. |
+| `count` | `number` | Contador antes da carga. |
+
+## Métodos
+| Método | Retorno | Descrição |
+| --- | --- | --- |
+| `mount(el)` | `void` | Desenha; carrega a aba ativa (ou os cards abertos) se ainda `idle`. |
+| `setContext(context)` | `void` | Troca o registro pai: zera dados, modo, seleção e contadores; recarrega as abertas. |
+| `reload(id?)` | `Promise<void>` | Recarrega uma aba (ou todas; as fechadas carregam ao abrir). Abas com `render` chamam o `reload` devolvido. |
+| `save(id)` | `Promise<boolean>` | Salva o formulário aberto da aba. |
+| `setActiveTab(id)` / `getActiveTab()` | `boolean` / `string\|null` | |
+| `getTabs()` / `getRows(id)` / `getFormRow(id)` | | Estado. |
+| `destroy()` | `void` | Aborta cargas e limpa o container. |
+
+## Eventos (callbacks)
+| Callback | Argumentos | Quando |
+| --- | --- | --- |
+| `onTabChange` | `(id, tab)` | Troca de aba. |
+| `onToggle` | `(id, expanded)` | Card aberto/fechado. |
+| `onCountChange` | `(id, count)` | Contador mudou (carga ou `setCount`). |
+| `onRowSelect` / `onRowOpen` | `(row, tab)` | Clique / duplo clique (duplo clique em aba editável abre o formulário). |
+| `onError` / `onSuccess` | `(message)` | Padrão: Toast. |
+
+## React
+- `context` novo (referência) chama `setContext`. `tabs` novo com as mesmas funções não recarrega (estado por `id`).
+- `ref` expõe `{instance, reload, save, setActiveTab, getActiveTab, getRows}`.
+
+## CSS
+- `.dk-linked-tabs` (`--tabs` / `--cards`), `-bar`, `-strip`, `-tab` (+ `--active`), `-tab-icon`, `-tab-title`, `-count`, `-panel`, `-toolbar`, `-body`, `-form`, cards `-card` (+ `--collapsed`), `-card-header`, `-card-icon`, `-card-title`, `-card-subtitle`, `-card-chevron`, estados `-state` (+ `--error`), `-spinner`, `-retry`.
+
+## Armadilhas
+- A aba sem `save` é somente leitura (faixa só com Atualizar e engrenagem).
+- Campos `required` são checados antes do `save` (o DynamicFields só desenha o asterisco).
+- Resposta de `load` que chega depois de `setContext`/`reload` é descartada; use o `signal` para cancelar a requisição.
+- O formulário trabalha numa **cópia** da linha; a grade só muda depois do `save` + recarga.
+
+---
+
 # MultiSelect
 
 > Dropdown de seleção múltipla: gatilho com resumo (ou chips) e lista com checkbox por item, "Selecionar todos" e busca opcional.
@@ -3840,6 +4567,208 @@ Só mouse: cartões e células são `<div>` sem `role`/`tabindex`; não há sele
 - Ids chegam como **string** nas callbacks; converta se o seu modelo usa número.
 - Nem o componente nem o controller mutam os cartões: atualize seus dados e chame `render` (ou o estado React).
 - `moveCard` com `cardId` falsy (ex.: `0`) devolve `no-card`.
+
+---
+
+# Adaptadores Sankhya
+
+> Funções puras que traduzem o formato da plataforma Sankhya (dicionário de dados, motor de telas `MTL_TELA*`, `ServiceProxy` e respostas dos controllers dos addons) para as opções dos componentes do core — [CrudScreen](crud-screen.md), [LinkedTabs](linked-tabs.md), [DynamicPanel](dynamic-panel.md), [FieldLayoutEditor](field-layout-editor.md), [DataGrid](data-grid.md), [FilterPanel](filter-panel.md), [SearchModal](search-modal.md) — e de volta.
+
+**Pacote:** `@sk-tecnologia/dev-kit-ui-sankhya` · **React:** — (funções puras; use direto) · **Global (addon/CDN):** `window.DevKitUISankhya`
+
+## Quando usar
+- Tela de addon Sankhya que monta um `CrudScreen` a partir de `renderizarTela` e das abas de vínculo configuradas.
+- Chamar o backend do addon pelo `ServiceProxy` sem erro de chamada concorrente e com mensagem de erro de verdade.
+- Migrar uma tela que usava os componentes `Sk*` do addon: converte opções em português (`colunas`, `secoes`, `onAplicar`…) e valores antigos (`{cod, desc}`, `<campo>Inicio`, `{valor, descricao}`).
+- **Não use** em projeto sem Sankhya por trás: o core já recebe os dados no formato genérico.
+
+## Uso rápido
+### ESM
+```js
+import {CrudScreen} from '@sk-tecnologia/dev-kit-ui';
+import {
+    createServiceCaller, schemaFromRenderizarTela, linkedTabsFromConfiguracao, toSearchItems, TAB_ICONS
+} from '@sk-tecnologia/dev-kit-ui-sankhya';
+import '@sk-tecnologia/dev-kit-ui/dev-kit-ui.css';
+
+const api = createServiceCaller(serviceProxy, 'meu-addon@PedidoControllerSP');
+
+new CrudScreen({
+    title: 'Pedidos', storageKey: 'pedidos',
+    columns: [{field: 'NUNOTA', label: 'Nota'}, {field: 'CODPARC', label: 'Parceiro'}],
+    loadList: ({page, pageSize, filters}) => api.request('listar', {page, pageSize, ...filters}),
+    loadSchema: () => api.request('renderizarTela', {codigo: 'PEDIDO'}).then(schemaFromRenderizarTela),
+    saveRecord: (data) => api.request('salvar', data, {ignorePopUpErrorMsgs: true}),
+    lookups: {CODPARC: {search: (t) => api.request('pesquisarParceiro', {termo: t}).then(toSearchItems)}},
+    linkedTabs: {
+        loadTabs: () => api.request('obterConfiguracaoAbasVinculo', {codigo: 'PEDIDO'})
+            .then((abas) => linkedTabsFromConfiguracao(abas, {
+                handlers: (aba) => ({
+                    load: ({context}) => api.request('listarVinculo', {aba: aba.codigo, nunota: context.NUNOTA}),
+                    save: (row, {context}) => api.request('salvarVinculo', {aba: aba.codigo, nunota: context.NUNOTA, row})
+                })
+            })),
+        editor: {tabIcons: TAB_ICONS}
+    }
+}).mount(document.getElementById('tela'));
+```
+### React
+Não há wrapper: são funções puras. Use-as nas props do `<CrudScreen/>` de `@sk-tecnologia/dev-kit-ui-react` exatamente como no ESM.
+### Script clássico (CDN / addon)
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.2.0/core/dev-kit-ui.global.css">
+<script src="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.2.0/core/dev-kit-ui.global.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.2.0/sankhya/dev-kit-ui-sankhya.global.js"></script>
+<script>
+    var S = window.DevKitUISankhya;
+    var api = S.createServiceCaller(serviceProxy, 'meu-addon@PedidoControllerSP');
+    new CrudScreen({
+        loadSchema: function () { return api.request('renderizarTela', {codigo: 'PEDIDO'}).then(S.schemaFromRenderizarTela); }
+        /* ... */
+    }).mount(document.getElementById('tela'));
+</script>
+```
+Carregado depois do `dev-kit-ui.global.js`, o bundle registra sozinho os ícones de `ICON_GLYPHS` no `window.DevKitUI.icons`.
+
+## Opções
+Não é componente: cada função recebe o dado de origem e, quando faz sentido, um `opts`. As opções comuns:
+
+| Opção | Tipo | Padrão | Onde | Descrição |
+| --- | --- | --- | --- | --- |
+| `forceDatetime` | `string[]` | — | `mapFieldType`, `toDynamicField`, `schemaFrom*`, `linkedTabsFromConfiguracao` | Campos `DATA` no dicionário que carregam hora: viram `'datetime'`. |
+| `booleanFields` | `string[]` | — | idem | Campos S/N que viram `'boolean'` (checkbox gravando `'S'`/`'N'`). |
+| `descriptionField` | `(field) => string \| null` | `descriptionFieldFor` (`CODxxx` → `DESCRxxx`) | `schemaFrom*`, `linkedTabsFromConfiguracao` | Onde mora a descrição de um campo `lookup`. `null` = padrão do core (`<campo>Description`). |
+| `keepSource` | `boolean` | `true` | `schemaFrom*`, `linkedTabsFromConfiguracao` | `false` não grava `_source` (objeto cru) em campos e abas. |
+| `handlers` | `(aba) => Object` | — | `linkedTabsFromConfiguracao` | O que entra em cada aba: `load`, `save`, `remove`, `newRow`, `render`… |
+| `isFixed` | `(aba) => boolean` | `isFixedTab` | `toLayoutTabs`, `toFieldLayoutEditorOptions` | Aba que o editor não deixa excluir (`removable: false`). |
+| `fieldKey` | `'nomeCampo' \| 'codCampo'` | detectado pelo `_source` | `fromLayoutTabs` | Chave dos campos novos ao gravar. |
+| `now` | `() => number` | `Date.now` | `fromLayoutTabs` | Relógio do código `ABA_<timestamp>` (testes). |
+| `legacyValues` | `boolean` | `true` | `toFilterPanelOptions` | `onAplicar` recebe `<campo>Inicio/Fim/_DESC`. |
+| `html` | `string[]` | — | `toGridColumns`, `toGridOptions` | Colunas cujo `formatar` devolve HTML (`html: true`). |
+| `callOptions` | `Object` | — | `createServiceCaller` | 3º argumento padrão do `callService` (ex.: `{ignorePopUpErrorMsgs: true}`). |
+| `errorMessage` | `string` | `'Falha na comunicação com o servidor.'` | `createServiceCaller`, `toServiceError` | Mensagem quando o servidor não manda nenhuma. |
+| `unwrap` | `(response) => *` | `unwrapResponse` | `createServiceCaller` | Como extrair o corpo da resposta. |
+
+### Mapeamento de tipos (`FIELD_TYPES`)
+| Dicionário | `type` do core |
+| --- | --- |
+| `PESQUISA` (ou `pesquisa: true`) | `'lookup'` |
+| `LISTA` | `'list'` |
+| `DATA` / `DATA_HORA` / `HORA` | `'date'` / `'datetime'` / `'time'` |
+| `INTEIRO` | `'integer'` |
+| `FLOAT` / `DECIMAL` / `NUMERO` | `'decimal'` |
+| `CLOB` / `CAIXA_TEXTO` | `'textarea'` |
+| `SIM_NAO` / `CHECKBOX` / `BOOLEANO` / `BOOLEAN` | `'boolean'` (`trueValue: 'S'`, `falseValue: 'N'`) |
+| `TEXTO` / `STRING` / desconhecido | `'text'` |
+
+## Métodos
+### Motor de telas → componentes novos do core
+| Função | Descrição |
+| --- | --- |
+| `schemaFromRenderizarTela(resp, opts?)` | `RenderizarTelaResponse` (ou o array `abas`) → esquema `{fields, tabs}` do `loadSchema` do CrudScreen. Campo: `{field, label, type, required, readOnly, options?, group, order, visible, tab, defaultValue?, descriptionField?}`; aba: `{id, title, icon?, order, display (tipoExibicao), removable}`. |
+| `schemaFromConfiguracao(abas, opts?)` | Abas da configuração de tela (`CampoConfiguracaoResponse`: `protegido` → `readOnly`, `visivel` → `visible`, valor padrão `FIXO`) → o mesmo esquema. Sem `tipo` na origem, o campo sai `'text'`. |
+| `linkedTabsFromConfiguracao(abas, opts?)` | `AbaVinculoConfiguracaoResponse[]` → abas do LinkedTabs: `{id, title, icon, visible (ativo), order, readOnly (somenteLeitura), removable (origem ≠ FIXA), fields, _source}`. `temCampos: false` sai sem `fields`. |
+| `createServiceCaller(serviceProxy, serviceName?, opts?)` | Devolve `call(method, body?, callOptions?) → Promise<body>` e `call.request(method, request?, callOptions?)` (= `call(method, {request})`). Serializa as chamadas por `ServiceProxy`, devolve `responseBody.body` (ou `{}`), rejeita com `Error(message)` (+ `code`, `response`). |
+| `toServiceError(e, fallback?)` | Qualquer rejeição/resposta de erro do ServiceProxy → `Error`. |
+| `unwrapResponse(r)` | `responseBody.body` (vazio → `{}`). |
+
+### Dicionário e campos
+| Função | Descrição |
+| --- | --- |
+| `mapDateType(tipo)` / `fromDateType(type)` | `'DATA' \| 'DATA_HORA' \| 'HORA'` ↔ `'date' \| 'datetime' \| 'time'`. Desconhecido avisa e vira `'date'`. |
+| `mapFieldType(campo, opts?)` | Campo do dicionário → `type` (tabela acima). |
+| `toDynamicField(campo, opts?)` | Campo do dicionário/`MTL_TELACAMPO` → DynamicField (+ `order`, `visible`, `group`, `defaultValue`, `_source`). |
+| `toFieldGroups(grupos, opts?)` | `[{titulo, campos}]` → `groups` `[{title, fields}]`. |
+| `fromTelaLayout(tela, opts?)` | `renderizarTela` → `{layout: {tabs}, fieldsByName}` para o DynamicPanel (sem fusão com layout salvo). |
+| `descriptionFieldFor(field)` | `CODxxx` → `DESCRxxx`; outros → `null`. |
+
+### Layout de tela e abas (FieldLayoutEditor)
+| Função | Descrição |
+| --- | --- |
+| `isFixedTab(aba)` | Vínculo: `origem === 'FIXA'`; MTL_TELA: código que não é `ABA_<número>`. |
+| `toLayoutTabs(abas, opts?)` | Abas de tela (`nomeCampo`) ou de vínculo (`codCampo`) → `{tabs}` com `removable`, `hasFields`, ícone traduzido e `_source`. |
+| `fromLayoutTabs(layout, opts?)` | Caminho de volta: remescla `_source`, mantém `nomeCampo`/`codCampo`, aba `new-tab-*` → `ABA_<timestamp + índice>`, ícone → Ionicons. |
+| `toFieldLayoutEditorOptions(o, opts?)` | Opções do modal antigo (`carregar`, `salvar`, `pesquisarTabelas`, `listarCamposTabela`, `criarAba`, `colChavePadrao`, `permiteSemTabela`) → `FieldLayoutEditor.open`. |
+| `toSourceItem(t)` / `toSourceField(c)` / `fromCreateTabData(d)` | Tabela `{codigo, descricao}` → `{id, label, description}`; campo → `{field, label}`; `onCreateTab` → `{titulo, tabela, colChave, icone}`. |
+| `toLazySection(aba, opts?)` / `toLazySections(abas, opts?)` / `toLazyColumns(campos)` | Abas genéricas → LazySections (só ativas, por ordem); campos → colunas visíveis. |
+
+### Pesquisa, listas, grade, filtros, toolbar
+| Função | Descrição |
+| --- | --- |
+| `toSearchItems(corpoOuLista)` / `fromSearchItem(s)` | `{itens}` / `{cod, desc, id_oculto}` / `{codigo, descricao}` ↔ `{code, description, hiddenId}`. |
+| `toSearchModalOptions(o)` | `{itens, onSelect(cod, desc, idOculto, ctx), onSearch}` → `SearchModal.open`. |
+| `toListOptions` / `fromListOptions` / `mapToListOptions` | `{valor, descricao}` ↔ `{value, label}`; `{valor: descricao}` → opções. |
+| `toMenuItems(botoes)` | `[{id, descricao}]` → `menuItems` (preserva o original). |
+| `rowKey(coluna)` | `getRowKey` por nome de coluna (`rowKey('SEQUENCIA')`). |
+| `toGridColumns` / `fromGridColumns` / `toGridOptions` | Colunas/opções da grade antiga (`codCampo`, `ordem`, `chaveLinha`…) ↔ DataGrid. |
+| `toColumnConfig` / `fromColumnConfig` | `{colunas, colunasPadrao, mostrarSomenteSelecionadas}` ↔ `{columns, defaultColumns, showOnlySelected}` (chave `'grid'` do store do CrudScreen). |
+| `mapFilterType` / `toFilterSections` / `toFilterPanelOptions` | Filtro lateral antigo → FilterPanel. |
+| `fromFilterValues` / `toFilterValues` | `<campo>Start/End/Description` ↔ `<campo>Inicio/Fim/_DESC`. |
+| `TOOLBAR_ACTIONS` / `toFormToolbarActions` / `toFormToolbarState` | Ações e estado da toolbar antiga → FormToolbar. |
+| `toPaginationOptions(o)` | `{pagina, tamanhoPagina, total, tamanhos, onMudarPagina}` → Pagination. |
+
+### Ícones
+| Função / constante | Descrição |
+| --- | --- |
+| `mapIonIcon(nome)` / `toIonIcon(nome)` | Ionicons (`'cube-outline'`) ↔ nome da lib (`'box'`). Desconhecido passa igual (com `window.DevKitUI` carregado, avisa quando a lib não desenha). |
+| `ION_TO_DK` | O mapa completo. |
+| `TAB_ICONS` | Galeria de ícones de aba (20) já no nome da lib — `linkedTabs.editor.tabIcons`. |
+| `ICON_GLYPHS` / `registerIcons(registry?)` | Glifos que faltam na lib; registra sem sobrescrever (`registerIcons(icons)` do core ou, sem argumento, `window.DevKitUI.icons`). Devolve os nomes registrados. |
+
+### localStorage
+| Função | Descrição |
+| --- | --- |
+| `createLocalStoreWithLegacy(namespace, legacyKeys?, opts?)` | Mesmo formato e chaves do `createLocalStore` do core (`dk-<namespace>:<chave>`); se a chave nova não existe, lê a antiga (`legacyKeys[chave]`: string ou `{key, transform}`), converte e grava no formato novo. |
+| `migrateStorageKey(antiga, nova, storage?)` | Copia se a nova não existe; nunca apaga a antiga. |
+| `migrateGridWidths(storageKey, legacyPrefix, storage?)` | Larguras de coluna antigas → `dk-data-grid-col-widths-<storageKey>` (`GRID_WIDTHS_PREFIX`). |
+| `migrateLegacyStorage({gridPrefixes?, keys?, storage?})` | Varre tudo uma vez; devolve as chaves novas gravadas. |
+
+## Eventos (callbacks)
+Não emite eventos. As funções que recebem callbacks antigos (`onSelect`, `onAplicar`, `onMudarPagina`, `carregar`…) devolvem os callbacks do core já adaptados.
+
+## React
+Sem wrapper: importe as funções e use nas props dos componentes de `@sk-tecnologia/dev-kit-ui-react`. O `createServiceCaller` deve ser criado uma vez por tela (ex.: `useMemo`), não a cada render.
+
+## CSS
+Nenhum. O pacote não tem estilo próprio.
+
+## Acessibilidade e teclado
+Não se aplica (sem UI).
+
+## Armadilhas
+- **Uma chamada por vez:** o `ServiceProxy` rejeita `callService` concorrente na mesma tela. Use um `createServiceCaller` (a fila é por `ServiceProxy`, compartilhada entre callers) em vez de chamar `serviceProxy.callService` direto em paralelo.
+- `createServiceCaller` **rejeita**, nunca lança: `throw` dentro de callback do `$q` abre o popup nativo de erro do Sankhya além do toast.
+- `schemaFromConfiguracao` não conhece o tipo (`CampoConfiguracaoResponse` não tem `tipo`): para o formulário, o esquema vem de `renderizarTela`; a configuração é catálogo do editor.
+- `_source` guarda o objeto cru; é ele que `fromLayoutTabs` usa para não perder `tipoExibicao`, `origem`, `tabela`, `largura`. Não remova `_source` (nem passe `keepSource: false`) se for gravar de volta.
+- Ids de aba saem como **texto** (`String(codigo)`).
+- `createLocalStoreWithLegacy` nunca apaga a chave antiga; a nova vence assim que existir.
+
+## Preferências no servidor (`createServerStore`)
+
+Store do [CrudScreen](crud-screen.md) (`options.store`) que grava as configurações da tela (colunas, layout do formulário, abas de vínculo) **por usuário no banco**, com a mesma interface do `createLocalStore` do core.
+
+```js
+const call = DevKitUISankhya.createServiceCaller(ServiceProxy, 'meu-addon@PreferenciaTelaControllerSP');
+new CrudScreen({
+    ...,
+    store: DevKitUISankhya.createServerStore({
+        call,
+        screen: 'MMS_ApontamentoOs',
+        fallback: DevKitUI.schema.createLocalStore('mms-apontamentoos')   // migra o que estava no navegador
+    })
+});
+```
+
+| Método | Descrição |
+| --- | --- |
+| `get(key)` | Lê do cache (uma chamada `obterPreferencias` por instância). Sem valor no servidor e com valor no `fallback`: devolve o local e o envia ao servidor. JSON inválido vira `null`. |
+| `set(key, value, {scope?})` | `salvarPreferencia` com `escopo: 'U'` (padrão) ou `'G'` (`scope: 'global'`, padrão de todos os usuários; o backend exige permissão). |
+| `remove(key, {scope?})` | `restaurarPreferencia` ("Restaurar padrão"). |
+| `canShare()` | `podeGlobal` do servidor: o `CrudScreen` usa para habilitar "Mostrar apenas as colunas selecionadas para os demais usuários". |
+| `origin(key)` | `'U'`, `'G'` ou `null`: de onde veio o valor. |
+| `reload()` | Descarta o cache. |
+
+Contrato do backend (envelope `{request}`): `obterPreferencias({tela})` → `{valores: {chave: json}, origem: {chave: 'U'|'G'}, podeGlobal}`; `salvarPreferencia({tela, chave, valor, escopo})`; `restaurarPreferencia({tela, chave, escopo})`. Os nomes dos métodos mudam com `methods: {load, save, restore}`. Referência de implementação: `PreferenciaTelaService` + tabela `MTL_TELACONFIG` do addon de manutenção.
 
 ---
 

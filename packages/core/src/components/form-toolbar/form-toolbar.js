@@ -127,6 +127,8 @@ const LABELS_PADRAO = {
  * @property {number=} currentIndex base 0; igual a `total` quando o
  *   formulario esta num registro novo em branco
  * @property {boolean=} hideConfig esconde a engrenagem
+ * @property {boolean=} hideSave esconde Salvar (desde 0.2.0)
+ * @property {boolean=} hideMenu esconde o menu "Ações" (desde 0.2.0)
  * @property {boolean=} menuOpen
  * @property {Array<{id: string|number, label: string}>=} menuItems
  * @property {FormToolbarLabels=} labels
@@ -153,9 +155,10 @@ const LABELS_PADRAO = {
 /**
  * @typedef {Object} FormToolbarIcons
  * @property {string=} toGrid icone do toggleMode em modo formulario
- *   (o clique leva para a grade). Padrao 'clipboard-list'
+ *   (o clique leva para a grade). Padrao 'arrow-left' (desde 0.2.0;
+ *   antes 'clipboard-list')
  * @property {string=} toForm icone do toggleMode em modo grade. Padrao
- *   'clipboard-list'
+ *   'list' (desde 0.2.0; antes 'clipboard-list')
  * @property {string=} add icone do Adicionar (padrao 'plus'); idem para as
  *   demais acoes abaixo, pelo nome da acao
  * @property {string=} first
@@ -260,7 +263,7 @@ export function renderLeft(opts) {
             // Icone padrao fixo (lista), igual a referencia nativa; o host
             // pode trocar por estado com icons.toGrid/icons.toForm.
             html += btn('toggleMode',
-                formMode ? iconeDe(o, 'toGrid', 'clipboard-list') : iconeDe(o, 'toForm', 'clipboard-list'),
+                formMode ? iconeDe(o, 'toGrid', 'arrow-left') : iconeDe(o, 'toForm', 'list'),
                 formMode ? l.toGrid : l.toForm);
         }
         if (podeNovo) {
@@ -293,7 +296,7 @@ export function renderLeft(opts) {
                 disabled: !(formMode && hasRecord)
             });
         }
-        if (hasForm) {
+        if (hasForm && o.hideSave !== true) {
             html += btn('save', iconeDe(o, 'save', 'check'), l.save, {disabled: !formMode});
         }
     }
@@ -335,7 +338,7 @@ export function renderRight(opts) {
     if (o.hideConfig !== true) {
         html += btn('config', iconeDe(o, 'config', 'settings'), l.config);
     }
-    if (o.hasForm) {
+    if (o.hasForm && o.hideMenu !== true) {
         html += renderActionsMenu(o);
     }
     return html;

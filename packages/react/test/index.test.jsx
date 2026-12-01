@@ -8,7 +8,7 @@ import * as pacote from '../src/index.js';
 const COMPONENTES = [
     'Pagination', 'InfoCard', 'Select', 'DateInput', 'DataGrid', 'FileGallery', 'FilterPanel',
     'GridToolbar', 'FormToolbar', 'DynamicFields', 'Tree', 'PlanningTimeline', 'ResourceSchedule',
-    'MultiSelect', 'LazySections', 'ColorInput', 'DynamicPanel', 'Badge', 'DayBoard'
+    'MultiSelect', 'LazySections', 'ColorInput', 'DynamicPanel', 'Badge', 'DayBoard', 'LinkedTabs', 'CrudScreen'
 ];
 const HOOKS = [
     'useToast', 'useTooltip', 'useConfirm', 'useTreeResizer', 'useSearchModal', 'useColumnFilter',
@@ -20,7 +20,8 @@ const REEXPORTS_DO_CORE = [
     'DatePicker', 'TreeStructure', 'TreeResizer', 'SearchModal', 'ColumnFilter', 'GridColumnConfig',
     'TreeDragDrop', 'PlanningTimelineDragDrop', 'ResourceScheduleDragDrop', 'DayBoardDragDrop',
     'FieldLayoutEditor', 'ColorPicker',
-    'iconSvg', 'registerIcon', 'renderBadge'
+    'iconSvg', 'registerIcon', 'renderBadge',
+    'mergeSchemaLayout', 'toLayoutOverrides', 'validateRequired', 'createLocalStore'
 ];
 
 describe('índice', () => {

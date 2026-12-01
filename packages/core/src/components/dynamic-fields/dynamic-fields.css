@@ -166,3 +166,50 @@
     color: var(--dk-text-muted);
     cursor: not-allowed;
 }
+
+/* ------------------------------------------------------------- alinhado */
+/* Formulario "alinhado" (desde 0.2.0): um campo por linha, rotulo numa
+   coluna a esquerda (alinhado a direita) e o controle ocupando o resto.
+   Ligado por uma classe num ancestral (.dk-dynamic-fields--aligned); o
+   LinkedTabs usa por padrao. Largura da coluna do rotulo: --dk-label-col. */
+.dk-dynamic-fields--aligned .dk-dynamic-fields-group-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.dk-dynamic-fields--aligned .dk-dynamic-fields-field {
+    display: grid;
+    grid-template-columns: var(--dk-label-col) minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 4px;
+    align-items: start;
+    padding: 8px 0;
+}
+
+.dk-dynamic-fields--aligned .dk-dynamic-fields-field > .dk-form-label {
+    grid-column: 1;
+    margin: 0;
+    padding-top: 0.65rem;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.dk-dynamic-fields--aligned .dk-dynamic-fields-field > :not(.dk-form-label) {
+    grid-column: 2;
+    min-width: 0;
+    width: 100%;
+}
+
+@media (max-width: 640px) {
+    .dk-dynamic-fields--aligned .dk-dynamic-fields-field {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dk-dynamic-fields--aligned .dk-dynamic-fields-field > .dk-form-label,
+    .dk-dynamic-fields--aligned .dk-dynamic-fields-field > :not(.dk-form-label) {
+        grid-column: 1;
+        text-align: left;
+        padding-top: 0;
+    }
+}

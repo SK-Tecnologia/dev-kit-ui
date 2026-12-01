@@ -1,6 +1,6 @@
 # Melhorias propostas
 
-Levantamento feito ao aplicar a v0.1.0 no `modulo-manutecao-skms-all-addon` (7 telas migradas) e ao escrever a referência de cada componente. Ordenado por impacto.
+Levantamento feito ao aplicar a v0.1.0 no `modulo-manutecao-skms-all-addon` (7 telas migradas) e ao escrever a referência de cada componente. Ordenado por impacto. Itens marcados com ✅ já foram feitos.
 
 ## 1. Para usar a lib de forma genérica
 
@@ -8,16 +8,16 @@ Levantamento feito ao aplicar a v0.1.0 no `modulo-manutecao-skms-all-addon` (7 t
 | --- | --- | --- |
 | 1 | **FormToolbar: desenhar só um lado** (`sides: ['left']`) e **slot `rightPrepend`** | Checklist, Apontamento, Anexos e OS precisaram montar a faixa com as funções puras `renderFormToolbarLeft/Right` e ligar cliques à mão. |
 | 2 | **Itens de menu com `disabled`, `title` e `icon`** (FormToolbar/GridToolbar) | O dropdown "Ações" da OS mostra ação bloqueada com o motivo; hoje fica fora da lib. |
-| 3 | **`extraButtons` com estado `active`** (pressionado) | Botão "Filtros" aberto/fechado foi resolvido com CSS da tela em 3 telas. |
+| 3 | ✅ **`extraButtons` com estado `active`** (pressionado) — feito na 0.1.3 | Botão "Filtros" aberto/fechado foi resolvido com CSS da tela em 3 telas. |
 | 4 | **SearchModal com debounce embutido** (`searchDebounceMs`) | Todas as telas reimplementaram o mesmo debounce de 300 ms + `isCurrent()`. |
 | 5 | **LazySections: estado informativo** além de erro (`loadSection` rejeita com `{message, variant: 'info'}`) | "Salve o registro" e "sem tabela vinculada" viraram erro vermelho com "Tentar novamente". |
-| 6 | **Componente composto "seções configuráveis"** (LazySections + FieldLayoutEditor) | O addon tem o mesmo `AbasGenericasController` duplicado em Apontamento e Nota. |
-| 7 | **DataGrid: abrir com duplo clique independente da seleção** e documentar o modo controlado de `selectedRowKey` | O duplo clique na OS não abriu num teste automatizado (alterna a seleção duas vezes antes do `dblclick`). Conferir com clique real. |
-| 8 | **CustomSelect: investigar select vazio** quando as `<option>` mudam depois do `CustomSelect(container)` | Select de "dias" da Programação apareceu sem valor. |
+| 6 | ✅ **Componente composto "seções configuráveis"** — feito na 0.2.0: `LinkedTabs` + `CrudScreen` (listagem, cadastro, abas e as três configurações) | O addon tem o mesmo `AbasGenericasController` duplicado em Apontamento e Nota. |
+| 7 | ✅ **DataGrid: abrir com duplo clique independente da seleção** (0.1.1) e documentar o modo controlado de `selectedRowKey` | O duplo clique na OS não abriu num teste automatizado (alterna a seleção duas vezes antes do `dblclick`). Conferir com clique real. |
+| 8 | ✅ **CustomSelect: investigar select vazio** (0.1.2) quando as `<option>` mudam depois do `CustomSelect(container)` | Select de "dias" da Programação apareceu sem valor. |
 | 9 | **`renderDynamicFields` sem `document`** (renderização por string pura) | Hoje não dá para testar o HTML no Node (`node --test`). |
 | 10 | **Textos globais / locale** (`setDefaultTexts({...})`) | Cada componente tem `texts`/`labels`/`emptyText`; um idioma novo exige passar opção em todo lugar. |
 | 11 | **Tema escuro** (segundo conjunto de tokens `--dk-*`) e remoção futura do fallback `--mms-*` | Tokens já são a fonte única; falta só o conjunto alternativo. |
-| 12 | **Mover a parte genérica dos adaptadores Sankhya** do addon (`dev-kit-ui-adapters.js`) para `@sk-tecnologia/dev-kit-ui-sankhya` | Tipos do dicionário, `MTL_TELA*` ↔ layout, nós `codMap`, itens `{cod, desc}` servem a qualquer addon. |
+| 12 | ✅ **Mover a parte genérica dos adaptadores Sankhya** (0.2.0) do addon (`dev-kit-ui-adapters.js`) para `@sk-tecnologia/dev-kit-ui-sankhya` | Tipos do dicionário, `MTL_TELA*` ↔ layout, nós `codMap`, itens `{cod, desc}` servem a qualquer addon. |
 
 ## 2. Distribuição
 

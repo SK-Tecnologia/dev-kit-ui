@@ -39,6 +39,15 @@ import {
     FormToolbar,
     DynamicFields,
     DynamicPanel,
+    LinkedTabs,
+    CrudScreen,
+    mergeSchemaLayout,
+    normalizeSchema,
+    toLayoutOverrides,
+    validateRequired,
+    createLocalStore,
+    isTruthyFlag,
+    LAYOUT_FIELD_PROPERTIES,
     Tree,
     TreeDragDrop,
     PlanningTimeline,
@@ -112,6 +121,8 @@ if (typeof window !== 'undefined') {
     window.FormToolbar = FormToolbar;
     window.DynamicFields = DynamicFields;
     window.DynamicPanel = DynamicPanel;
+    window.LinkedTabs = LinkedTabs;
+    window.CrudScreen = CrudScreen;
     window.Tree = Tree;
     window.TreeDragDrop = TreeDragDrop;
     window.PlanningTimeline = PlanningTimeline;
@@ -148,6 +159,8 @@ if (typeof window !== 'undefined') {
         FormToolbar,
         DynamicFields,
         DynamicPanel,
+        LinkedTabs,
+        CrudScreen,
         Tree,
         TreeDragDrop,
         PlanningTimeline,
@@ -174,6 +187,10 @@ if (typeof window !== 'undefined') {
             defaultDescriptionField, formatDisplayDate
         },
         layout: {normalizeLayout, groupFields, FIELD_LAYOUT_PROPERTIES},
+        schema: {
+            mergeSchemaLayout, normalizeSchema, toLayoutOverrides, validateRequired,
+            createLocalStore, isTruthyFlag, LAYOUT_FIELD_PROPERTIES
+        },
         filters: {FILTER_CONDITIONS},
         files: {FILE_TYPE_ICONS, IMAGE_TYPES},
         dates: {diffDays, addDays},

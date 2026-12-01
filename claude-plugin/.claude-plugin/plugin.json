@@ -1,0 +1,10 @@
+{
+  "name": "dev-kit-ui",
+  "version": "0.2.0",
+  "description": "Skills da SK Tecnologia para criar e migrar telas com a @sk-tecnologia/dev-kit-ui (CrudScreen, abas de vínculo, campos dinâmicos do dicionário Sankhya e preferências por usuário).",
+  "author": {
+    "name": "SK Tecnologia"
+  },
+  "repository": "https://github.com/SK-Tecnologia/dev-kit-ui",
+  "license": "MIT"
+}

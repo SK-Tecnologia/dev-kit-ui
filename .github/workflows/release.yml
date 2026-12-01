@@ -4,9 +4,9 @@ name: Release
 #   git tag v0.1.0 && git push origin v0.1.0
 #
 # Faz tres coisas:
-#   1. publica @sk-tecnologia/dev-kit-ui e @sk-tecnologia/dev-kit-ui-react no
-#      GitHub Packages (npm.pkg.github.com);
-#   2. grava o dist/ dos dois pacotes num commit da branch `cdn` e cria a tag
+#   1. publica @sk-tecnologia/dev-kit-ui, @sk-tecnologia/dev-kit-ui-react e
+#      @sk-tecnologia/dev-kit-ui-sankhya no GitHub Packages (npm.pkg.github.com);
+#   2. grava o dist/ dos tres pacotes num commit da branch `cdn` e cria a tag
 #      `cdn-X.Y.Z`, que o jsDelivr serve como CDN:
 #      https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-X.Y.Z/core/dev-kit-ui.global.js
 #   3. cria a GitHub Release com os arquivos do dist anexados.
@@ -38,7 +38,7 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          for p in packages/core packages/react; do
+          for p in packages/core packages/react packages/sankhya; do
             PKG=$(node -p "require('./$p/package.json').version")
             if [ "$PKG" != "$VERSION" ]; then
               echo "::error::$p/package.json esta em $PKG, a tag e $VERSION"; exit 1
@@ -52,6 +52,7 @@ jobs:
         run: |
           npm publish -w packages/core
           npm publish -w packages/react
+          npm publish -w packages/sankhya
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -60,6 +61,7 @@ jobs:
           rm -rf /tmp/cdn && mkdir -p /tmp/cdn
           cp -r packages/core/dist /tmp/cdn/core
           cp -r packages/react/dist /tmp/cdn/react
+          cp -r packages/sankhya/dist /tmp/cdn/sankhya
           cp LICENSE /tmp/cdn/
           printf '# dev-kit-ui %s (CDN)\n\nGerado pelo workflow Release a partir de `v%s`. Nao edite.\n' "$VERSION" "$VERSION" > /tmp/cdn/README.md
           git config user.name "github-actions[bot]"
@@ -84,6 +86,7 @@ jobs:
             /tmp/cdn/core/dev-kit-ui.global.js \
             /tmp/cdn/core/dev-kit-ui.global.css \
             /tmp/cdn/core/dev-kit-ui.css \
-            /tmp/cdn/core/dev-kit-ui.js
+            /tmp/cdn/core/dev-kit-ui.js \
+            /tmp/cdn/sankhya/dev-kit-ui-sankhya.global.js
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

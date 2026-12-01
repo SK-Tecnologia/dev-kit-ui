@@ -1,0 +1,174 @@
+/**
+ * crud-screen.css - tela de listagem + cadastro (crud-screen.js): filtros
+ * laterais, cabecalho, card com faixa de acoes, grade/cadastro e paginacao.
+ */
+
+.dk-crud-screen {
+    display: flex;
+    gap: 0;
+    min-height: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    font-family: var(--dk-font-sans);
+    color: var(--dk-text);
+    background: var(--dk-bg);
+}
+
+.dk-crud-screen-filters {
+    flex: 0 0 var(--dk-crud-screen-filters-w, 380px);
+    max-width: 100%;
+    /* o FilterPanel ja tem o proprio respiro (16px): sem recuo extra aqui */
+    padding: 0;
+    background: var(--dk-surface);
+    border-right: 1px solid var(--dk-border-soft);
+    overflow: auto;
+}
+
+.dk-crud-screen-filters[hidden] {
+    display: none;
+}
+
+.dk-crud-screen-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+}
+
+.dk-crud-screen-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dk-crud-screen[data-mode="form"] .dk-crud-screen-header {
+    display: none;
+}
+
+.dk-crud-screen-title {
+    margin: 0;
+    font-family: var(--dk-font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--dk-text);
+}
+
+.dk-crud-screen-subtitle {
+    margin: 4px 0 0;
+    font-size: 0.875rem;
+    color: var(--dk-text-muted);
+}
+
+.dk-crud-screen-subtitle[hidden] {
+    display: none;
+}
+
+.dk-crud-screen-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    background: var(--dk-surface);
+    border: 1px solid var(--dk-border-soft);
+    border-radius: var(--dk-radius-lg);
+    box-shadow: var(--dk-shadow-soft);
+    min-height: 0;
+    /* a listagem (e o cadastro) ocupa todo o espaco abaixo do cabecalho; cresce, nunca encolhe */
+    flex: 1 0 auto;
+}
+
+.dk-crud-screen-toolbar {
+    position: relative;
+}
+
+.dk-crud-screen-list {
+    flex: 1 0 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.dk-crud-screen-list[hidden],
+.dk-crud-screen-form[hidden],
+.dk-crud-screen-pagination[hidden],
+.dk-crud-screen-record-header[hidden],
+.dk-crud-screen-panel[hidden],
+.dk-crud-screen-linked[hidden] {
+    display: none;
+}
+
+.dk-crud-screen-form {
+    padding-bottom: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.dk-crud-screen-record-title {
+    margin: 0;
+    font-family: var(--dk-font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .dk-crud-screen {
+        flex-direction: column;
+    }
+
+    .dk-crud-screen-filters {
+        flex-basis: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--dk-border-soft);
+    }
+}
+
+/* A grade da listagem vai de borda a borda do card: as linhas (zebra,
+   selecao, hover) ocupam a largura toda e o recuo fica so no texto da
+   primeira coluna. */
+.dk-crud-screen-list {
+    margin: 0 -12px -12px;
+    border-radius: 0 0 var(--dk-radius-lg) var(--dk-radius-lg);
+}
+
+.dk-crud-screen-list .dk-data-grid thead tr > th:first-child {
+    padding-left: 12px;
+}
+
+.dk-crud-screen-list .dk-data-grid tbody tr > td:first-child {
+    padding-left: 22px;
+}
+
+.dk-crud-screen-list .dk-data-grid tbody tr > td.dk-data-grid-td--select:first-child {
+    padding-left: 12px;
+}
+
+/* Sem faixa vazia no rodape: a paginacao some quando nao ha o que paginar e
+   o card desce ate o fim da area. */
+.dk-crud-screen-main {
+    padding-bottom: 0;
+}
+
+.dk-crud-screen-pagination {
+    padding-bottom: 12px;
+}
+
+.dk-crud-screen-pagination:empty {
+    display: none;
+}
+
+/* Resumo do registro de borda a borda do card (a linha de baixo do resumo
+   vai ate as bordas; o recuo e do conteudo do host). */
+.dk-crud-screen-record-header {
+    margin: 0 -12px;
+}
+
+/* Na lateral da tela, sem a linha embaixo da secao de filtros. */
+.dk-crud-screen-filters .dk-filter-panel-section {
+    border-bottom: 0;
+}

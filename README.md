@@ -69,7 +69,7 @@ git commit -am "Release 0.2.0" && git tag v0.2.0 && git push origin main v0.2.0
 | --- | --- |
 | `@sk-tecnologia/dev-kit-ui` | Componentes vanilla + tokens CSS + registry de ícones inline (`iconSvg`, `ICONS`, `registerIcon`, `renderIcons`). Builds ESM, CJS e IIFE. |
 | `@sk-tecnologia/dev-kit-ui-react` | Wrappers React de **todos** os componentes do core — componentes (`<DataGrid/>`, `<DynamicPanel/>`…) e hooks (`useToast`, `useFieldLayoutEditor`…). |
-| `@sk-tecnologia/dev-kit-ui-sankhya` | Reservado para os adaptadores do formato Sankhya (dicionário, `MTL_TELA`…) e o catálogo de ícones de nível. Ainda vazio — ver o [README dele](packages/sankhya/README.md). |
+| `@sk-tecnologia/dev-kit-ui-sankhya` | Adaptadores do formato Sankhya (tipos do dicionário, `MTL_TELA*`, abas de vínculo, pesquisa, chamadas serializadas ao `ServiceProxy`) para alimentar `CrudScreen`/`LinkedTabs`/`DynamicPanel`. Ver o [README dele](packages/sankhya/README.md). |
 
 ## Estado atual (v0.1.0)
 
@@ -83,7 +83,8 @@ git commit -am "Release 0.2.0" && git tag v0.2.0 && git push origin main v0.2.0
 | Listagem | `DataGrid` · `ColumnFilter` · `FilterPanel` · `GridColumnConfig` · `FileGallery` · `LazySections` |
 | Toolbars | `GridToolbar` · `FormToolbar` |
 | Modais | `SearchModal` |
-| Formulário dinâmico | `DynamicFields` · `DynamicPanel` · `FieldLayoutEditor` |
+| Formulário dinâmico | `DynamicFields` · `DynamicPanel` · `FieldLayoutEditor` (+ carregamento dinâmico: `mergeSchemaLayout`, `toLayoutOverrides`, `createLocalStore`) |
+| Telas prontas (0.2.0) | `CrudScreen` (listagem + cadastro + configurações) · `LinkedTabs` (abas de vínculo com CRUD) |
 | Árvore | `Tree` · `TreeStructure` · `TreeResizer` · `TreeDragDrop` |
 | Planejamento | `PlanningTimeline` · `ResourceSchedule` (+ `PlanningTimelineDragDrop`, `ResourceScheduleDragDrop`) |
 
@@ -226,6 +227,7 @@ Três detalhes do ambiente, resolvidos em `test/setup.js` de cada pacote (vale l
 
 ## Documentação
 
+- [`docs/GUIA-TELAS.md`](docs/GUIA-TELAS.md) — **passo a passo de uma tela de cadastro** com o `CrudScreen`: front, abas de vínculo, campos dinâmicos do dicionário, preferências por usuário e o backend Sankhya.
 - [`docs/MELHORIAS.md`](docs/MELHORIAS.md) — melhorias propostas a partir da migração do addon.
 - [`docs/api/`](docs/api/) — **referência de cada componente**: opções, métodos, eventos, React, CSS, acessibilidade e armadilhas.
 - [`AGENTS.md`](AGENTS.md) — como usar e contribuir, escrito para assistentes de IA (Claude, Copilot, Cursor). [`llms.txt`](llms.txt) é o índice e [`llms-full.txt`](llms-full.txt) a documentação inteira num arquivo, para colar no contexto.

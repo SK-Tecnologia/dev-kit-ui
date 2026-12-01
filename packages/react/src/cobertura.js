@@ -44,5 +44,7 @@ export const COBERTURA_DO_CORE = Object.freeze({
     ColorPicker: {tipo: 'hook', react: 'useColorPicker'},
     FieldLayoutEditor: {tipo: 'hook', react: 'useFieldLayoutEditor'},
     LazySections: {tipo: 'componente', react: 'LazySections'},
-    DynamicPanel: {tipo: 'componente', react: 'DynamicPanel'}
+    DynamicPanel: {tipo: 'componente', react: 'DynamicPanel'},
+    LinkedTabs: {tipo: 'componente', react: 'LinkedTabs'},
+    CrudScreen: {tipo: 'componente', react: 'CrudScreen'}
 });

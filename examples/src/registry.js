@@ -48,6 +48,8 @@ import colorPicker from './paginas/color-picker.js';
 import fieldLayoutEditor from './paginas/field-layout-editor.js';
 import lazySections from './paginas/lazy-sections.js';
 import dynamicPanel from './paginas/dynamic-panel.js';
+import linkedTabs from './paginas/linked-tabs.js';
+import crudScreen from './paginas/crud-screen.js';
 
 import {paginasPendentes} from './paginas/pendentes.js';
 
@@ -61,7 +63,8 @@ const PORTADOS = [
     dataGrid, columnFilter, filterPanel, gridColumnConfig, fileGallery,
     gridToolbar, formToolbar, dynamicFields,
     tree, planningTimeline, resourceSchedule, dayBoard,
-    multiSelect, colorPicker, fieldLayoutEditor, lazySections, dynamicPanel
+    multiSelect, colorPicker, fieldLayoutEditor, lazySections, dynamicPanel,
+    linkedTabs, crudScreen
 ];
 
 /**
@@ -72,6 +75,7 @@ export const ORDEM_GRUPOS = [
     'Começar',
     'Fundação',
     'Feedback',
+    'Telas',
     'Layout',
     'Formulário',
     'Árvore',

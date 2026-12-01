@@ -79,6 +79,8 @@ function Faixa({registros}) {
 | `hideAdd` | `boolean` | `false` | Esconde Adicionar **e** Duplicar. |
 | `hideDelete` | `boolean` | `false` | Esconde Excluir. |
 | `hideConfig` | `boolean` | `false` | Esconde a engrenagem (só `=== true` esconde). |
+| `hideSave` | `boolean` | `false` | Esconde Salvar mesmo com `hasForm` (desde 0.2.0). |
+| `hideMenu` | `boolean` | `false` | Esconde o menu "Ações" mesmo com `hasForm` (desde 0.2.0). |
 | `menuOpen` | `boolean` | `false` | Menu "Ações" aberto. |
 | `menuItems` | `Array<{id, label}>` | `[]` | Itens do menu; vazio mostra `labels.menuEmpty`. |
 | `actions` | `FormToolbarActions` | `{}` | Mapa ação → callback (abaixo). |
@@ -107,7 +109,7 @@ new FormToolbar({
 
 | Botão | Aparece quando | Habilitado quando |
 | --- | --- | --- |
-| `toggleMode` (`clipboard-list`) | `!readOnly && hasForm` | sempre (tooltip `toGrid` em formulário, `toForm` em grade) |
+| `toggleMode` (`list` na grade, `arrow-left` no formulário; até 0.1.x `clipboard-list`) | `!readOnly && hasForm` | sempre (tooltip `toGrid` em formulário, `toForm` em grade) |
 | `add` (`plus`, `primary`) | `!readOnly && !hideAdd` | sempre |
 | `first` / `previous` | `!readOnly && hasForm` | `formMode && currentIndex > 0` |
 | `next` | `!readOnly && hasForm` | `formMode && currentIndex < total` |

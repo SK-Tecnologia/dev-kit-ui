@@ -39,6 +39,7 @@ const indice = [
     '',
     '- [README](' + REPO + 'README.md): instalacao (npm e CDN), uso rapido em ESM, React e script classico',
     '- [AGENTS.md](' + REPO + 'AGENTS.md): instrucoes para assistentes de IA',
+    '- [Guia de telas](' + REPO + 'docs/GUIA-TELAS.md): passo a passo de uma tela de cadastro com o CrudScreen (front, campos dinamicos, preferencias, backend Sankhya)',
     '- [Convencoes](' + REPO + 'docs/CONVENCOES.md): API em ingles, ciclo de vida, nomes de opcoes e callbacks',
     '- [Arquitetura](' + REPO + 'docs/ARQUITETURA.md): builds, tokens CSS, icones, fronteira de pacotes',
     '- [Migracao](' + REPO + 'docs/MIGRACAO.md): como trocar os componentes Sk* de um addon Sankhya pela lib',
@@ -57,6 +58,8 @@ const completo = [
     ler('AGENTS.md'),
     '\n---\n',
     ler('docs/CONVENCOES.md'),
+    '\n---\n',
+    ler('docs/GUIA-TELAS.md'),
     ...apis.map((a) => '\n---\n\n' + ler('docs/api/' + a))
 ].join('\n') + '\n';
 
@@ -64,5 +67,13 @@ for (const destino of ['.', 'packages/core']) {
     fs.writeFileSync(resolve(raiz, destino, 'llms.txt'), indice);
     fs.writeFileSync(resolve(raiz, destino, 'llms-full.txt'), completo);
 }
+// Referencias da skill do Claude (claude-plugin/skills/dev-kit-ui-telas): mesma fonte da documentacao.
+const SKILL_REFS = resolve(raiz, 'claude-plugin/skills/dev-kit-ui-telas/references');
+fs.mkdirSync(resolve(SKILL_REFS, 'api'), {recursive: true});
+fs.writeFileSync(resolve(SKILL_REFS, 'GUIA-TELAS.md'), ler('docs/GUIA-TELAS.md'));
+['crud-screen', 'linked-tabs', 'field-schema', 'sankhya-adapters', 'dynamic-panel', 'dynamic-fields',
+    'field-layout-editor', 'grid-column-config', 'data-grid', 'filter-panel', 'form-toolbar']
+    .forEach((nome) => fs.writeFileSync(resolve(SKILL_REFS, 'api', nome + '.md'), ler('docs/api/' + nome + '.md')));
+
 console.log('llms.txt e llms-full.txt gerados (' + apis.length + ' referencias, '
     + Math.round(completo.length / 1024) + ' KB)');

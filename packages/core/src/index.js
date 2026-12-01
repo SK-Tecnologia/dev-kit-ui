@@ -47,6 +47,17 @@ export {
     formatDisplayDate
 } from './components/dynamic-fields/dynamic-fields.js';
 export {DynamicPanel, normalizeLayout, groupFields} from './components/dynamic-panel/dynamic-panel.js';
+export {
+    mergeSchemaLayout,
+    normalizeSchema,
+    toLayoutOverrides,
+    validateRequired,
+    createLocalStore,
+    isTruthyFlag,
+    LAYOUT_FIELD_PROPERTIES
+} from './components/field-schema/field-schema.js';
+export {LinkedTabs} from './components/linked-tabs/linked-tabs.js';
+export {CrudScreen} from './components/crud-screen/crud-screen.js';
 export {Tree} from './components/tree/tree.js';
 export {TreeDragDrop} from './components/tree/tree-drag-drop.js';
 export {PlanningTimeline, diffDays, addDays} from './components/planning-timeline/planning-timeline.js';
@@ -80,4 +91,4 @@ export {iconSvg, ICONS, registerIcon, renderIcons} from './icons/index.js';
 export {escapeHtml, escapeAttr} from './internal/dom.js';
 
 /** Versao da biblioteca, util para log/diagnostico no console do addon. */
-export const VERSION = '0.1.5';
+export const VERSION = '0.2.0';

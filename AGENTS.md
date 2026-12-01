@@ -39,11 +39,23 @@ import {DataGrid, useToast} from '@sk-tecnologia/dev-kit-ui-react';
 
 O GitHub Packages exige token **até para instalar**: o projeto consumidor precisa de um `.npmrc` (modelo em `.npmrc.example`) e de `GITHUB_TOKEN` com `read:packages`.
 
+## Tela de cadastro: comece pelo CrudScreen
+
+Para uma tela "listagem + cadastro" (o padrão dos addons) use `CrudScreen` (`docs/api/crud-screen.md`) em vez de montar DataGrid + FilterPanel + FormToolbar + DynamicPanel à mão. Ele já traz:
+- listagem com filtros (botão com contador), grade, paginação e duplo clique para abrir;
+- cadastro com formulário dinâmico (`loadSchema` → campos do servidor fundidos com o layout salvo, ver `docs/api/field-schema.md`), navegação, incluir/duplicar/excluir/salvar com validação de obrigatórios;
+- abas de vínculo (`linkedTabs` → `LinkedTabs`, `docs/api/linked-tabs.md`) com CRUD por aba;
+- as três configurações (colunas, formulário, abas) persistidas num `store` `{get, set}` (padrão: localStorage).
+
+Backend Sankhya: os adaptadores do formato do ERP ficam em `@sk-tecnologia/dev-kit-ui-sankhya` (`docs/api/sankhya-adapters.md`).
+
+**Passo a passo completo (front + backend Sankhya, campos dinâmicos, preferências): `docs/GUIA-TELAS.md`.**
+
 ## Padrões que todo componente segue
 
 | Tipo | Ciclo de vida | Exemplos |
 | --- | --- | --- |
-| Desenha num container | `const c = new X(options); c.mount(el); ...; c.destroy()` | DataGrid, Tree, FilterPanel, Pagination |
+| Desenha num container | `const c = new X(options); c.mount(el); ...; c.destroy()` | DataGrid, Tree, FilterPanel, Pagination, LinkedTabs, CrudScreen |
 | Modal/popover no `body` | `const m = new X(); m.open(options); m.close(); m.isOpen(); m.destroy()` | SearchModal, ColumnFilter, GridColumnConfig, FieldLayoutEditor, ColorPicker |
 | Controller sem UI | `new X(options)` + métodos + `connect(componente)` | TreeDragDrop, PlanningTimelineDragDrop |
 | Objeto global | métodos estáticos | `Toast.success(title, msg)`, `Tooltip.init()` |

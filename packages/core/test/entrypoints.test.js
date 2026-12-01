@@ -38,7 +38,9 @@ const COMPONENTES = [
     'ColorPicker',
     'FieldLayoutEditor',
     'LazySections',
-    'DynamicPanel'
+    'DynamicPanel',
+    'LinkedTabs',
+    'CrudScreen'
 ];
 
 describe('índice ESM', () => {
@@ -53,7 +55,8 @@ describe('índice ESM', () => {
             'DEFAULT_COLOR_PALETTE', 'DEFAULT_RECENT_STORAGE_KEY', 'diffDays', 'addDays',
             'FILTER_CONDITIONS', 'FILE_TYPE_ICONS', 'IMAGE_TYPES',
             'renderFormToolbarLeft', 'renderFormToolbarRight', 'renderFormToolbarMenu',
-            'renderBadge', 'BADGE_VARIANTS']
+            'renderBadge', 'BADGE_VARIANTS', 'mergeSchemaLayout', 'normalizeSchema', 'toLayoutOverrides',
+            'validateRequired', 'createLocalStore', 'isTruthyFlag', 'LAYOUT_FIELD_PROPERTIES']
             .forEach((nome) => expect(core[nome], nome).toBeDefined());
     });
 
@@ -91,6 +94,8 @@ describe('globais do IIFE', () => {
             filters: ['FILTER_CONDITIONS'],
             files: ['FILE_TYPE_ICONS', 'IMAGE_TYPES'],
             dates: ['diffDays', 'addDays'],
+            schema: ['mergeSchemaLayout', 'normalizeSchema', 'toLayoutOverrides', 'validateRequired',
+                'createLocalStore', 'isTruthyFlag', 'LAYOUT_FIELD_PROPERTIES'],
             dom: ['escapeHtml', 'escapeAttr']
         };
         Object.keys(esperado).forEach((grupo) => {

@@ -129,6 +129,7 @@ function Cabecalho({registro}) {
 - `ref` expõe `{instance, getValues()}`. `className`/`style` no container.
 
 ## CSS
+- **Formulário alinhado** (desde 0.2.0): a classe `.dk-dynamic-fields--aligned` num ancestral põe um campo por linha, com o rótulo numa coluna à esquerda (`--dk-label-col`, padrão 200px) alinhado à direita. Abaixo de 640px empilha.
 - `.dk-dynamic-fields-group`, `-group-title`, `-group-fields`, `.dk-dynamic-fields-field` (com `data-field-name`), `.dk-dynamic-fields-required`, `.dk-dynamic-fields-textarea`, `.dk-dynamic-fields-checkbox` (wrapper do `boolean`), `.dk-dynamic-fields-readonly` (wrapper de data/checkbox só leitura), lookup `.dk-dynamic-fields-lookup` (+ `--readonly`), `-lookup-code`, `-lookup-btn`, `-lookup-description`, vazio `.dk-dynamic-fields-empty`.
 - Variáveis (em `tokens.css`): `--dk-campo-w` (largura do campo, padrão 360px, herda `--mms-campo-w`) e `--dk-lookup-cod-w` (largura do código do lookup, padrão 110px, herda `--mms-lookup-cod-w`).
 - Tokens: `--dk-brand`/`--dk-brand-light`, `--dk-danger` (asterisco), `--dk-bg` (somente leitura), `--dk-border-soft`, `--dk-text-muted`/`--dk-text-faint`, `--dk-font-display`.
