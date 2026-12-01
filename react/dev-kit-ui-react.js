@@ -1,162 +1,162 @@
-import { jsx as y, jsxs as M } from "react/jsx-runtime";
-import { Pagination as P, InfoCard as F, BADGE_VARIANTS as B, CustomSelect as I, MultiSelect as K, DatePicker as G, iconSvg as V, DataGrid as z, LazySections as j, FileGallery as H, FilterPanel as q, GridToolbar as _, FormToolbar as U, DynamicFields as J, DynamicPanel as Q, Tree as X, PlanningTimeline as Y, ResourceSchedule as Z, DayBoard as W, ConfirmDialog as ee, Toast as ne, Tooltip as N, TreeResizer as te, ColorPicker as re, ColumnFilter as oe, FieldLayoutEditor as ce, GridColumnConfig as ae, SearchModal as se, TreeDragDrop as le, PlanningTimelineDragDrop as ie, ResourceScheduleDragDrop as ue, DayBoardDragDrop as de, isValidHex as fe } from "@sk-tecnologia/dev-kit-ui";
-import { ColorPicker as xn, ColumnFilter as On, ConfirmDialog as Nn, CustomSelect as Mn, DatePicker as $n, DayBoardDragDrop as En, FieldLayoutEditor as Pn, GridColumnConfig as Fn, PlanningTimelineDragDrop as Bn, ResourceScheduleDragDrop as In, SearchModal as Kn, Toast as Gn, Tooltip as Vn, TreeDragDrop as zn, TreeResizer as jn, TreeStructure as Hn, iconSvg as qn, registerIcon as _n, renderBadge as Un } from "@sk-tecnologia/dev-kit-ui";
-import { useMemo as v, useRef as p, useEffect as D, useState as x, useImperativeHandle as me, forwardRef as S, useId as ge, useCallback as ye } from "react";
-import { createPortal as be } from "react-dom";
+import { jsx as g, jsxs as M } from "react/jsx-runtime";
+import { Pagination as F, InfoCard as B, BADGE_VARIANTS as P, CustomSelect as I, MultiSelect as K, DatePicker as G, iconSvg as V, DataGrid as z, LazySections as j, FileGallery as H, FilterPanel as q, GridToolbar as _, FormToolbar as U, DynamicFields as J, DynamicPanel as Q, LinkedTabs as X, CrudScreen as Y, Tree as Z, PlanningTimeline as W, ResourceSchedule as ee, DayBoard as ne, ConfirmDialog as te, Toast as oe, Tooltip as N, TreeResizer as re, ColorPicker as ce, ColumnFilter as ae, FieldLayoutEditor as se, GridColumnConfig as le, SearchModal as ie, TreeDragDrop as ue, PlanningTimelineDragDrop as de, ResourceScheduleDragDrop as fe, DayBoardDragDrop as me, isValidHex as ge } from "@sk-tecnologia/dev-kit-ui";
+import { ColorPicker as Pn, ColumnFilter as In, ConfirmDialog as Kn, CustomSelect as Gn, DatePicker as Vn, DayBoardDragDrop as zn, FieldLayoutEditor as jn, GridColumnConfig as Hn, PlanningTimelineDragDrop as qn, ResourceScheduleDragDrop as _n, SearchModal as Un, Toast as Jn, Tooltip as Qn, TreeDragDrop as Xn, TreeResizer as Yn, TreeStructure as Zn, createLocalStore as Wn, iconSvg as et, mergeSchemaLayout as nt, registerIcon as tt, renderBadge as ot, toLayoutOverrides as rt, validateRequired as ct } from "@sk-tecnologia/dev-kit-ui";
+import { useMemo as T, useRef as C, useEffect as D, useState as x, useImperativeHandle as ye, forwardRef as p, useId as be, useCallback as Ce } from "react";
+import { createPortal as Se } from "react-dom";
 function pe(n) {
-  const e = p(n);
+  const e = C(n);
   return e.current = n, e;
 }
-function L(n, e) {
-  const o = pe(n), t = e.filter((c) => typeof n[c] == "function"), r = t.join("|");
-  return v(() => {
-    const c = {};
-    return t.forEach((s) => {
-      c[s] = (...a) => {
-        const l = o.current[s];
+function A(n, e) {
+  const c = pe(n), o = e.filter((r) => typeof n[r] == "function"), t = o.join("|");
+  return T(() => {
+    const r = {};
+    return o.forEach((s) => {
+      r[s] = (...a) => {
+        const l = c.current[s];
         return typeof l == "function" ? l(...a) : void 0;
       };
-    }), c;
-  }, [r]);
+    }), r;
+  }, [t]);
 }
-function Ce(n, e) {
-  const o = typeof document < "u" ? document.activeElement : null;
-  if (!o || o === n || !n.contains(o)) {
+function ve(n, e) {
+  const c = typeof document < "u" ? document.activeElement : null;
+  if (!c || c === n || !n.contains(c)) {
     e();
     return;
   }
-  const t = "input, select, textarea, button", r = Array.prototype.indexOf.call(n.querySelectorAll(t), o), c = typeof o.selectionStart == "number", s = c ? o.selectionStart : null, a = c ? o.selectionEnd : null;
+  const o = "input, select, textarea, button", t = Array.prototype.indexOf.call(n.querySelectorAll(o), c), r = typeof c.selectionStart == "number", s = r ? c.selectionStart : null, a = r ? c.selectionEnd : null;
   e();
-  const l = r >= 0 ? n.querySelectorAll(t)[r] : null;
-  if (!(!l || typeof l.focus != "function") && (l.focus(), c && typeof l.setSelectionRange == "function"))
+  const l = t >= 0 ? n.querySelectorAll(o)[t] : null;
+  if (!(!l || typeof l.focus != "function") && (l.focus(), r && typeof l.setSelectionRange == "function"))
     try {
       l.setSelectionRange(s, a);
     } catch {
     }
 }
-function $(n, e, o) {
-  const t = p(null), r = p(null);
+function $(n, e, c) {
+  const o = C(null), t = C(null);
   return D(() => {
-    const c = t.current;
-    if (!c)
+    const r = o.current;
+    if (!r)
       return;
-    const s = !r.current;
-    s && (r.current = n()), Ce(c, () => e(r.current, c, s));
-  }, o), D(() => () => {
-    E(r.current), t.current && (t.current.innerHTML = ""), r.current = null;
-  }, []), [t, r];
+    const s = !t.current;
+    s && (t.current = n()), ve(r, () => e(t.current, r, s));
+  }, c), D(() => () => {
+    E(t.current), o.current && (o.current.innerHTML = ""), t.current = null;
+  }, []), [o, t];
 }
 function E(n) {
   n && (typeof n.destroy == "function" ? n.destroy() : typeof n.destruir == "function" && n.destruir());
 }
-function k(n) {
-  const e = p(null);
+function w(n) {
+  const e = C(null);
   return D(() => () => {
     E(e.current), e.current = null;
-  }, []), v(() => () => (e.current || (e.current = n()), e.current), []);
+  }, []), T(() => () => (e.current || (e.current = n()), e.current), []);
 }
-function De(n, e, o) {
-  const [t] = $(n, e, o);
-  return t;
+function De(n, e, c) {
+  const [o] = $(n, e, c);
+  return o;
 }
-function Qe({ page: n, pageSize: e, total: o, pageSizes: t, onPageChange: r, className: c }) {
+function nn({ page: n, pageSize: e, total: c, pageSizes: o, onPageChange: t, className: r }) {
   const s = De(
-    () => new P({}),
+    () => new F({}),
     (a, l) => {
-      a.options = { page: n, pageSize: e, total: o, pageSizes: t, onPageChange: r }, a.mount(l);
+      a.options = { page: n, pageSize: e, total: c, pageSizes: o, onPageChange: t }, a.mount(l);
     },
-    [n, e, o, t, r]
+    [n, e, c, o, t]
   );
-  return /* @__PURE__ */ y("div", { ref: s, className: c });
+  return /* @__PURE__ */ g("div", { ref: s, className: r });
 }
-function Xe({ icon: n, title: e, bodyHtml: o, actionsHtml: t, emptyText: r, children: c, className: s }) {
-  const a = p(null), l = p(null), i = p(null), [m, g] = x(!1), f = c != null;
+function tn({ icon: n, title: e, bodyHtml: c, actionsHtml: o, emptyText: t, children: r, className: s }) {
+  const a = C(null), l = C(null), i = C(null), [m, y] = x(!1), f = r != null;
   return f && !i.current && typeof document < "u" && (i.current = document.createElement("div"), i.current.style.display = "contents", i.current.className = "dk-info-card-portal"), D(() => {
     const u = a.current;
-    u && (l.current || (l.current = new F()), l.current.options = {
+    u && (l.current || (l.current = new B()), l.current.options = {
       icon: n,
       title: e,
-      actionsHtml: t,
-      emptyText: r,
-      bodyHtml: f ? "" : o || ""
-    }, l.current.mount(u), f ? (u.querySelector(".dk-info-card-body").appendChild(i.current), g(!0)) : g(!1));
-  }, [n, e, o, t, r, f]), D(() => {
+      actionsHtml: o,
+      emptyText: t,
+      bodyHtml: f ? "" : c || ""
+    }, l.current.mount(u), f ? (u.querySelector(".dk-info-card-body").appendChild(i.current), y(!0)) : y(!1));
+  }, [n, e, c, o, t, f]), D(() => {
     const u = i.current;
     if (!f || !m || !u)
       return;
     const d = () => {
-      const C = u.parentElement;
-      C && C.classList.toggle("dk-info-card-body--empty", u.childNodes.length === 0);
+      const S = u.parentElement;
+      S && S.classList.toggle("dk-info-card-body--empty", u.childNodes.length === 0);
     };
     if (d(), typeof MutationObserver > "u")
       return;
     const b = new MutationObserver(d);
     return b.observe(u, { childList: !0 }), () => b.disconnect();
-  }), /* @__PURE__ */ y("div", { ref: a, className: s, children: m && i.current ? be(c, i.current) : null });
+  }), /* @__PURE__ */ g("div", { ref: a, className: s, children: m && i.current ? Se(r, i.current) : null });
 }
-function Ye({ text: n, variant: e, color: o, background: t, title: r, className: c, children: s }) {
+function on({ text: n, variant: e, color: c, background: o, title: t, className: r, children: s }) {
   const a = s ?? n;
   if (a == null || a === "")
     return null;
-  const l = B.includes(e) ? e : "neutral", i = {};
-  return o && (i["--dk-badge-color"] = o), t && (i["--dk-badge-bg"] = t), /* @__PURE__ */ y(
+  const l = P.includes(e) ? e : "neutral", i = {};
+  return c && (i["--dk-badge-color"] = c), o && (i["--dk-badge-bg"] = o), /* @__PURE__ */ g(
     "span",
     {
-      className: "dk-badge dk-badge--" + l + (c ? " " + c : ""),
+      className: "dk-badge dk-badge--" + l + (r ? " " + r : ""),
       style: Object.keys(i).length ? i : void 0,
-      title: r,
+      title: t,
       children: a
     }
   );
 }
-function Ze({ value: n, onChange: e, options: o, disabled: t, id: r, className: c, ...s }) {
-  const a = p(null), l = p(null), i = p(e);
+function rn({ value: n, onChange: e, options: c, disabled: o, id: t, className: r, ...s }) {
+  const a = C(null), l = C(null), i = C(e);
   i.current = e;
-  const [m, g] = x(0);
+  const [m, y] = x(0);
   return D(() => {
     const f = a.current;
     if (!f)
       return;
     const u = document.createElement("select");
-    u.className = "dk-form-input", r && (u.id = r), s["aria-label"] && u.setAttribute("aria-label", s["aria-label"]), l.current = u;
+    u.className = "dk-form-input", t && (u.id = t), s["aria-label"] && u.setAttribute("aria-label", s["aria-label"]), l.current = u;
     const d = (b) => {
-      var C;
-      (C = i.current) == null || C.call(i, b.target.value), g((T) => T + 1);
+      var S;
+      (S = i.current) == null || S.call(i, b.target.value), y((h) => h + 1);
     };
     return u.addEventListener("change", d), f.appendChild(u), () => {
       u.removeEventListener("change", d), f.innerHTML = "", l.current = null;
     };
-  }, [r]), D(() => {
+  }, [t]), D(() => {
     const f = l.current;
-    f && (f.innerHTML = "", (o || []).forEach((u) => {
+    f && (f.innerHTML = "", (c || []).forEach((u) => {
       const d = document.createElement("option");
       d.value = String(u.value), d.text = u.label != null ? String(u.label) : String(u.value), f.appendChild(d);
-    }), f.value = n == null ? "" : String(n), f.disabled = !!t, I(a.current));
-  }, [o, n, t, m]), /* @__PURE__ */ y("div", { ref: a, className: c });
+    }), f.value = n == null ? "" : String(n), f.disabled = !!o, I(a.current));
+  }, [c, n, o, m]), /* @__PURE__ */ g("div", { ref: a, className: r });
 }
-function h({ criar: n, props: e, dados: o, callbacks: t, ref: r, montar: c, depsExtras: s = [], metodos: a = {} }) {
-  const l = L(e, t), [i, m] = $(
+function v({ criar: n, props: e, dados: c, callbacks: o, ref: t, montar: r, depsExtras: s = [], metodos: a = {} }) {
+  const l = A(e, o), [i, m] = $(
     n,
-    (g, f, u) => {
+    (y, f, u) => {
       const d = {};
-      o.forEach((b) => {
+      c.forEach((b) => {
         e[b] !== void 0 && (d[b] = e[b]);
-      }), Object.assign(d, l), c ? c(g, f, d, u) : (g.options = d, g.mount(f));
+      }), Object.assign(d, l), r ? r(y, f, d, u) : (y.options = d, y.mount(f));
     },
-    [...o.map((g) => e[g]), l, ...s]
+    [...c.map((y) => e[y]), l, ...s]
   );
-  return me(r, () => {
-    const g = {
+  return ye(t, () => {
+    const y = {
       get instance() {
         return m.current;
       }
     };
     return Object.keys(a).forEach((f) => {
-      g[f] = (...u) => m.current ? a[f](m.current, ...u) : void 0;
-    }), g;
+      y[f] = (...u) => m.current ? a[f](m.current, ...u) : void 0;
+    }), y;
   }, []), i;
 }
-const Se = [
+const Te = [
   "options",
   "value",
   "placeholder",
@@ -169,73 +169,73 @@ const Se = [
   "emptyText",
   "maxTagCount",
   "disabled"
-], he = ["onChange"], We = S(function(e, o) {
-  const [t, r] = x(0), c = {
+], he = ["onChange"], cn = p(function(e, c) {
+  const [o, t] = x(0), r = {
     ...e,
     onChange: (a) => {
-      typeof e.onChange == "function" && e.onChange(a), r((l) => l + 1);
+      typeof e.onChange == "function" && e.onChange(a), t((l) => l + 1);
     }
-  }, s = h({
+  }, s = v({
     criar: () => new K({}),
-    props: c,
-    dados: Se,
+    props: r,
+    dados: Te,
     callbacks: he,
-    ref: o,
-    depsExtras: [t],
+    ref: c,
+    depsExtras: [o],
     metodos: {
       open: (a) => a.open(),
       close: (a) => a.close(),
       getValues: (a) => a.getValues()
     }
   });
-  return /* @__PURE__ */ y("div", { ref: s, className: e.className, style: e.style });
+  return /* @__PURE__ */ g("div", { ref: s, className: e.className, style: e.style });
 });
-function en({ value: n, onChange: e, type: o = "date", disabled: t, placeholder: r, className: c, texts: s, ...a }) {
-  const l = p(null), i = p(null), m = p(e), g = p(n || ""), f = ge().replace(/:/g, "");
+function an({ value: n, onChange: e, type: c = "date", disabled: o, placeholder: t, className: r, texts: s, ...a }) {
+  const l = C(null), i = C(null), m = C(e), y = C(n || ""), f = be().replace(/:/g, "");
   m.current = e, D(() => {
     const d = l.current;
     if (!d)
       return;
     const b = new G({ texts: s });
-    i.current = b, b.attachTo(d, o);
-    const C = () => {
+    i.current = b, b.attachTo(d, c);
+    const S = () => {
       var O;
-      const T = d.value.trim(), A = T === "" ? "" : b.parseValue(T, o);
-      A == null || A === g.current || (g.current = A, (O = m.current) == null || O.call(m, A));
+      const h = d.value.trim(), R = h === "" ? "" : b.parseValue(h, c);
+      R == null || R === y.current || (y.current = R, (O = m.current) == null || O.call(m, R));
     };
-    return d.addEventListener("change", C), d.addEventListener("blur", C), () => {
-      d.removeEventListener("change", C), d.removeEventListener("blur", C), b.destroy(), i.current = null;
+    return d.addEventListener("change", S), d.addEventListener("blur", S), () => {
+      d.removeEventListener("change", S), d.removeEventListener("blur", S), b.destroy(), i.current = null;
     };
-  }, [o]), D(() => {
+  }, [c]), D(() => {
     const d = l.current;
-    g.current = n || "", d && d.value !== (n || "") && (d.value = n || "");
+    y.current = n || "", d && d.value !== (n || "") && (d.value = n || "");
   }, [n]);
-  const u = o === "time" ? "hh:mm" : o === "datetime" ? "dd/mm/aaaa hh:mm" : "dd/mm/aaaa";
-  return /* @__PURE__ */ M("div", { className: "dk-input-cal-wrap" + (t ? " dk-input-cal-wrap--disabled" : "") + (c ? " " + c : ""), children: [
-    /* @__PURE__ */ y(
+  const u = c === "time" ? "hh:mm" : c === "datetime" ? "dd/mm/aaaa hh:mm" : "dd/mm/aaaa";
+  return /* @__PURE__ */ M("div", { className: "dk-input-cal-wrap" + (o ? " dk-input-cal-wrap--disabled" : "") + (r ? " " + r : ""), children: [
+    /* @__PURE__ */ g(
       "input",
       {
         ref: l,
         type: "text",
         id: "dk-date-" + f,
         defaultValue: n || "",
-        disabled: t,
-        placeholder: r || u
+        disabled: o,
+        placeholder: t || u
       }
     ),
-    /* @__PURE__ */ y(
+    /* @__PURE__ */ g(
       "button",
       {
         type: "button",
         className: "dk-btn-cal",
-        disabled: t,
+        disabled: o,
         "aria-label": a["aria-label"] || "Abrir calendário",
-        dangerouslySetInnerHTML: { __html: V(o === "time" ? "clock" : "calendar") }
+        dangerouslySetInnerHTML: { __html: V(c === "time" ? "clock" : "calendar") }
       }
     )
   ] });
 }
-const ve = [
+const Re = [
   "columns",
   "rows",
   "emptyText",
@@ -252,7 +252,7 @@ const ve = [
   "totals",
   "getRowKey",
   "rowActions"
-], Te = [
+], Le = [
   "onFilter",
   "onSort",
   "onConfigure",
@@ -261,15 +261,15 @@ const ve = [
   "onRowOpen",
   "onSelectionChange",
   "onColumnReorder"
-], nn = S(function(e, o) {
-  const t = h({
+], sn = p(function(e, c) {
+  const o = v({
     criar: () => new z({}),
     props: e,
-    dados: ve,
-    callbacks: Te,
-    ref: o
+    dados: Re,
+    callbacks: Le,
+    ref: c
   });
-  return /* @__PURE__ */ y("div", { ref: t, className: e.className, style: e.style });
+  return /* @__PURE__ */ g("div", { ref: o, className: e.className, style: e.style });
 }), Ae = [
   "sections",
   "emptyText",
@@ -280,50 +280,50 @@ const ve = [
   "sectionClassName",
   "headerClassName",
   "renderTitle"
-], Re = ["loadSection", "onToggle", "onRowSelect", "onRowOpen", "onStatusChange"], tn = S(function(e, o) {
-  const t = h({
+], we = ["loadSection", "onToggle", "onRowSelect", "onRowOpen", "onStatusChange"], ln = p(function(e, c) {
+  const o = v({
     criar: () => new j({}),
     props: e,
     dados: Ae,
-    callbacks: Re,
-    ref: o,
+    callbacks: we,
+    ref: c,
     metodos: {
-      reload: (r, c) => r.reload(c),
-      expand: (r, c) => r.expand(c),
-      collapse: (r, c) => r.collapse(c)
+      reload: (t, r) => t.reload(r),
+      expand: (t, r) => t.expand(r),
+      collapse: (t, r) => t.collapse(r)
     }
   });
-  return /* @__PURE__ */ y("div", { ref: t, className: e.className, style: e.style });
-}), Le = ["items", "selectedItemKey", "emptyText", "getItemKey", "iconByType"], ke = ["onSelect", "onDownload"], rn = S(function(e, o) {
-  const t = h({
+  return /* @__PURE__ */ g("div", { ref: o, className: e.className, style: e.style });
+}), ke = ["items", "selectedItemKey", "emptyText", "getItemKey", "iconByType"], xe = ["onSelect", "onDownload"], un = p(function(e, c) {
+  const o = v({
     criar: () => new H({}),
     props: e,
-    dados: Le,
-    callbacks: ke,
-    ref: o
+    dados: ke,
+    callbacks: xe,
+    ref: c
   });
-  return /* @__PURE__ */ y("div", { ref: t, className: e.className, style: e.style });
-}), we = ["sections", "footerButtons", "searchModal", "texts"], xe = ["onApply"], on = S(function(e, o) {
-  const t = h({
+  return /* @__PURE__ */ g("div", { ref: o, className: e.className, style: e.style });
+}), Oe = ["sections", "footerButtons", "searchModal", "texts"], Ne = ["onApply"], dn = p(function(e, c) {
+  const o = v({
     criar: () => new q({
       initialValues: e.initialValues,
       defaultOpenSection: e.defaultOpenSection
     }),
     props: e,
-    dados: we,
-    callbacks: xe,
-    ref: o,
-    montar: (r, c, s) => {
-      r.options = Object.assign({}, r.options, s), r.mount(c);
+    dados: Oe,
+    callbacks: Ne,
+    ref: c,
+    montar: (t, r, s) => {
+      t.options = Object.assign({}, t.options, s), t.mount(r);
     },
     metodos: {
-      getValues: (r) => r.getValues(),
-      clear: (r) => r.clear(),
-      openSection: (r, c) => r.openSection(c)
+      getValues: (t) => t.getValues(),
+      clear: (t) => t.clear(),
+      openSection: (t, r) => t.openSection(r)
     }
   });
-  return /* @__PURE__ */ y("div", { ref: t, className: e.className, style: e.style });
-}), Oe = ["title", "subtitle", "menuOpen", "menuItems", "extraButtons", "labels"], Ne = [
+  return /* @__PURE__ */ g("div", { ref: o, className: e.className, style: e.style });
+}), Me = ["title", "subtitle", "menuOpen", "menuItems", "extraButtons", "labels"], $e = [
   "onMenuItemClick",
   "add",
   "save",
@@ -333,23 +333,23 @@ const ve = [
   "config",
   "toggleMenu",
   "print"
-], cn = S(function(e, o) {
-  const t = e.search, r = L(t || {}, ["onChange", "onClear"]), c = !!t, s = h({
+], fn = p(function(e, c) {
+  const o = e.search, t = A(o || {}, ["onChange", "onClear"]), r = !!o, s = v({
     criar: () => new _({}),
     props: e,
-    dados: Oe,
-    callbacks: Ne,
-    ref: o,
+    dados: Me,
+    callbacks: $e,
+    ref: c,
     montar: (a, l, i) => {
-      c && (i.search = Object.assign(
-        { value: t.value, placeholder: t.placeholder, debounceMs: t.debounceMs },
-        r
+      r && (i.search = Object.assign(
+        { value: o.value, placeholder: o.placeholder, debounceMs: o.debounceMs },
+        t
       )), a.options = i, a.mount(l);
     },
-    depsExtras: [c, t == null ? void 0 : t.value, t == null ? void 0 : t.placeholder, t == null ? void 0 : t.debounceMs, r]
+    depsExtras: [r, o == null ? void 0 : o.value, o == null ? void 0 : o.placeholder, o == null ? void 0 : o.debounceMs, t]
   });
-  return /* @__PURE__ */ y("div", { ref: s, className: e.className, style: e.style });
-}), Me = [
+  return /* @__PURE__ */ g("div", { ref: s, className: e.className, style: e.style });
+}), Ee = [
   "readOnly",
   "hideAdd",
   "hideDelete",
@@ -364,20 +364,20 @@ const ve = [
   "labels",
   "extraButtons",
   "icons"
-], an = S(function(e, o) {
-  const t = e.actions || {}, r = L(t, Object.keys(t)), c = h({
+], mn = p(function(e, c) {
+  const o = e.actions || {}, t = A(o, Object.keys(o)), r = v({
     criar: () => new U({}),
     props: e,
-    dados: Me,
+    dados: Ee,
     callbacks: ["onMenuItemClick"],
-    ref: o,
+    ref: c,
     montar: (s, a, l) => {
-      l.actions = r, s.options = l, s.mount(a);
+      l.actions = t, s.options = l, s.mount(a);
     },
-    depsExtras: [r]
+    depsExtras: [t]
   });
-  return /* @__PURE__ */ y("div", { ref: c, className: e.className, style: e.style });
-}), $e = [
+  return /* @__PURE__ */ g("div", { ref: r, className: e.className, style: e.style });
+}), Fe = [
   "groups",
   "data",
   "lookupFields",
@@ -387,18 +387,18 @@ const ve = [
   "emptyText",
   "texts",
   "booleanValues"
-], Ee = ["onFieldChange", "onLookupOpen"], sn = S(function(e, o) {
-  const t = h({
+], Be = ["onFieldChange", "onLookupOpen"], gn = p(function(e, c) {
+  const o = v({
     criar: () => new J({}),
     props: e,
-    dados: $e,
-    callbacks: Ee,
-    ref: o,
+    dados: Fe,
+    callbacks: Be,
+    ref: c,
     metodos: {
-      getValues: (r) => r.getValues()
+      getValues: (t) => t.getValues()
     }
   });
-  return /* @__PURE__ */ y("div", { ref: t, className: e.className, style: e.style });
+  return /* @__PURE__ */ g("div", { ref: o, className: e.className, style: e.style });
 }), Pe = [
   "layout",
   "mode",
@@ -412,109 +412,222 @@ const ve = [
   "idPrefix",
   "emptyText",
   "texts"
-], Fe = ["load", "onTabChange", "onFieldChange", "onLookupOpen", "onLoad", "onLoadError"], ln = S(function(e, o) {
-  const t = h({
+], Ie = ["load", "onTabChange", "onFieldChange", "onLookupOpen", "onLoad", "onLoadError"], yn = p(function(e, c) {
+  const o = v({
     criar: () => new Q({}),
     props: e,
     dados: Pe,
-    callbacks: Fe,
-    ref: o,
+    callbacks: Ie,
+    ref: c,
     metodos: {
-      getValues: (r) => r.getValues(),
-      setActiveTab: (r, c) => r.setActiveTab(c),
-      getActiveTab: (r) => r.getActiveTab(),
-      reload: (r) => r.reload()
+      getValues: (t) => t.getValues(),
+      setActiveTab: (t, r) => t.setActiveTab(r),
+      getActiveTab: (t) => t.getActiveTab(),
+      reload: (t) => t.reload()
     }
   });
-  return /* @__PURE__ */ y("div", { ref: t, className: e.className, style: e.style });
-}), Be = ["getIcon", "statusClass", "emptyText", "emptyFilterText", "untitledText", "dropOnLeaf"], Ie = ["onNodeSelect", "onNodeToggle", "onNodeMove"], un = S(function(e, o) {
-  const { nodes: t, context: r, dragDrop: c } = e, s = h({
+  return /* @__PURE__ */ g("div", { ref: o, className: e.className, style: e.style });
+}), Ke = [
+  "tabs",
+  "display",
+  "activeTab",
+  "lookups",
+  "readOnly",
+  "getRowKey",
+  "gridOptions",
+  "plainGrid",
+  "fieldLayout",
+  "booleanValues",
+  "fieldTexts",
+  "texts",
+  "searchModal",
+  "confirmDialog",
+  "errorTitle",
+  "successTitle"
+], Ge = ["onConfigure", "onTabChange", "onToggle", "onCountChange", "onRowSelect", "onRowOpen", "onError", "onSuccess"], bn = p(function(e, c) {
+  const o = v({
     criar: () => new X({}),
     props: e,
-    dados: Be,
-    callbacks: Ie,
-    ref: o,
-    montar: (a, l, i, m) => {
-      a.options = i, c && c.connect(a), m && a.mount(l), a.render(t || [], r || {});
+    dados: Ke,
+    callbacks: Ge,
+    ref: c,
+    depsExtras: [e.context],
+    montar: (t, r, s, a) => {
+      const l = !a && t.options.context !== e.context;
+      t.options = { ...s, context: e.context }, l && t.setContext(e.context), t.mount(r);
     },
-    depsExtras: [t, r, c],
+    metodos: {
+      reload: (t, r) => t.reload(r),
+      save: (t, r) => t.save(r),
+      setActiveTab: (t, r) => t.setActiveTab(r),
+      getActiveTab: (t) => t.getActiveTab(),
+      getRows: (t, r) => t.getRows(r)
+    }
+  });
+  return /* @__PURE__ */ g("div", { ref: o, className: e.className, style: e.style });
+}), Ve = [
+  "title",
+  "subtitle",
+  "storageKey",
+  "store",
+  "getRowKey",
+  "keyFields",
+  "columns",
+  "rows",
+  "pageSize",
+  "pageSizes",
+  "filters",
+  "filterTexts",
+  "initialFilters",
+  "filtersOpen",
+  "multiSelect",
+  "gridOptions",
+  "emptyText",
+  "schema",
+  "layout",
+  "formMode",
+  "collapsible",
+  "formTexts",
+  "formEditor",
+  "lookups",
+  "linkedTabs",
+  "configureGrid",
+  "configureForm",
+  "allowGridSharing",
+  "allowAdd",
+  "menuItems",
+  "extraButtons",
+  "toolbarIcons",
+  "toolbarLabels",
+  "showSavedMessage",
+  "searchModal",
+  "confirmDialog",
+  "texts"
+], ze = [
+  "loadList",
+  "loadSchema",
+  "loadRecord",
+  "newRecord",
+  "saveRecord",
+  "deleteRecords",
+  "validate",
+  "renderHeader",
+  "recordTitle",
+  "onFieldChange",
+  "onFiltersApply",
+  "onRowSelect",
+  "onRecordOpen",
+  "onModeChange",
+  "onMenuItemClick",
+  "onError",
+  "onSuccess"
+], Cn = p(function(e, c) {
+  const o = v({
+    criar: () => new Y({}),
+    props: e,
+    dados: Ve,
+    callbacks: ze,
+    ref: c,
+    metodos: {
+      reload: (t) => t.reload(),
+      openRecord: (t, r) => t.openRecord(r),
+      newRecord: (t) => t.newRecord(),
+      backToList: (t) => t.backToList(),
+      save: (t) => t.save(),
+      getRecord: (t) => t.getRecord(),
+      getMode: (t) => t.getMode(),
+      getValues: (t) => t.getValues()
+    }
+  });
+  return /* @__PURE__ */ g("div", { ref: o, className: e.className, style: e.style });
+}), je = ["getIcon", "statusClass", "emptyText", "emptyFilterText", "untitledText", "dropOnLeaf"], He = ["onNodeSelect", "onNodeToggle", "onNodeMove"], Sn = p(function(e, c) {
+  const { nodes: o, context: t, dragDrop: r } = e, s = v({
+    criar: () => new Z({}),
+    props: e,
+    dados: je,
+    callbacks: He,
+    ref: c,
+    montar: (a, l, i, m) => {
+      a.options = i, r && r.connect(a), m && a.mount(l), a.render(o || [], t || {});
+    },
+    depsExtras: [o, t, r],
     metodos: {
       findNode: (a, l) => a.findNode(l),
       getRowMetrics: (a) => a.getRowMetrics()
     }
   });
-  return /* @__PURE__ */ y("div", { ref: s, className: e.className, style: e.style });
-}), Ke = ["warningTooltip"], Ge = ["onBarSelect", "onCellClick", "onBarMove"], dn = S(function(e, o) {
-  const { rows: t, columns: r, bars: c, context: s, dragDrop: a } = e, l = h({
-    criar: () => new Y({}),
-    props: e,
-    dados: Ke,
-    callbacks: Ge,
-    ref: o,
-    montar: (i, m, g, f) => {
-      i.options = g, a && a.connect(i), f && i.mount(m), i.render(t || [], r || [], c || [], s || {});
-    },
-    depsExtras: [t, r, c, s, a]
-  });
-  return /* @__PURE__ */ y("div", { ref: l, className: e.className, style: e.style });
-}), Ve = ["onCardSelect", "onCardMove", "onCellClick"], fn = S(function(e, o) {
-  const { rows: t, columns: r, cards: c, context: s, dragDrop: a } = e, l = h({
-    criar: () => new Z({}),
-    props: e,
-    dados: [],
-    callbacks: Ve,
-    ref: o,
-    montar: (i, m, g, f) => {
-      i.options = g, a && a.connect(i), f && i.mount(m), i.render(t || [], r || [], c || [], s || {});
-    },
-    depsExtras: [t, r, c, s, a]
-  });
-  return /* @__PURE__ */ y("div", { ref: l, className: e.className, style: e.style });
-}), ze = ["columns", "cards", "resources", "selectedId", "texts"], je = ["onCardSelect", "onCardMove", "onResourceDrop", "onChipRemove", "onChipHighlight"], mn = S(function(e, o) {
-  const { dragDrop: t } = e, r = h({
+  return /* @__PURE__ */ g("div", { ref: s, className: e.className, style: e.style });
+}), qe = ["warningTooltip"], _e = ["onBarSelect", "onCellClick", "onBarMove"], pn = p(function(e, c) {
+  const { rows: o, columns: t, bars: r, context: s, dragDrop: a } = e, l = v({
     criar: () => new W({}),
     props: e,
-    dados: ze,
-    callbacks: je,
-    ref: o,
-    montar: (c, s, a) => {
-      c.options = a, t && t.connect(c), c.mount(s);
+    dados: qe,
+    callbacks: _e,
+    ref: c,
+    montar: (i, m, y, f) => {
+      i.options = y, a && a.connect(i), f && i.mount(m), i.render(o || [], t || [], r || [], s || {});
     },
-    depsExtras: [t],
+    depsExtras: [o, t, r, s, a]
+  });
+  return /* @__PURE__ */ g("div", { ref: l, className: e.className, style: e.style });
+}), Ue = ["onCardSelect", "onCardMove", "onCellClick"], vn = p(function(e, c) {
+  const { rows: o, columns: t, cards: r, context: s, dragDrop: a } = e, l = v({
+    criar: () => new ee({}),
+    props: e,
+    dados: [],
+    callbacks: Ue,
+    ref: c,
+    montar: (i, m, y, f) => {
+      i.options = y, a && a.connect(i), f && i.mount(m), i.render(o || [], t || [], r || [], s || {});
+    },
+    depsExtras: [o, t, r, s, a]
+  });
+  return /* @__PURE__ */ g("div", { ref: l, className: e.className, style: e.style });
+}), Je = ["columns", "cards", "resources", "selectedId", "texts"], Qe = ["onCardSelect", "onCardMove", "onResourceDrop", "onChipRemove", "onChipHighlight"], Dn = p(function(e, c) {
+  const { dragDrop: o } = e, t = v({
+    criar: () => new ne({}),
+    props: e,
+    dados: Je,
+    callbacks: Qe,
+    ref: c,
+    montar: (r, s, a) => {
+      r.options = a, o && o.connect(r), r.mount(s);
+    },
+    depsExtras: [o],
     metodos: {
-      mountPalette: (c, s) => c.mountPalette(s)
+      mountPalette: (r, s) => r.mountPalette(s)
     }
   });
-  return /* @__PURE__ */ y("div", { ref: r, className: e.className, style: e.style });
+  return /* @__PURE__ */ g("div", { ref: t, className: e.className, style: e.style });
 });
-function gn() {
-  return ne;
+function Tn() {
+  return oe;
 }
-let R = 0;
-function yn(n) {
-  const e = n == null ? void 0 : n.delayMs, o = (n == null ? void 0 : n.enabled) !== !1;
+let L = 0;
+function hn(n) {
+  const e = n == null ? void 0 : n.delayMs, c = (n == null ? void 0 : n.enabled) !== !1;
   D(() => {
-    if (o)
-      return R++, N.init(e == null ? void 0 : { delayMs: e }), () => {
-        R--, R <= 0 && (R = 0, N.destroy());
+    if (c)
+      return L++, N.init(e == null ? void 0 : { delayMs: e }), () => {
+        L--, L <= 0 && (L = 0, N.destroy());
       };
-  }, [e, o]);
+  }, [e, c]);
 }
-function bn() {
-  const n = p(null), e = v(() => (n.current || (n.current = new ee()), n.current), []);
-  return D(() => () => e.close(), [e]), ye((o) => e.open(o), [e]);
+function Rn() {
+  const n = C(null), e = T(() => (n.current || (n.current = new te()), n.current), []);
+  return D(() => () => e.close(), [e]), Ce((c) => e.open(c), [e]);
 }
-function pn({ panelRef: n, handleRef: e, storageKey: o, onChange: t, defaultWidth: r, minWidth: c, maxWidth: s }) {
-  const a = p(t);
-  a.current = t, D(() => {
+function Ln({ panelRef: n, handleRef: e, storageKey: c, onChange: o, defaultWidth: t, minWidth: r, maxWidth: s }) {
+  const a = C(o);
+  a.current = o, D(() => {
     if (!n.current || !e.current)
       return;
-    const l = new te({
+    const l = new re({
       panel: n.current,
       handle: e.current,
-      storageKey: o,
-      defaultWidth: r,
-      minWidth: c,
+      storageKey: c,
+      defaultWidth: t,
+      minWidth: r,
       maxWidth: s,
       onChange: (i) => {
         var m;
@@ -522,11 +635,11 @@ function pn({ panelRef: n, handleRef: e, storageKey: o, onChange: t, defaultWidt
       }
     });
     return l.init(), () => l.destroy();
-  }, [n, e, o, r, c, s]);
+  }, [n, e, c, t, r, s]);
 }
-function Cn() {
-  const n = k(() => new se());
-  return v(() => ({
+function An() {
+  const n = w(() => new ie());
+  return T(() => ({
     open: (e) => n().open(e),
     close: () => n().close(),
     isOpen: () => n().isOpen(),
@@ -534,27 +647,27 @@ function Cn() {
     instance: n
   }), [n]);
 }
-function Dn() {
-  const n = k(() => new oe());
-  return v(() => ({
+function wn() {
+  const n = w(() => new ae());
+  return T(() => ({
     open: (e) => n().open(e),
     close: () => n().close(),
     isOpen: () => n().isOpen(),
     instance: n
   }), [n]);
 }
-function Sn() {
-  const n = k(() => new ae());
-  return v(() => ({
+function kn() {
+  const n = w(() => new le());
+  return T(() => ({
     open: (e) => n().open(e),
     close: () => n().close(),
     isOpen: () => n().isOpen(),
     instance: n
   }), [n]);
 }
-function hn() {
-  const n = k(() => new ce());
-  return v(() => ({
+function xn() {
+  const n = w(() => new se());
+  return T(() => ({
     open: (e) => n().open(e),
     close: () => n().close(),
     isOpen: () => n().isOpen(),
@@ -562,37 +675,37 @@ function hn() {
     instance: n
   }), [n]);
 }
-function w(n, e, o, t) {
-  const r = e || {}, c = L(r, o), s = p(null);
-  return s.current || (s.current = new n(Object.assign({}, t ? t(r) : {}))), s.current.options = Object.assign({}, s.current.options, c), o.forEach((a) => {
-    a in c || delete s.current.options[a];
+function k(n, e, c, o) {
+  const t = e || {}, r = A(t, c), s = C(null);
+  return s.current || (s.current = new n(Object.assign({}, o ? o(t) : {}))), s.current.options = Object.assign({}, s.current.options, r), c.forEach((a) => {
+    a in r || delete s.current.options[a];
   }), s.current;
 }
-function vn(n) {
-  return w(
-    le,
+function On(n) {
+  return k(
+    ue,
     n,
     ["getNodes", "onNodeMove", "validateTarget", "onError", "onInvalidTarget"],
     (e) => e.structure ? { structure: e.structure } : {}
   );
 }
-function Tn(n) {
-  return w(ie, n, ["getBars", "onBarMove"]);
+function Nn(n) {
+  return k(de, n, ["getBars", "onBarMove"]);
 }
-function An(n) {
-  return w(ue, n, ["getCards", "onCardMove"]);
+function Mn(n) {
+  return k(fe, n, ["getCards", "onCardMove"]);
 }
-function Rn(n) {
-  return w(de, n, ["getCards", "onCardMove", "onResourceDrop"]);
+function $n(n) {
+  return k(me, n, ["getCards", "onCardMove", "onResourceDrop"]);
 }
-function He() {
-  const n = p(null);
+function Xe() {
+  const n = C(null);
   return D(() => () => {
     n.current && n.current.destroy(), n.current = null;
-  }, []), v(() => {
-    const e = () => (n.current || (n.current = new re()), n.current);
+  }, []), T(() => {
+    const e = () => (n.current || (n.current = new ce()), n.current);
     return {
-      open: (o) => e().open(o),
+      open: (c) => e().open(c),
       close: () => {
         n.current && n.current.close();
       },
@@ -601,18 +714,18 @@ function He() {
     };
   }, []);
 }
-function Ln(n) {
+function En(n) {
   const {
     value: e,
-    disabled: o,
-    className: t,
-    id: r,
-    title: c,
+    disabled: c,
+    className: o,
+    id: t,
+    title: r,
     showValue: s = !0,
     emptyText: a = "Sem cor"
-  } = n, l = He(), i = p(n);
+  } = n, l = Xe(), i = C(n);
   i.current = n;
-  const m = fe(e), g = (f) => {
+  const m = ge(e), y = (f) => {
     if (l.isOpen()) {
       l.close();
       return;
@@ -628,12 +741,12 @@ function Ln(n) {
       showRecent: u.showRecent,
       texts: u.texts,
       onChange: (d) => {
-        var b, C;
-        return (C = (b = i.current).onChange) == null ? void 0 : C.call(b, d);
+        var b, S;
+        return (S = (b = i.current).onChange) == null ? void 0 : S.call(b, d);
       },
       onClose: (d) => {
-        var b, C;
-        return (C = (b = i.current).onClose) == null ? void 0 : C.call(b, d);
+        var b, S;
+        return (S = (b = i.current).onClose) == null ? void 0 : S.call(b, d);
       }
     });
   };
@@ -641,72 +754,78 @@ function Ln(n) {
     "button",
     {
       type: "button",
-      id: r,
-      className: "dk-color-input" + (t ? " " + t : ""),
-      disabled: o,
-      title: c || (m ? e : a),
+      id: t,
+      className: "dk-color-input" + (o ? " " + o : ""),
+      disabled: c,
+      title: r || (m ? e : a),
       "aria-label": n["aria-label"],
       "aria-haspopup": "dialog",
-      onClick: g,
+      onClick: y,
       children: [
-        /* @__PURE__ */ y("span", { className: "dk-color-input-swatch", children: /* @__PURE__ */ y("span", { style: m ? { backgroundColor: e } : void 0 }) }),
-        s ? /* @__PURE__ */ y("span", { className: "dk-color-input-value", children: m ? e : a }) : null
+        /* @__PURE__ */ g("span", { className: "dk-color-input-swatch", children: /* @__PURE__ */ g("span", { style: m ? { backgroundColor: e } : void 0 }) }),
+        s ? /* @__PURE__ */ g("span", { className: "dk-color-input-value", children: m ? e : a }) : null
       ]
     }
   );
 }
 export {
-  Ye as Badge,
-  Ln as ColorInput,
-  xn as ColorPicker,
-  On as ColumnFilter,
-  Nn as ConfirmDialog,
-  Mn as CustomSelect,
-  nn as DataGrid,
-  en as DateInput,
-  $n as DatePicker,
-  mn as DayBoard,
-  En as DayBoardDragDrop,
-  sn as DynamicFields,
-  ln as DynamicPanel,
-  Pn as FieldLayoutEditor,
-  rn as FileGallery,
-  on as FilterPanel,
-  an as FormToolbar,
-  Fn as GridColumnConfig,
-  cn as GridToolbar,
-  Xe as InfoCard,
-  tn as LazySections,
-  We as MultiSelect,
-  Qe as Pagination,
-  dn as PlanningTimeline,
-  Bn as PlanningTimelineDragDrop,
-  fn as ResourceSchedule,
-  In as ResourceScheduleDragDrop,
-  Kn as SearchModal,
-  Ze as Select,
-  Gn as Toast,
-  Vn as Tooltip,
-  un as Tree,
-  zn as TreeDragDrop,
-  jn as TreeResizer,
-  Hn as TreeStructure,
-  qn as iconSvg,
-  _n as registerIcon,
-  Un as renderBadge,
-  He as useColorPicker,
-  Dn as useColumnFilter,
+  on as Badge,
+  En as ColorInput,
+  Pn as ColorPicker,
+  In as ColumnFilter,
+  Kn as ConfirmDialog,
+  Cn as CrudScreen,
+  Gn as CustomSelect,
+  sn as DataGrid,
+  an as DateInput,
+  Vn as DatePicker,
+  Dn as DayBoard,
+  zn as DayBoardDragDrop,
+  gn as DynamicFields,
+  yn as DynamicPanel,
+  jn as FieldLayoutEditor,
+  un as FileGallery,
+  dn as FilterPanel,
+  mn as FormToolbar,
+  Hn as GridColumnConfig,
+  fn as GridToolbar,
+  tn as InfoCard,
+  ln as LazySections,
+  bn as LinkedTabs,
+  cn as MultiSelect,
+  nn as Pagination,
+  pn as PlanningTimeline,
+  qn as PlanningTimelineDragDrop,
+  vn as ResourceSchedule,
+  _n as ResourceScheduleDragDrop,
+  Un as SearchModal,
+  rn as Select,
+  Jn as Toast,
+  Qn as Tooltip,
+  Sn as Tree,
+  Xn as TreeDragDrop,
+  Yn as TreeResizer,
+  Zn as TreeStructure,
+  Wn as createLocalStore,
+  et as iconSvg,
+  nt as mergeSchemaLayout,
+  tt as registerIcon,
+  ot as renderBadge,
+  rt as toLayoutOverrides,
+  Xe as useColorPicker,
+  wn as useColumnFilter,
   De as useComponent,
-  bn as useConfirm,
-  Rn as useDayBoardDragDrop,
-  hn as useFieldLayoutEditor,
-  Sn as useGridColumnConfig,
-  Tn as usePlanningTimelineDragDrop,
-  An as useResourceScheduleDragDrop,
-  Cn as useSearchModal,
-  gn as useToast,
-  yn as useTooltip,
-  vn as useTreeDragDrop,
-  pn as useTreeResizer
+  Rn as useConfirm,
+  $n as useDayBoardDragDrop,
+  xn as useFieldLayoutEditor,
+  kn as useGridColumnConfig,
+  Nn as usePlanningTimelineDragDrop,
+  Mn as useResourceScheduleDragDrop,
+  An as useSearchModal,
+  Tn as useToast,
+  hn as useTooltip,
+  On as useTreeDragDrop,
+  Ln as useTreeResizer,
+  ct as validateRequired
 };
 //# sourceMappingURL=dev-kit-ui-react.js.map

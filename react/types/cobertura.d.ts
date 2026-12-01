@@ -138,4 +138,12 @@ export const COBERTURA_DO_CORE: Readonly<{
         tipo: string;
         react: string;
     };
+    LinkedTabs: {
+        tipo: string;
+        react: string;
+    };
+    CrudScreen: {
+        tipo: string;
+        react: string;
+    };
 }>;

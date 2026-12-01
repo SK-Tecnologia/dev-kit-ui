@@ -10,6 +10,8 @@ export { DataGrid } from "./components/data-grid/data-grid.js";
 export { LazySections } from "./components/lazy-sections/lazy-sections.js";
 export { GridColumnConfig } from "./components/grid-column-config/grid-column-config.js";
 export { GridToolbar } from "./components/grid-toolbar/grid-toolbar.js";
+export { LinkedTabs } from "./components/linked-tabs/linked-tabs.js";
+export { CrudScreen } from "./components/crud-screen/crud-screen.js";
 export { Tree } from "./components/tree/tree.js";
 export { TreeDragDrop } from "./components/tree/tree-drag-drop.js";
 export { PlanningTimelineDragDrop } from "./components/planning-timeline/planning-timeline-drag-drop.js";
@@ -21,7 +23,7 @@ export { TreeStructure } from "./components/tree/tree-structure.js";
 export { TreeResizer } from "./components/tree/tree-resizer.js";
 export { ColorPicker } from "./components/color-picker/color-picker.js";
 /** Versao da biblioteca, util para log/diagnostico no console do addon. */
-export const VERSION: "0.1.5";
+export const VERSION: "0.2.0";
 export { Toast, show as toastShow, dismiss as toastDismiss } from "./components/toast/toast.js";
 export { renderBadge, BADGE_VARIANTS } from "./components/badge/badge.js";
 export { CustomSelect, closeAll as closeAllSelects } from "./components/custom-select/custom-select.js";
@@ -31,6 +33,7 @@ export { FieldLayoutEditor, FIELD_LAYOUT_PROPERTIES } from "./components/field-l
 export { FormToolbar, renderLeft as renderFormToolbarLeft, renderRight as renderFormToolbarRight, renderActionsMenu as renderFormToolbarMenu } from "./components/form-toolbar/form-toolbar.js";
 export { DynamicFields, renderFields as renderDynamicFields, renderField as renderDynamicField, wire as wireDynamicFields, defaultDescriptionField, formatDisplayDate } from "./components/dynamic-fields/dynamic-fields.js";
 export { DynamicPanel, normalizeLayout, groupFields } from "./components/dynamic-panel/dynamic-panel.js";
+export { mergeSchemaLayout, normalizeSchema, toLayoutOverrides, validateRequired, createLocalStore, isTruthyFlag, LAYOUT_FIELD_PROPERTIES } from "./components/field-schema/field-schema.js";
 export { PlanningTimeline, diffDays, addDays } from "./components/planning-timeline/planning-timeline.js";
 export { isValidHex, normalizeHex, hexToRgba, rgbaToHex, rgbToHsv, hsvToRgb, hexToHsv, hsvToHex } from "./components/color-picker/color-utils.js";
 export { DEFAULT_COLOR_PALETTE, DEFAULT_RECENT_STORAGE_KEY, getRecentColors, addRecentColor, clearRecentColors } from "./components/color-picker/color-palette.js";

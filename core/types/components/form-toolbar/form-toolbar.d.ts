@@ -103,6 +103,14 @@ export type FormToolbarState = {
      * esconde a engrenagem
      */
     hideConfig?: boolean | undefined;
+    /**
+     * esconde Salvar (desde 0.2.0)
+     */
+    hideSave?: boolean | undefined;
+    /**
+     * esconde o menu "Ações" (desde 0.2.0)
+     */
+    hideMenu?: boolean | undefined;
     menuOpen?: boolean | undefined;
     menuItems?: Array<{
         id: string | number;
@@ -150,12 +158,13 @@ export type FormToolbarExtraButton = {
 export type FormToolbarIcons = {
     /**
      * icone do toggleMode em modo formulario
-     * (o clique leva para a grade). Padrao 'clipboard-list'
+     * (o clique leva para a grade). Padrao 'arrow-left' (desde 0.2.0;
+     * antes 'clipboard-list')
      */
     toGrid?: string | undefined;
     /**
      * icone do toggleMode em modo grade. Padrao
-     * 'clipboard-list'
+     * 'list' (desde 0.2.0; antes 'clipboard-list')
      */
     toForm?: string | undefined;
     /**

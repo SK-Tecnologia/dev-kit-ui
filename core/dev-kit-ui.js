@@ -1,14 +1,14 @@
-function u(n) {
+function u(a) {
   const t = document.createElement("div");
-  return t.textContent = n == null ? "" : String(n), t.innerHTML;
+  return t.textContent = a == null ? "" : String(a), t.innerHTML;
 }
-function h(n) {
-  return (n == null ? "" : String(n)).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+function h(a) {
+  return (a == null ? "" : String(a)).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
-function y() {
+function S() {
   return typeof window < "u" && typeof document < "u";
 }
-const st = {
+const ht = {
   check: '<path d="M20 6 9 17l-5-5"/>',
   x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   "alert-circle": '<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
@@ -40,6 +40,7 @@ const st = {
   save: '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
   "clipboard-list": '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
   filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+  list: '<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>',
   "list-filter": '<path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/>',
   "file-text": '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
   table: '<path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/>',
@@ -70,7 +71,7 @@ const st = {
   banknote: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
   // Grade 2x2 (Lucide `layout-grid`), o equivalente visual do `grid-outline` do Ionicons.
   grid: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>'
-}, Ce = {
+}, ti = {
   "chevron-back": "chevron-left",
   "chevron-forward": "chevron-right",
   "chevron-down-outline": "chevron-down",
@@ -112,142 +113,142 @@ const st = {
   "cash-outline": "banknote",
   "grid-outline": "grid"
 };
-function as(n, t) {
-  st[n] = t;
+function qs(a, t) {
+  ht[a] = t;
 }
-function De(n) {
-  if (!n)
+function ei(a) {
+  if (!a)
     return null;
-  if (st[n])
-    return n;
-  const t = Ce[n];
-  return t && st[t] ? t : null;
+  if (ht[a])
+    return a;
+  const t = ti[a];
+  return t && ht[t] ? t : null;
 }
-function g(n, t) {
-  const e = De(n);
+function g(a, t) {
+  const e = ei(a);
   if (!e)
     return "";
-  const i = t || {}, s = i.className != null ? i.className : i.classe, a = i.size != null ? i.size : i.tamanho, o = s ? "dk-icon " + h(s) : "dk-icon";
+  const i = t || {}, s = i.className != null ? i.className : i.classe, o = i.size != null ? i.size : i.tamanho, n = s ? "dk-icon " + h(s) : "dk-icon";
   let r = "";
-  if (a != null && a !== "") {
-    const l = typeof a == "number" ? a + "px" : String(a).trim();
+  if (o != null && o !== "") {
+    const l = typeof o == "number" ? o + "px" : String(o).trim();
     l && !/[;:{}"'<>\\]/.test(l) && (r = ' style="width:' + h(l) + ";height:" + h(l) + '"');
   }
-  return '<svg class="' + o + '" viewBox="0 0 24 24" aria-hidden="true"' + r + ">" + st[e] + "</svg>";
+  return '<svg class="' + n + '" viewBox="0 0 24 24" aria-hidden="true"' + r + ">" + ht[e] + "</svg>";
 }
-function os(n) {
-  (n || document).querySelectorAll("[data-dk-icon],[data-lucide],ion-icon[name]").forEach((i) => {
-    const s = i.getAttribute("data-dk-icon") || i.getAttribute("data-lucide") || i.getAttribute("name"), a = g(s, { className: i.getAttribute("class") || "" });
-    a && (i.outerHTML = a);
+function Bs(a) {
+  (a || document).querySelectorAll("[data-dk-icon],[data-lucide],ion-icon[name]").forEach((i) => {
+    const s = i.getAttribute("data-dk-icon") || i.getAttribute("data-lucide") || i.getAttribute("name"), o = g(s, { className: i.getAttribute("class") || "" });
+    o && (i.outerHTML = o);
   });
 }
-const St = "dk-toast", Ft = {
+const Pt = "dk-toast", Xt = {
   success: { cls: "dk-toast--success", icon: "check" },
   error: { cls: "dk-toast--error", icon: "alert-circle" },
   warning: { cls: "dk-toast--warning", icon: "alert-triangle" },
   info: { cls: "dk-toast--info", icon: "info" }
 };
-let O = null, tt = null;
-function Et(n) {
-  !n || !document.body.contains(n) || (O && (clearTimeout(O), O = null), n.classList.add("dk-toast--leave"), tt = setTimeout(() => {
-    n.parentElement && n.parentElement.removeChild(n);
+let N = null, rt = null;
+function Ot(a) {
+  !a || !document.body.contains(a) || (N && (clearTimeout(N), N = null), a.classList.add("dk-toast--leave"), rt = setTimeout(() => {
+    a.parentElement && a.parentElement.removeChild(a);
   }, 400));
 }
-function B(n, t, e, i) {
-  if (!y())
+function U(a, t, e, i) {
+  if (!S())
     return;
-  const s = i || {}, a = document.getElementById(St);
-  a && a.remove(), O && (clearTimeout(O), O = null), tt && (clearTimeout(tt), tt = null);
-  const o = Ft[n] || Ft.info, r = s.icon || o.icon, l = n === "error" || n === "warning", c = document.createElement("div");
-  if (c.id = St, c.className = "dk-toast dk-toast--enter " + o.cls, c.setAttribute("role", n === "error" ? "alert" : "status"), c.innerHTML = '<div class="dk-toast-icon" aria-hidden="true">' + g(r) + '</div><div class="dk-toast-body"><h4 class="dk-toast-title">' + u(t) + '</h4><p class="dk-toast-msg">' + u(e) + '</p></div><button type="button" class="dk-toast-close" aria-label="Fechar">' + g("x") + "</button>", document.body.appendChild(c), c.querySelector(".dk-toast-close").addEventListener("click", () => Et(c)), requestAnimationFrame(() => {
+  const s = i || {}, o = document.getElementById(Pt);
+  o && o.remove(), N && (clearTimeout(N), N = null), rt && (clearTimeout(rt), rt = null);
+  const n = Xt[a] || Xt.info, r = s.icon || n.icon, l = a === "error" || a === "warning", d = document.createElement("div");
+  if (d.id = Pt, d.className = "dk-toast dk-toast--enter " + n.cls, d.setAttribute("role", a === "error" ? "alert" : "status"), d.innerHTML = '<div class="dk-toast-icon" aria-hidden="true">' + g(r) + '</div><div class="dk-toast-body"><h4 class="dk-toast-title">' + u(t) + '</h4><p class="dk-toast-msg">' + u(e) + '</p></div><button type="button" class="dk-toast-close" aria-label="Fechar">' + g("x") + "</button>", document.body.appendChild(d), d.querySelector(".dk-toast-close").addEventListener("click", () => Ot(d)), requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      c.classList.remove("dk-toast--enter");
+      d.classList.remove("dk-toast--enter");
     });
   }), s.durationMs === 0)
     return;
-  const d = typeof s.durationMs == "number" && s.durationMs > 0 ? s.durationMs : l ? 8e3 : 3600;
-  O = setTimeout(() => Et(c), d);
+  const c = typeof s.durationMs == "number" && s.durationMs > 0 ? s.durationMs : l ? 8e3 : 3600;
+  N = setTimeout(() => Ot(d), c);
 }
-function Me() {
-  y() && Et(
+function ii() {
+  S() && Ot(
     /** @type {HTMLElement} */
-    document.getElementById(St)
+    document.getElementById(Pt)
   );
 }
-const ns = {
-  show: B,
-  dismiss: Me,
+const ut = {
+  show: U,
+  dismiss: ii,
   /** @param {string} title @param {string} message @param {{icon?: string, durationMs?: number}=} opts */
-  success: (n, t, e) => B("success", n, t, e),
+  success: (a, t, e) => U("success", a, t, e),
   /** @param {string} title @param {string} message @param {{icon?: string, durationMs?: number}=} opts */
-  error: (n, t, e) => B("error", n, t, e),
+  error: (a, t, e) => U("error", a, t, e),
   /** @param {string} title @param {string} message @param {{icon?: string, durationMs?: number}=} opts */
-  warning: (n, t, e) => B("warning", n, t, e),
+  warning: (a, t, e) => U("warning", a, t, e),
   /** @param {string} title @param {string} message @param {{icon?: string, durationMs?: number}=} opts */
-  info: (n, t, e) => B("info", n, t, e)
-}, At = "data-dk-tooltip", K = 14, oe = 1500;
-let at = !1, Ct = oe, x = null, C = null, N = null, ot = null;
-function ne() {
-  return x || (x = document.createElement("div"), x.className = "dk-tooltip", x.setAttribute("role", "tooltip"), document.body.appendChild(x), x);
+  info: (a, t, e) => U("info", a, t, e)
+}, Bt = "data-dk-tooltip", Y = 14, ve = 1500;
+let pt = !1, Vt = ve, E = null, O = null, K = null, ft = null;
+function ye() {
+  return E || (E = document.createElement("div"), E.className = "dk-tooltip", E.setAttribute("role", "tooltip"), document.body.appendChild(E), E);
 }
-function re(n) {
-  const t = ne();
-  let e = n.clientX + K, i = n.clientY + K;
+function ke(a) {
+  const t = ye();
+  let e = a.clientX + Y, i = a.clientY + Y;
   const s = t.getBoundingClientRect();
-  e + s.width > window.innerWidth - 8 && (e = n.clientX - s.width - K), i + s.height > window.innerHeight - 8 && (i = n.clientY - s.height - K), t.style.left = Math.max(4, e) + "px", t.style.top = Math.max(4, i) + "px";
+  e + s.width > window.innerWidth - 8 && (e = a.clientX - s.width - Y), i + s.height > window.innerHeight - 8 && (i = a.clientY - s.height - Y), t.style.left = Math.max(4, e) + "px", t.style.top = Math.max(4, i) + "px";
 }
-function le(n) {
-  ot = n, re(n);
+function xe(a) {
+  ft = a, ke(a);
 }
-function ce() {
-  N && (clearTimeout(N), N = null);
+function Se() {
+  K && (clearTimeout(K), K = null);
 }
-function z() {
-  ce(), x && x.classList.remove("dk-tooltip--visible"), C = null, document.removeEventListener("mousemove", le);
+function W() {
+  Se(), E && E.classList.remove("dk-tooltip--visible"), O = null, document.removeEventListener("mousemove", xe);
 }
-function Pe(n) {
-  N = null;
-  const t = n.getAttribute(At);
-  if (!t || !ot)
+function si(a) {
+  K = null;
+  const t = a.getAttribute(Bt);
+  if (!t || !ft)
     return;
-  const e = ne();
-  e.textContent = t, e.classList.add("dk-tooltip--visible"), re(ot), document.addEventListener("mousemove", le);
+  const e = ye();
+  e.textContent = t, e.classList.add("dk-tooltip--visible"), ke(ft), document.addEventListener("mousemove", xe);
 }
-function de(n) {
-  const t = n.target.closest ? n.target.closest("[" + At + "]") : null;
-  !t || t === C || (C = t, ot = n, ce(), N = setTimeout(() => Pe(t), Ct));
+function we(a) {
+  const t = a.target.closest ? a.target.closest("[" + Bt + "]") : null;
+  !t || t === O || (O = t, ft = a, Se(), K = setTimeout(() => si(t), Vt));
 }
-function he(n) {
-  if (!C || (n.target.closest ? n.target.closest("[" + At + "]") : null) !== C)
+function Ee(a) {
+  if (!O || (a.target.closest ? a.target.closest("[" + Bt + "]") : null) !== O)
     return;
-  const e = n.relatedTarget;
-  e && typeof C.contains == "function" && C.contains(e) || z();
+  const e = a.relatedTarget;
+  e && typeof O.contains == "function" && O.contains(e) || W();
 }
-function nt() {
-  (N || C) && z();
+function _t() {
+  (K || O) && W();
 }
-function Oe(n) {
-  y() && (n && typeof n.delayMs == "number" && (Ct = n.delayMs), !at && (at = !0, document.addEventListener("mouseover", de, !0), document.addEventListener("mouseout", he, !0), document.addEventListener("mousedown", nt, !0), document.addEventListener("focus", nt, !0), document.addEventListener("scroll", z, !0)));
+function oi(a) {
+  S() && (a && typeof a.delayMs == "number" && (Vt = a.delayMs), !pt && (pt = !0, document.addEventListener("mouseover", we, !0), document.addEventListener("mouseout", Ee, !0), document.addEventListener("mousedown", _t, !0), document.addEventListener("focus", _t, !0), document.addEventListener("scroll", W, !0)));
 }
-function Ie() {
-  !y() || !at || (at = !1, z(), document.removeEventListener("mouseover", de, !0), document.removeEventListener("mouseout", he, !0), document.removeEventListener("mousedown", nt, !0), document.removeEventListener("focus", nt, !0), document.removeEventListener("scroll", z, !0), x && x.parentElement && x.parentElement.removeChild(x), x = null, Ct = oe);
+function ni() {
+  !S() || !pt || (pt = !1, W(), document.removeEventListener("mouseover", we, !0), document.removeEventListener("mouseout", Ee, !0), document.removeEventListener("mousedown", _t, !0), document.removeEventListener("focus", _t, !0), document.removeEventListener("scroll", W, !0), E && E.parentElement && E.parentElement.removeChild(E), E = null, Vt = ve);
 }
-const rs = { init: Oe, destroy: Ie };
-let Fe = 0;
-const V = [];
-class ls {
+const Vs = { init: oi, destroy: ni };
+let ai = 0;
+const G = [];
+class Te {
   constructor() {
     this.overlay = null, this.content = null, this.titleEl = null, this.messageEl = null, this.iconWrap = null, this.btnCancel = null, this.btnConfirm = null, this._fechar = null, this._ensureDom();
   }
   _ensureDom() {
-    if (!y())
+    if (!S())
       return;
     if (this.overlay) {
       this.overlay.isConnected || document.body.appendChild(this.overlay);
       return;
     }
     const t = document.createElement("div");
-    t.id = "dk-confirm-dialog-" + ++Fe, t.className = "dk-confirm-overlay dk-hidden", t.setAttribute("data-dk-confirm-dialog", ""), t.innerHTML = '<div class="dk-confirm-card" role="dialog" aria-modal="true" aria-labelledby="' + t.id + '-title"><div class="dk-confirm-body"><div class="dk-confirm-icon">' + g("help-circle") + '</div><h3 class="dk-confirm-title" id="' + t.id + '-title">Confirmação</h3><p class="dk-confirm-message"></p></div><div class="dk-confirm-actions"><button type="button" class="dk-confirm-btn dk-confirm-btn-ghost" data-action="cancel">Cancelar</button><button type="button" class="dk-confirm-btn dk-confirm-btn-primary" data-action="confirm">Confirmar</button></div></div>', document.body.appendChild(t), this.overlay = t, this.content = t.querySelector(".dk-confirm-card"), this.titleEl = t.querySelector(".dk-confirm-title"), this.messageEl = t.querySelector(".dk-confirm-message"), this.iconWrap = t.querySelector(".dk-confirm-icon"), this.btnCancel = t.querySelector('[data-action="cancel"]'), this.btnConfirm = t.querySelector('[data-action="confirm"]');
+    t.id = "dk-confirm-dialog-" + ++ai, t.className = "dk-confirm-overlay dk-hidden", t.setAttribute("data-dk-confirm-dialog", ""), t.innerHTML = '<div class="dk-confirm-card" role="dialog" aria-modal="true" aria-labelledby="' + t.id + '-title"><div class="dk-confirm-body"><div class="dk-confirm-icon">' + g("help-circle") + '</div><h3 class="dk-confirm-title" id="' + t.id + '-title">Confirmação</h3><p class="dk-confirm-message"></p></div><div class="dk-confirm-actions"><button type="button" class="dk-confirm-btn dk-confirm-btn-ghost" data-action="cancel">Cancelar</button><button type="button" class="dk-confirm-btn dk-confirm-btn-primary" data-action="confirm">Confirmar</button></div></div>', document.body.appendChild(t), this.overlay = t, this.content = t.querySelector(".dk-confirm-card"), this.titleEl = t.querySelector(".dk-confirm-title"), this.messageEl = t.querySelector(".dk-confirm-message"), this.iconWrap = t.querySelector(".dk-confirm-icon"), this.btnCancel = t.querySelector('[data-action="cancel"]'), this.btnConfirm = t.querySelector('[data-action="confirm"]');
   }
   /**
    * @param {'danger'|'warning'|'info'} type
@@ -278,18 +279,18 @@ class ls {
   open(t) {
     const e = t || {};
     return this._fechar && this._fechar(!1), this._ensureDom(), this.overlay ? (this.overlay.nextSibling && document.body.appendChild(this.overlay), new Promise((i) => {
-      const s = this._tema(e.type || "warning"), a = !!e.onlyOk;
-      this.titleEl.textContent = e.title || "Confirmação", this.messageEl.textContent = e.message || "", this.btnConfirm.textContent = e.confirmText || (a ? "Entendi" : "Confirmar"), this.btnCancel.textContent = e.cancelText || "Cancelar", this.iconWrap.className = "dk-confirm-icon " + s.iconClass, this._setIcon(s.icon), this.btnConfirm.className = "dk-confirm-btn " + s.confirmClass, this.btnCancel.classList.toggle("dk-hidden", a);
-      const o = (f) => {
+      const s = this._tema(e.type || "warning"), o = !!e.onlyOk;
+      this.titleEl.textContent = e.title || "Confirmação", this.messageEl.textContent = e.message || "", this.btnConfirm.textContent = e.confirmText || (o ? "Entendi" : "Confirmar"), this.btnCancel.textContent = e.cancelText || "Cancelar", this.iconWrap.className = "dk-confirm-icon " + s.iconClass, this._setIcon(s.icon), this.btnConfirm.className = "dk-confirm-btn " + s.confirmClass, this.btnCancel.classList.toggle("dk-hidden", o);
+      const n = (p) => {
         this._fechar = null;
-        const _ = V.indexOf(this);
-        _ !== -1 && V.splice(_, 1), this.overlay.classList.add("dk-hidden"), this.btnConfirm.removeEventListener("click", r), this.btnCancel.removeEventListener("click", l), this.overlay.removeEventListener("click", c), document.removeEventListener("keydown", d, !0), i(f);
-      }, r = () => o(!0), l = () => o(!1), c = (f) => {
-        f.target === this.overlay && o(a);
-      }, d = (f) => {
-        f.key !== "Escape" || V[V.length - 1] !== this || (f.preventDefault(), f.stopImmediatePropagation(), o(a));
+        const f = G.indexOf(this);
+        f !== -1 && G.splice(f, 1), this.overlay.classList.add("dk-hidden"), this.btnConfirm.removeEventListener("click", r), this.btnCancel.removeEventListener("click", l), this.overlay.removeEventListener("click", d), document.removeEventListener("keydown", c, !0), i(p);
+      }, r = () => n(!0), l = () => n(!1), d = (p) => {
+        p.target === this.overlay && n(o);
+      }, c = (p) => {
+        p.key !== "Escape" || G[G.length - 1] !== this || (p.preventDefault(), p.stopImmediatePropagation(), n(o));
       };
-      this._fechar = o, V.push(this), this.btnConfirm.addEventListener("click", r), this.btnCancel.addEventListener("click", l), this.overlay.addEventListener("click", c), document.addEventListener("keydown", d, !0), this.overlay.classList.remove("dk-hidden"), this.btnConfirm.focus();
+      this._fechar = n, G.push(this), this.btnConfirm.addEventListener("click", r), this.btnCancel.addEventListener("click", l), this.overlay.addEventListener("click", d), document.addEventListener("keydown", c, !0), this.overlay.classList.remove("dk-hidden"), this.btnConfirm.focus();
     })) : Promise.resolve(!1);
   }
   /**
@@ -311,8 +312,8 @@ class ls {
     this.close(), this.overlay && this.overlay.parentElement && this.overlay.parentElement.removeChild(this.overlay), this.overlay = null, this.content = null, this.titleEl = null, this.messageEl = null, this.iconWrap = null, this.btnCancel = null, this.btnConfirm = null;
   }
 }
-const ht = [10, 20, 50, 100];
-class cs {
+const yt = [10, 20, 50, 100];
+class ri {
   /** @param {PaginationOptions=} options */
   constructor(t) {
     this.options = t || {}, this._containerLigado = null, this._onClick = null, this._onChange = null;
@@ -330,7 +331,7 @@ class cs {
   }
   _tamanhos() {
     const t = this.options.pageSizes;
-    return Array.isArray(t) && t.length ? t : ht;
+    return Array.isArray(t) && t.length ? t : yt;
   }
   _menorTamanho() {
     return Math.min(...this._tamanhos());
@@ -339,7 +340,7 @@ class cs {
     return this.options.page || 1;
   }
   _pageSize() {
-    return this.options.pageSize || ht[1];
+    return this.options.pageSize || yt[1];
   }
   _total() {
     return this.options.total || 0;
@@ -348,10 +349,10 @@ class cs {
     return Math.max(1, Math.ceil(this._total() / this._pageSize()));
   }
   _renderHTML() {
-    const t = this._pagina(), e = this._pageSize(), i = this._total(), s = this._totalPaginas(), a = i === 0 ? 0 : (t - 1) * e + 1, o = Math.min(t * e, i), r = i <= e, l = this._tamanhos().map(
-      (f) => '<option value="' + f + '"' + (f === e ? " selected" : "") + ">" + f + "/página</option>"
-    ).join(""), c = '<span class="dk-pagination-info">' + a + "–" + o + " de " + i + "</span>", d = r ? c : '<button type="button" class="dk-pagination-btn" data-action="prev"' + (t <= 1 ? " disabled" : "") + ">" + g("chevron-left") + "<span>anterior</span></button>" + c + '<button type="button" class="dk-pagination-btn" data-action="next"' + (t >= s ? " disabled" : "") + "><span>próximo</span>" + g("chevron-right") + "</button>";
-    return '<div class="dk-pagination' + (r ? " dk-pagination--single-page" : "") + '">' + d + '<select class="dk-form-input dk-pagination-size" data-action="size" aria-label="Registros por página">' + l + "</select></div>";
+    const t = this._pagina(), e = this._pageSize(), i = this._total(), s = this._totalPaginas(), o = i === 0 ? 0 : (t - 1) * e + 1, n = Math.min(t * e, i), r = i <= e, l = this._tamanhos().map(
+      (p) => '<option value="' + p + '"' + (p === e ? " selected" : "") + ">" + p + "/página</option>"
+    ).join(""), d = '<span class="dk-pagination-info">' + o + "–" + n + " de " + i + "</span>", c = r ? d : '<button type="button" class="dk-pagination-btn" data-action="prev"' + (t <= 1 ? " disabled" : "") + ">" + g("chevron-left") + "<span>anterior</span></button>" + d + '<button type="button" class="dk-pagination-btn" data-action="next"' + (t >= s ? " disabled" : "") + "><span>próximo</span>" + g("chevron-right") + "</button>";
+    return '<div class="dk-pagination' + (r ? " dk-pagination--single-page" : "") + '">' + c + '<select class="dk-form-input dk-pagination-size" data-action="size" aria-label="Registros por página">' + l + "</select></div>";
   }
   /**
    * Delegacao no container: os listeners ficam no proprio container (que
@@ -367,7 +368,7 @@ class cs {
       s === "prev" && this._pagina() > 1 && this._disparar(this._pagina() - 1, this._pageSize()), s === "next" && this._pagina() < this._totalPaginas() && this._disparar(this._pagina() + 1, this._pageSize());
     }, this._onChange = (e) => {
       const i = e.target.closest('[data-action="size"]');
-      i && this._disparar(1, parseInt(i.value, 10) || ht[1]);
+      i && this._disparar(1, parseInt(i.value, 10) || yt[1]);
     }, t.addEventListener("click", this._onClick), t.addEventListener("change", this._onChange));
   }
   /** Solta os listeners do container. Idempotente. */
@@ -379,8 +380,8 @@ class cs {
     this.options.page = t, this.options.pageSize = e, typeof this.options.onPageChange == "function" && this.options.onPageChange({ page: t, pageSize: e });
   }
 }
-const Re = "Nenhuma informação.";
-class ds {
+const li = "Nenhuma informação.";
+class js {
   /** @param {InfoCardOptions=} options */
   constructor(t) {
     this.options = Object.assign({}, t), this.container = null;
@@ -394,7 +395,7 @@ class ds {
   mount(t) {
     if (t && (this.container = t), !this.container)
       return;
-    const e = this.options || {}, i = e.icon ? g(e.icon, { classe: "dk-info-card-icon" }) : "", s = e.emptyText == null ? Re : e.emptyText;
+    const e = this.options || {}, i = e.icon ? g(e.icon, { classe: "dk-info-card-icon" }) : "", s = e.emptyText == null ? li : e.emptyText;
     this.container.innerHTML = '<div class="dk-info-card"><div class="dk-info-card-header"><h3 class="dk-info-card-title">' + i + "<span>" + u(e.title) + "</span></h3>" + (e.actionsHtml ? '<div class="dk-info-card-actions">' + e.actionsHtml + "</div>" : "") + '</div><div class="dk-info-card-body" data-empty-text="' + h(s) + '">' + (e.bodyHtml || "") + "</div></div>";
   }
   /** Limpa o container. */
@@ -402,142 +403,142 @@ class ds {
     this.container && (this.container.innerHTML = ""), this.container = null;
   }
 }
-const He = Object.freeze(["neutral", "info", "success", "warning", "danger", "brand"]);
-function Rt(n) {
-  if (n == null || n === "")
+const di = Object.freeze(["neutral", "info", "success", "warning", "danger", "brand"]);
+function Yt(a) {
+  if (a == null || a === "")
     return null;
-  const t = String(n).trim();
+  const t = String(a).trim();
   return t && !/[;:{}"'<>\\]/.test(t) ? t : null;
 }
-function hs(n) {
-  const t = typeof n == "object" && n !== null ? n : { text: n };
+function Ks(a) {
+  const t = typeof a == "object" && a !== null ? a : { text: a };
   if (t.text == null || t.text === "")
     return "";
-  let i = "dk-badge dk-badge--" + (He.includes(t.variant) ? t.variant : "neutral");
+  let i = "dk-badge dk-badge--" + (di.includes(t.variant) ? t.variant : "neutral");
   t.className && (i += " " + t.className);
-  const s = [], a = Rt(t.color), o = Rt(t.background);
-  return a && s.push("--dk-badge-color:" + a), o && s.push("--dk-badge-bg:" + o), '<span class="' + h(i) + '"' + (s.length ? ' style="' + h(s.join(";")) + '"' : "") + (t.title ? ' title="' + h(t.title) + '"' : "") + ">" + h(String(t.text)) + "</span>";
+  const s = [], o = Yt(t.color), n = Yt(t.background);
+  return o && s.push("--dk-badge-color:" + o), n && s.push("--dk-badge-bg:" + n), '<span class="' + h(i) + '"' + (s.length ? ' style="' + h(s.join(";")) + '"' : "") + (t.title ? ' title="' + h(t.title) + '"' : "") + ">" + h(String(t.text)) + "</span>";
 }
-const ut = 240, U = 4;
-function D() {
-  y() && (document.querySelectorAll(".dk-custom-select-dropdown").forEach((n) => {
-    n.classList.add("dk-hidden"), n.style.cssText = "", n.parentNode === document.body && n._skHostWrapper && n._skHostWrapper.appendChild(n);
-  }), document.querySelectorAll(".dk-custom-select-trigger").forEach((n) => {
-    n.classList.remove("dk-custom-select-trigger--open"), n.setAttribute("aria-expanded", "false");
+const kt = 240, $ = 4;
+function R() {
+  S() && (document.querySelectorAll(".dk-custom-select-dropdown").forEach((a) => {
+    a.classList.add("dk-hidden"), a.style.cssText = "", a.parentNode === document.body && a._skHostWrapper && a._skHostWrapper.appendChild(a);
+  }), document.querySelectorAll(".dk-custom-select-trigger").forEach((a) => {
+    a.classList.remove("dk-custom-select-trigger--open"), a.setAttribute("aria-expanded", "false");
   }));
 }
-function Ne(n, t) {
-  const e = n.getBoundingClientRect(), i = window.innerHeight - e.bottom - U, s = e.top - U, a = i < Math.min(ut, t.scrollHeight || ut) && s > i, o = Math.min(ut, Math.max(120, a ? s : i));
-  t.style.position = "fixed", t.style.left = e.left + "px", t.style.width = Math.max(e.width, 120) + "px", t.style.maxHeight = o + "px", t.style.overflowY = "auto", t.style.right = "auto", t.style.margin = "0", a ? (t.style.top = "auto", t.style.bottom = window.innerHeight - e.top + U + "px") : (t.style.bottom = "auto", t.style.top = e.bottom + U + "px");
+function ci(a, t) {
+  const e = a.getBoundingClientRect(), i = window.innerHeight - e.bottom - $, s = e.top - $, o = i < Math.min(kt, t.scrollHeight || kt) && s > i, n = Math.min(kt, Math.max(120, o ? s : i));
+  t.style.position = "fixed", t.style.left = e.left + "px", t.style.width = Math.max(e.width, 120) + "px", t.style.maxHeight = n + "px", t.style.overflowY = "auto", t.style.right = "auto", t.style.margin = "0", o ? (t.style.top = "auto", t.style.bottom = window.innerHeight - e.top + $ + "px") : (t.style.bottom = "auto", t.style.top = e.bottom + $ + "px");
 }
-function qe(n, t, e) {
-  D(), t._skHostWrapper = e, document.body.appendChild(t), t.classList.remove("dk-hidden"), n.classList.add("dk-custom-select-trigger--open"), Ne(n, t);
+function hi(a, t, e) {
+  R(), t._skHostWrapper = e, document.body.appendChild(t), t.classList.remove("dk-hidden"), a.classList.add("dk-custom-select-trigger--open"), ci(a, t);
   const i = t.querySelector(".dk-custom-select-option--active");
   i && typeof i.scrollIntoView == "function" && i.scrollIntoView({ block: "nearest" });
 }
-function Be(n, t, e) {
-  Array.prototype.forEach.call(n.children, (i) => {
+function ui(a, t, e) {
+  Array.prototype.forEach.call(a.children, (i) => {
     i.classList.remove("dk-custom-select-option--active"), i.setAttribute("aria-selected", "false");
     const s = i.querySelector(".dk-custom-select-check");
     s && s.remove();
   }), t.classList.add("dk-custom-select-option--active"), t.setAttribute("aria-selected", "true"), t.innerHTML = '<span class="dk-custom-select-option-text">' + u(e) + "</span>" + g("check", { classe: "dk-custom-select-check" });
 }
-function dt(n, t) {
+function bt(a, t) {
   const e = t && t.disabledTitle || "Campo protegido";
-  if (!y())
+  if (!S())
     return;
-  (n || document).querySelectorAll("select.dk-form-input, select.form-input").forEach((a) => rt(a, e));
+  (a || document).querySelectorAll("select.dk-form-input, select.form-input").forEach((o) => gt(o, e));
 }
-function Ve(n, t) {
-  if (n._dkObserver && n._dkObserver.disconnect(), typeof MutationObserver != "function")
+function pi(a, t) {
+  if (a._dkObserver && a._dkObserver.disconnect(), typeof MutationObserver != "function")
     return;
   let e = !1;
   const i = new MutationObserver(() => {
     e || (e = !0, Promise.resolve().then(() => {
-      e = !1, n.isConnected && rt(n, t);
+      e = !1, a.isConnected && gt(a, t);
     }));
   });
-  i.observe(n, {
+  i.observe(a, {
     childList: !0,
     subtree: !0,
     characterData: !0,
     attributes: !0,
     attributeFilter: ["disabled", "label", "value"]
-  }), n._dkObserver = i;
+  }), a._dkObserver = i;
 }
-function Ht(n) {
-  const t = n.options[n.selectedIndex];
+function $t(a) {
+  const t = a.options[a.selectedIndex];
   return t ? t.text : "";
 }
-function rt(n, t) {
+function gt(a, t) {
   {
-    if (n.nextElementSibling && n.nextElementSibling.classList.contains("dk-custom-select-wrapper")) {
-      const c = n.nextElementSibling, d = c.querySelector(".dk-custom-select-dropdown");
-      d && d.parentNode === document.body && d.remove(), c.remove();
+    if (a.nextElementSibling && a.nextElementSibling.classList.contains("dk-custom-select-wrapper")) {
+      const d = a.nextElementSibling, c = d.querySelector(".dk-custom-select-dropdown");
+      c && c.parentNode === document.body && c.remove(), d.remove();
     }
-    document.querySelectorAll(".dk-custom-select-dropdown").forEach((c) => {
-      c._skSelect === n && c.remove();
-    }), n.classList.add("dk-hidden", "customized");
+    document.querySelectorAll(".dk-custom-select-dropdown").forEach((d) => {
+      d._skSelect === a && d.remove();
+    }), a.classList.add("dk-hidden", "customized");
     const e = document.createElement("div");
     e.className = "dk-custom-select-wrapper";
-    const i = n.options[n.selectedIndex], s = i ? i.text : "", a = document.createElement("button");
-    a.type = "button", a.className = "dk-form-input dk-custom-select-trigger", a.disabled = !!n.disabled, a.setAttribute("aria-haspopup", "listbox"), a.setAttribute("aria-expanded", "false"), n.disabled && (a.classList.add("dk-custom-select-trigger--disabled"), a.setAttribute("title", t)), a.innerHTML = '<span class="dk-custom-select-value">' + u(s) + "</span>" + g("chevron-down", { classe: "dk-custom-select-arrow" });
-    const o = document.createElement("div");
-    o.className = "dk-hidden dk-custom-select-dropdown dk-scrollbar", o.setAttribute("role", "listbox"), o._skSelect = n, o._skHostWrapper = e;
-    const r = (c, d) => {
-      n.disabled || (n.value = c.value, a.querySelector(".dk-custom-select-value").textContent = c.text, D(), a.setAttribute("aria-expanded", "false"), n.dispatchEvent(new Event("change", { bubbles: !0 })), Be(o, d, c.text));
+    const i = a.options[a.selectedIndex], s = i ? i.text : "", o = document.createElement("button");
+    o.type = "button", o.className = "dk-form-input dk-custom-select-trigger", o.disabled = !!a.disabled, o.setAttribute("aria-haspopup", "listbox"), o.setAttribute("aria-expanded", "false"), a.disabled && (o.classList.add("dk-custom-select-trigger--disabled"), o.setAttribute("title", t)), o.innerHTML = '<span class="dk-custom-select-value">' + u(s) + "</span>" + g("chevron-down", { classe: "dk-custom-select-arrow" });
+    const n = document.createElement("div");
+    n.className = "dk-hidden dk-custom-select-dropdown dk-scrollbar", n.setAttribute("role", "listbox"), n._skSelect = a, n._skHostWrapper = e;
+    const r = (d, c) => {
+      a.disabled || (a.value = d.value, o.querySelector(".dk-custom-select-value").textContent = d.text, R(), o.setAttribute("aria-expanded", "false"), a.dispatchEvent(new Event("change", { bubbles: !0 })), ui(n, c, d.text));
     };
-    Array.prototype.forEach.call(n.options, (c) => {
-      const d = document.createElement("div");
-      d.className = "dk-custom-select-option", d.setAttribute("role", "option"), d.tabIndex = -1, c.selected ? (d.classList.add("dk-custom-select-option--active"), d.setAttribute("aria-selected", "true"), d.innerHTML = '<span class="dk-custom-select-option-text">' + u(c.text) + "</span>" + g("check", { classe: "dk-custom-select-check" })) : (d.setAttribute("aria-selected", "false"), d.innerHTML = '<span class="dk-custom-select-option-text">' + u(c.text) + "</span>"), d.addEventListener("click", (f) => {
-        f.stopPropagation(), r(c, d);
-      }), o.appendChild(d);
+    Array.prototype.forEach.call(a.options, (d) => {
+      const c = document.createElement("div");
+      c.className = "dk-custom-select-option", c.setAttribute("role", "option"), c.tabIndex = -1, d.selected ? (c.classList.add("dk-custom-select-option--active"), c.setAttribute("aria-selected", "true"), c.innerHTML = '<span class="dk-custom-select-option-text">' + u(d.text) + "</span>" + g("check", { classe: "dk-custom-select-check" })) : (c.setAttribute("aria-selected", "false"), c.innerHTML = '<span class="dk-custom-select-option-text">' + u(d.text) + "</span>"), c.addEventListener("click", (p) => {
+        p.stopPropagation(), r(d, c);
+      }), n.appendChild(c);
     });
-    const l = () => !o.classList.contains("dk-hidden") && o.parentNode === document.body;
-    a.addEventListener("click", (c) => {
-      if (c.stopPropagation(), !(n.disabled || a.disabled)) {
+    const l = () => !n.classList.contains("dk-hidden") && n.parentNode === document.body;
+    o.addEventListener("click", (d) => {
+      if (d.stopPropagation(), !(a.disabled || o.disabled)) {
         if (l()) {
-          D(), a.setAttribute("aria-expanded", "false");
+          R(), o.setAttribute("aria-expanded", "false");
           return;
         }
-        if (a.querySelector(".dk-custom-select-value").textContent !== Ht(n)) {
-          rt(n, t);
-          const d = n.nextElementSibling, f = d && d.querySelector(".dk-custom-select-trigger");
-          f && f.click();
+        if (o.querySelector(".dk-custom-select-value").textContent !== $t(a)) {
+          gt(a, t);
+          const c = a.nextElementSibling, p = c && c.querySelector(".dk-custom-select-trigger");
+          p && p.click();
           return;
         }
-        qe(a, o, e), a.setAttribute("aria-expanded", "true");
+        hi(o, n, e), o.setAttribute("aria-expanded", "true");
       }
-    }), a.addEventListener("keydown", (c) => {
-      if (n.disabled)
+    }), o.addEventListener("keydown", (d) => {
+      if (a.disabled)
         return;
-      const d = Array.prototype.slice.call(o.children), f = n.selectedIndex;
-      if (c.key === "Escape") {
-        D(), a.setAttribute("aria-expanded", "false");
-        return;
-      }
-      if (c.key === "Enter" || c.key === " ") {
-        c.preventDefault(), a.click();
+      const c = Array.prototype.slice.call(n.children), p = a.selectedIndex;
+      if (d.key === "Escape") {
+        R(), o.setAttribute("aria-expanded", "false");
         return;
       }
-      let _ = -1;
-      c.key === "ArrowDown" ? _ = Math.min(d.length - 1, f + 1) : c.key === "ArrowUp" ? _ = Math.max(0, f - 1) : c.key === "Home" ? _ = 0 : c.key === "End" && (_ = d.length - 1), !(_ < 0 || _ === f || !d[_]) && (c.preventDefault(), r(n.options[_], d[_]));
-    }), e.appendChild(a), e.appendChild(o), n.parentNode.insertBefore(e, n.nextSibling), n._dkOnChange || (n._dkOnChange = () => {
-      const c = n.nextElementSibling, d = c && c.querySelector(".dk-custom-select-value");
-      d && d.textContent !== Ht(n) && rt(n, t);
-    }, n.addEventListener("change", n._dkOnChange)), Ve(n, t);
+      if (d.key === "Enter" || d.key === " ") {
+        d.preventDefault(), o.click();
+        return;
+      }
+      let f = -1;
+      d.key === "ArrowDown" ? f = Math.min(c.length - 1, p + 1) : d.key === "ArrowUp" ? f = Math.max(0, p - 1) : d.key === "Home" ? f = 0 : d.key === "End" && (f = c.length - 1), !(f < 0 || f === p || !c[f]) && (d.preventDefault(), r(a.options[f], c[f]));
+    }), e.appendChild(o), e.appendChild(n), a.parentNode.insertBefore(e, a.nextSibling), a._dkOnChange || (a._dkOnChange = () => {
+      const d = a.nextElementSibling, c = d && d.querySelector(".dk-custom-select-value");
+      c && c.textContent !== $t(a) && gt(a, t);
+    }, a.addEventListener("change", a._dkOnChange)), pi(a, t);
   }
 }
-y() && (document.addEventListener("click", D), window.addEventListener("resize", D), document.addEventListener("scroll", D, !0));
-dt.closeAll = D;
-const pt = 280, G = 4, ft = /* @__PURE__ */ new Set();
-function Nt(n) {
-  return String(n ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+S() && (document.addEventListener("click", R), window.addEventListener("resize", R), document.addEventListener("scroll", R, !0));
+bt.closeAll = R;
+const xt = 280, J = 4, St = /* @__PURE__ */ new Set();
+function Jt(a) {
+  return String(a ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
-function W(n, t) {
-  return n === t || String(n) === String(t);
+function Z(a, t) {
+  return a === t || String(a) === String(t);
 }
-class us {
+class zs {
   /** @param {MultiSelectOptions=} options */
   constructor(t) {
     this.options = Object.assign({}, t || {}), this._values = [], this._container = null, this._containerLigado = null, this._dropdown = null, this._busca = "", this._foco = -1, this._aberto = !1, this._onDocClick = this._onDocClick.bind(this), this._onScroll = this._onScroll.bind(this), this._onResize = () => this.close(), this._onKeydown = this._onKeydown.bind(this);
@@ -547,7 +548,7 @@ class us {
    * ---------------------------------------------------------------- */
   /** @param {HTMLElement} containerEl */
   mount(t) {
-    if (!(!t || !y()) && (this._container && this._container !== t && this.close(), this._container = t, this._values = this._normalizarValores(this.options.value), t.innerHTML = this._renderTrigger(), this._wireContainer(t), this._aberto || (this._dropdown = null), this._aberto)) {
+    if (!(!t || !S()) && (this._container && this._container !== t && this.close(), this._container = t, this._values = this._normalizarValores(this.options.value), t.innerHTML = this._renderTrigger(), this._wireContainer(t), this._aberto || (this._dropdown = null), this._aberto)) {
       if (this.options.disabled) {
         this.close();
         return;
@@ -566,7 +567,7 @@ class us {
   open() {
     if (this._aberto || !this._container || this.options.disabled)
       return;
-    ft.forEach((s) => s.close()), this._aberto = !0, ft.add(this), this._busca = "", this._foco = -1;
+    St.forEach((s) => s.close()), this._aberto = !0, St.add(this), this._busca = "", this._foco = -1;
     const t = this._garantirDropdown();
     document.body.appendChild(t), this._renderLista(), this._posicionar();
     const e = this._trigger();
@@ -577,7 +578,7 @@ class us {
   close() {
     if (!this._aberto)
       return;
-    this._aberto = !1, ft.delete(this), document.removeEventListener("click", this._onDocClick, !0), document.removeEventListener("scroll", this._onScroll, !0), window.removeEventListener("resize", this._onResize), this._dropdown && this._dropdown.parentNode && this._dropdown.parentNode.removeChild(this._dropdown);
+    this._aberto = !1, St.delete(this), document.removeEventListener("click", this._onDocClick, !0), document.removeEventListener("scroll", this._onScroll, !0), window.removeEventListener("resize", this._onResize), this._dropdown && this._dropdown.parentNode && this._dropdown.parentNode.removeChild(this._dropdown);
     const t = this._trigger();
     t && (t.classList.remove("dk-multi-select-trigger--open"), t.setAttribute("aria-expanded", "false"));
   }
@@ -600,14 +601,14 @@ class us {
   /** Mantem so valores que existem nas opcoes, na ordem das opcoes. */
   _normalizarValores(t) {
     const e = Array.isArray(t) ? t : [];
-    return this._itens().filter((i) => e.some((s) => W(s, i.value))).map((i) => i.value);
+    return this._itens().filter((i) => e.some((s) => Z(s, i.value))).map((i) => i.value);
   }
   _selecionado(t) {
-    return this._values.some((e) => W(e, t));
+    return this._values.some((e) => Z(e, t));
   }
   _visiveis() {
-    const t = Nt(this._busca).trim(), e = this._itens();
-    return t ? e.filter((i) => Nt(i.label).includes(t)) : e;
+    const t = Jt(this._busca).trim(), e = this._itens();
+    return t ? e.filter((i) => Jt(i.label).includes(t)) : e;
   }
   _mostrarTodos() {
     return this.options.showSelectAll !== !1 && this._visiveis().length > 0;
@@ -625,7 +626,7 @@ class us {
   _alternar(t) {
     if (this.options.disabled)
       return;
-    const e = this._selecionado(t) ? this._values.filter((i) => !W(i, t)) : this._values.concat([t]);
+    const e = this._selecionado(t) ? this._values.filter((i) => !Z(i, t)) : this._values.concat([t]);
     this._definir(e);
   }
   /**
@@ -637,7 +638,7 @@ class us {
       return;
     const t = this._visiveis(), e = t.every((s) => this._selecionado(s.value));
     let i;
-    e ? i = this._values.filter((s) => !t.some((a) => W(a.value, s))) : i = this._values.concat(t.map((s) => s.value)), this._definir(i);
+    e ? i = this._values.filter((s) => !t.some((o) => Z(o.value, s))) : i = this._values.concat(t.map((s) => s.value)), this._definir(i);
   }
   /* ------------------------------------------------------------------
    * Render
@@ -655,14 +656,14 @@ class us {
       return '<span class="dk-multi-select-placeholder">' + u(t.placeholder != null ? t.placeholder : "Selecione...") + "</span>";
     if (typeof t.maxTagCount == "number" && t.maxTagCount >= 0) {
       const r = i.slice(0, t.maxTagCount), l = s - r.length;
-      return '<span class="dk-multi-select-tags">' + r.map((c) => {
-        const d = e.indexOf(c);
-        return '<span class="dk-multi-select-tag"><span class="dk-multi-select-tag-text">' + u(c.label) + "</span>" + (t.disabled ? "" : '<span class="dk-multi-select-tag-remove" role="button" data-action="remove" data-index="' + d + '" aria-label="' + h("Remover " + c.label) + '">' + g("x") + "</span>") + "</span>";
+      return '<span class="dk-multi-select-tags">' + r.map((d) => {
+        const c = e.indexOf(d);
+        return '<span class="dk-multi-select-tag"><span class="dk-multi-select-tag-text">' + u(d.label) + "</span>" + (t.disabled ? "" : '<span class="dk-multi-select-tag-remove" role="button" data-action="remove" data-index="' + c + '" aria-label="' + h("Remover " + d.label) + '">' + g("x") + "</span>") + "</span>";
       }).join("") + (l > 0 ? '<span class="dk-multi-select-tag dk-multi-select-tag--more">+' + l + "</span>" : "") + "</span>";
     }
-    const a = t.allLabel != null ? t.allLabel : "Todos";
-    let o;
-    return a && s === e.length && e.length > 1 ? o = a : s === 1 ? o = i[0].label : o = (t.selectedText || "{count} selecionados").replace("{count}", String(s)), '<span class="dk-multi-select-summary">' + u(o) + "</span>";
+    const o = t.allLabel != null ? t.allLabel : "Todos";
+    let n;
+    return o && s === e.length && e.length > 1 ? n = o : s === 1 ? n = i[0].label : n = (t.selectedText || "{count} selecionados").replace("{count}", String(s)), '<span class="dk-multi-select-summary">' + u(n) + "</span>";
   }
   _atualizarTrigger() {
     const t = this._container && this._container.querySelector(".dk-multi-select-value");
@@ -679,8 +680,8 @@ class us {
         if (s.getAttribute("data-action") === "select-all")
           this._alternarTodos();
         else if (s.getAttribute("data-action") === "toggle") {
-          const a = this._itens()[Number(s.getAttribute("data-index"))];
-          a && this._alternar(a.value);
+          const o = this._itens()[Number(s.getAttribute("data-index"))];
+          o && this._alternar(o.value);
         }
       }
     }), e.addEventListener("mousedown", (i) => {
@@ -690,23 +691,23 @@ class us {
     }), e.addEventListener("keydown", this._onKeydown), this._dropdown = e, e;
   }
   _renderLista() {
-    const e = this._garantirDropdown().querySelector(".dk-multi-select-list"), i = this._itens(), s = this._visiveis(), a = this.options, o = this._linhas();
-    this._foco >= o.length && (this._foco = o.length - 1);
+    const e = this._garantirDropdown().querySelector(".dk-multi-select-list"), i = this._itens(), s = this._visiveis(), o = this.options, n = this._linhas();
+    this._foco >= n.length && (this._foco = n.length - 1);
     let r = 0;
     const l = () => r++ === this._foco ? " dk-multi-select-option--focused" : "";
     if (s.length === 0) {
-      e.innerHTML = '<div class="dk-multi-select-empty">' + u(a.emptyText != null ? a.emptyText : "Nenhuma opção encontrada") + "</div>";
+      e.innerHTML = '<div class="dk-multi-select-empty">' + u(o.emptyText != null ? o.emptyText : "Nenhuma opção encontrada") + "</div>";
       return;
     }
-    let c = "";
+    let d = "";
     if (this._mostrarTodos()) {
-      const d = s.filter((_) => this._selecionado(_.value)).length, f = d === 0 ? "none" : d === s.length ? "all" : "some";
-      c += '<div class="dk-multi-select-option dk-multi-select-all' + l() + '" role="option" data-action="select-all" aria-selected="' + (f === "all") + '"' + (f === "some" ? ' data-state="indeterminate"' : "") + ">" + this._checkbox(f) + '<span class="dk-multi-select-option-text">' + u(a.selectAllLabel != null ? a.selectAllLabel : "Selecionar todos") + "</span></div>";
+      const c = s.filter((f) => this._selecionado(f.value)).length, p = c === 0 ? "none" : c === s.length ? "all" : "some";
+      d += '<div class="dk-multi-select-option dk-multi-select-all' + l() + '" role="option" data-action="select-all" aria-selected="' + (p === "all") + '"' + (p === "some" ? ' data-state="indeterminate"' : "") + ">" + this._checkbox(p) + '<span class="dk-multi-select-option-text">' + u(o.selectAllLabel != null ? o.selectAllLabel : "Selecionar todos") + "</span></div>";
     }
-    c += s.map((d) => {
-      const f = this._selecionado(d.value);
-      return '<div class="dk-multi-select-option' + (f ? " dk-multi-select-option--selected" : "") + l() + '" role="option" data-action="toggle" data-index="' + i.indexOf(d) + '" aria-selected="' + f + '">' + this._checkbox(f ? "all" : "none") + '<span class="dk-multi-select-option-text">' + u(d.label) + "</span></div>";
-    }).join(""), e.innerHTML = c;
+    d += s.map((c) => {
+      const p = this._selecionado(c.value);
+      return '<div class="dk-multi-select-option' + (p ? " dk-multi-select-option--selected" : "") + l() + '" role="option" data-action="toggle" data-index="' + i.indexOf(c) + '" aria-selected="' + p + '">' + this._checkbox(p ? "all" : "none") + '<span class="dk-multi-select-option-text">' + u(c.label) + "</span></div>";
+    }).join(""), e.innerHTML = d;
   }
   /** @param {'none'|'some'|'all'} estado */
   _checkbox(t) {
@@ -717,8 +718,8 @@ class us {
     const t = this._trigger(), e = this._dropdown;
     if (!t || !e)
       return;
-    const i = t.getBoundingClientRect(), s = window.innerHeight - i.bottom - G, a = i.top - G, o = s < Math.min(pt, e.scrollHeight || pt) && a > s, r = Math.min(pt, Math.max(120, o ? a : s));
-    e.style.position = "fixed", e.style.left = i.left + "px", e.style.width = Math.max(i.width, 160) + "px", e.style.maxHeight = r + "px", o ? (e.style.top = "auto", e.style.bottom = window.innerHeight - i.top + G + "px", e.classList.add("dk-multi-select-dropdown--up")) : (e.style.bottom = "auto", e.style.top = i.bottom + G + "px", e.classList.remove("dk-multi-select-dropdown--up"));
+    const i = t.getBoundingClientRect(), s = window.innerHeight - i.bottom - J, o = i.top - J, n = s < Math.min(xt, e.scrollHeight || xt) && o > s, r = Math.min(xt, Math.max(120, n ? o : s));
+    e.style.position = "fixed", e.style.left = i.left + "px", e.style.width = Math.max(i.width, 160) + "px", e.style.maxHeight = r + "px", n ? (e.style.top = "auto", e.style.bottom = window.innerHeight - i.top + J + "px", e.classList.add("dk-multi-select-dropdown--up")) : (e.style.bottom = "auto", e.style.top = i.bottom + J + "px", e.classList.remove("dk-multi-select-dropdown--up"));
   }
   /* ------------------------------------------------------------------
    * Eventos
@@ -804,7 +805,7 @@ class us {
     t && (t.todos ? this._alternarTodos() : this._alternar(t.op.value));
   }
 }
-const H = "date", P = "datetime", T = "time", qt = /* @__PURE__ */ new Set(), et = ".dk-input-cal-wrap, .input-cal-wrap", ze = ".dk-btn-cal, .btn-cal", je = ".dk-date-picker.dk-date-picker--open", ue = {
+const j = "date", I = "datetime", D = "time", Zt = /* @__PURE__ */ new Set(), lt = ".dk-input-cal-wrap, .input-cal-wrap", fi = ".dk-btn-cal, .btn-cal", _i = ".dk-date-picker.dk-date-picker--open", Ce = {
   months: [
     "Janeiro",
     "Fevereiro",
@@ -827,21 +828,21 @@ const H = "date", P = "datetime", T = "time", qt = /* @__PURE__ */ new Set(), et
   hour: "Hora",
   minute: "Minuto"
 };
-let Bt = 0, Vt = !1;
-function wt() {
-  document.querySelectorAll(je).forEach((n) => n.classList.remove("dk-date-picker--open"));
+let Qt = 0, te = !1;
+function Rt() {
+  document.querySelectorAll(_i).forEach((a) => a.classList.remove("dk-date-picker--open"));
 }
-function Ke() {
-  Vt || (Vt = !0, document.addEventListener("click", (n) => {
-    n.target.closest(et) || wt();
-  }), document.addEventListener("keydown", (n) => {
-    n.key === "Escape" && wt();
+function gi() {
+  te || (te = !0, document.addEventListener("click", (a) => {
+    a.target.closest(lt) || Rt();
+  }), document.addEventListener("keydown", (a) => {
+    a.key === "Escape" && Rt();
   }));
 }
-class q {
+class z {
   /** @param {DatePickerOptions=} options */
   constructor(t) {
-    this.options = t || {}, this.texts = Object.assign({}, ue, this.options.texts || {}), this.pickerState = {}, this.fieldType = {}, this._listeners = [], this.activePickers = /* @__PURE__ */ new Set(), this._boundEl = /* @__PURE__ */ new Map(), y() && (Bt++, Ke());
+    this.options = t || {}, this.texts = Object.assign({}, Ce, this.options.texts || {}), this.pickerState = {}, this.fieldType = {}, this._listeners = [], this.activePickers = /* @__PURE__ */ new Set(), this._boundEl = /* @__PURE__ */ new Map(), S() && (Qt++, gi());
   }
   _on(t, e, i, s) {
     t.addEventListener(e, i), this._listeners.push({ el: t, type: e, fn: i, id: s });
@@ -856,30 +857,30 @@ class q {
    *   lista cai em 'date' com um console.warn (uma vez por tipo)
    */
   attachTo(t, e) {
-    if (!y())
+    if (!S())
       return;
     const i = typeof t == "string" ? document.getElementById(t) : t;
     if (!i)
       return;
-    i.id || (i.id = "dk-dp-" + ++Bt + "-" + Math.random().toString(36).slice(2, 8));
-    const s = i.id, a = e === P || e === T ? e : H;
-    if (e != null && e !== "" && e !== a && !qt.has(String(e)) && (qt.add(String(e)), typeof console < "u" && console.warn && console.warn('[DatePicker] tipo desconhecido "' + e + `" em attachTo: usando "date". Tipos aceitos: 'date', 'datetime', 'time'.`)), this.fieldType[s] = a, this._boundEl.get(s) === i)
+    i.id || (i.id = "dk-dp-" + ++Qt + "-" + Math.random().toString(36).slice(2, 8));
+    const s = i.id, o = e === I || e === D ? e : j;
+    if (e != null && e !== "" && e !== o && !Zt.has(String(e)) && (Zt.add(String(e)), typeof console < "u" && console.warn && console.warn('[DatePicker] tipo desconhecido "' + e + `" em attachTo: usando "date". Tipos aceitos: 'date', 'datetime', 'time'.`)), this.fieldType[s] = o, this._boundEl.get(s) === i)
       return;
-    const o = i.closest(et);
-    if (!o)
+    const n = i.closest(lt);
+    if (!n)
       return;
     this._boundEl.has(s) && this._unbindId(s), this._boundEl.set(s, i), this.activePickers.add(s);
-    const r = o.querySelector(ze);
+    const r = n.querySelector(fi);
     let l = document.getElementById("dk-date-picker-" + s);
-    l && l.parentElement !== o && (l.parentElement.removeChild(l), l = null), l || (l = document.createElement("div"), l.id = "dk-date-picker-" + s, l.className = "dk-date-picker", o.appendChild(l)), r && this._on(r, "click", (c) => {
-      c.stopPropagation(), !(i.disabled || r.disabled) && this.togglePicker(s);
-    }, s), this._on(i, "input", (c) => {
-      i.disabled || (c.target.value = this.maskInput(c.target.value, this.fieldType[s]));
+    l && l.parentElement !== n && (l.parentElement.removeChild(l), l = null), l || (l = document.createElement("div"), l.id = "dk-date-picker-" + s, l.className = "dk-date-picker", n.appendChild(l)), r && this._on(r, "click", (d) => {
+      d.stopPropagation(), !(i.disabled || r.disabled) && this.togglePicker(s);
+    }, s), this._on(i, "input", (d) => {
+      i.disabled || (d.target.value = this.maskInput(d.target.value, this.fieldType[s]));
     }, s), this._on(i, "blur", () => {
-      const c = this.parseValue(i.value, this.fieldType[s]);
-      i.value && !c ? o.classList.add("dk-invalid", "invalid") : (o.classList.remove("dk-invalid", "invalid"), c && (i.value = c));
-    }, s), this._on(i, "keydown", (c) => {
-      (c.key === "h" || c.key === "H") && (c.preventDefault(), i.value = this.nowStr(this.fieldType[s]), i.dispatchEvent(new Event("change", { bubbles: !0 })), this.closePicker(s));
+      const d = this.parseValue(i.value, this.fieldType[s]);
+      i.value && !d ? n.classList.add("dk-invalid", "invalid") : (n.classList.remove("dk-invalid", "invalid"), d && (i.value = d));
+    }, s), this._on(i, "keydown", (d) => {
+      (d.key === "h" || d.key === "H") && (d.preventDefault(), i.value = this.nowStr(this.fieldType[s]), i.dispatchEvent(new Event("change", { bubbles: !0 })), this.closePicker(s));
     }, s);
   }
   /** Solta os listeners deste picker e remove os popups que ele criou. */
@@ -890,23 +891,23 @@ class q {
     }), this.activePickers.clear(), this._boundEl.clear(), this.pickerState = {}, this.fieldType = {};
   }
   togglePicker(t) {
-    const e = this.fieldType[t] || H, i = document.getElementById("dk-date-picker-" + t);
+    const e = this.fieldType[t] || j, i = document.getElementById("dk-date-picker-" + t);
     if (!i)
       return;
     const s = i.classList.contains("dk-date-picker--open");
-    if (wt(), s)
+    if (Rt(), s)
       return;
-    const a = document.getElementById(t), o = /* @__PURE__ */ new Date(), r = this.parseValue(a.value, e);
-    let l = o, c = o.getHours(), d = o.getMinutes();
+    const o = document.getElementById(t), n = /* @__PURE__ */ new Date(), r = this.parseValue(o.value, e);
+    let l = n, d = n.getHours(), c = n.getMinutes();
     if (r)
-      if (e === T) {
-        const f = r.split(":");
-        c = +f[0], d = +f[1];
+      if (e === D) {
+        const p = r.split(":");
+        d = +p[0], c = +p[1];
       } else {
-        const f = r.split(" ");
-        if (l = this.parseFieldDate(f[0]), f[1]) {
-          const _ = f[1].split(":");
-          c = +_[0], d = +_[1];
+        const p = r.split(" ");
+        if (l = this.parseFieldDate(p[0]), p[1]) {
+          const f = p[1].split(":");
+          d = +f[0], c = +f[1];
         }
       }
     this.pickerState[t] = {
@@ -916,8 +917,8 @@ class q {
       selYear: l.getFullYear(),
       selMonth: l.getMonth(),
       selDay: l.getDate(),
-      hour: c,
-      minute: d
+      hour: d,
+      minute: c
     }, this.renderPicker(t), i.classList.add("dk-date-picker--open"), this.adjustAlignment(t);
   }
   /**
@@ -930,19 +931,19 @@ class q {
    * conteudo cortado e possivel - fugir para `position:fixed` na viewport.
    */
   adjustAlignment(t) {
-    const e = document.getElementById(t), i = e && e.closest(et), s = document.getElementById("dk-date-picker-" + t);
+    const e = document.getElementById(t), i = e && e.closest(lt), s = document.getElementById("dk-date-picker-" + t);
     if (!i || !s)
       return;
     s.classList.remove("dk-date-picker--right", "dk-date-picker--up", "dk-date-picker--fixed"), s.style.cssText = "";
-    const a = i.getBoundingClientRect(), o = Math.max(a.width, s.offsetWidth || 240, 240), r = this.clipLimit(i, "right");
-    a.left + o > r && s.classList.add("dk-date-picker--right");
-    const l = s.offsetHeight, d = this.clipLimit(i, "bottom") - a.bottom, f = a.top - this.clipLimit(i, "top");
-    if (!(d >= l + 4)) {
-      if (f >= l + 4) {
+    const o = i.getBoundingClientRect(), n = Math.max(o.width, s.offsetWidth || 240, 240), r = this.clipLimit(i, "right");
+    o.left + n > r && s.classList.add("dk-date-picker--right");
+    const l = s.offsetHeight, c = this.clipLimit(i, "bottom") - o.bottom, p = o.top - this.clipLimit(i, "top");
+    if (!(c >= l + 4)) {
+      if (p >= l + 4) {
         s.classList.add("dk-date-picker--up");
         return;
       }
-      this.ancestorAllowsScroll(i) || this._fixarNaViewport(s, a, o, l);
+      this.ancestorAllowsScroll(i) || this._fixarNaViewport(s, o, n, l);
     }
   }
   /**
@@ -970,9 +971,9 @@ class q {
    */
   _fixarNaViewport(t, e, i, s) {
     t.classList.add("dk-date-picker--fixed");
-    const a = document.documentElement.clientWidth, o = document.documentElement.clientHeight, r = Math.max(8, Math.min(e.left, a - i - 8));
+    const o = document.documentElement.clientWidth, n = document.documentElement.clientHeight, r = Math.max(8, Math.min(e.left, o - i - 8));
     let l = e.bottom + 4;
-    l + s > o && (l = e.top - s - 4), l = Math.max(8, Math.min(l, o - s - 8)), t.style.position = "fixed", t.style.left = r + "px", t.style.top = l + "px", t.style.right = "auto", t.style.bottom = "auto", t.style.width = i + "px";
+    l + s > n && (l = e.top - s - 4), l = Math.max(8, Math.min(l, n - s - 8)), t.style.position = "fixed", t.style.left = r + "px", t.style.top = l + "px", t.style.right = "auto", t.style.bottom = "auto", t.style.width = i + "px";
   }
   /**
    * Borda do primeiro ancestral com overflow != visible nesse lado (em
@@ -999,39 +1000,39 @@ class q {
     if (!e || !i)
       return;
     const s = e.type;
-    let a = "";
-    s !== T && (a += this.buildCalendarHtml(e)), s !== H && (a += this.buildTimeRowHtml(e), a += this.buildActionsHtml()), i.innerHTML = a, s !== T && (i.querySelector(".dk-date-picker-prev-month").onclick = (o) => {
-      o.stopPropagation(), this.shiftMonth(t, -1);
-    }, i.querySelector(".dk-date-picker-next-month").onclick = (o) => {
-      o.stopPropagation(), this.shiftMonth(t, 1);
-    }, i.querySelectorAll(".dk-date-picker-day:not(.dk-date-picker-day--empty)").forEach((o) => {
-      o.onclick = (r) => {
-        r.stopPropagation(), this.pickDay(t, parseInt(o.dataset.day, 10));
+    let o = "";
+    s !== D && (o += this.buildCalendarHtml(e)), s !== j && (o += this.buildTimeRowHtml(e), o += this.buildActionsHtml()), i.innerHTML = o, s !== D && (i.querySelector(".dk-date-picker-prev-month").onclick = (n) => {
+      n.stopPropagation(), this.shiftMonth(t, -1);
+    }, i.querySelector(".dk-date-picker-next-month").onclick = (n) => {
+      n.stopPropagation(), this.shiftMonth(t, 1);
+    }, i.querySelectorAll(".dk-date-picker-day:not(.dk-date-picker-day--empty)").forEach((n) => {
+      n.onclick = (r) => {
+        r.stopPropagation(), this.pickDay(t, parseInt(n.dataset.day, 10));
       };
-    })), s !== H && (i.querySelector(".dk-date-picker-hour").onchange = function() {
+    })), s !== j && (i.querySelector(".dk-date-picker-hour").onchange = function() {
       e.hour = +this.value;
     }, i.querySelector(".dk-date-picker-minute").onchange = function() {
       e.minute = +this.value;
-    }, i.querySelector('[data-action="now"]').onclick = (o) => {
-      o.stopPropagation(), this.setNow(t);
-    }, i.querySelector('[data-action="ok"]').onclick = (o) => {
-      o.stopPropagation(), this.commit(t);
+    }, i.querySelector('[data-action="now"]').onclick = (n) => {
+      n.stopPropagation(), this.setNow(t);
+    }, i.querySelector('[data-action="ok"]').onclick = (n) => {
+      n.stopPropagation(), this.commit(t);
     });
   }
   buildCalendarHtml(t) {
-    const e = /* @__PURE__ */ new Date(), i = new Date(t.navYear, t.navMonth, 1).getDay(), s = new Date(t.navYear, t.navMonth + 1, 0).getDate(), a = this.texts;
-    let o = '<div class="dk-date-picker-nav"><button type="button" class="dk-date-picker-prev-month" aria-label="' + h(a.prevMonth) + '">&#8249;</button><span class="dk-date-picker-month-label">' + u(a.months[t.navMonth]) + " " + t.navYear + '</span><button type="button" class="dk-date-picker-next-month" aria-label="' + h(a.nextMonth) + '">&#8250;</button></div><div class="dk-date-picker-grid">';
-    a.weekdays.forEach((r) => {
-      o += '<span class="dk-date-picker-weekday">' + u(r) + "</span>";
+    const e = /* @__PURE__ */ new Date(), i = new Date(t.navYear, t.navMonth, 1).getDay(), s = new Date(t.navYear, t.navMonth + 1, 0).getDate(), o = this.texts;
+    let n = '<div class="dk-date-picker-nav"><button type="button" class="dk-date-picker-prev-month" aria-label="' + h(o.prevMonth) + '">&#8249;</button><span class="dk-date-picker-month-label">' + u(o.months[t.navMonth]) + " " + t.navYear + '</span><button type="button" class="dk-date-picker-next-month" aria-label="' + h(o.nextMonth) + '">&#8250;</button></div><div class="dk-date-picker-grid">';
+    o.weekdays.forEach((r) => {
+      n += '<span class="dk-date-picker-weekday">' + u(r) + "</span>";
     });
     for (let r = 0; r < i; r++)
-      o += '<span class="dk-date-picker-day dk-date-picker-day--empty"></span>';
+      n += '<span class="dk-date-picker-day dk-date-picker-day--empty"></span>';
     for (let r = 1; r <= s; r++) {
       let l = "dk-date-picker-day";
-      const c = r === e.getDate() && t.navMonth === e.getMonth() && t.navYear === e.getFullYear(), d = r === t.selDay && t.navMonth === t.selMonth && t.navYear === t.selYear;
-      c && (l += " dk-date-picker-day--today"), d && (l += " dk-date-picker-day--selected"), o += '<button type="button" class="' + l + '" data-day="' + r + '">' + r + "</button>";
+      const d = r === e.getDate() && t.navMonth === e.getMonth() && t.navYear === e.getFullYear(), c = r === t.selDay && t.navMonth === t.selMonth && t.navYear === t.selYear;
+      d && (l += " dk-date-picker-day--today"), c && (l += " dk-date-picker-day--selected"), n += '<button type="button" class="' + l + '" data-day="' + r + '">' + r + "</button>";
     }
-    return o += "</div>", o;
+    return n += "</div>", n;
   }
   buildTimeRowHtml(t) {
     let e = "", i = "";
@@ -1050,24 +1051,24 @@ class q {
   }
   pickDay(t, e) {
     const i = this.pickerState[t];
-    i.selDay = e, i.selMonth = i.navMonth, i.selYear = i.navYear, i.type === H ? this.commit(t) : this.renderPicker(t);
+    i.selDay = e, i.selMonth = i.navMonth, i.selYear = i.navYear, i.type === j ? this.commit(t) : this.renderPicker(t);
   }
   setNow(t) {
     const e = this.pickerState[t], i = /* @__PURE__ */ new Date();
-    e.hour = i.getHours(), e.minute = i.getMinutes(), e.type === P && (e.navYear = i.getFullYear(), e.selYear = i.getFullYear(), e.navMonth = i.getMonth(), e.selMonth = i.getMonth(), e.selDay = i.getDate()), this.renderPicker(t);
+    e.hour = i.getHours(), e.minute = i.getMinutes(), e.type === I && (e.navYear = i.getFullYear(), e.selYear = i.getFullYear(), e.navMonth = i.getMonth(), e.selMonth = i.getMonth(), e.selDay = i.getDate()), this.renderPicker(t);
   }
   commit(t) {
     const e = this.pickerState[t], i = document.getElementById(t);
     let s;
-    if (e.type === T)
+    if (e.type === D)
       s = this.pad(e.hour) + ":" + this.pad(e.minute);
     else {
-      const o = this.pad(e.selDay) + "/" + this.pad(e.selMonth + 1) + "/" + e.selYear;
-      s = e.type === P ? o + " " + this.pad(e.hour) + ":" + this.pad(e.minute) : o;
+      const n = this.pad(e.selDay) + "/" + this.pad(e.selMonth + 1) + "/" + e.selYear;
+      s = e.type === I ? n + " " + this.pad(e.hour) + ":" + this.pad(e.minute) : n;
     }
     i.value = s;
-    const a = i.closest(et);
-    a && a.classList.remove("dk-invalid", "invalid"), i.dispatchEvent(new Event("change", { bubbles: !0 })), this.closePicker(t);
+    const o = i.closest(lt);
+    o && o.classList.remove("dk-invalid", "invalid"), i.dispatchEvent(new Event("change", { bubbles: !0 })), this.closePicker(t);
   }
   /**
    * Normaliza um valor digitado, ou null se invalido.
@@ -1078,14 +1079,14 @@ class q {
   parseValue(t, e) {
     if (!t)
       return null;
-    if (e === T)
+    if (e === D)
       return this.parseTimeOnly(t);
-    if (e === P) {
+    if (e === I) {
       const i = t.trim().split(/\s+/), s = this.parseDateOnly(i[0]);
       if (!s)
         return null;
-      const a = this.parseTimeOnly(i[1] || "00:00");
-      return a ? s + " " + a : null;
+      const o = this.parseTimeOnly(i[1] || "00:00");
+      return o ? s + " " + o : null;
     }
     return this.parseDateOnly(t);
   }
@@ -1095,8 +1096,8 @@ class q {
     const e = t.trim().replace(/[.\s]/g, "/").replace(/-/g, "/").replace(/\//g, "");
     if (!/^\d{8}$/.test(e))
       return null;
-    const i = e.substring(0, 2), s = e.substring(2, 4), a = e.substring(4, 8), o = new Date(+a, +s - 1, +i);
-    return o.getFullYear() === +a && o.getMonth() === +s - 1 && o.getDate() === +i ? this.pad(i) + "/" + this.pad(s) + "/" + a : null;
+    const i = e.substring(0, 2), s = e.substring(2, 4), o = e.substring(4, 8), n = new Date(+o, +s - 1, +i);
+    return n.getFullYear() === +o && n.getMonth() === +s - 1 && n.getDate() === +i ? this.pad(i) + "/" + this.pad(s) + "/" + o : null;
   }
   parseTimeOnly(t) {
     if (!t)
@@ -1119,12 +1120,12 @@ class q {
    */
   maskInput(t, e) {
     let i = t.replace(/\D/g, "");
-    if (e === T)
+    if (e === D)
       return i = i.slice(0, 4), i.length >= 3 ? i.slice(0, 2) + ":" + i.slice(2) : i;
-    if (e === P) {
+    if (e === I) {
       i = i.slice(0, 12);
-      const s = this.maskDatePart(i.slice(0, 8)), a = i.slice(8);
-      return a.length ? s + " " + (a.length >= 3 ? a.slice(0, 2) + ":" + a.slice(2) : a) : s;
+      const s = this.maskDatePart(i.slice(0, 8)), o = i.slice(8);
+      return o.length ? s + " " + (o.length >= 3 ? o.slice(0, 2) + ":" + o.slice(2) : o) : s;
     }
     return this.maskDatePart(i.slice(0, 8));
   }
@@ -1137,15 +1138,15 @@ class q {
   /** Valor de "agora" no formato do tipo. */
   nowStr(t) {
     const e = /* @__PURE__ */ new Date(), i = this.pad(e.getDate()) + "/" + this.pad(e.getMonth() + 1) + "/" + e.getFullYear(), s = this.pad(e.getHours()) + ":" + this.pad(e.getMinutes());
-    return t === T ? s : t === P ? i + " " + s : i;
+    return t === D ? s : t === I ? i + " " + s : i;
   }
 }
-q.TYPE_DATE = H;
-q.TYPE_DATETIME = P;
-q.TYPE_TIME = T;
-q.DEFAULT_TEXTS = ue;
-let Ue = 0;
-const E = {
+z.TYPE_DATE = j;
+z.TYPE_DATETIME = I;
+z.TYPE_TIME = D;
+z.DEFAULT_TEXTS = Ce;
+let mi = 0;
+const C = {
   title: "Pesquisa",
   placeholder: "Buscar por código ou descrição...",
   codeLabel: "Código",
@@ -1154,19 +1155,19 @@ const E = {
   selectText: "Selecionar",
   hiddenIdTooltip: "Código sistêmico"
 };
-class Ge {
+class jt {
   constructor() {
     this.overlay = null, this.titleEl = null, this.inputEl = null, this.tbodyEl = null, this.closeBtn = null, this.options = {}, this.allItems = [], this._dadosVisiveis = [], this._elementoAnterior = null, this._buscaAtual = 0, this._ensureDom();
   }
   _ensureDom() {
-    if (!y())
+    if (!S())
       return;
     if (this.overlay) {
       this.overlay.isConnected || document.body.appendChild(this.overlay);
       return;
     }
-    const t = "dk-search-modal-" + ++Ue, e = t + "-title", i = document.createElement("div");
-    i.id = t, i.className = "dk-search-modal-overlay dk-hidden", i.setAttribute("data-dk-search-modal", ""), i.innerHTML = '<div class="dk-search-modal-card" role="dialog" aria-modal="true" aria-labelledby="' + e + '"><div class="dk-search-modal-header"><h3 class="dk-search-modal-title" id="' + e + '">' + u(E.title) + '</h3><button type="button" class="dk-search-modal-close" aria-label="Fechar">' + g("x") + '</button></div><div class="dk-search-modal-search"><span class="dk-search-modal-search-icon" aria-hidden="true">' + g("search") + '</span><input type="text" class="dk-form-input dk-search-modal-input" id="' + t + '-input" placeholder="' + h(E.placeholder) + '" autocomplete="off"></div><div class="dk-search-modal-body dk-scrollbar"><table class="dk-search-modal-table"><thead><tr><th class="dk-search-modal-th dk-search-modal-th--code">' + u(E.codeLabel) + '</th><th class="dk-search-modal-th">' + u(E.descriptionLabel) + '</th><th class="dk-search-modal-th dk-search-modal-th--action"></th></tr></thead><tbody class="dk-search-modal-tbody"></tbody></table></div></div>', document.body.appendChild(i), this.overlay = i, this.titleEl = i.querySelector(".dk-search-modal-title"), this.inputEl = i.querySelector(".dk-search-modal-input"), this.tbodyEl = i.querySelector(".dk-search-modal-tbody"), this.closeBtn = i.querySelector(".dk-search-modal-close"), this._wireEvents();
+    const t = "dk-search-modal-" + ++mi, e = t + "-title", i = document.createElement("div");
+    i.id = t, i.className = "dk-search-modal-overlay dk-hidden", i.setAttribute("data-dk-search-modal", ""), i.innerHTML = '<div class="dk-search-modal-card" role="dialog" aria-modal="true" aria-labelledby="' + e + '"><div class="dk-search-modal-header"><h3 class="dk-search-modal-title" id="' + e + '">' + u(C.title) + '</h3><button type="button" class="dk-search-modal-close" aria-label="Fechar">' + g("x") + '</button></div><div class="dk-search-modal-search"><span class="dk-search-modal-search-icon" aria-hidden="true">' + g("search") + '</span><input type="text" class="dk-form-input dk-search-modal-input" id="' + t + '-input" placeholder="' + h(C.placeholder) + '" autocomplete="off"></div><div class="dk-search-modal-body dk-scrollbar"><table class="dk-search-modal-table"><thead><tr><th class="dk-search-modal-th dk-search-modal-th--code">' + u(C.codeLabel) + '</th><th class="dk-search-modal-th">' + u(C.descriptionLabel) + '</th><th class="dk-search-modal-th dk-search-modal-th--action"></th></tr></thead><tbody class="dk-search-modal-tbody"></tbody></table></div></div>', document.body.appendChild(i), this.overlay = i, this.titleEl = i.querySelector(".dk-search-modal-title"), this.inputEl = i.querySelector(".dk-search-modal-input"), this.tbodyEl = i.querySelector(".dk-search-modal-tbody"), this.closeBtn = i.querySelector(".dk-search-modal-close"), this._wireEvents();
   }
   /**
    * Ligados UMA vez, no elemento que sobrevive ao innerHTML das linhas ser
@@ -1208,17 +1209,17 @@ class Ge {
     let s;
     try {
       s = this.options.onSearch(t, { isCurrent: i });
-    } catch (a) {
-      console.error("[SearchModal] onSearch falhou:", a);
+    } catch (o) {
+      console.error("[SearchModal] onSearch falhou:", o);
       return;
     }
     if (Array.isArray(s)) {
       this.renderData(s);
       return;
     }
-    s && typeof s.then == "function" && s.then((a) => {
-      Array.isArray(a) && i() && this.renderData(a);
-    }, (a) => console.error("[SearchModal] onSearch falhou:", a));
+    s && typeof s.then == "function" && s.then((o) => {
+      Array.isArray(o) && i() && this.renderData(o);
+    }, (o) => console.error("[SearchModal] onSearch falhou:", o));
   }
   /** @param {number} indice posicao na lista VISIVEL */
   _selecionar(t) {
@@ -1234,9 +1235,9 @@ class Ge {
   open(t) {
     if (this._ensureDom(), !this.overlay)
       return;
-    this.options = t || {}, this._buscaAtual++, this.allItems = this.options.items || [], this._elementoAnterior = document.activeElement, this.titleEl.textContent = this.options.title || E.title, this.inputEl.value = "", this.inputEl.setAttribute("placeholder", this.options.placeholder || E.placeholder);
+    this.options = t || {}, this._buscaAtual++, this.allItems = this.options.items || [], this._elementoAnterior = document.activeElement, this.titleEl.textContent = this.options.title || C.title, this.inputEl.value = "", this.inputEl.setAttribute("placeholder", this.options.placeholder || C.placeholder);
     const e = this.overlay.querySelectorAll(".dk-search-modal-th");
-    e[0].textContent = this.options.codeLabel || E.codeLabel, e[1].textContent = this.options.descriptionLabel || E.descriptionLabel, this.renderData(this.allItems), this.overlay.classList.remove("dk-hidden"), this.inputEl.focus();
+    e[0].textContent = this.options.codeLabel || C.codeLabel, e[1].textContent = this.options.descriptionLabel || C.descriptionLabel, this.renderData(this.allItems), this.overlay.classList.remove("dk-hidden"), this.inputEl.focus();
   }
   /** @returns {boolean} */
   isOpen() {
@@ -1258,13 +1259,13 @@ class Ge {
     this._dadosVisiveis = e;
     const i = this.options;
     if (!e.length) {
-      this.tbodyEl.innerHTML = '<tr><td colspan="3" class="dk-search-modal-empty">' + u(i.emptyText || E.emptyText) + "</td></tr>";
+      this.tbodyEl.innerHTML = '<tr><td colspan="3" class="dk-search-modal-empty">' + u(i.emptyText || C.emptyText) + "</td></tr>";
       return;
     }
-    const s = u(i.selectText || E.selectText), a = h(i.hiddenIdTooltip || E.hiddenIdTooltip);
-    this.tbodyEl.innerHTML = e.map((o, r) => {
-      const l = o.hiddenId != null && o.hiddenId !== "";
-      return '<tr class="dk-search-modal-row" data-index="' + r + '" tabindex="0"><td class="dk-search-modal-td dk-search-modal-td--code"><div class="dk-search-modal-code">' + u(String(o.code)) + "</div>" + (l ? '<div class="dk-search-modal-hidden-id" data-dk-tooltip="' + a + '">' + u(String(o.hiddenId)) + "</div>" : "") + '</td><td class="dk-search-modal-td dk-search-modal-td--description">' + u(String(o.description)) + '</td><td class="dk-search-modal-td dk-search-modal-td--action"><span class="dk-search-modal-select-btn">' + s + "</span></td></tr>";
+    const s = u(i.selectText || C.selectText), o = h(i.hiddenIdTooltip || C.hiddenIdTooltip);
+    this.tbodyEl.innerHTML = e.map((n, r) => {
+      const l = n.hiddenId != null && n.hiddenId !== "";
+      return '<tr class="dk-search-modal-row" data-index="' + r + '" tabindex="0"><td class="dk-search-modal-td dk-search-modal-td--code"><div class="dk-search-modal-code">' + u(String(n.code)) + "</div>" + (l ? '<div class="dk-search-modal-hidden-id" data-dk-tooltip="' + o + '">' + u(String(n.hiddenId)) + "</div>" : "") + '</td><td class="dk-search-modal-td dk-search-modal-td--description">' + u(String(n.description)) + '</td><td class="dk-search-modal-td dk-search-modal-td--action"><span class="dk-search-modal-select-btn">' + s + "</span></td></tr>";
     }).join("");
   }
   /** Filtro client-side sobre `items` - code, description e hiddenId. */
@@ -1284,8 +1285,8 @@ class Ge {
     this._buscaAtual++, this.overlay && this.overlay.parentElement && this.overlay.parentElement.removeChild(this.overlay), this.overlay = null, this.tbodyEl = null, this.inputEl = null, this.titleEl = null, this.closeBtn = null, this._dadosVisiveis = [];
   }
 }
-Ge.DEFAULTS = E;
-const _t = 280, Y = 8, We = 220, gt = [
+jt.DEFAULTS = C;
+const wt = 280, Q = 8, bi = 220, Et = [
   { value: "contains", label: "Contém", needsValue: !0 },
   { value: "equals", label: "Igual a", needsValue: !0 },
   { value: "notEquals", label: "Diferente de", needsValue: !0 },
@@ -1296,13 +1297,13 @@ const _t = 280, Y = 8, We = 220, gt = [
   { value: "empty", label: "Está vazio", needsValue: !1 },
   { value: "notEmpty", label: "Não está vazio", needsValue: !1 }
 ];
-class Ye {
+class vi {
   constructor() {
     this.options = {}, this._el = null, this._valoresTodos = [], this._selecionadas = [], this._buscaValores = "", this._condicao = "contains", this._valorCondicao = "", this._onDocMouseDown = null, this._onKeyDown = null, this._onScrollResize = null;
   }
   /** @param {ColumnFilterOptions} options */
   open(t) {
-    if (!y())
+    if (!S())
       return;
     this.close(), this.options = t || {}, this._valoresTodos = (this.options.values || []).map((i) => ({
       ...i,
@@ -1343,9 +1344,9 @@ class Ye {
       return;
     const t = this.options.anchorEl.getBoundingClientRect(), e = t.bottom + 6;
     let i = window.innerWidth - t.right;
-    i + _t > window.innerWidth - Y && (i = Math.max(Y, window.innerWidth - _t - Y));
-    const s = window.innerHeight - e - Y;
-    s < We && t.top > s ? (this._el.style.top = "", this._el.style.bottom = window.innerHeight - t.top + 6 + "px") : (this._el.style.bottom = "", this._el.style.top = e + "px"), this._el.style.right = i + "px", this._el.style.width = _t + "px";
+    i + wt > window.innerWidth - Q && (i = Math.max(Q, window.innerWidth - wt - Q));
+    const s = window.innerHeight - e - Q;
+    s < bi && t.top > s ? (this._el.style.top = "", this._el.style.bottom = window.innerHeight - t.top + 6 + "px") : (this._el.style.bottom = "", this._el.style.top = e + "px"), this._el.style.right = i + "px", this._el.style.width = wt + "px";
   }
   /* --------------------------------------------------------------- estado */
   /** @returns {ColumnFilterValue[]} */
@@ -1368,7 +1369,7 @@ class Ye {
   }
   /* --------------------------------------------------------------- render */
   _render() {
-    const t = gt.find((i) => i.value === this._condicao) || gt[0], e = gt.map(
+    const t = Et.find((i) => i.value === this._condicao) || Et[0], e = Et.map(
       (i) => '<option value="' + i.value + '"' + (i.value === this._condicao ? " selected" : "") + ">" + u(i.label) + "</option>"
     ).join("");
     this._el.innerHTML = '<div class="dk-column-filter-header"><span class="dk-column-filter-title">Filtrar: <strong>' + u(this.options.label || "") + '</strong></span><button type="button" class="dk-column-filter-close" data-action="close" aria-label="Fechar">' + g("x") + '</button></div><div class="dk-column-filter-body dk-scrollbar"><div class="dk-column-filter-section"><span class="dk-column-filter-label">Condição</span><select class="dk-form-input dk-column-filter-condition" data-action="condition" aria-label="Condição">' + e + "</select>" + (t.needsValue ? '<input type="text" class="dk-form-input dk-column-filter-value" data-action="condition-value" placeholder="Valor" value="' + h(this._valorCondicao) + '">' : "") + '</div><div class="dk-column-filter-section"><span class="dk-column-filter-label">Valores</span><input type="text" class="dk-form-input dk-column-filter-search" data-action="search" placeholder="Pesquisar valores..." value="' + h(this._buscaValores) + '"><label class="dk-column-filter-item dk-column-filter-item--all"><input type="checkbox" class="dk-checkbox" data-action="all"' + (this._todasMarcadas() ? " checked" : "") + '><span class="dk-column-filter-item-label">(Selecionar todos)</span></label><div class="dk-column-filter-list dk-scrollbar" data-role="list">' + this._renderItens() + '</div><p class="dk-column-filter-count" data-role="count">' + this._textoContagem() + '</p></div></div><div class="dk-column-filter-footer"><button type="button" class="dk-column-filter-btn" data-action="clear"' + (this._semFiltroAtivo() ? " disabled" : "") + '>Limpar filtro</button><button type="button" class="dk-column-filter-btn dk-column-filter-btn--primary" data-action="apply">Aplicar</button></div>';
@@ -1419,10 +1420,10 @@ class Ye {
         return;
       }
       if (i.matches("[data-value]")) {
-        const s = i.getAttribute("data-value"), a = this._selecionadas.indexOf(s);
-        i.checked && a < 0 ? this._selecionadas.push(s) : !i.checked && a >= 0 && this._selecionadas.splice(a, 1);
-        const o = t.querySelector('[data-role="count"]');
-        o && (o.textContent = this._textoContagem());
+        const s = i.getAttribute("data-value"), o = this._selecionadas.indexOf(s);
+        i.checked && o < 0 ? this._selecionadas.push(s) : !i.checked && o >= 0 && this._selecionadas.splice(o, 1);
+        const n = t.querySelector('[data-role="count"]');
+        n && (n.textContent = this._textoContagem());
         const r = t.querySelector('[data-action="all"]');
         r && (r.checked = this._todasMarcadas());
         const l = t.querySelector('[data-action="clear"]');
@@ -1456,7 +1457,7 @@ class Ye {
     typeof this.options.onApply == "function" && this.options.onApply(t), this.close();
   }
 }
-const Xe = { PNG: !0, JPEG: !0, JPG: !0, GIF: !0, WEBP: !0 }, $e = {
+const yi = { PNG: !0, JPEG: !0, JPG: !0, GIF: !0, WEBP: !0 }, ki = {
   PDF: { icon: "file-text", variant: "pdf" },
   DOC: { icon: "file-text", variant: "doc" },
   DOCX: { icon: "file-text", variant: "doc" },
@@ -1465,8 +1466,8 @@ const Xe = { PNG: !0, JPEG: !0, JPG: !0, GIF: !0, WEBP: !0 }, $e = {
   CSV: { icon: "table", variant: "xls" },
   XML: { icon: "code", variant: "xml" },
   JSON: { icon: "code", variant: "xml" }
-}, Je = { icon: "file-text", variant: "default" };
-class pe {
+}, xi = { icon: "file-text", variant: "default" };
+class Le {
   /** @param {FileGalleryOptions=} options */
   constructor(t) {
     this.options = t || {}, this._host = null, this._onClique = null, this._onTecla = null;
@@ -1502,7 +1503,7 @@ class pe {
       t.preventDefault();
       const i = e.getAttribute("data-key");
       this._selecionar(i);
-      const s = [...this._host.querySelectorAll(".dk-file-gallery-card[data-key]")].find((a) => a.getAttribute("data-key") === i);
+      const s = [...this._host.querySelectorAll(".dk-file-gallery-card[data-key]")].find((o) => o.getAttribute("data-key") === i);
       s && s.focus();
     }, this._host.addEventListener("click", this._onClique), this._host.addEventListener("keydown", this._onTecla);
   }
@@ -1527,7 +1528,7 @@ class pe {
         this.options.onDownload(e);
         return;
       }
-      e.url && pe.downloadFile(e.url, e.name);
+      e.url && Le.downloadFile(e.url, e.name);
     }
   }
   /* --------------------------------------------------------------- render */
@@ -1540,22 +1541,22 @@ class pe {
       t.innerHTML = '<div class="dk-file-gallery-empty">' + u(this.options.emptyText || "Nenhum item") + "</div>";
       return;
     }
-    const i = this.options.selectedItemKey, s = e.map((a) => {
-      const o = this._chaveDe(a), r = i != null && String(o) === String(i);
-      return this._montarCartao(a, o, r);
+    const i = this.options.selectedItemKey, s = e.map((o) => {
+      const n = this._chaveDe(o), r = i != null && String(n) === String(i);
+      return this._montarCartao(o, n, r);
     }).join("");
     t.innerHTML = '<div class="dk-file-gallery dk-scrollbar">' + s + "</div>";
   }
   /** @returns {boolean} */
   _ehImagem(t) {
-    return !!Xe[String(t || "").toUpperCase()];
+    return !!yi[String(t || "").toUpperCase()];
   }
   _montarCartao(t, e, i) {
-    const s = String(t.type || "").toUpperCase(), a = t.name || "(sem descrição)", o = h(e ?? ""), r = h(a), l = u(a), c = this._ehImagem(s) ? '<div class="dk-file-gallery-thumb"><img src="' + h(t.url || "") + '" alt="' + r + '" loading="lazy"></div>' : (() => {
-      const f = (this.options.iconByType || $e)[s] || Je;
-      return '<div class="dk-file-gallery-icon dk-file-gallery-icon--' + f.variant + '">' + g(f.icon) + '<span class="dk-file-gallery-type-tag">' + u(s) + "</span></div>";
+    const s = String(t.type || "").toUpperCase(), o = t.name || "(sem descrição)", n = h(e ?? ""), r = h(o), l = u(o), d = this._ehImagem(s) ? '<div class="dk-file-gallery-thumb"><img src="' + h(t.url || "") + '" alt="' + r + '" loading="lazy"></div>' : (() => {
+      const p = (this.options.iconByType || ki)[s] || xi;
+      return '<div class="dk-file-gallery-icon dk-file-gallery-icon--' + p.variant + '">' + g(p.icon) + '<span class="dk-file-gallery-type-tag">' + u(s) + "</span></div>";
     })();
-    return '<div class="dk-file-gallery-card' + (i ? " dk-file-gallery-card--active" : "") + '" data-key="' + o + '" role="button" tabindex="0" aria-pressed="' + (i ? "true" : "false") + '">' + (i ? '<div class="dk-file-gallery-check" aria-hidden="true">' + g("check") + "</div>" : "") + c + '<div class="dk-file-gallery-footer"><span class="dk-file-gallery-name" title="' + r + '">' + l + '</span><button type="button" class="dk-file-gallery-download" data-action="download" data-key="' + o + '" data-dk-tooltip="Baixar" aria-label="Baixar">' + g("download") + "</button></div></div>";
+    return '<div class="dk-file-gallery-card' + (i ? " dk-file-gallery-card--active" : "") + '" data-key="' + n + '" role="button" tabindex="0" aria-pressed="' + (i ? "true" : "false") + '">' + (i ? '<div class="dk-file-gallery-check" aria-hidden="true">' + g("check") + "</div>" : "") + d + '<div class="dk-file-gallery-footer"><span class="dk-file-gallery-name" title="' + r + '">' + l + '</span><button type="button" class="dk-file-gallery-download" data-action="download" data-key="' + n + '" data-dk-tooltip="Baixar" aria-label="Baixar">' + g("download") + "</button></div></div>";
   }
   /** Solta o listener do host. */
   destroy() {
@@ -1584,18 +1585,18 @@ class pe {
   static async downloadFile(t, e, i) {
     const s = i && i.signal;
     try {
-      const a = await fetch(t, s ? { mode: "cors", signal: s } : { mode: "cors" });
-      if (!a.ok)
-        throw new Error("status " + a.status);
-      const o = await a.blob(), r = URL.createObjectURL(o), l = document.createElement("a");
+      const o = await fetch(t, s ? { mode: "cors", signal: s } : { mode: "cors" });
+      if (!o.ok)
+        throw new Error("status " + o.status);
+      const n = await o.blob(), r = URL.createObjectURL(n), l = document.createElement("a");
       return l.href = r, l.download = e || "", document.body.appendChild(l), l.click(), l.remove(), URL.revokeObjectURL(r), !0;
-    } catch (a) {
-      return a && a.name === "AbortError" || s && s.aborted || window.open(t, "_blank", "noopener"), !1;
+    } catch (o) {
+      return o && o.name === "AbortError" || s && s.aborted || window.open(t, "_blank", "noopener"), !1;
     }
   }
 }
-let Ze = 1;
-const Qe = 300, fe = {
+let Si = 1;
+const wi = 300, Ae = {
   apply: "Aplicar",
   all: "Todos",
   periodStart: "Dt. Inicial",
@@ -1607,14 +1608,14 @@ const Qe = 300, fe = {
   datePlaceholder: "dd/mm/aaaa",
   openCalendar: "Abrir calendário"
 };
-class ti {
+class Me {
   /** @param {FilterPanelOptions=} options */
   constructor(t) {
-    this.options = t || {}, this._id = Ze++, this._secaoAberta = this.options.defaultOpenSection != null ? this.options.defaultOpenSection : 0, this._valores = Object.assign({}, this.options.initialValues || {}), this._containerEl = null, this._datePicker = null, this._debouncePesquisa = null, this._onClick = null;
+    this.options = t || {}, this._id = Si++, this._secaoAberta = this.options.defaultOpenSection != null ? this.options.defaultOpenSection : 0, this._valores = Object.assign({}, this.options.initialValues || {}), this._containerEl = null, this._datePicker = null, this._debouncePesquisa = null, this._onClick = null;
   }
   /** Textos efetivos: default + `options.texts`. */
   get texts() {
-    return Object.assign({}, fe, this.options.texts || {});
+    return Object.assign({}, Ae, this.options.texts || {});
   }
   /** @param {HTMLElement} containerEl */
   mount(t) {
@@ -1651,7 +1652,7 @@ class ti {
   }
   /* --------------------------------------------------------------- render */
   _render() {
-    this._containerEl && (this._containerEl.innerHTML = this._renderHTML(), dt(this._containerEl), this._wireDatePickers(this._containerEl));
+    this._containerEl && (this._containerEl.innerHTML = this._renderHTML(), bt(this._containerEl), this._wireDatePickers(this._containerEl));
   }
   _renderHTML() {
     const t = this.options.sections || [], e = this._renderRodape();
@@ -1678,23 +1679,23 @@ class ti {
     return '<label class="dk-form-label">' + u(t || "") + (e ? ' <span class="dk-filter-panel-required">*</span>' : "") + "</label>";
   }
   _renderCampoSimples(t) {
-    const e = t.type || "text", i = this._valores[t.field], s = h(t.field), a = this._renderLabel(t.label, t.required), o = this.texts;
+    const e = t.type || "text", i = this._valores[t.field], s = h(t.field), o = this._renderLabel(t.label, t.required), n = this.texts;
     if (e === "list") {
-      const r = '<option value="">' + u(o.all) + "</option>" + (t.options || []).map((l) => {
-        const c = l.value, d = l.label, f = String(c) === String(i) ? " selected" : "";
-        return '<option value="' + h(c) + '"' + f + ">" + u(d ?? c) + "</option>";
+      const r = '<option value="">' + u(n.all) + "</option>" + (t.options || []).map((l) => {
+        const d = l.value, c = l.label, p = String(d) === String(i) ? " selected" : "";
+        return '<option value="' + h(d) + '"' + p + ">" + u(c ?? d) + "</option>";
       }).join("");
-      return a + '<select class="dk-form-input" data-field="' + s + '">' + r + "</select>";
+      return o + '<select class="dk-form-input" data-field="' + s + '">' + r + "</select>";
     }
     if (e === "number")
-      return a + '<input type="number" class="dk-form-input" data-field="' + s + '" value="' + h(i) + '">';
+      return o + '<input type="number" class="dk-form-input" data-field="' + s + '" value="' + h(i) + '">';
     if (e === "date")
-      return a + this._htmlCampoData(t.field, i);
+      return o + this._htmlCampoData(t.field, i);
     if (e === "lookup") {
       const r = this._valores[t.field + "Description"];
-      return a + '<div class="dk-filter-panel-lookup"><div class="dk-filter-panel-lookup-code"><button type="button" class="dk-filter-panel-lookup-btn" data-lookup="' + s + '" data-dk-tooltip="' + h(o.search) + '" aria-label="' + h(o.search) + '">' + g("search") + '</button><input type="text" class="dk-form-input" placeholder="' + h(o.codePlaceholder) + '" data-field="' + s + '" value="' + h(i) + '"></div><input type="text" class="dk-form-input dk-filter-panel-lookup-description" readonly placeholder="' + h(o.descriptionPlaceholder) + '" data-field="' + s + 'Description" value="' + h(r) + '" tabindex="-1"></div>';
+      return o + '<div class="dk-filter-panel-lookup"><div class="dk-filter-panel-lookup-code"><button type="button" class="dk-filter-panel-lookup-btn" data-lookup="' + s + '" data-dk-tooltip="' + h(n.search) + '" aria-label="' + h(n.search) + '">' + g("search") + '</button><input type="text" class="dk-form-input" placeholder="' + h(n.codePlaceholder) + '" data-field="' + s + '" value="' + h(i) + '"></div><input type="text" class="dk-form-input dk-filter-panel-lookup-description" readonly placeholder="' + h(n.descriptionPlaceholder) + '" data-field="' + s + 'Description" value="' + h(r) + '" tabindex="-1"></div>';
     }
-    return a + '<input type="text" class="dk-form-input" data-field="' + s + '" value="' + h(i) + '">';
+    return o + '<input type="text" class="dk-form-input" data-field="' + s + '" value="' + h(i) + '">';
   }
   _renderCampoData(t, e, i) {
     return '<div class="dk-filter-panel-date-field">' + this._renderLabel(e, i) + this._htmlCampoData(t, this._valores[t]) + "</div>";
@@ -1712,8 +1713,8 @@ class ti {
     this._onClick = (e) => {
       const i = e.target.closest("[data-section]");
       if (i) {
-        const o = Number(i.getAttribute("data-section"));
-        this.openSection(this._secaoAberta === o ? -1 : o);
+        const n = Number(i.getAttribute("data-section"));
+        this.openSection(this._secaoAberta === n ? -1 : n);
         return;
       }
       const s = e.target.closest("[data-lookup]");
@@ -1721,17 +1722,17 @@ class ti {
         this._abrirPesquisa(s.getAttribute("data-lookup"));
         return;
       }
-      const a = e.target.closest("[data-footer]");
-      if (a) {
-        const o = (this.options.footerButtons || [])[Number(a.getAttribute("data-footer"))];
-        o && typeof o.onClick == "function" && o.onClick();
+      const o = e.target.closest("[data-footer]");
+      if (o) {
+        const n = (this.options.footerButtons || [])[Number(o.getAttribute("data-footer"))];
+        n && typeof n.onClick == "function" && n.onClick();
         return;
       }
       e.target.closest('[data-action="apply"]') && typeof this.options.onApply == "function" && this.options.onApply(this.getValues());
     }, t.addEventListener("click", this._onClick);
   }
   _wireDatePickers(t) {
-    this._datePicker || (this._datePicker = new q()), t.querySelectorAll("[data-date-input]").forEach((e) => {
+    this._datePicker || (this._datePicker = new z()), t.querySelectorAll("[data-date-input]").forEach((e) => {
       this._datePicker.attachTo(e.getAttribute("data-date-input"), "date");
     });
   }
@@ -1752,24 +1753,24 @@ class ti {
     const e = this._campoPorCodigo(t), i = this.options.searchModal;
     if (!e || typeof e.search != "function" || !i)
       return;
-    const s = (l) => (Array.isArray(l) ? l : l && l.items || []).map((d) => ({
-      code: d.code != null ? d.code : "",
-      description: d.description || "",
-      hiddenId: d.hiddenId
-    })), a = (l) => {
+    const s = (l) => (Array.isArray(l) ? l : l && l.items || []).map((c) => ({
+      code: c.code != null ? c.code : "",
+      description: c.description || "",
+      hiddenId: c.hiddenId
+    })), o = (l) => {
       clearTimeout(this._debouncePesquisa), this._debouncePesquisa = setTimeout(() => {
-        Promise.resolve(e.search(l)).then((c) => i.renderData(s(c)));
-      }, Qe);
-    }, o = ({ code: l, description: c }) => {
-      this._capturarValores(), this._valores[t] = l, this._valores[t + "Description"] = c, this._render();
+        Promise.resolve(e.search(l)).then((d) => i.renderData(s(d)));
+      }, wi);
+    }, n = ({ code: l, description: d }) => {
+      this._capturarValores(), this._valores[t] = l, this._valores[t + "Description"] = d, this._render();
     }, r = this.texts;
     return Promise.resolve(e.search("")).then((l) => {
       i.open({
         title: e.label ? r.searchTitle + ": " + e.label : r.searchTitle,
         items: s(l),
         context: t,
-        onSearch: a,
-        onSelect: o
+        onSearch: o,
+        onSelect: n
       });
     });
   }
@@ -1781,9 +1782,9 @@ class ti {
     clearTimeout(this._debouncePesquisa), this._debouncePesquisa = null, this._soltarListeners(), this._datePicker && (this._datePicker.destroy(), this._datePicker = null), this._containerEl = null;
   }
 }
-ti.DEFAULT_TEXTS = fe;
-const ei = 160, zt = 64, ii = "dk-data-grid-col-widths-";
-class si {
+Me.DEFAULT_TEXTS = Ae;
+const Ei = 160, ee = 64, Ti = "dk-data-grid-col-widths-";
+class Kt {
   /** @param {DataGridOptions=} options */
   constructor(t) {
     this.options = t || {}, this.filters = {}, this._columnFilterPopover = null, this._larguras = {}, this._largurasCarregadas = !1, this._resizeState = null, this._ordenacao = null, this._containerEl = null, this._listeners = [], this._onMoveDoc = null, this._onUpDoc = null;
@@ -1838,12 +1839,12 @@ class si {
   _passaColumnFilter(t, e, i) {
     if (!i)
       return !0;
-    const s = e[t.field], a = i.condition || "contains", o = (i.conditionValue || "").trim(), r = s == null || String(s).trim() === "";
-    if (a === "empty" && !r || a === "notEmpty" && r)
+    const s = e[t.field], o = i.condition || "contains", n = (i.conditionValue || "").trim(), r = s == null || String(s).trim() === "";
+    if (o === "empty" && !r || o === "notEmpty" && r)
       return !1;
-    if (a !== "empty" && a !== "notEmpty" && o) {
-      const l = this._textoPlano(t, e).toLowerCase(), c = o.toLowerCase(), d = parseFloat(String(s ?? "").replace(",", ".")), f = parseFloat(o.replace(",", ".")), _ = !isNaN(d) && !isNaN(f);
-      if (a === "contains" && l.indexOf(c) < 0 || a === "equals" && (_ ? d !== f : l !== c) || a === "notEquals" && (_ ? d === f : l === c) || a === "greaterThan" && !(_ && d > f) || a === "greaterThanOrEqual" && !(_ && d >= f) || a === "lessThan" && !(_ && d < f) || a === "lessThanOrEqual" && !(_ && d <= f))
+    if (o !== "empty" && o !== "notEmpty" && n) {
+      const l = this._textoPlano(t, e).toLowerCase(), d = n.toLowerCase(), c = parseFloat(String(s ?? "").replace(",", ".")), p = parseFloat(n.replace(",", ".")), f = !isNaN(c) && !isNaN(p);
+      if (o === "contains" && l.indexOf(d) < 0 || o === "equals" && (f ? c !== p : l !== d) || o === "notEquals" && (f ? c === p : l === d) || o === "greaterThan" && !(f && c > p) || o === "greaterThanOrEqual" && !(f && c >= p) || o === "lessThan" && !(f && c < p) || o === "lessThanOrEqual" && !(f && c <= p))
         return !1;
     }
     if (i.selectedValues) {
@@ -1859,10 +1860,10 @@ class si {
    *   os filtros DAS OUTRAS colunas, igual ao Excel.
    */
   _linhasFiltradas(t) {
-    const e = t || {}, i = this.options.rows || [], s = Object.keys(this.filters).filter((a) => this.filters[a] && a !== e.excluirCampo);
-    return s.length ? i.filter((a) => s.every((o) => {
-      const r = this._colunaPorCampo(o);
-      return !r || this._passaColumnFilter(r, a, this.filters[o]);
+    const e = t || {}, i = this.options.rows || [], s = Object.keys(this.filters).filter((o) => this.filters[o] && o !== e.excluirCampo);
+    return s.length ? i.filter((o) => s.every((n) => {
+      const r = this._colunaPorCampo(n);
+      return !r || this._passaColumnFilter(r, o, this.filters[n]);
     })) : i;
   }
   /* ----------------------------------------------------------- ordenacao */
@@ -1880,14 +1881,14 @@ class si {
     if (!e || !e.field)
       return t;
     const i = e.field, s = e.direction === "desc" ? -1 : 1;
-    return t.slice().sort((a, o) => {
-      const r = a[i], l = o[i];
+    return t.slice().sort((o, n) => {
+      const r = o[i], l = n[i];
       return r == null && l == null ? 0 : r == null ? -1 * s : l == null ? 1 * s : typeof r == "number" && typeof l == "number" ? (r - l) * s : String(r).localeCompare(String(l), "pt-BR") * s;
     });
   }
   /* ------------------------------------------------------------ larguras */
   _chaveArmazenamento() {
-    return this.options.storageKey ? (typeof this.options.storagePrefix == "string" ? this.options.storagePrefix : ii) + this.options.storageKey : null;
+    return this.options.storageKey ? (typeof this.options.storagePrefix == "string" ? this.options.storagePrefix : Ti) + this.options.storageKey : null;
   }
   _carregarLargurasSeNecessario() {
     if (this._largurasCarregadas)
@@ -1911,7 +1912,7 @@ class si {
   }
   _larguraDe(t) {
     const e = this._larguras[t.field];
-    return e && e >= zt ? e : t.defaultWidth || ei;
+    return e && e >= ee ? e : t.defaultWidth || Ei;
   }
   _redimensionavel() {
     return this.options.resizable !== void 0 ? !!this.options.resizable : !this.options.plain;
@@ -1943,44 +1944,44 @@ class si {
   }
   /* -------------------------------------------------------------- render */
   _renderHTML() {
-    const t = !!this.options.plain, e = this._redimensionavel(), i = this._colunasVisiveis(), s = this._linhasExibidas(), a = !t && typeof this.options.onConfigure == "function", o = typeof this.options.rowActions == "function", r = this._selecaoMultiplaAtiva(), l = i.reduce((f, _) => f + this._larguraDe(_), 0) + (a ? 36 : 0) + (r ? 36 : 0), c = e ? ' style="table-layout:fixed;width:100%;min-width:' + l + 'px"' : "";
-    return '<table class="' + ("dk-data-grid" + (t ? " dk-data-grid--plain" : "") + (e ? " dk-data-grid--resizable" : "")) + '"' + c + "><thead><tr>" + this._renderThSelecao(s) + i.map((f) => this._renderTh(f)).join("") + (a ? '<th class="dk-data-grid-th dk-data-grid-th--config"><button type="button" class="dk-data-grid-config-btn" data-action="configure" data-dk-tooltip="Configurar colunas" aria-label="Configurar colunas">' + g("settings") + "</button></th>" : "") + (o ? '<th class="dk-data-grid-th dk-data-grid-th--actions"></th>' : "") + (e ? '<th class="dk-data-grid-th dk-data-grid-th--flex" aria-hidden="true"></th>' : "") + "</tr></thead><tbody>" + this._renderCorpo(i, s, a) + "</tbody>" + this._renderRodape(i, s, a) + "</table>";
+    const t = !!this.options.plain, e = this._redimensionavel(), i = this._colunasVisiveis(), s = this._linhasExibidas(), o = !t && typeof this.options.onConfigure == "function", n = typeof this.options.rowActions == "function", r = this._selecaoMultiplaAtiva(), l = i.reduce((p, f) => p + this._larguraDe(f), 0) + (o ? 36 : 0) + (r ? 36 : 0), d = e ? ' style="table-layout:fixed;width:100%;min-width:' + l + 'px"' : "";
+    return '<table class="' + ("dk-data-grid" + (t ? " dk-data-grid--plain" : "") + (e ? " dk-data-grid--resizable" : "")) + '"' + d + "><thead><tr>" + this._renderThSelecao(s) + i.map((p) => this._renderTh(p)).join("") + (o ? '<th class="dk-data-grid-th dk-data-grid-th--config"><button type="button" class="dk-data-grid-config-btn" data-action="configure" data-dk-tooltip="Configurar colunas" aria-label="Configurar colunas">' + g("settings") + "</button></th>" : "") + (n ? '<th class="dk-data-grid-th dk-data-grid-th--actions"></th>' : "") + (e ? '<th class="dk-data-grid-th dk-data-grid-th--flex" aria-hidden="true"></th>' : "") + "</tr></thead><tbody>" + this._renderCorpo(i, s, o) + "</tbody>" + this._renderRodape(i, s, o) + "</table>";
   }
   _renderTh(t) {
-    const e = this._reordenavelColunas(), i = this._filtravel(), s = this._ordenavel(t), a = this._ordenacao && this._ordenacao.field === t.field ? this._ordenacao.direction : null, o = a === "asc" ? "chevron-up" : a === "desc" ? "chevron-down" : "chevrons-up-down", r = h(t.field), l = u(t.label || t.field), c = s ? '<button type="button" class="dk-data-grid-sort' + (a ? " dk-data-grid-sort--active" : "") + '" data-sort="' + r + '" data-dk-tooltip="Ordenar"><span>' + l + '</span><span class="dk-data-grid-sort-icon" aria-hidden="true">' + g(o) + "</span></button>" : "<span>" + l + "</span>", d = !!this.filters[t.field];
-    return '<th class="dk-data-grid-th' + (e ? " dk-data-grid-th--draggable" : "") + '" data-column="' + r + '"' + (e ? ' draggable="true"' : "") + this._estiloLarguraColuna(t) + '><div class="dk-data-grid-th-row">' + c + (i ? '<button type="button" class="dk-data-grid-filter-btn' + (d ? " dk-data-grid-filter-btn--active" : "") + '" data-filter="' + r + '" data-dk-tooltip="Filtrar" aria-label="Filtrar">' + g("filter") + "</button>" : "") + "</div>" + (this._redimensionavel() ? '<span class="dk-data-grid-resize" data-resize="' + r + '" title="Arraste para redimensionar"></span>' : "") + "</th>";
+    const e = this._reordenavelColunas(), i = this._filtravel(), s = this._ordenavel(t), o = this._ordenacao && this._ordenacao.field === t.field ? this._ordenacao.direction : null, n = o === "asc" ? "chevron-up" : o === "desc" ? "chevron-down" : "chevrons-up-down", r = h(t.field), l = u(t.label || t.field), d = s ? '<button type="button" class="dk-data-grid-sort' + (o ? " dk-data-grid-sort--active" : "") + '" data-sort="' + r + '" data-dk-tooltip="Ordenar"><span>' + l + '</span><span class="dk-data-grid-sort-icon" aria-hidden="true">' + g(n) + "</span></button>" : "<span>" + l + "</span>", c = !!this.filters[t.field];
+    return '<th class="dk-data-grid-th' + (e ? " dk-data-grid-th--draggable" : "") + '" data-column="' + r + '"' + (e ? ' draggable="true"' : "") + this._estiloLarguraColuna(t) + '><div class="dk-data-grid-th-row">' + d + (i ? '<button type="button" class="dk-data-grid-filter-btn' + (c ? " dk-data-grid-filter-btn--active" : "") + '" data-filter="' + r + '" data-dk-tooltip="Filtrar" aria-label="Filtrar">' + g("filter") + "</button>" : "") + "</div>" + (this._redimensionavel() ? '<span class="dk-data-grid-resize" data-resize="' + r + '" title="Arraste para redimensionar"></span>' : "") + "</th>";
   }
   _renderThSelecao(t) {
     if (!this._selecaoMultiplaAtiva())
       return "";
-    const e = t.map((r) => String(this._chaveLinha(r))), i = this._chavesSelecionadas(), s = e.filter((r) => i.indexOf(r) !== -1).length, a = e.length > 0 && s === e.length, o = s > 0 && s < e.length;
-    return '<th class="dk-data-grid-th dk-data-grid-th--select"><input type="checkbox" class="dk-checkbox" data-select="all" aria-label="Selecionar todas"' + (a ? " checked" : "") + (o ? ' data-partial="1"' : "") + "></th>";
+    const e = t.map((r) => String(this._chaveLinha(r))), i = this._chavesSelecionadas(), s = e.filter((r) => i.indexOf(r) !== -1).length, o = e.length > 0 && s === e.length, n = s > 0 && s < e.length;
+    return '<th class="dk-data-grid-th dk-data-grid-th--select"><input type="checkbox" class="dk-checkbox" data-select="all" aria-label="Selecionar todas"' + (o ? " checked" : "") + (n ? ' data-partial="1"' : "") + "></th>";
   }
   /** Colunas extras sem largura propria - entram nos colspan. */
   _colunasExtras(t) {
     return (this._selecaoMultiplaAtiva() ? 1 : 0) + (t ? 1 : 0) + (typeof this.options.rowActions == "function" ? 1 : 0) + (this._redimensionavel() ? 1 : 0);
   }
   _renderCorpo(t, e, i) {
-    const s = this._selecaoMultiplaAtiva(), a = t.length + this._colunasExtras(i), o = this.options.plain ? '<tr class="dk-data-grid-tr-filler" aria-hidden="true"><td colspan="' + a + '"></td></tr>' : "";
+    const s = this._selecaoMultiplaAtiva(), o = t.length + this._colunasExtras(i), n = this.options.plain ? '<tr class="dk-data-grid-tr-filler" aria-hidden="true"><td colspan="' + o + '"></td></tr>' : "";
     return e.length ? e.map((r) => {
-      const l = this._chaveLinha(r), c = h(l), d = this.options.selectedRowKey != null && String(this.options.selectedRowKey) === String(l);
-      return '<tr class="dk-data-grid-tr' + (d ? " dk-data-grid-tr--selected" : "") + '" aria-selected="' + (d ? "true" : "false") + '" data-row="' + c + '">' + (s ? '<td class="dk-data-grid-td dk-data-grid-td--select"><input type="checkbox" class="dk-checkbox" data-select="row" data-key="' + c + '" aria-label="Selecionar linha"' + (this._chavesSelecionadas().indexOf(String(l)) !== -1 ? " checked" : "") + "></td>" : "") + t.map((f) => this._renderTd(f, r, c)).join("") + (i ? '<td class="dk-data-grid-td"></td>' : "") + this._renderAcoesLinha(r, c) + (this._redimensionavel() ? '<td class="dk-data-grid-td dk-data-grid-td--flex"></td>' : "") + "</tr>";
-    }).join("") + o : '<tr><td class="dk-data-grid-empty" colspan="' + a + '">' + u(this.options.emptyText || "Nenhum registro") + "</td></tr>" + o;
+      const l = this._chaveLinha(r), d = h(l), c = this.options.selectedRowKey != null && String(this.options.selectedRowKey) === String(l);
+      return '<tr class="dk-data-grid-tr' + (c ? " dk-data-grid-tr--selected" : "") + '" aria-selected="' + (c ? "true" : "false") + '" data-row="' + d + '">' + (s ? '<td class="dk-data-grid-td dk-data-grid-td--select"><input type="checkbox" class="dk-checkbox" data-select="row" data-key="' + d + '" aria-label="Selecionar linha"' + (this._chavesSelecionadas().indexOf(String(l)) !== -1 ? " checked" : "") + "></td>" : "") + t.map((p) => this._renderTd(p, r, d)).join("") + (i ? '<td class="dk-data-grid-td"></td>' : "") + this._renderAcoesLinha(r, d) + (this._redimensionavel() ? '<td class="dk-data-grid-td dk-data-grid-td--flex"></td>' : "") + "</tr>";
+    }).join("") + n : '<tr><td class="dk-data-grid-empty" colspan="' + o + '">' + u(this.options.emptyText || "Nenhum registro") + "</td></tr>" + n;
   }
   _renderTd(t, e, i) {
-    const s = this._estiloLarguraColuna(t), a = h(t.field);
+    const s = this._estiloLarguraColuna(t), o = h(t.field);
     if (t.editable) {
-      const o = e[t.field];
-      return '<td class="dk-data-grid-td" data-column="' + a + '"' + s + '><input type="number" step="0.01" class="dk-data-grid-cell-input" data-edit="' + a + '" data-key="' + i + '" value="' + h(o ?? "") + '"></td>';
+      const n = e[t.field];
+      return '<td class="dk-data-grid-td" data-column="' + o + '"' + s + '><input type="number" step="0.01" class="dk-data-grid-cell-input" data-edit="' + o + '" data-key="' + i + '" value="' + h(n ?? "") + '"></td>';
     }
-    return '<td class="dk-data-grid-td" data-column="' + a + '"' + s + ">" + this._celulaHtml(t, e) + "</td>";
+    return '<td class="dk-data-grid-td" data-column="' + o + '"' + s + ">" + this._celulaHtml(t, e) + "</td>";
   }
   _renderAcoesLinha(t, e) {
     if (typeof this.options.rowActions != "function")
       return "";
     const i = this.options.rowActions(t) || [];
     return i.length ? '<td class="dk-data-grid-td dk-data-grid-td--actions"><div class="dk-data-grid-actions">' + i.map(
-      (a, o) => '<button type="button" class="dk-data-grid-action-btn' + (a.variant === "danger" ? " dk-data-grid-action-btn--danger" : "") + '" data-row-action="' + o + '" data-key="' + e + '"' + (a.title ? ' data-dk-tooltip="' + h(a.title) + '" aria-label="' + h(a.title) + '"' : "") + ">" + g(a.icon) + "</button>"
+      (o, n) => '<button type="button" class="dk-data-grid-action-btn' + (o.variant === "danger" ? " dk-data-grid-action-btn--danger" : "") + '" data-row-action="' + n + '" data-key="' + e + '"' + (o.title ? ' data-dk-tooltip="' + h(o.title) + '" aria-label="' + h(o.title) + '"' : "") + ">" + g(o.icon) + "</button>"
     ).join("") + "</div></td>" : '<td class="dk-data-grid-td dk-data-grid-td--actions"></td>';
   }
   /** @returns {Object|null} */
@@ -1993,11 +1994,11 @@ class si {
     const s = this._totaisCalculados(e);
     if (!s)
       return "";
-    const a = t.map((r) => {
+    const o = t.map((r) => {
       const l = s[r.field];
       return '<td class="dk-data-grid-td dk-data-grid-td--total" data-column="' + h(r.field) + '"' + this._estiloLarguraColuna(r) + ">" + u(l ?? "") + "</td>";
-    }).join(""), o = '<td class="dk-data-grid-td dk-data-grid-td--total"></td>';
-    return '<tfoot><tr class="dk-data-grid-tr-total">' + (this._selecaoMultiplaAtiva() ? o : "") + a + (i ? o : "") + (typeof this.options.rowActions == "function" ? o : "") + (this._redimensionavel() ? o : "") + "</tr></tfoot>";
+    }).join(""), n = '<td class="dk-data-grid-td dk-data-grid-td--total"></td>';
+    return '<tfoot><tr class="dk-data-grid-tr-total">' + (this._selecaoMultiplaAtiva() ? n : "") + o + (i ? n : "") + (typeof this.options.rowActions == "function" ? n : "") + (this._redimensionavel() ? n : "") + "</tr></tfoot>";
   }
   /** `indeterminate` nao e atributo HTML - so existe como propriedade. */
   _ajustarIndeterminado(t) {
@@ -2025,8 +2026,8 @@ class si {
     const e = t.target.closest("[data-filter]");
     if (e) {
       t.stopPropagation();
-      const o = this._colunaPorCampo(e.getAttribute("data-filter"));
-      o && this._abrirColumnFilter(o, e);
+      const n = this._colunaPorCampo(e.getAttribute("data-filter"));
+      n && this._abrirColumnFilter(n, e);
       return;
     }
     const i = t.target.closest("[data-sort]");
@@ -2046,8 +2047,8 @@ class si {
       );
       return;
     }
-    const a = t.target.closest("[data-row]");
-    a && this._selecionarLinha(a.getAttribute("data-row"));
+    const o = t.target.closest("[data-row]");
+    o && this._selecionarLinha(o.getAttribute("data-row"));
   }
   _aoDuploClique(t) {
     const e = t.target.closest("[data-row]");
@@ -2067,8 +2068,8 @@ class si {
       const s = this._linhaPorChave(i.getAttribute("data-key"));
       if (!s || typeof this.options.onCellEdit != "function")
         return;
-      const a = i.value === "" ? null : Number(i.value);
-      this.options.onCellEdit(s, i.getAttribute("data-edit"), a);
+      const o = i.value === "" ? null : Number(i.value);
+      this.options.onCellEdit(s, i.getAttribute("data-edit"), o);
     }
   }
   _aoMouseDown(t) {
@@ -2098,8 +2099,8 @@ class si {
     this._resizeState = { field: t, startX: e, startWidth: i }, document.body.classList.add("dk-data-grid-resizing"), this._onMoveDoc = (s) => {
       if (!this._resizeState)
         return;
-      const a = s.clientX - this._resizeState.startX, o = Math.max(zt, this._resizeState.startWidth + a);
-      this._larguras[this._resizeState.field] = o, this._aplicarLarguraNoDom(this._resizeState.field, o);
+      const o = s.clientX - this._resizeState.startX, n = Math.max(ee, this._resizeState.startWidth + o);
+      this._larguras[this._resizeState.field] = n, this._aplicarLarguraNoDom(this._resizeState.field, n);
     }, this._onUpDoc = () => {
       this._encerrarResize(), this._salvarLarguras();
     }, document.addEventListener("mousemove", this._onMoveDoc), document.addEventListener("mouseup", this._onUpDoc);
@@ -2121,20 +2122,20 @@ class si {
    * aplicados nas demais.
    */
   _abrirColumnFilter(t, e) {
-    const i = this._linhasFiltradas({ excluirCampo: t.field }), s = {}, a = [];
+    const i = this._linhasFiltradas({ excluirCampo: t.field }), s = {}, o = [];
     i.forEach((r) => {
-      const l = r[t.field], c = l == null ? "" : String(l);
-      s[c] || (s[c] = { value: c, label: this._textoPlano(t, r), count: 0 }, a.push(c)), s[c].count++;
+      const l = r[t.field], d = l == null ? "" : String(l);
+      s[d] || (s[d] = { value: d, label: this._textoPlano(t, r), count: 0 }, o.push(d)), s[d].count++;
     });
-    const o = a.sort((r, l) => s[r].label.localeCompare(
+    const n = o.sort((r, l) => s[r].label.localeCompare(
       s[l].label,
       "pt-BR",
       { numeric: !0, sensitivity: "base" }
     )).map((r) => s[r]);
-    this._columnFilterPopover || (this._columnFilterPopover = new Ye()), this._columnFilterPopover.open({
+    this._columnFilterPopover || (this._columnFilterPopover = new vi()), this._columnFilterPopover.open({
       anchorEl: e,
       label: t.label,
-      values: o,
+      values: n,
       currentState: this.filters[t.field] || null,
       onApply: (r) => {
         this.filters[t.field] = r, typeof this.options.onFilter == "function" && this.options.onFilter(t.field, r), this.mount(this._containerEl);
@@ -2171,12 +2172,12 @@ class si {
    * filtro atual continua marcado.
    */
   _alternarTodas(t) {
-    const e = this._linhasExibidas().map((a) => String(this._chaveLinha(a))), i = this._chavesSelecionadas(), s = t ? i.concat(e.filter((a) => i.indexOf(a) === -1)) : i.filter((a) => e.indexOf(a) === -1);
+    const e = this._linhasExibidas().map((o) => String(this._chaveLinha(o))), i = this._chavesSelecionadas(), s = t ? i.concat(e.filter((o) => i.indexOf(o) === -1)) : i.filter((o) => e.indexOf(o) === -1);
     this._notificarSelecaoMultipla(s);
   }
   _alternarLinhaMultipla(t, e) {
-    const i = String(t), s = this._chavesSelecionadas(), a = e ? s.concat(s.indexOf(i) === -1 ? [i] : []) : s.filter((o) => o !== i);
-    this._notificarSelecaoMultipla(a);
+    const i = String(t), s = this._chavesSelecionadas(), o = e ? s.concat(s.indexOf(i) === -1 ? [i] : []) : s.filter((n) => n !== i);
+    this._notificarSelecaoMultipla(o);
   }
   /** A grade nao guarda esse estado: avisa e re-renderiza com o que voltar. */
   _notificarSelecaoMultipla(t) {
@@ -2204,8 +2205,8 @@ class si {
       if (!i)
         return;
       e.preventDefault(), e.dataTransfer.dropEffect = "move", this._limparIndicadoresDragColuna();
-      const s = i.getBoundingClientRect(), a = e.clientX < s.left + s.width / 2;
-      i.classList.add(a ? "dk-data-grid-th--drag-before" : "dk-data-grid-th--drag-after");
+      const s = i.getBoundingClientRect(), o = e.clientX < s.left + s.width / 2;
+      i.classList.add(o ? "dk-data-grid-th--drag-before" : "dk-data-grid-th--drag-after");
     }), this._on(t, "dragleave", (e) => {
       const i = e.target.closest(".dk-data-grid-th--draggable");
       i && i.classList.remove("dk-data-grid-th--drag-before", "dk-data-grid-th--drag-after");
@@ -2214,11 +2215,11 @@ class si {
       if (!i)
         return;
       e.preventDefault();
-      const s = e.dataTransfer.getData("text/plain"), a = i.getAttribute("data-column");
-      if (this._limparIndicadoresDragColuna(), !s || s === a)
+      const s = e.dataTransfer.getData("text/plain"), o = i.getAttribute("data-column");
+      if (this._limparIndicadoresDragColuna(), !s || s === o)
         return;
-      const o = i.getBoundingClientRect(), r = e.clientX < o.left + o.width / 2;
-      this._moverColuna(s, a, r);
+      const n = i.getBoundingClientRect(), r = e.clientX < n.left + n.width / 2;
+      this._moverColuna(s, o, r);
     });
   }
   /**
@@ -2228,13 +2229,13 @@ class si {
   _moverColuna(t, e, i) {
     if (typeof this.options.onColumnReorder != "function")
       return;
-    const s = this._colunasVisiveis().map((c) => c.field), a = s.indexOf(t);
-    let o = s.indexOf(e);
-    if (a === -1 || o === -1)
+    const s = this._colunasVisiveis().map((d) => d.field), o = s.indexOf(t);
+    let n = s.indexOf(e);
+    if (o === -1 || n === -1)
       return;
-    const r = s.splice(a, 1)[0];
-    a < o && (o -= 1);
-    const l = Math.max(0, Math.min(i ? o : o + 1, s.length));
+    const r = s.splice(o, 1)[0];
+    o < n && (n -= 1);
+    const l = Math.max(0, Math.min(i ? n : n + 1, s.length));
     s.splice(l, 0, r), this.options.onColumnReorder(s);
   }
   /* ----------------------------------------------------------- limpeza */
@@ -2246,11 +2247,11 @@ class si {
     this._encerrarResize(), this._soltarListeners(), this._columnFilterPopover && (this._columnFilterPopover.close(), this._columnFilterPopover = null), this._containerEl = null;
   }
 }
-const ai = "table";
-function mt(...n) {
-  return n.filter((t) => t != null && String(t).trim() !== "").map((t) => String(t).trim()).join(" ");
+const Ci = "table";
+function Tt(...a) {
+  return a.filter((t) => t != null && String(t).trim() !== "").map((t) => String(t).trim()).join(" ");
 }
-class it {
+class dt {
   /** @param {LazySectionsOptions=} options */
   constructor(t) {
     this.options = t || {}, this._estado = /* @__PURE__ */ new Map(), this._containerEl = null, this._onClick = null, this._rootEl = null, this._seq = 0;
@@ -2350,34 +2351,34 @@ class it {
     const i = ++this._seq;
     e.token = i, e.error = null, e.abort = typeof AbortController == "function" ? new AbortController() : null, this._mudarStatus(t, e, "loading"), this._renderCorpo(t);
     const s = () => this._estado.get(String(t.id)) === e && e.token === i;
-    let a;
+    let o;
     try {
       if (typeof this.options.loadSection != "function")
         throw new Error("LazySections: options.loadSection não informado.");
-      a = Promise.resolve(this.options.loadSection(t, { signal: e.abort ? e.abort.signal : void 0 }));
-    } catch (o) {
-      a = Promise.reject(o);
+      o = Promise.resolve(this.options.loadSection(t, { signal: e.abort ? e.abort.signal : void 0 }));
+    } catch (n) {
+      o = Promise.reject(n);
     }
-    a.then((o) => {
-      s() && (e.abort = null, e.data = Array.isArray(o) ? { rows: o } : { columns: o && o.columns, rows: o && o.rows || [] }, this._mudarStatus(t, e, "loaded"), this._renderCorpo(this._secaoPorId(t.id) || t));
-    }, (o) => {
-      s() && (e.abort = null, e.error = o, this._mudarStatus(t, e, "error"), this._renderCorpo(this._secaoPorId(t.id) || t));
+    o.then((n) => {
+      s() && (e.abort = null, e.data = Array.isArray(n) ? { rows: n } : { columns: n && n.columns, rows: n && n.rows || [] }, this._mudarStatus(t, e, "loaded"), this._renderCorpo(this._secaoPorId(t.id) || t));
+    }, (n) => {
+      s() && (e.abort = null, e.error = n, this._mudarStatus(t, e, "error"), this._renderCorpo(this._secaoPorId(t.id) || t));
     });
   }
   /* ------------------------------------------------------------- render */
   _render() {
     const t = this._secoes();
-    this._containerEl.innerHTML = '<div class="' + h(mt("dk-lazy-sections", this.options.className)) + '">' + t.map((i) => this._renderSecaoHTML(i)).join("") + "</div>", this._rootEl = this._containerEl.firstChild, this._rootEl.querySelectorAll(":scope > [data-section]").forEach((i, s) => {
-      const a = this._estado.get(String(t[s].id));
-      a.el = i;
+    this._containerEl.innerHTML = '<div class="' + h(Tt("dk-lazy-sections", this.options.className)) + '">' + t.map((i) => this._renderSecaoHTML(i)).join("") + "</div>", this._rootEl = this._containerEl.firstChild, this._rootEl.querySelectorAll(":scope > [data-section]").forEach((i, s) => {
+      const o = this._estado.get(String(t[s].id));
+      o.el = i;
     }), t.forEach((i) => this._renderCorpo(i));
   }
   _renderSecaoHTML(t) {
-    const e = this._estado.get(String(t.id)), i = "dk-lazy-sections-body-" + this._uid() + "-" + String(t.id).replace(/[^\w-]/g, "_"), s = this.options, a = typeof s.sectionClassName == "function" ? s.sectionClassName(t) : s.sectionClassName, o = mt("dk-lazy-sections-item", e.expanded ? "" : "dk-lazy-sections-item--collapsed", a), r = typeof s.renderTitle == "function" ? s.renderTitle(t) || "" : '<span class="dk-lazy-sections-title">' + u(t.title) + "</span>" + (t.subtitle ? '<span class="dk-lazy-sections-subtitle">' + u(t.subtitle) + "</span>" : "");
-    return '<div class="' + h(o) + '" data-section="' + h(t.id) + '"><button type="button" class="' + h(mt("dk-lazy-sections-header", s.headerClassName)) + '" data-action="toggle" aria-expanded="' + (e.expanded ? "true" : "false") + '" aria-controls="' + h(i) + '">' + g(t.icon || ai, { classe: "dk-lazy-sections-icon" }) + '<span class="dk-lazy-sections-titles">' + r + "</span>" + g("chevron-down", { classe: "dk-lazy-sections-chevron" }) + '</button><div class="dk-lazy-sections-body" id="' + h(i) + '"' + (e.expanded ? "" : " hidden") + "></div></div>";
+    const e = this._estado.get(String(t.id)), i = "dk-lazy-sections-body-" + this._uid() + "-" + String(t.id).replace(/[^\w-]/g, "_"), s = this.options, o = typeof s.sectionClassName == "function" ? s.sectionClassName(t) : s.sectionClassName, n = Tt("dk-lazy-sections-item", e.expanded ? "" : "dk-lazy-sections-item--collapsed", o), r = typeof s.renderTitle == "function" ? s.renderTitle(t) || "" : '<span class="dk-lazy-sections-title">' + u(t.title) + "</span>" + (t.subtitle ? '<span class="dk-lazy-sections-subtitle">' + u(t.subtitle) + "</span>" : "");
+    return '<div class="' + h(n) + '" data-section="' + h(t.id) + '"><button type="button" class="' + h(Tt("dk-lazy-sections-header", s.headerClassName)) + '" data-action="toggle" aria-expanded="' + (e.expanded ? "true" : "false") + '" aria-controls="' + h(i) + '">' + g(t.icon || Ci, { classe: "dk-lazy-sections-icon" }) + '<span class="dk-lazy-sections-titles">' + r + "</span>" + g("chevron-down", { classe: "dk-lazy-sections-chevron" }) + '</button><div class="dk-lazy-sections-body" id="' + h(i) + '"' + (e.expanded ? "" : " hidden") + "></div></div>";
   }
   _uid() {
-    return this._id || (it._contador = (it._contador || 0) + 1, this._id = it._contador), this._id;
+    return this._id || (dt._contador = (dt._contador || 0) + 1, this._id = dt._contador), this._id;
   }
   _aplicarExpandido(t) {
     if (!t.el)
@@ -2400,28 +2401,28 @@ class it {
       return;
     }
     if (e.status === "error") {
-      const a = typeof i.errorText == "function" ? i.errorText(e.error, t) : i.errorText || "Falha ao carregar os dados.";
-      s.innerHTML = '<div class="dk-lazy-sections-state dk-lazy-sections-state--error" role="alert">' + g("alert-circle", { classe: "dk-lazy-sections-state-icon" }) + "<span>" + u(a) + '</span><button type="button" class="dk-lazy-sections-retry" data-action="retry">' + g("refresh-cw") + u(i.retryText || "Tentar novamente") + "</button></div>";
+      const o = typeof i.errorText == "function" ? i.errorText(e.error, t) : i.errorText || "Falha ao carregar os dados.";
+      s.innerHTML = '<div class="dk-lazy-sections-state dk-lazy-sections-state--error" role="alert">' + g("alert-circle", { classe: "dk-lazy-sections-state-icon" }) + "<span>" + u(o) + '</span><button type="button" class="dk-lazy-sections-retry" data-action="retry">' + g("refresh-cw") + u(i.retryText || "Tentar novamente") + "</button></div>";
       return;
     }
     s.innerHTML = "";
   }
   _opcoesGrade(t, e) {
-    const i = this.options, s = i.gridOptions || {}, a = {
+    const i = this.options, s = i.gridOptions || {}, o = {
       ...s,
       columns: (e.data.columns && e.data.columns.length ? e.data.columns : t.columns) || [],
       rows: e.data.rows,
       emptyText: i.emptyText || s.emptyText || "Nenhum registro",
-      onRowSelect: (o) => {
-        typeof i.onRowSelect == "function" && i.onRowSelect(o, t);
+      onRowSelect: (n) => {
+        typeof i.onRowSelect == "function" && i.onRowSelect(n, t);
       },
-      onRowOpen: typeof i.onRowOpen == "function" ? (o) => i.onRowOpen(o, t) : void 0
+      onRowOpen: typeof i.onRowOpen == "function" ? (n) => i.onRowOpen(n, t) : void 0
     };
-    return s.storageKey && (a.storageKey = s.storageKey + "-" + t.id), e.grid && !("selectedRowKey" in s) && (a.selectedRowKey = e.grid.options.selectedRowKey), a;
+    return s.storageKey && (o.storageKey = s.storageKey + "-" + t.id), e.grid && !("selectedRowKey" in s) && (o.selectedRowKey = e.grid.options.selectedRowKey), o;
   }
   _montarGrade(t, e, i) {
     const s = this._opcoesGrade(t, e);
-    e.grid ? e.grid.options = s : e.grid = new si(s), e.grid.mount(i);
+    e.grid ? e.grid.options = s : e.grid = new Kt(s), e.grid.mount(i);
   }
   /* ------------------------------------------------------------- eventos */
   _aoClicar(t) {
@@ -2434,12 +2435,12 @@ class it {
     const s = this._idDoElemento(i);
     if (s == null)
       return;
-    const a = e.getAttribute("data-action");
-    if (a === "toggle")
+    const o = e.getAttribute("data-action");
+    if (o === "toggle")
       this._alternar(s, !this.isExpanded(s));
-    else if (a === "retry") {
-      const o = this._secaoPorId(s);
-      o && this._carregar(o);
+    else if (o === "retry") {
+      const n = this._secaoPorId(s);
+      n && this._carregar(n);
     }
   }
   _idDoElemento(t) {
@@ -2452,25 +2453,25 @@ class it {
     this._containerEl && this._onClick && this._containerEl.removeEventListener("click", this._onClick), this._onClick = null;
   }
 }
-const oi = "Recurso futuro: a configuração de colunas hoje é salva neste navegador, não por usuário.", ni = [
+const Li = "Recurso futuro: a configuração de colunas hoje é salva neste navegador, não por usuário.", Ai = [
   { acao: "allToSelected", icon: "chevrons-right", titulo: "Selecionar todas" },
   { acao: "toSelected", icon: "chevron-right", titulo: "Selecionar" },
   { acao: "toAvailable", icon: "chevron-left", titulo: "Remover" },
   { acao: "allToAvailable", icon: "chevrons-left", titulo: "Remover todas" }
-], jt = [
+], ie = [
   { acao: "top", icon: "chevrons-up", titulo: "Mover para o topo" },
   { acao: "up", icon: "arrow-up", titulo: "Mover para cima" },
   { acao: "down", icon: "arrow-down", titulo: "Mover para baixo" },
   { acao: "bottom", icon: "chevrons-down", titulo: "Mover para o fim" }
 ];
-class ps {
+class Mi {
   constructor() {
     this.options = {}, this._overlayEl = null, this._colunas = [], this._colunasPadrao = null, this._mostrarSomenteSelecionadas = !1, this._secoes = { columns: !0 }, this._buscaDisponiveis = "", this._buscaSelecionadas = "", this._selecaoDisponiveis = {}, this._selecaoSelecionadas = {}, this._salvando = !1, this._onKeyDown = null;
   }
   /* ------------------------------------------------------- abrir/fechar */
   /** @param {GridColumnConfigOptions} options */
   open(t) {
-    if (y()) {
+    if (S()) {
       if (this._overlayEl && this.close(), this.options = t || {}, this._criarOverlay(), this._renderCarregando(), typeof this.options.load != "function") {
         this._renderErro("Nenhuma função de carregamento configurada.");
         return;
@@ -2481,11 +2482,11 @@ class ps {
           return;
         }
         const s = e || {};
-        this._colunas = (s.columns || []).map((a) => ({
-          field: a.field,
-          label: a.label,
-          order: a.order || 0,
-          visible: a.visible !== !1
+        this._colunas = (s.columns || []).map((o) => ({
+          field: o.field,
+          label: o.label,
+          order: o.order || 0,
+          visible: o.visible !== !1
         })), this._colunasPadrao = s.defaultColumns || null, this._mostrarSomenteSelecionadas = !!s.showOnlySelected, this._secoes = { columns: !0 }, this._buscaDisponiveis = "", this._buscaSelecionadas = "", this._selecaoDisponiveis = {}, this._selecaoSelecionadas = {}, this._render();
       });
     }
@@ -2534,7 +2535,7 @@ class ps {
   }
   _renderSecaoColunas() {
     const t = this._secoes.columns, e = this.options.allowSharing === !0;
-    return '<section class="dk-grid-column-config-section' + (t ? "" : " dk-grid-column-config-section--collapsed") + '" data-section="columns"><button type="button" class="dk-grid-column-config-section-header" data-toggle-section="columns" aria-expanded="' + (t ? "true" : "false") + '"><span>Seleção de coluna</span><span class="dk-grid-column-config-section-chevron" aria-hidden="true">' + g("chevron-down") + '</span></button><div class="dk-grid-column-config-section-body"><label class="dk-grid-column-config-checkbox"' + (e ? "" : ' data-dk-tooltip="' + h(oi) + '"') + '><input type="checkbox" class="dk-checkbox" data-role="share"' + (e ? "" : " disabled") + (this._mostrarSomenteSelecionadas ? " checked" : "") + '><span>Mostrar apenas as "Colunas selecionadas" para os demais usuários</span></label><div class="dk-grid-column-config-dual">' + this._renderColunaLista("available", "Colunas disponíveis") + '<div class="dk-grid-column-config-buttons">' + ni.map((i) => this._renderBotaoIcone("move", i)).join("") + "</div>" + this._renderColunaLista("selected", "Colunas selecionadas") + '<div class="dk-grid-column-config-buttons">' + jt.map((i) => this._renderBotaoIcone("reorder", i)).join("") + "</div></div></div></section>";
+    return '<section class="dk-grid-column-config-section' + (t ? "" : " dk-grid-column-config-section--collapsed") + '" data-section="columns"><button type="button" class="dk-grid-column-config-section-header" data-toggle-section="columns" aria-expanded="' + (t ? "true" : "false") + '"><span>Seleção de coluna</span><span class="dk-grid-column-config-section-chevron" aria-hidden="true">' + g("chevron-down") + '</span></button><div class="dk-grid-column-config-section-body"><label class="dk-grid-column-config-checkbox"' + (e ? "" : ' data-dk-tooltip="' + h(Li) + '"') + '><input type="checkbox" class="dk-checkbox" data-role="share"' + (e ? "" : " disabled") + (this._mostrarSomenteSelecionadas ? " checked" : "") + '><span>Mostrar apenas as "Colunas selecionadas" para os demais usuários</span></label><div class="dk-grid-column-config-dual">' + this._renderColunaLista("available", "Colunas disponíveis") + '<div class="dk-grid-column-config-buttons">' + Ai.map((i) => this._renderBotaoIcone("move", i)).join("") + "</div>" + this._renderColunaLista("selected", "Colunas selecionadas") + '<div class="dk-grid-column-config-buttons">' + ie.map((i) => this._renderBotaoIcone("reorder", i)).join("") + "</div></div></div></section>";
   }
   _renderColunaLista(t, e) {
     const i = t === "available" ? this._buscaDisponiveis : this._buscaSelecionadas;
@@ -2565,11 +2566,11 @@ class ps {
     const t = this._overlayEl;
     if (!t)
       return;
-    const e = this._colunas.filter((r) => r.visible === !1).length, i = this._colunas.filter((r) => r.visible !== !1).length, s = this._codigosSelecionadosEm(this._selecaoDisponiveis).length > 0, a = this._codigosSelecionadosEm(this._selecaoSelecionadas).length > 0, o = (r, l) => {
-      const c = t.querySelector(r);
-      c && (c.disabled = !!l);
+    const e = this._colunas.filter((r) => r.visible === !1).length, i = this._colunas.filter((r) => r.visible !== !1).length, s = this._codigosSelecionadosEm(this._selecaoDisponiveis).length > 0, o = this._codigosSelecionadosEm(this._selecaoSelecionadas).length > 0, n = (r, l) => {
+      const d = t.querySelector(r);
+      d && (d.disabled = !!l);
     };
-    o('[data-move="allToSelected"]', e === 0), o('[data-move="toSelected"]', !s), o('[data-move="toAvailable"]', !a), o('[data-move="allToAvailable"]', i === 0), jt.forEach((r) => o('[data-reorder="' + r.acao + '"]', !a));
+    n('[data-move="allToSelected"]', e === 0), n('[data-move="toSelected"]', !s), n('[data-move="toAvailable"]', !o), n('[data-move="allToAvailable"]', i === 0), ie.forEach((r) => n('[data-reorder="' + r.acao + '"]', !o));
   }
   /* ------------------------------------------------------ dados derivados */
   _codigosSelecionadosEm(t) {
@@ -2610,14 +2611,14 @@ class ps {
         this._alternarSecao(s.getAttribute("data-toggle-section"), s);
         return;
       }
-      const a = e.target.closest("[data-move]");
-      if (a && !a.disabled) {
-        this._executarMover(a.getAttribute("data-move"));
+      const o = e.target.closest("[data-move]");
+      if (o && !o.disabled) {
+        this._executarMover(o.getAttribute("data-move"));
         return;
       }
-      const o = e.target.closest("[data-reorder]");
-      if (o && !o.disabled) {
-        this._reordenarSelecionados(o.getAttribute("data-reorder"));
+      const n = e.target.closest("[data-reorder]");
+      if (n && !n.disabled) {
+        this._reordenarSelecionados(n.getAttribute("data-reorder"));
         return;
       }
       const r = e.target.closest(".dk-grid-column-config-item");
@@ -2678,20 +2679,20 @@ class ps {
    * @param {'top'|'up'|'down'|'bottom'} direcao
    */
   _reordenarSelecionados(t) {
-    let e = this._colunas.filter((s) => s.visible !== !1).sort((s, a) => (s.order || 0) - (a.order || 0));
+    let e = this._colunas.filter((s) => s.visible !== !1).sort((s, o) => (s.order || 0) - (o.order || 0));
     const i = (s) => !!this._selecaoSelecionadas[s.field];
     if (e.some(i)) {
       if (t === "top" || t === "bottom") {
-        const s = e.filter(i), a = e.filter((o) => !i(o));
-        e = t === "top" ? s.concat(a) : a.concat(s);
+        const s = e.filter(i), o = e.filter((n) => !i(n));
+        e = t === "top" ? s.concat(o) : o.concat(s);
       } else if (t === "up")
         for (let s = 1; s < e.length; s++)
           i(e[s]) && !i(e[s - 1]) && ([e[s - 1], e[s]] = [e[s], e[s - 1]]);
       else if (t === "down")
         for (let s = e.length - 2; s >= 0; s--)
           i(e[s]) && !i(e[s + 1]) && ([e[s + 1], e[s]] = [e[s], e[s + 1]]);
-      e.forEach((s, a) => {
-        s.order = a + 1;
+      e.forEach((s, o) => {
+        s.order = o + 1;
       }), this._renderListaSelecionadas();
     }
   }
@@ -2721,8 +2722,8 @@ class ps {
       const i = e.target.closest(".dk-grid-column-config-item"), s = e.target.closest("[data-list]");
       if (s)
         if (e.preventDefault(), e.dataTransfer.dropEffect = "move", this._limparIndicadoresDrag(), i && s.getAttribute("data-list") === "selected") {
-          const a = i.getBoundingClientRect(), o = e.clientY < a.top + a.height / 2;
-          i.classList.add(o ? "dk-grid-column-config-item--drag-before" : "dk-grid-column-config-item--drag-after");
+          const o = i.getBoundingClientRect(), n = e.clientY < o.top + o.height / 2;
+          i.classList.add(n ? "dk-grid-column-config-item--drag-before" : "dk-grid-column-config-item--drag-after");
         } else
           s.classList.add("dk-grid-column-config-list--drag-over");
     }), t.addEventListener("dragleave", (e) => {
@@ -2733,32 +2734,32 @@ class ps {
       if (!i)
         return;
       e.preventDefault();
-      const s = this._lerDadosDrag(e), a = e.target.closest(".dk-grid-column-config-item");
+      const s = this._lerDadosDrag(e), o = e.target.closest(".dk-grid-column-config-item");
       if (this._limparIndicadoresDrag(), !s)
         return;
-      const o = i.getAttribute("data-list");
-      if (a && o === "selected" && s.field !== a.getAttribute("data-field")) {
-        const r = a.getBoundingClientRect(), l = e.clientY < r.top + r.height / 2;
-        this._soltarSobreItemSelecionado(s, a.getAttribute("data-field"), l);
+      const n = i.getAttribute("data-list");
+      if (o && n === "selected" && s.field !== o.getAttribute("data-field")) {
+        const r = o.getBoundingClientRect(), l = e.clientY < r.top + r.height / 2;
+        this._soltarSobreItemSelecionado(s, o.getAttribute("data-field"), l);
         return;
       }
-      o === "selected" && s.source === "available" ? this._moverParaSelecionadas([s.field]) : o === "available" && s.source === "selected" && this._moverParaDisponiveis([s.field]);
+      n === "selected" && s.source === "available" ? this._moverParaSelecionadas([s.field]) : n === "available" && s.source === "selected" && this._moverParaDisponiveis([s.field]);
     });
   }
   /** Reordena antes/depois do alvo - trazendo de disponiveis antes, se preciso. */
   _soltarSobreItemSelecionado(t, e, i) {
     t.source === "available" && this._moverParaSelecionadas([t.field]);
-    const s = this._colunas.filter((c) => c.visible !== !1).sort((c, d) => (c.order || 0) - (d.order || 0)), a = s.findIndex((c) => String(c.field) === String(t.field));
-    let o = s.findIndex((c) => String(c.field) === String(e));
-    if (a === -1 || o === -1) {
+    const s = this._colunas.filter((d) => d.visible !== !1).sort((d, c) => (d.order || 0) - (c.order || 0)), o = s.findIndex((d) => String(d.field) === String(t.field));
+    let n = s.findIndex((d) => String(d.field) === String(e));
+    if (o === -1 || n === -1) {
       this._renderListaSelecionadas();
       return;
     }
-    const r = s.splice(a, 1)[0];
-    a < o && (o -= 1);
-    const l = Math.max(0, Math.min(i ? o : o + 1, s.length));
-    s.splice(l, 0, r), s.forEach((c, d) => {
-      c.order = d + 1;
+    const r = s.splice(o, 1)[0];
+    o < n && (n -= 1);
+    const l = Math.max(0, Math.min(i ? n : n + 1, s.length));
+    s.splice(l, 0, r), s.forEach((d, c) => {
+      d.order = c + 1;
     }), this._renderListaSelecionadas();
   }
   /* ---------------------------------------------------- restaurar/salvar */
@@ -2782,10 +2783,10 @@ class ps {
     const e = t.textContent;
     t.disabled = !0, t.textContent = "Salvando...";
     const i = this._overlayEl.querySelector('[data-role="share"]'), s = {
-      columns: this._colunas.map((a, o) => ({
-        field: a.field,
-        order: a.order || o + 1,
-        visible: a.visible !== !1
+      columns: this._colunas.map((o, n) => ({
+        field: o.field,
+        order: o.order || n + 1,
+        visible: o.visible !== !1
       })),
       showOnlySelected: i ? i.checked : this._mostrarSomenteSelecionadas
     };
@@ -2794,13 +2795,13 @@ class ps {
       () => {
         this._salvando = !1, this.close();
       },
-      (a) => {
-        this._salvando = !1, this._overlayEl && (t.disabled = !1, t.textContent = e), typeof this.options.onError == "function" && this.options.onError(a || "Falha ao salvar.");
+      (o) => {
+        this._salvando = !1, this._overlayEl && (t.disabled = !1, t.textContent = e), typeof this.options.onError == "function" && this.options.onError(o || "Falha ao salvar.");
       }
     );
   }
 }
-const p = "dk-field-layout-editor", ri = ["label", "group", "tab", "required", "readOnly", "defaultValue"], Kt = {
+const _ = "dk-field-layout-editor", Di = ["label", "group", "tab", "required", "readOnly", "defaultValue"], se = {
   title: "Configuração da Tela",
   back: "Voltar",
   cancel: "Cancelar",
@@ -2866,39 +2867,39 @@ const p = "dk-field-layout-editor", ri = ["label", "group", "tab", "required", "
   saveFailed: "Falha ao salvar a configuração.",
   createFailed: "Falha ao criar a aba."
 };
-let Ut = 0;
-function li(n) {
-  return n.type === "text" || n.type === "number" || n.tagName === "TEXTAREA";
+let oe = 0;
+function Pi(a) {
+  return a.type === "text" || a.type === "number" || a.tagName === "TEXTAREA";
 }
-function X(n) {
-  if (n.type === "number") {
-    if (n.value === "")
+function tt(a) {
+  if (a.type === "number") {
+    if (a.value === "")
       return null;
-    const t = Number(n.value);
+    const t = Number(a.value);
     return Number.isFinite(t) ? t : null;
   }
-  return n.value;
+  return a.value;
 }
-function Gt(n) {
-  return String(n || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+function ne(a) {
+  return String(a || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 }
-function Wt(n) {
-  return n == null ? "" : typeof n == "string" ? n : n.message ? String(n.message) : "";
+function ae(a) {
+  return a == null ? "" : typeof a == "string" ? a : a.message ? String(a.message) : "";
 }
-function Yt(n, t) {
-  return (n.order || 0) - (t.order || 0);
+function re(a, t) {
+  return (a.order || 0) - (t.order || 0);
 }
-class fs {
+class le {
   constructor() {
     this.options = {}, this._root = null, this._resetState();
   }
   _resetState() {
-    this._tabs = [], this._mode = "shared", this._texts = Kt, this._activeTabId = null, this._selected = null, this._picked = {}, this._search = "", this._error = "", this._loading = !1, this._loadError = "", this._saving = !1, this._iconPickerOpen = !1, this._dialog = null, this._drag = null, this._loadToken = 0;
+    this._tabs = [], this._mode = "shared", this._texts = se, this._activeTabId = null, this._selected = null, this._picked = {}, this._search = "", this._error = "", this._loading = !1, this._loadError = "", this._saving = !1, this._iconPickerOpen = !1, this._dialog = null, this._drag = null, this._loadToken = 0;
   }
   /* ------------------------------------------------------ ciclo de vida */
   /** @param {FieldLayoutEditorOptions} options */
   open(t) {
-    y() && (this._teardown(), this._resetState(), this.options = t || {}, this._mode = this.options.fieldScope === "perTab" ? "perTab" : "shared", this._texts = Object.assign({}, Kt, this.options.texts || {}), this._buildShell(), this._load());
+    S() && (this._teardown(), this._resetState(), this.options = t || {}, this._mode = this.options.fieldScope === "perTab" ? "perTab" : "shared", this._texts = Object.assign({}, se, this.options.texts || {}), this._buildShell(), this._load());
   }
   close() {
     const t = !!this._root;
@@ -2918,11 +2919,11 @@ class fs {
   getLayout() {
     return {
       tabs: this._tabs.map((t, e) => {
-        const i = t.fields.filter((a) => a.visible).sort(Yt), s = t.fields.filter((a) => !a.visible);
+        const i = t.fields.filter((o) => o.visible).sort(re), s = t.fields.filter((o) => !o.visible);
         return Object.assign({}, t, {
           order: e + 1,
-          fields: i.concat(s).map((a) => Object.assign({}, a, {
-            defaultValue: a.defaultValue == null || a.defaultValue === "" ? null : String(a.defaultValue)
+          fields: i.concat(s).map((o) => Object.assign({}, o, {
+            defaultValue: o.defaultValue == null || o.defaultValue === "" ? null : String(o.defaultValue)
           }))
         });
       })
@@ -2940,19 +2941,19 @@ class fs {
     }
     const e = ++this._loadToken;
     let i = !1;
-    const s = (o, r) => {
+    const s = (n, r) => {
       if (i || e !== this._loadToken || !this._root)
         return;
       if (i = !0, this._loading = !1, r) {
         this._loadError = String(r), this._render();
         return;
       }
-      const l = Array.isArray(o) ? o : o && o.tabs || [], c = this._activeTabId;
-      this._tabs = l.map((d) => this._normalizeTab(d)), this._activeTabId = this._tab(c) ? c : this._tabs.length ? this._tabs[0].id : null, this._selected = null, this._picked = {}, this._render();
-    }, a = t(s);
-    a && typeof a.then == "function" && a.then((o) => {
-      o !== void 0 && s(o);
-    }, (o) => s(null, Wt(o) || this._texts.loadFailed));
+      const l = Array.isArray(n) ? n : n && n.tabs || [], d = this._activeTabId;
+      this._tabs = l.map((c) => this._normalizeTab(c)), this._activeTabId = this._tab(d) ? d : this._tabs.length ? this._tabs[0].id : null, this._selected = null, this._picked = {}, this._render();
+    }, o = t(s);
+    o && typeof o.then == "function" && o.then((n) => {
+      n !== void 0 && s(n);
+    }, (n) => s(null, ae(n) || this._texts.loadFailed));
   }
   _normalizeTab(t) {
     const e = t || {}, i = Object.assign({}, e);
@@ -2970,7 +2971,7 @@ class fs {
   _newTabId() {
     let t;
     do
-      Ut += 1, t = "new-tab-" + Ut;
+      oe += 1, t = "new-tab-" + oe;
     while (this._tab(t));
     return t;
   }
@@ -2988,7 +2989,7 @@ class fs {
     return t && t.fields.find((i) => i.field === String(e)) || null;
   }
   _visible(t) {
-    return t.fields.filter((e) => e.visible).sort(Yt);
+    return t.fields.filter((e) => e.visible).sort(re);
   }
   _renumber(t) {
     this._visible(t).forEach((e, i) => {
@@ -3000,15 +3001,15 @@ class fs {
   }
   /** Ocultos exibidos no painel lateral: de todas as abas ('shared') ou so da ativa ('perTab'). */
   _available() {
-    const t = Gt(this._search), e = this._mode === "shared" ? this._tabs.filter((s) => s.hasFields) : [this._activeTab()].filter((s) => s && s.hasFields), i = [];
+    const t = ne(this._search), e = this._mode === "shared" ? this._tabs.filter((s) => s.hasFields) : [this._activeTab()].filter((s) => s && s.hasFields), i = [];
     return e.forEach((s) => {
-      s.fields.forEach((a) => {
-        !a.visible && (!t || Gt(a.label || a.field).indexOf(t) !== -1) && i.push({ tab: s, field: a });
+      s.fields.forEach((o) => {
+        !o.visible && (!t || ne(o.label || o.field).indexOf(t) !== -1) && i.push({ tab: s, field: o });
       });
     }), i;
   }
   _properties() {
-    return (Array.isArray(this.options.properties) ? this.options.properties : ri).map((e) => typeof e == "string" ? { key: e } : e).filter((e) => e && e.key).filter((e) => e.key !== "tab" || this._mode === "shared");
+    return (Array.isArray(this.options.properties) ? this.options.properties : Di).map((e) => typeof e == "string" ? { key: e } : e).filter((e) => e && e.key).filter((e) => e.key !== "tab" || this._mode === "shared");
   }
   _tabProperties() {
     const t = this._mode === "perTab" ? ["visible", "icon"] : [];
@@ -3027,17 +3028,17 @@ class fs {
    * @returns {boolean} mudou algo
    */
   _showField(t, e, i) {
-    const s = this._tab(t), a = this._tab(i), o = this._field(s, e);
-    if (!o || !a || !a.hasFields)
+    const s = this._tab(t), o = this._tab(i), n = this._field(s, e);
+    if (!n || !o || !o.hasFields)
       return !1;
-    if (delete this._picked[this._pickKey(s.id, o.field)], s !== a) {
+    if (delete this._picked[this._pickKey(s.id, n.field)], s !== o) {
       if (this._mode !== "shared")
         return !1;
-      s.fields.splice(s.fields.indexOf(o), 1), a.fields.push(o), this._renumber(s), this._selected && this._selected.tab === s.id && this._selected.field === o.field && (this._selected = null);
-    } else if (o.visible)
+      s.fields.splice(s.fields.indexOf(n), 1), o.fields.push(n), this._renumber(s), this._selected && this._selected.tab === s.id && this._selected.field === n.field && (this._selected = null);
+    } else if (n.visible)
       return !1;
-    const r = this._visible(a).reduce((l, c) => Math.max(l, c.order || 0), 0);
-    return o.visible = !0, o.order = r + 1, this._renumber(a), !0;
+    const r = this._visible(o).reduce((l, d) => Math.max(l, d.order || 0), 0);
+    return n.visible = !0, n.order = r + 1, this._renumber(o), !0;
   }
   _hideField(t, e) {
     const i = this._tab(t), s = this._field(i, e);
@@ -3048,34 +3049,34 @@ class fs {
     const s = this._tab(t);
     if (!s)
       return !1;
-    const a = this._visible(s), o = a.findIndex((l) => l.field === String(e)), r = o + i;
-    return o === -1 || r < 0 || r >= a.length ? !1 : ([a[o], a[r]] = [a[r], a[o]], a.forEach((l, c) => {
-      l.order = c + 1;
+    const o = this._visible(s), n = o.findIndex((l) => l.field === String(e)), r = n + i;
+    return n === -1 || r < 0 || r >= o.length ? !1 : ([o[n], o[r]] = [o[r], o[n]], o.forEach((l, d) => {
+      l.order = d + 1;
     }), !0);
   }
   /** Solta um campo antes/depois de outro chip - trazendo-o para a aba antes, se preciso. */
   _dropOnField(t, e, i, s) {
-    const a = this._tab(e);
-    if (!a)
+    const o = this._tab(e);
+    if (!o)
       return !1;
-    const o = t.tab === a.id && this._field(a, t.field);
-    if ((!o || !o.visible) && !this._showField(t.tab, t.field, a.id))
+    const n = t.tab === o.id && this._field(o, t.field);
+    if ((!n || !n.visible) && !this._showField(t.tab, t.field, o.id))
       return !1;
-    const r = this._visible(a), l = r.findIndex((_) => _.field === String(t.field));
-    let c = r.findIndex((_) => _.field === String(i));
-    if (l === -1 || c === -1 || l === c)
+    const r = this._visible(o), l = r.findIndex((f) => f.field === String(t.field));
+    let d = r.findIndex((f) => f.field === String(i));
+    if (l === -1 || d === -1 || l === d)
       return !0;
-    const d = r.splice(l, 1)[0];
-    l < c && (c -= 1);
-    const f = Math.max(0, Math.min(s ? c : c + 1, r.length));
-    return r.splice(f, 0, d), r.forEach((_, b) => {
-      _.order = b + 1;
+    const c = r.splice(l, 1)[0];
+    l < d && (d -= 1);
+    const p = Math.max(0, Math.min(s ? d : d + 1, r.length));
+    return r.splice(p, 0, c), r.forEach((f, m) => {
+      f.order = m + 1;
     }), !0;
   }
   /** Seletor "Aba" das propriedades ('shared'): muda de aba mantendo a visibilidade. */
   _moveFieldToTab(t, e, i) {
-    const s = this._tab(t), a = this._tab(i), o = this._field(s, e);
-    return this._mode !== "shared" || !o || !a || s === a || !a.hasFields ? !1 : (s.fields.splice(s.fields.indexOf(o), 1), o.order = this._visible(a).reduce((r, l) => Math.max(r, l.order || 0), 0) + 1, a.fields.push(o), this._renumber(s), this._renumber(a), this._selected = null, !0);
+    const s = this._tab(t), o = this._tab(i), n = this._field(s, e);
+    return this._mode !== "shared" || !n || !o || s === o || !o.hasFields ? !1 : (s.fields.splice(s.fields.indexOf(n), 1), n.order = this._visible(o).reduce((r, l) => Math.max(r, l.order || 0), 0) + 1, o.fields.push(n), this._renumber(s), this._renumber(o), this._selected = null, !0);
   }
   _updateField(t, e, i) {
     const s = this._field(this._tab(t), e);
@@ -3095,11 +3096,11 @@ class fs {
   }
   _reorderTab(t, e, i) {
     const s = this._tabs.findIndex((r) => r.id === t);
-    let a = this._tabs.findIndex((r) => r.id === e);
-    if (s === -1 || a === -1 || s === a)
+    let o = this._tabs.findIndex((r) => r.id === e);
+    if (s === -1 || o === -1 || s === o)
       return !1;
-    const o = this._tabs.splice(s, 1)[0];
-    return s < a && (a -= 1), this._tabs.splice(Math.max(0, Math.min(i ? a : a + 1, this._tabs.length)), 0, o), !0;
+    const n = this._tabs.splice(s, 1)[0];
+    return s < o && (o -= 1), this._tabs.splice(Math.max(0, Math.min(i ? o : o + 1, this._tabs.length)), 0, n), !0;
   }
   /**
    * Exclui a aba ativa. Em 'shared' os campos dela voltam para "Campos
@@ -3139,12 +3140,12 @@ class fs {
   /* ------------------------------------------------------------- shell */
   _buildShell() {
     const t = this._texts, e = document.createElement("div");
-    e.className = p, e.setAttribute("role", "dialog"), e.setAttribute("aria-modal", "true"), e.setAttribute("data-scope", this._mode);
-    const i = this.options.subtitle ? '<span class="' + p + '-subtitle">' + u(this.options.subtitle) + "</span>" : "";
-    e.innerHTML = '<div class="' + p + '-page"><header class="' + p + '-header"><div class="' + p + '-header-left">' + this._iconButton("close", "chevron-left", t.back, p + "-back") + '<div class="' + p + '-titles"><h2>' + u(this.options.title || t.title) + "</h2>" + i + '</div></div><div class="' + p + '-header-actions"><button type="button" class="' + p + '-btn" data-action="cancel">' + u(t.cancel) + '</button><button type="button" class="' + p + "-btn " + p + '-btn--primary" data-action="save">' + u(t.save) + '</button></div></header><div class="' + p + '-body"><aside class="' + p + '-sidebar dk-scrollbar" data-drop="sidebar"><div class="' + p + '-sidebar-head"><h3>' + u(t.availableTitle) + "</h3>" + this._iconButton("show-picked", "chevrons-right", t.showPicked, p + "-icon-btn") + '</div><label class="' + p + '-search">' + g("search") + '<input type="text" data-role="search" placeholder="' + h(t.searchPlaceholder) + '" aria-label="' + h(t.searchPlaceholder) + '"></label><div class="' + p + '-sidebar-list" data-region="available"></div></aside><main class="' + p + '-main"><div class="' + p + '-tabs-row">' + this._iconButton("prev-tab", "chevron-left", t.prevTab, p + "-icon-btn") + '<div class="' + p + '-tabs" role="tablist" data-region="tabs"></div>' + this._iconButton("next-tab", "chevron-right", t.nextTab, p + "-icon-btn") + '<div class="' + p + '-tabs-actions" data-region="tab-actions"></div></div><div class="' + p + '-canvas dk-scrollbar" data-drop="canvas" data-region="canvas"></div></main></div><div class="' + p + '-panel" data-region="panel" hidden></div><div class="' + p + '-error" data-region="error" role="alert"></div></div><div class="' + p + '-dialog-backdrop" data-region="dialog" hidden></div>', document.body.appendChild(e), this._root = e, this._wire(e);
+    e.className = _, e.setAttribute("role", "dialog"), e.setAttribute("aria-modal", "true"), e.setAttribute("data-scope", this._mode);
+    const i = this.options.subtitle ? '<span class="' + _ + '-subtitle">' + u(this.options.subtitle) + "</span>" : "";
+    e.innerHTML = '<div class="' + _ + '-page"><header class="' + _ + '-header"><div class="' + _ + '-header-left">' + this._iconButton("close", "chevron-left", t.back, _ + "-back") + '<div class="' + _ + '-titles"><h2>' + u(this.options.title || t.title) + "</h2>" + i + '</div></div><div class="' + _ + '-header-actions"><button type="button" class="' + _ + '-btn" data-action="cancel">' + u(t.cancel) + '</button><button type="button" class="' + _ + "-btn " + _ + '-btn--primary" data-action="save">' + u(t.save) + '</button></div></header><div class="' + _ + '-body"><aside class="' + _ + '-sidebar dk-scrollbar" data-drop="sidebar"><div class="' + _ + '-sidebar-head"><h3>' + u(t.availableTitle) + "</h3>" + this._iconButton("show-picked", "chevrons-right", t.showPicked, _ + "-icon-btn") + '</div><label class="' + _ + '-search">' + g("search") + '<input type="text" data-role="search" placeholder="' + h(t.searchPlaceholder) + '" aria-label="' + h(t.searchPlaceholder) + '"></label><div class="' + _ + '-sidebar-list" data-region="available"></div></aside><main class="' + _ + '-main"><div class="' + _ + '-tabs-row">' + this._iconButton("prev-tab", "chevron-left", t.prevTab, _ + "-icon-btn") + '<div class="' + _ + '-tabs" role="tablist" data-region="tabs"></div>' + this._iconButton("next-tab", "chevron-right", t.nextTab, _ + "-icon-btn") + '<div class="' + _ + '-tabs-actions" data-region="tab-actions"></div></div><div class="' + _ + '-canvas dk-scrollbar" data-drop="canvas" data-region="canvas"></div></main></div><div class="' + _ + '-panel" data-region="panel" hidden></div><div class="' + _ + '-error" data-region="error" role="alert"></div></div><div class="' + _ + '-dialog-backdrop" data-region="dialog" hidden></div>', document.body.appendChild(e), this._root = e, this._wire(e);
   }
-  _iconButton(t, e, i, s, a) {
-    return '<button type="button" class="' + s + '" data-action="' + t + '"' + (a || "") + ' data-dk-tooltip="' + h(i) + '" aria-label="' + h(i) + '">' + g(e) + "</button>";
+  _iconButton(t, e, i, s, o) {
+    return '<button type="button" class="' + s + '" data-action="' + t + '"' + (o || "") + ' data-dk-tooltip="' + h(i) + '" aria-label="' + h(i) + '">' + g(e) + "</button>";
   }
   _region(t) {
     return this._root ? this._root.querySelector('[data-region="' + t + '"]') : null;
@@ -3163,99 +3164,99 @@ class fs {
   }
   _renderTabs() {
     const t = this._texts, e = this.options.allowReorderTabs !== !1;
-    this._region("tabs").innerHTML = this._tabs.map((d) => {
-      const f = d.id === this._activeTabId, _ = [p + "-tab"];
-      return f && _.push(p + "-tab--active"), d.removable || _.push(p + "-tab--locked"), d.visible || _.push(p + "-tab--hidden"), '<button type="button" class="' + _.join(" ") + '" role="tab" aria-selected="' + f + '" data-action="select-tab" data-drop="tab" data-tab="' + h(d.id) + '"' + (e ? ' draggable="true" data-drag="tab"' : "") + ">" + (d.icon ? g(d.icon) : "") + '<span class="' + p + '-tab-title">' + u(d.title) + "</span>" + (d.visible ? "" : '<span class="' + p + '-tab-suffix">' + u(t.hiddenTabSuffix) + "</span>") + "</button>";
+    this._region("tabs").innerHTML = this._tabs.map((c) => {
+      const p = c.id === this._activeTabId, f = [_ + "-tab"];
+      return p && f.push(_ + "-tab--active"), c.removable || f.push(_ + "-tab--locked"), c.visible || f.push(_ + "-tab--hidden"), '<button type="button" class="' + f.join(" ") + '" role="tab" aria-selected="' + p + '" data-action="select-tab" data-drop="tab" data-tab="' + h(c.id) + '"' + (e ? ' draggable="true" data-drag="tab"' : "") + ">" + (c.icon ? g(c.icon) : "") + '<span class="' + _ + '-tab-title">' + u(c.title) + "</span>" + (c.visible ? "" : '<span class="' + _ + '-tab-suffix">' + u(t.hiddenTabSuffix) + "</span>") + "</button>";
     }).join("");
-    const i = this._activeIndex(), s = this._tabs.length, a = this._root.querySelector('[data-action="prev-tab"]'), o = this._root.querySelector('[data-action="next-tab"]');
-    a.disabled = i <= 0, o.disabled = i === -1 || i >= s - 1;
+    const i = this._activeIndex(), s = this._tabs.length, o = this._root.querySelector('[data-action="prev-tab"]'), n = this._root.querySelector('[data-action="next-tab"]');
+    o.disabled = i <= 0, n.disabled = i === -1 || i >= s - 1;
     const r = this._activeTab();
     let l = "";
     if (e && (l += this._iconButton(
       "move-tab-left",
       "arrow-left",
       t.moveTabLeft,
-      p + "-icon-btn",
+      _ + "-icon-btn",
       i <= 0 ? " disabled" : ""
     ), l += this._iconButton(
       "move-tab-right",
       "arrow-right",
       t.moveTabRight,
-      p + "-icon-btn",
+      _ + "-icon-btn",
       i === -1 || i >= s - 1 ? " disabled" : ""
-    )), this._canAddTab() && !this._loading && !this._loadError && (l += this._iconButton("add-tab", "plus", t.addTab, p + "-icon-btn")), this.options.allowRemoveTab !== !1 && r) {
-      const d = !r.removable;
+    )), this._canAddTab() && !this._loading && !this._loadError && (l += this._iconButton("add-tab", "plus", t.addTab, _ + "-icon-btn")), this.options.allowRemoveTab !== !1 && r) {
+      const c = !r.removable;
       l += this._iconButton(
         "remove-tab",
         "trash-2",
-        d ? t.lockedTab : t.removeTab,
-        p + "-icon-btn",
-        d || s <= 1 ? ' aria-disabled="true"' : ""
+        c ? t.lockedTab : t.removeTab,
+        _ + "-icon-btn",
+        c || s <= 1 ? ' aria-disabled="true"' : ""
       );
     }
     this._region("tab-actions").innerHTML = l;
-    const c = this._region("tabs").querySelector("." + p + "-tab--active");
-    c && typeof c.scrollIntoView == "function" && c.scrollIntoView({ inline: "nearest", block: "nearest" });
+    const d = this._region("tabs").querySelector("." + _ + "-tab--active");
+    d && typeof d.scrollIntoView == "function" && d.scrollIntoView({ inline: "nearest", block: "nearest" });
   }
   _renderCanvas() {
     const t = this._region("canvas"), e = this._texts;
     if (this._loading) {
-      t.innerHTML = '<div class="' + p + '-state">' + u(e.loading) + "</div>";
+      t.innerHTML = '<div class="' + _ + '-state">' + u(e.loading) + "</div>";
       return;
     }
     if (this._loadError) {
-      t.innerHTML = '<div class="' + p + "-state " + p + '-state--error">' + u(this._loadError) + "</div>";
+      t.innerHTML = '<div class="' + _ + "-state " + _ + '-state--error">' + u(this._loadError) + "</div>";
       return;
     }
     const i = this._activeTab();
     if (!i) {
-      t.innerHTML = '<div class="' + p + '-state">' + u(e.noTabs) + "</div>";
+      t.innerHTML = '<div class="' + _ + '-state">' + u(e.noTabs) + "</div>";
       return;
     }
     let s = this._tabBarHtml(i);
     if (!i.hasFields) {
-      t.innerHTML = s + '<p class="' + p + '-empty">' + u(e.noFieldsTab) + "</p>";
+      t.innerHTML = s + '<p class="' + _ + '-empty">' + u(e.noFieldsTab) + "</p>";
       return;
     }
-    const a = [], o = {};
+    const o = [], n = {};
     this._visible(i).forEach((r) => {
       const l = r.group || "";
-      o[l] || (o[l] = { title: r.group, fields: [] }, a.push(o[l])), o[l].fields.push(r);
-    }), a.length ? s += '<div class="' + p + '-groups">' + a.map((r) => '<section class="' + p + '-group">' + (r.title ? '<div class="' + p + '-group-title">' + u(r.title) + "</div>" : "") + '<div class="' + p + '-group-fields">' + r.fields.map((l) => this._chipHtml(i, l)).join("") + "</div></section>").join("") + "</div>" : s += '<p class="' + p + '-empty">' + u(e.emptyCanvas) + "</p>", t.innerHTML = s;
+      n[l] || (n[l] = { title: r.group, fields: [] }, o.push(n[l])), n[l].fields.push(r);
+    }), o.length ? s += '<div class="' + _ + '-groups">' + o.map((r) => '<section class="' + _ + '-group">' + (r.title ? '<div class="' + _ + '-group-title">' + u(r.title) + "</div>" : "") + '<div class="' + _ + '-group-fields">' + r.fields.map((l) => this._chipHtml(i, l)).join("") + "</div></section>").join("") + "</div>" : s += '<p class="' + _ + '-empty">' + u(e.emptyCanvas) + "</p>", t.innerHTML = s;
   }
   _tabBarHtml(t) {
     const e = this._tabProperties();
     if (!e.length)
       return "";
-    const i = e.filter((l) => typeof l == "string"), s = e.filter((l) => typeof l == "object"), a = this._texts, o = [];
-    i.indexOf("visible") !== -1 && o.push('<button type="button" class="' + p + '-btn" data-action="toggle-tab-visible">' + u(t.visible ? a.hideTab : a.showTab) + "</button>");
+    const i = e.filter((l) => typeof l == "string"), s = e.filter((l) => typeof l == "object"), o = this._texts, n = [];
+    i.indexOf("visible") !== -1 && n.push('<button type="button" class="' + _ + '-btn" data-action="toggle-tab-visible">' + u(t.visible ? o.hideTab : o.showTab) + "</button>");
     const r = i.indexOf("icon") !== -1;
-    return r && o.push('<button type="button" class="' + p + '-btn" data-action="toggle-icon-picker" aria-expanded="' + this._iconPickerOpen + '">' + u(this._iconPickerOpen ? a.closeIcons : a.changeIcon) + "</button>"), '<div class="' + p + '-tab-bar"><div class="' + p + '-tab-bar-info">' + (r ? '<span class="' + p + '-tab-bar-icon">' + g(t.icon || this._tabIcons()[0]) + "</span>" : "") + '<div class="' + p + '-tab-bar-texts"><strong>' + u(t.title) + "</strong><span>" + u(t.visible ? a.tabVisible : a.tabHidden) + '</span></div></div><div class="' + p + '-tab-bar-actions">' + o.join("") + "</div>" + (s.length ? '<div class="' + p + '-tab-bar-props">' + s.map((l) => this._controlHtml(l, t[l.key], "data-tab-prop")).join("") + "</div>" : "") + "</div>" + (r && this._iconPickerOpen ? '<div class="' + p + '-icon-gallery">' + this._galleryHtml(t.icon, "set-tab-icon") + "</div>" : "");
+    return r && n.push('<button type="button" class="' + _ + '-btn" data-action="toggle-icon-picker" aria-expanded="' + this._iconPickerOpen + '">' + u(this._iconPickerOpen ? o.closeIcons : o.changeIcon) + "</button>"), '<div class="' + _ + '-tab-bar"><div class="' + _ + '-tab-bar-info">' + (r ? '<span class="' + _ + '-tab-bar-icon">' + g(t.icon || this._tabIcons()[0]) + "</span>" : "") + '<div class="' + _ + '-tab-bar-texts"><strong>' + u(t.title) + "</strong><span>" + u(t.visible ? o.tabVisible : o.tabHidden) + '</span></div></div><div class="' + _ + '-tab-bar-actions">' + n.join("") + "</div>" + (s.length ? '<div class="' + _ + '-tab-bar-props">' + s.map((l) => this._controlHtml(l, t[l.key], "data-tab-prop")).join("") + "</div>" : "") + "</div>" + (r && this._iconPickerOpen ? '<div class="' + _ + '-icon-gallery">' + this._galleryHtml(t.icon, "set-tab-icon") + "</div>" : "");
   }
   _galleryHtml(t, e) {
     const i = this._tabIcons(), s = t || i[0];
-    return i.map((a) => '<button type="button" class="' + p + "-icon-option" + (a === s ? " " + p + "-icon-option--selected" : "") + '" data-action="' + e + '" data-icon="' + h(a) + '" aria-pressed="' + (a === s) + '" data-dk-tooltip="' + h(a) + '" aria-label="' + h(a) + '">' + g(a) + "</button>").join("");
+    return i.map((o) => '<button type="button" class="' + _ + "-icon-option" + (o === s ? " " + _ + "-icon-option--selected" : "") + '" data-action="' + e + '" data-icon="' + h(o) + '" aria-pressed="' + (o === s) + '" data-dk-tooltip="' + h(o) + '" aria-label="' + h(o) + '">' + g(o) + "</button>").join("");
   }
   _chipClass(t) {
-    return t.readOnly ? p + "-chip--readonly" : t.required ? p + "-chip--required" : p + "-chip--normal";
+    return t.readOnly ? _ + "-chip--readonly" : t.required ? _ + "-chip--required" : _ + "-chip--normal";
   }
   _chipHtml(t, e) {
-    const i = this._texts, s = !!this._selected && this._selected.tab === t.id && this._selected.field === e.field, a = 'data-tab="' + h(t.id) + '" data-field="' + h(e.field) + '"';
-    return '<div class="' + p + "-chip-wrap" + (s ? " " + p + "-chip-wrap--selected" : "") + '" ' + a + ' data-drop="field" data-drag="field" draggable="true"><button type="button" class="' + p + "-chip " + this._chipClass(e) + '" data-action="select-field" aria-pressed="' + s + '" data-dk-tooltip="' + h(i.fieldSelect) + '"><span class="' + p + '-chip-label">' + u(e.label || e.field) + "</span>" + (this._mode === "shared" ? '<span class="' + p + '-chip-meta">' + u(t.title) + "</span>" : "") + '</button><div class="' + p + '-chip-actions">' + this._iconButton("field-before", "chevron-left", i.fieldMoveBefore, "") + this._iconButton("field-after", "chevron-right", i.fieldMoveAfter, "") + this._iconButton("field-hide", "eye-off", i.fieldHide, "") + "</div></div>";
+    const i = this._texts, s = !!this._selected && this._selected.tab === t.id && this._selected.field === e.field, o = 'data-tab="' + h(t.id) + '" data-field="' + h(e.field) + '"';
+    return '<div class="' + _ + "-chip-wrap" + (s ? " " + _ + "-chip-wrap--selected" : "") + '" ' + o + ' data-drop="field" data-drag="field" draggable="true"><button type="button" class="' + _ + "-chip " + this._chipClass(e) + '" data-action="select-field" aria-pressed="' + s + '" data-dk-tooltip="' + h(i.fieldSelect) + '"><span class="' + _ + '-chip-label">' + u(e.label || e.field) + "</span>" + (this._mode === "shared" ? '<span class="' + _ + '-chip-meta">' + u(t.title) + "</span>" : "") + '</button><div class="' + _ + '-chip-actions">' + this._iconButton("field-before", "chevron-left", i.fieldMoveBefore, "") + this._iconButton("field-after", "chevron-right", i.fieldMoveAfter, "") + this._iconButton("field-hide", "eye-off", i.fieldHide, "") + "</div></div>";
   }
   _renderAvailable() {
     const t = this._region("available"), e = this._texts, i = this._activeTab(), s = this._loading || this._loadError ? [] : this._available();
     if (s.length)
-      t.innerHTML = s.map(({ tab: o, field: r }) => {
-        const l = !!this._picked[this._pickKey(o.id, r.field)];
-        return '<button type="button" class="' + p + "-chip " + this._chipClass(r) + (l ? " " + p + "-chip--picked" : "") + '" data-action="pick-field" data-tab="' + h(o.id) + '" data-field="' + h(r.field) + '" data-drag="field" draggable="true" aria-pressed="' + l + '"><span class="' + p + '-chip-label">' + u(r.label || r.field) + "</span>" + (this._mode === "shared" ? '<span class="' + p + '-chip-meta">' + u(o.title) + "</span>" : "") + "</button>";
+      t.innerHTML = s.map(({ tab: n, field: r }) => {
+        const l = !!this._picked[this._pickKey(n.id, r.field)];
+        return '<button type="button" class="' + _ + "-chip " + this._chipClass(r) + (l ? " " + _ + "-chip--picked" : "") + '" data-action="pick-field" data-tab="' + h(n.id) + '" data-field="' + h(r.field) + '" data-drag="field" draggable="true" aria-pressed="' + l + '"><span class="' + _ + '-chip-label">' + u(r.label || r.field) + "</span>" + (this._mode === "shared" ? '<span class="' + _ + '-chip-meta">' + u(n.title) + "</span>" : "") + "</button>";
       }).join("");
     else {
-      const o = this._mode === "perTab" && i && !i.hasFields ? e.noFieldsTab : e.emptyAvailable;
-      t.innerHTML = '<p class="' + p + '-empty">' + u(o) + "</p>";
+      const n = this._mode === "perTab" && i && !i.hasFields ? e.noFieldsTab : e.emptyAvailable;
+      t.innerHTML = '<p class="' + _ + '-empty">' + u(n) + "</p>";
     }
-    const a = this._root.querySelector('[data-action="show-picked"]');
-    a.disabled = !Object.keys(this._picked).some((o) => this._picked[o]) || !i || !i.hasFields;
+    const o = this._root.querySelector('[data-action="show-picked"]');
+    o.disabled = !Object.keys(this._picked).some((n) => this._picked[n]) || !i || !i.hasFields;
   }
   _selectedField() {
     if (!this._selected || this._selected.tab !== this._activeTabId)
@@ -3269,38 +3270,38 @@ class fs {
       t.hidden = !0, t.innerHTML = "";
       return;
     }
-    const i = this._texts, s = this._properties().map((a) => this._propertyHtml(a, e)).filter(Boolean);
-    t.hidden = !1, t.innerHTML = "" + this._iconButton("close-panel", "x", i.closePanel, p + "-panel-close") + '<div class="' + p + '-panel-title">' + u(e.label || e.field) + " <code>" + u(e.field) + '</code></div><div class="' + p + '-panel-rows">' + s.join("") + "</div>";
+    const i = this._texts, s = this._properties().map((o) => this._propertyHtml(o, e)).filter(Boolean);
+    t.hidden = !1, t.innerHTML = "" + this._iconButton("close-panel", "x", i.closePanel, _ + "-panel-close") + '<div class="' + _ + '-panel-title">' + u(e.label || e.field) + " <code>" + u(e.field) + '</code></div><div class="' + _ + '-panel-rows">' + s.join("") + "</div>";
   }
   _row(t, e, i) {
-    return '<label class="' + p + '-prop"' + (i || "") + '><span class="' + p + '-prop-label">' + u(t) + "</span>" + e + "</label>";
+    return '<label class="' + _ + '-prop"' + (i || "") + '><span class="' + _ + '-prop-label">' + u(t) + "</span>" + e + "</label>";
   }
   _check(t, e, i) {
-    return '<label class="' + p + "-prop " + p + '-prop--check"><input type="checkbox" class="dk-checkbox" data-prop="' + h(t) + '"' + (i ? " checked" : "") + "><span>" + u(e) + "</span></label>";
+    return '<label class="' + _ + "-prop " + _ + '-prop--check"><input type="checkbox" class="dk-checkbox" data-prop="' + h(t) + '"' + (i ? " checked" : "") + "><span>" + u(e) + "</span></label>";
   }
   _propertyHtml(t, e) {
-    const i = this._texts, s = (a, o, r) => '<input type="text" class="dk-form-input" data-prop="' + h(a) + '" value="' + h(o ?? "") + '"' + (r ? ' placeholder="' + h(r) + '"' : "") + ">";
+    const i = this._texts, s = (o, n, r) => '<input type="text" class="dk-form-input" data-prop="' + h(o) + '" value="' + h(n ?? "") + '"' + (r ? ' placeholder="' + h(r) + '"' : "") + ">";
     switch (t.key) {
       case "label":
         return this._row(t.label || i.propLabel, s("label", e.label));
       case "group":
         return this._row(t.label || i.propGroup, s("group", e.group, t.placeholder || i.propGroupPlaceholder));
       case "tab": {
-        if (this._tabs.filter((o) => o.hasFields).length < 2)
+        if (this._tabs.filter((n) => n.hasFields).length < 2)
           return "";
-        const a = this._tabs.filter((o) => o.hasFields).map((o) => '<option value="' + h(o.id) + '"' + (o.id === this._activeTabId ? " selected" : "") + ">" + u(o.title) + "</option>").join("");
-        return this._row(t.label || i.propTab, '<select class="dk-form-input" data-prop="tab">' + a + "</select>");
+        const o = this._tabs.filter((n) => n.hasFields).map((n) => '<option value="' + h(n.id) + '"' + (n.id === this._activeTabId ? " selected" : "") + ">" + u(n.title) + "</option>").join("");
+        return this._row(t.label || i.propTab, '<select class="dk-form-input" data-prop="tab">' + o + "</select>");
       }
       case "required":
         return this._check("required", t.label || i.propRequired, e.required);
       case "readOnly":
         return this._check("readOnly", t.label || i.propReadOnly, e.readOnly);
       case "defaultValue": {
-        const a = e.defaultValue != null;
-        return this._row(i.propDefaultMode, '<select class="dk-form-input" data-prop="defaultValueMode"><option value="none"' + (a ? "" : " selected") + ">" + u(i.propDefaultNone) + '</option><option value="fixed"' + (a ? " selected" : "") + ">" + u(i.propDefaultFixed) + "</option></select>") + this._row(
+        const o = e.defaultValue != null;
+        return this._row(i.propDefaultMode, '<select class="dk-form-input" data-prop="defaultValueMode"><option value="none"' + (o ? "" : " selected") + ">" + u(i.propDefaultNone) + '</option><option value="fixed"' + (o ? " selected" : "") + ">" + u(i.propDefaultFixed) + "</option></select>") + this._row(
           t.label || i.propDefaultValue,
           s("defaultValue", e.defaultValue),
-          ' data-role="default-value-row"' + (a ? "" : " hidden")
+          ' data-role="default-value-row"' + (o ? "" : " hidden")
         );
       }
       default:
@@ -3318,17 +3319,17 @@ class fs {
    * @param {'data-prop'|'data-tab-prop'} attr
    */
   _controlHtml(t, e, i) {
-    const s = t.label || t.key, a = i + '="' + h(t.key) + '"', o = t.placeholder ? ' placeholder="' + h(t.placeholder) + '"' : "", r = e ?? "";
+    const s = t.label || t.key, o = i + '="' + h(t.key) + '"', n = t.placeholder ? ' placeholder="' + h(t.placeholder) + '"' : "", r = e ?? "";
     if (t.type === "checkbox")
-      return '<label class="' + p + "-prop " + p + '-prop--check"><input type="checkbox" class="dk-checkbox" ' + a + (e ? " checked" : "") + "><span>" + u(s) + "</span></label>";
+      return '<label class="' + _ + "-prop " + _ + '-prop--check"><input type="checkbox" class="dk-checkbox" ' + o + (e ? " checked" : "") + "><span>" + u(s) + "</span></label>";
     if (t.type === "select") {
-      const c = (t.options || []).map((d) => '<option value="' + h(d.value) + '"' + (String(d.value) === String(r) ? " selected" : "") + ">" + u(d.label != null ? d.label : d.value) + "</option>").join("");
-      return this._row(s, '<select class="dk-form-input" ' + a + ">" + c + "</select>");
+      const d = (t.options || []).map((c) => '<option value="' + h(c.value) + '"' + (String(c.value) === String(r) ? " selected" : "") + ">" + u(c.label != null ? c.label : c.value) + "</option>").join("");
+      return this._row(s, '<select class="dk-form-input" ' + o + ">" + d + "</select>");
     }
     if (t.type === "textarea")
-      return this._row(s, '<textarea class="dk-form-input ' + p + '-prop-textarea" rows="3" ' + a + o + ">" + u(r) + "</textarea>");
+      return this._row(s, '<textarea class="dk-form-input ' + _ + '-prop-textarea" rows="3" ' + o + n + ">" + u(r) + "</textarea>");
     const l = t.type === "number" ? "number" : "text";
-    return this._row(s, '<input type="' + l + '" class="dk-form-input" ' + a + ' value="' + h(r) + '"' + o + ">");
+    return this._row(s, '<input type="' + l + '" class="dk-form-input" ' + o + ' value="' + h(r) + '"' + n + ">");
   }
   /* ------------------------------------------------------------ dialogo */
   _renderDialog() {
@@ -3340,25 +3341,25 @@ class fs {
     const i = this._texts;
     let s = "";
     if (e.step === "title")
-      s = this._row(i.tabTitle, '<input type="text" class="dk-form-input" data-role="dialog-title" maxlength="60" value="' + h(e.title) + '">'), e.mode !== "rename" && this._tabIcons().length && (s += '<div class="' + p + '-prop"><span class="' + p + '-prop-label">' + u(i.tabIcon) + '</span><div class="' + p + '-icon-gallery">' + this._galleryHtml(e.icon, "dialog-pick-icon") + "</div></div>");
+      s = this._row(i.tabTitle, '<input type="text" class="dk-form-input" data-role="dialog-title" maxlength="60" value="' + h(e.title) + '">'), e.mode !== "rename" && this._tabIcons().length && (s += '<div class="' + _ + '-prop"><span class="' + _ + '-prop-label">' + u(i.tabIcon) + '</span><div class="' + _ + '-icon-gallery">' + this._galleryHtml(e.icon, "dialog-pick-icon") + "</div></div>");
     else if (e.step === "source")
-      s = this._row(i.sourceLabel, '<input type="text" class="dk-form-input" data-role="dialog-source-search" placeholder="' + h(i.sourceSearchPlaceholder) + '" value="' + h(e.term) + '">') + '<div class="' + p + '-source-list dk-scrollbar" data-region="dialog-sources">' + this._sourcesHtml() + "</div>" + (this.options.allowCreateWithoutSource ? '<button type="button" class="' + p + '-link" data-action="dialog-skip-source"' + (e.busy ? " disabled" : "") + ">" + u(i.createWithoutSource) + "</button>" : "");
+      s = this._row(i.sourceLabel, '<input type="text" class="dk-form-input" data-role="dialog-source-search" placeholder="' + h(i.sourceSearchPlaceholder) + '" value="' + h(e.term) + '">') + '<div class="' + _ + '-source-list dk-scrollbar" data-region="dialog-sources">' + this._sourcesHtml() + "</div>" + (this.options.allowCreateWithoutSource ? '<button type="button" class="' + _ + '-link" data-action="dialog-skip-source"' + (e.busy ? " disabled" : "") + ">" + u(i.createWithoutSource) + "</button>" : "");
     else if (e.step === "confirm")
-      s = '<p class="' + p + '-dialog-message">' + u(i.removeTabConfirm.replace("{title}", e.title || e.tabId)) + '</p><p class="' + p + '-dialog-detail">' + u(this._mode === "shared" ? i.removeTabConfirmShared : i.removeTabConfirmPerTab) + "</p>";
+      s = '<p class="' + _ + '-dialog-message">' + u(i.removeTabConfirm.replace("{title}", e.title || e.tabId)) + '</p><p class="' + _ + '-dialog-detail">' + u(this._mode === "shared" ? i.removeTabConfirmShared : i.removeTabConfirmPerTab) + "</p>";
     else if (e.step === "keyField") {
-      const o = e.fields.map((r) => '<option value="' + h(r.field) + '"' + (r.field === e.keyField ? " selected" : "") + ">" + u(r.field) + (r.label ? " — " + u(r.label) : "") + "</option>").join("");
-      s = this._row(i.keyFieldLabel, '<select class="dk-form-input" data-role="dialog-key-field">' + o + "</select>");
+      const n = e.fields.map((r) => '<option value="' + h(r.field) + '"' + (r.field === e.keyField ? " selected" : "") + ">" + u(r.field) + (r.label ? " — " + u(r.label) : "") + "</option>").join("");
+      s = this._row(i.keyFieldLabel, '<select class="dk-form-input" data-role="dialog-key-field">' + n + "</select>");
     }
-    t.hidden = !1, t.innerHTML = '<div class="' + p + '-dialog" role="dialog" aria-modal="true" data-step="' + e.step + '">' + s + (e.error ? '<div class="' + p + '-dialog-error" role="alert">' + u(e.error) + "</div>" : "") + '<div class="' + p + '-dialog-actions"><button type="button" class="' + p + '-btn" data-action="dialog-cancel">' + u(i.cancel) + '</button><button type="button" class="' + p + "-btn " + p + "-btn--primary" + (e.step === "confirm" ? " " + p + '-btn--danger" data-role="dialog-confirm"' : '"') + ' data-action="dialog-next"' + (e.busy ? " disabled" : "") + ">" + u(this._dialogNextLabel()) + "</button></div></div>";
-    const a = t.querySelector('[data-role^="dialog-"]');
-    a && typeof a.focus == "function" && (a.focus(), e.step === "title" && typeof a.select == "function" && a.select());
+    t.hidden = !1, t.innerHTML = '<div class="' + _ + '-dialog" role="dialog" aria-modal="true" data-step="' + e.step + '">' + s + (e.error ? '<div class="' + _ + '-dialog-error" role="alert">' + u(e.error) + "</div>" : "") + '<div class="' + _ + '-dialog-actions"><button type="button" class="' + _ + '-btn" data-action="dialog-cancel">' + u(i.cancel) + '</button><button type="button" class="' + _ + "-btn " + _ + "-btn--primary" + (e.step === "confirm" ? " " + _ + '-btn--danger" data-role="dialog-confirm"' : '"') + ' data-action="dialog-next"' + (e.busy ? " disabled" : "") + ">" + u(this._dialogNextLabel()) + "</button></div></div>";
+    const o = t.querySelector('[data-role^="dialog-"]');
+    o && typeof o.focus == "function" && (o.focus(), e.step === "title" && typeof o.select == "function" && o.select());
   }
   _sourcesHtml() {
     const t = this._dialog;
     return t.sources.length ? t.sources.map((e, i) => {
       const s = !!t.source && t.source.id === e.id;
-      return '<button type="button" class="' + p + "-source" + (s ? " " + p + "-source--selected" : "") + '" data-action="dialog-pick-source" data-index="' + i + '" aria-pressed="' + s + '"><span class="' + p + '-source-label">' + u(e.label || e.id) + "</span>" + (e.description ? '<span class="' + p + '-source-desc">' + u(e.description) + "</span>" : "") + "</button>";
-    }).join("") : '<p class="' + p + '-empty">' + u(this._texts.sourceEmpty) + "</p>";
+      return '<button type="button" class="' + _ + "-source" + (s ? " " + _ + "-source--selected" : "") + '" data-action="dialog-pick-source" data-index="' + i + '" aria-pressed="' + s + '"><span class="' + _ + '-source-label">' + u(e.label || e.id) + "</span>" + (e.description ? '<span class="' + _ + '-source-desc">' + u(e.description) + "</span>" : "") + "</button>";
+    }).join("") : '<p class="' + _ + '-empty">' + u(this._texts.sourceEmpty) + "</p>";
   }
   _dialogNextLabel() {
     const t = this._dialog, e = this._texts;
@@ -3389,10 +3390,10 @@ class fs {
   /** Chama uma funcao do host que responde por callback OU Promise; so a 1a resposta vale. */
   _ask(t, e, i) {
     let s = !1;
-    const a = (r) => {
+    const o = (r) => {
       s || (s = !0, i(r));
-    }, o = t(e, a);
-    o && typeof o.then == "function" && o.then(a, () => a([]));
+    }, n = t(e, o);
+    n && typeof n.then == "function" && n.then(o, () => o([]));
   }
   _searchSources(t) {
     const e = this._dialog;
@@ -3403,9 +3404,9 @@ class fs {
     this._ask(this.options.searchSources, t, (s) => {
       if (this._dialog !== e || e.searchSeq !== i)
         return;
-      e.sources = (s || []).map((o) => Object.assign({}, o, { id: String(o.id) })), e.source && !e.sources.some((o) => o.id === e.source.id) && (e.source = null);
-      const a = this._region("dialog-sources");
-      a && (a.innerHTML = this._sourcesHtml());
+      e.sources = (s || []).map((n) => Object.assign({}, n, { id: String(n.id) })), e.source && !e.sources.some((n) => n.id === e.source.id) && (e.source = null);
+      const o = this._region("dialog-sources");
+      o && (o.innerHTML = this._sourcesHtml());
     });
   }
   _dialogNext() {
@@ -3422,8 +3423,8 @@ class fs {
       if (!s)
         return;
       if (t.title = s, t.mode === "rename") {
-        const a = this._tab(t.tabId);
-        a && (a.title = s), this._dialog = null, this._render();
+        const o = this._tab(t.tabId);
+        o && (o.title = s), this._dialog = null, this._render();
         return;
       }
       if (t.mode === "local") {
@@ -3446,8 +3447,8 @@ class fs {
         t.busy = !0, this._renderDialog(), this._ask(this.options.listSourceFields, t.source, (i) => {
           if (this._dialog !== t)
             return;
-          t.busy = !1, t.fields = (i || []).map((a) => ({ field: String(a.field), label: a.label }));
-          const s = t.fields.find((a) => a.field === this.options.defaultKeyField);
+          t.busy = !1, t.fields = (i || []).map((o) => ({ field: String(o.field), label: o.label }));
+          const s = t.fields.find((o) => o.field === this.options.defaultKeyField);
           t.keyField = s ? s.field : t.fields[0] ? t.fields[0].field : null, t.step = "keyField", this._renderDialog();
         });
         return;
@@ -3485,10 +3486,10 @@ class fs {
     let t = !1;
     const e = () => {
       t || (t = !0, this._saving = !1, this._root && this.close());
-    }, i = (a) => {
-      t || (t = !0, this._saving = !1, this._root && (this._error = a || this._texts.saveFailed, this._renderHeader(), this._renderError(), typeof this.options.onError == "function" && this.options.onError(this._error)));
+    }, i = (o) => {
+      t || (t = !0, this._saving = !1, this._root && (this._error = o || this._texts.saveFailed, this._renderHeader(), this._renderError(), typeof this.options.onError == "function" && this.options.onError(this._error)));
     }, s = this.options.save(this.getLayout(), e, i);
-    s && typeof s.then == "function" && s.then(() => e(), (a) => i(Wt(a)));
+    s && typeof s.then == "function" && s.then(() => e(), (o) => i(ae(o)));
   }
   /* ------------------------------------------------------------ eventos */
   _wire(t) {
@@ -3503,7 +3504,7 @@ class fs {
     const i = t.target.closest("[data-action]");
     if (!i || !this._root.contains(i) || i.disabled)
       return;
-    const s = i.getAttribute("data-action"), a = i.closest("[data-field]"), o = a ? a.getAttribute("data-tab") : null, r = a ? a.getAttribute("data-field") : null;
+    const s = i.getAttribute("data-action"), o = i.closest("[data-field]"), n = o ? o.getAttribute("data-tab") : null, r = o ? o.getAttribute("data-field") : null;
     let l = !1;
     switch (s) {
       case "close":
@@ -3535,46 +3536,46 @@ class fs {
         l = this._askRemoveActiveTab();
         break;
       case "pick-field": {
-        const c = this._pickKey(o, r);
-        this._picked[c] = !this._picked[c], this._picked[c] || delete this._picked[c], this._renderAvailable();
+        const d = this._pickKey(n, r);
+        this._picked[d] = !this._picked[d], this._picked[d] || delete this._picked[d], this._renderAvailable();
         return;
       }
       case "show-picked": {
-        const c = this._activeTab();
-        Object.keys(this._picked).forEach((d) => {
-          const [f, _] = d.split("\0");
-          c && this._showField(f, _, c.id) && (l = !0);
+        const d = this._activeTab();
+        Object.keys(this._picked).forEach((c) => {
+          const [p, f] = c.split("\0");
+          d && this._showField(p, f, d.id) && (l = !0);
         }), this._picked = {}, l = !0;
         break;
       }
       case "select-field": {
-        const c = this._selected && this._selected.tab === o && this._selected.field === r;
-        this._selected = c ? null : { tab: o, field: r }, l = !0;
+        const d = this._selected && this._selected.tab === n && this._selected.field === r;
+        this._selected = d ? null : { tab: n, field: r }, l = !0;
         break;
       }
       case "field-before":
-        l = this._moveField(o, r, -1);
+        l = this._moveField(n, r, -1);
         break;
       case "field-after":
-        l = this._moveField(o, r, 1);
+        l = this._moveField(n, r, 1);
         break;
       case "field-hide":
-        l = this._hideField(o, r);
+        l = this._hideField(n, r);
         break;
       case "close-panel":
         this._selected = null, l = !0;
         break;
       case "toggle-tab-visible": {
-        const c = this._activeTab();
-        c && (c.visible = !c.visible, l = !0);
+        const d = this._activeTab();
+        d && (d.visible = !d.visible, l = !0);
         break;
       }
       case "toggle-icon-picker":
         this._iconPickerOpen = !this._iconPickerOpen, l = !0;
         break;
       case "set-tab-icon": {
-        const c = this._activeTab();
-        c && (c.icon = i.getAttribute("data-icon"), this._iconPickerOpen = !1, l = !0);
+        const d = this._activeTab();
+        d && (d.icon = i.getAttribute("data-icon"), this._iconPickerOpen = !1, l = !0);
         break;
       }
       case "dialog-cancel":
@@ -3584,16 +3585,16 @@ class fs {
         this._dialogNext();
         return;
       case "dialog-pick-icon":
-        this._dialog && (this._dialog.icon = i.getAttribute("data-icon"), this._region("dialog").querySelectorAll('[data-action="dialog-pick-icon"]').forEach((c) => {
-          const d = c === i;
-          c.classList.toggle(p + "-icon-option--selected", d), c.setAttribute("aria-pressed", String(d));
+        this._dialog && (this._dialog.icon = i.getAttribute("data-icon"), this._region("dialog").querySelectorAll('[data-action="dialog-pick-icon"]').forEach((d) => {
+          const c = d === i;
+          d.classList.toggle(_ + "-icon-option--selected", c), d.setAttribute("aria-pressed", String(c));
         }));
         return;
       case "dialog-pick-source":
         if (this._dialog) {
           this._dialog.source = this._dialog.sources[Number(i.getAttribute("data-index"))] || null, this._dialog.error = "";
-          const c = this._region("dialog-sources");
-          c && (c.innerHTML = this._sourcesHtml());
+          const d = this._region("dialog-sources");
+          d && (d.innerHTML = this._sourcesHtml());
         }
         return;
       case "dialog-skip-source":
@@ -3605,7 +3606,7 @@ class fs {
     l && this._render();
   }
   _onDblClick(t) {
-    const e = t.target.closest("." + p + "-tab");
+    const e = t.target.closest("." + _ + "-tab");
     if (e) {
       this._openRename(e.getAttribute("data-tab"));
       return;
@@ -3630,39 +3631,39 @@ class fs {
     const s = e.getAttribute("data-tab-prop");
     if (s) {
       const r = this._activeTab();
-      r && e.type !== "checkbox" && e.tagName !== "SELECT" && (r[s] = X(e));
+      r && e.type !== "checkbox" && e.tagName !== "SELECT" && (r[s] = tt(e));
       return;
     }
-    const a = e.getAttribute("data-prop"), o = this._selectedField();
-    !a || !o || !li(e) || (o[a] = a === "group" ? e.value.trim() || null : X(e));
+    const o = e.getAttribute("data-prop"), n = this._selectedField();
+    !o || !n || !Pi(e) || (n[o] = o === "group" ? e.value.trim() || null : tt(e));
   }
   _onChange(t) {
     const e = t.target, i = e.getAttribute("data-tab-prop");
     if (i) {
       const r = this._activeTab();
-      r && (r[i] = e.type === "checkbox" ? e.checked : X(e));
+      r && (r[i] = e.type === "checkbox" ? e.checked : tt(e));
       return;
     }
-    const s = e.getAttribute("data-prop"), a = this._selectedField();
-    if (!s || !a)
+    const s = e.getAttribute("data-prop"), o = this._selectedField();
+    if (!s || !o)
       return;
-    const o = this._activeTabId;
+    const n = this._activeTabId;
     if (s === "tab") {
-      this._moveFieldToTab(o, a.field, e.value) && this._render();
+      this._moveFieldToTab(n, o.field, e.value) && this._render();
       return;
     }
     if (s === "defaultValueMode") {
       const r = e.value === "fixed";
-      a.defaultValue = r ? a.defaultValue != null ? a.defaultValue : "" : null;
+      o.defaultValue = r ? o.defaultValue != null ? o.defaultValue : "" : null;
       const l = this._region("panel").querySelector('[data-role="default-value-row"]');
       if (l) {
         l.hidden = !r;
-        const c = l.querySelector("input");
-        c && !r && (c.value = "");
+        const d = l.querySelector("input");
+        d && !r && (d.value = "");
       }
       return;
     }
-    e.type === "checkbox" ? a[s] = e.checked : s === "group" ? a.group = e.value.trim() || null : a[s] = X(e), this._renderCanvas(), this._renderAvailable();
+    e.type === "checkbox" ? o[s] = e.checked : s === "group" ? o.group = e.value.trim() || null : o[s] = tt(e), this._renderCanvas(), this._renderAvailable();
   }
   _onKeyDown(t) {
     this._dialog && (t.key === "Escape" ? (t.preventDefault(), t.stopPropagation(), this._closeDialog()) : t.key === "Enter" && t.target.closest('[data-region="dialog"]') && t.target.tagName !== "BUTTON" && (t.preventDefault(), this._dialogNext()));
@@ -3680,7 +3681,7 @@ class fs {
   _clearDropMarks() {
     if (!this._root)
       return;
-    const t = [p + "-drop-before", p + "-drop-after", p + "-drop-over"];
+    const t = [_ + "-drop-before", _ + "-drop-after", _ + "-drop-over"];
     this._root.querySelectorAll("." + t.join(", .")).forEach((e) => e.classList.remove(...t));
   }
   _before(t, e) {
@@ -3696,25 +3697,25 @@ class fs {
       return null;
     const i = t.target;
     if (e.kind === "tab") {
-      const c = i.closest('[data-drop="tab"]');
-      return !c || this.options.allowReorderTabs === !1 || c.getAttribute("data-tab") === e.tab ? null : { type: "tab", el: c, tab: c.getAttribute("data-tab"), before: this._before(c, t) };
+      const d = i.closest('[data-drop="tab"]');
+      return !d || this.options.allowReorderTabs === !1 || d.getAttribute("data-tab") === e.tab ? null : { type: "tab", el: d, tab: d.getAttribute("data-tab"), before: this._before(d, t) };
     }
     const s = this._field(this._tab(e.tab), e.field);
     if (!s)
       return null;
-    const a = i.closest('[data-drop="field"]');
-    if (a)
-      return a.getAttribute("data-tab") === e.tab && a.getAttribute("data-field") === e.field || this._mode === "perTab" && a.getAttribute("data-tab") !== e.tab ? null : {
+    const o = i.closest('[data-drop="field"]');
+    if (o)
+      return o.getAttribute("data-tab") === e.tab && o.getAttribute("data-field") === e.field || this._mode === "perTab" && o.getAttribute("data-tab") !== e.tab ? null : {
         type: "field",
-        el: a,
-        tab: a.getAttribute("data-tab"),
-        field: a.getAttribute("data-field"),
-        before: this._before(a, t)
+        el: o,
+        tab: o.getAttribute("data-tab"),
+        field: o.getAttribute("data-field"),
+        before: this._before(o, t)
       };
-    const o = i.closest('[data-drop="tab"]'), r = i.closest('[data-drop="canvas"]');
-    if (o || r) {
-      const c = o ? this._tab(o.getAttribute("data-tab")) : this._activeTab();
-      return !c || !c.hasFields || this._mode === "perTab" && c.id !== e.tab || c.id === e.tab && s.visible ? null : { type: "into", el: o || r, tab: c.id };
+    const n = i.closest('[data-drop="tab"]'), r = i.closest('[data-drop="canvas"]');
+    if (n || r) {
+      const d = n ? this._tab(n.getAttribute("data-tab")) : this._activeTab();
+      return !d || !d.hasFields || this._mode === "perTab" && d.id !== e.tab || d.id === e.tab && s.visible ? null : { type: "into", el: n || r, tab: d.id };
     }
     const l = i.closest('[data-drop="sidebar"]');
     return l && s.visible ? { type: "hide", el: l } : null;
@@ -3725,65 +3726,65 @@ class fs {
       if (!i)
         return;
       const s = i.getAttribute("data-drag") === "tab" ? { kind: "tab", tab: i.getAttribute("data-tab") } : { kind: "field", tab: i.getAttribute("data-tab"), field: i.getAttribute("data-field") };
-      this._drag = s, e.dataTransfer && (e.dataTransfer.setData("text/plain", JSON.stringify(s)), e.dataTransfer.effectAllowed = "move"), i.classList.add(p + "-dragging");
+      this._drag = s, e.dataTransfer && (e.dataTransfer.setData("text/plain", JSON.stringify(s)), e.dataTransfer.effectAllowed = "move"), i.classList.add(_ + "-dragging");
     }), t.addEventListener("dragend", (e) => {
       const i = e.target && e.target.closest && e.target.closest("[data-drag]");
-      i && i.classList.remove(p + "-dragging"), this._clearDropMarks(), this._drag = null;
+      i && i.classList.remove(_ + "-dragging"), this._clearDropMarks(), this._drag = null;
     }), t.addEventListener("dragover", (e) => {
       const i = this._dropTarget(e, this._drag || this._readDrag(e));
       if (this._clearDropMarks(), !i)
         return;
       e.preventDefault(), e.dataTransfer && (e.dataTransfer.dropEffect = "move");
-      const s = i.before === !0 ? p + "-drop-before" : i.before === !1 ? p + "-drop-after" : p + "-drop-over";
+      const s = i.before === !0 ? _ + "-drop-before" : i.before === !1 ? _ + "-drop-after" : _ + "-drop-over";
       i.el.classList.add(s);
     }), t.addEventListener("dragleave", (e) => {
-      e.target && e.target.classList && e.target.classList.remove(p + "-drop-before", p + "-drop-after", p + "-drop-over");
+      e.target && e.target.classList && e.target.classList.remove(_ + "-drop-before", _ + "-drop-after", _ + "-drop-over");
     }), t.addEventListener("drop", (e) => {
       const i = this._readDrag(e), s = this._dropTarget(e, i);
       if (this._clearDropMarks(), this._drag = null, !s)
         return;
       e.preventDefault();
-      let a = !1;
-      s.type === "tab" ? a = this._reorderTab(i.tab, s.tab, s.before) : s.type === "field" ? a = this._dropOnField(i, s.tab, s.field, s.before) : s.type === "into" ? a = this._showField(i.tab, i.field, s.tab) : s.type === "hide" && (a = this._hideField(i.tab, i.field)), a && this._render();
+      let o = !1;
+      s.type === "tab" ? o = this._reorderTab(i.tab, s.tab, s.before) : s.type === "field" ? o = this._dropOnField(i, s.tab, s.field, s.before) : s.type === "into" ? o = this._showField(i.tab, i.field, s.tab) : s.type === "hide" && (o = this._hideField(i.tab, i.field)), o && this._render();
     });
   }
 }
-const ci = "Nenhuma ação cadastrada";
-function di(n, t) {
-  const e = n || [];
+const Oi = "Nenhuma ação cadastrada";
+function Ri(a, t) {
+  const e = a || [];
   return e.length ? e.map(
     (i) => '<button type="button" class="dk-toolbar-menu-item" role="menuitem" data-menu-item="' + h(i.id) + '">' + u(i.label) + "</button>"
-  ).join("") : '<div class="dk-toolbar-menu-empty">' + u(t || ci) + "</div>";
+  ).join("") : '<div class="dk-toolbar-menu-empty">' + u(t || Oi) + "</div>";
 }
-function _e(n) {
-  const t = n || {};
-  return t.open ? '<div class="dk-toolbar-menu" role="menu">' + di(t.items, t.emptyText) + "</div>" : "";
+function De(a) {
+  const t = a || {};
+  return t.open ? '<div class="dk-toolbar-menu" role="menu">' + Ri(t.items, t.emptyText) + "</div>" : "";
 }
-function ge(n, t) {
-  const e = n.target.closest("[data-menu-item]");
+function Pe(a, t) {
+  const e = a.target.closest("[data-menu-item]");
   if (!e)
     return null;
   const i = e.getAttribute("data-menu-item");
   return (t || []).find((s) => String(s.id) === i) || null;
 }
-function hi(n) {
-  if (n == null || n === "" || n === !1 || n === 0)
+function Fi(a) {
+  if (a == null || a === "" || a === !1 || a === 0)
     return "";
-  const t = typeof n == "number" && n > 99 ? "99+" : String(n);
+  const t = typeof a == "number" && a > 99 ? "99+" : String(a);
   return '<span class="dk-toolbar-btn-badge">' + u(t) + "</span>";
 }
-function Dt(n) {
-  const t = n.variant ? " dk-toolbar-btn--" + h(n.variant) : "", e = n.title || "", i = hi(n.badge), s = n.active === !0;
-  return '<button type="button" class="dk-toolbar-btn' + t + (i ? " dk-toolbar-btn--has-badge" : "") + (s ? " dk-toolbar-btn--active" : "") + '" data-action="' + h(n.action) + '" ' + (n.active != null ? 'aria-pressed="' + (s ? "true" : "false") + '" ' : "") + (n.attrs || "") + 'data-dk-tooltip="' + h(e) + '" aria-label="' + h(e) + '"' + (n.disabled ? " disabled" : "") + ">" + g(n.icon) + i + "</button>";
+function zt(a) {
+  const t = a.variant ? " dk-toolbar-btn--" + h(a.variant) : "", e = a.title || "", i = Fi(a.badge), s = a.active === !0;
+  return '<button type="button" class="dk-toolbar-btn' + t + (i ? " dk-toolbar-btn--has-badge" : "") + (s ? " dk-toolbar-btn--active" : "") + '" data-action="' + h(a.action) + '" ' + (a.active != null ? 'aria-pressed="' + (s ? "true" : "false") + '" ' : "") + (a.attrs || "") + 'data-dk-tooltip="' + h(e) + '" aria-label="' + h(e) + '"' + (a.disabled ? " disabled" : "") + ">" + g(a.icon) + i + "</button>";
 }
-const ui = [
+const Ii = [
   { action: "add", icon: "plus", variant: "primary-dark" },
   { action: "print", icon: "printer" },
   { action: "delete", icon: "trash-2", variant: "danger" },
   { action: "duplicate", icon: "copy" },
   { action: "refresh", icon: "refresh-cw" },
   { action: "config", icon: "settings" }
-], pi = {
+], Ni = {
   add: "Adicionar",
   print: "Imprimir",
   delete: "Excluir",
@@ -3795,8 +3796,8 @@ const ui = [
   save: "Salvar",
   clearSearch: "Limpar pesquisa",
   searchPlaceholder: "Pesquisar..."
-}, fi = 200;
-class _s {
+}, Hi = 200;
+class Us {
   /** @param {GridToolbarOptions=} options */
   constructor(t) {
     this.options = t || {}, this._container = null, this._debounce = null, this._onClick = null, this._onInput = null, this._onKeydown = null;
@@ -3809,17 +3810,17 @@ class _s {
     return typeof this.options[t] == "function";
   }
   _labels() {
-    return Object.assign({}, pi, this.options.labels);
+    return Object.assign({}, Ni, this.options.labels);
   }
   _renderHTML() {
     const t = this.options, e = this._labels(), i = t.title || "", s = t.subtitle || "";
-    return '<div class="dk-grid-toolbar"><div class="dk-grid-toolbar-left"><div class="dk-grid-toolbar-titles">' + (i ? '<h1 class="dk-grid-toolbar-title">' + u(i) + "</h1>" : "") + (s ? '<p class="dk-grid-toolbar-subtitle">' + u(s) + "</p>" : "") + '</div></div><div class="dk-grid-toolbar-right">' + this._renderSearch(e) + ui.filter((a) => this._temAcao(a.action)).map((a) => this._renderBotao(a.action, a.icon, e[a.action], a.variant)).join("") + this._renderExtras() + this._renderMenu(e) + (this._temAcao("save") ? '<button type="button" class="dk-toolbar-btn-text" data-action="save">' + u(e.save) + "</button>" : "") + "</div></div>";
+    return '<div class="dk-grid-toolbar"><div class="dk-grid-toolbar-left"><div class="dk-grid-toolbar-titles">' + (i ? '<h1 class="dk-grid-toolbar-title">' + u(i) + "</h1>" : "") + (s ? '<p class="dk-grid-toolbar-subtitle">' + u(s) + "</p>" : "") + '</div></div><div class="dk-grid-toolbar-right">' + this._renderSearch(e) + Ii.filter((o) => this._temAcao(o.action)).map((o) => this._renderBotao(o.action, o.icon, e[o.action], o.variant)).join("") + this._renderExtras() + this._renderMenu(e) + (this._temAcao("save") ? '<button type="button" class="dk-toolbar-btn-text" data-action="save">' + u(e.save) + "</button>" : "") + "</div></div>";
   }
-  _renderBotao(t, e, i, s, a) {
-    return '<button type="button" class="dk-toolbar-btn' + (s ? " dk-toolbar-btn--" + s : "") + '" data-action="' + t + '" ' + (a || "") + 'data-dk-tooltip="' + h(i) + '" aria-label="' + h(i) + '">' + g(e) + "</button>";
+  _renderBotao(t, e, i, s, o) {
+    return '<button type="button" class="dk-toolbar-btn' + (s ? " dk-toolbar-btn--" + s : "") + '" data-action="' + t + '" ' + (o || "") + 'data-dk-tooltip="' + h(i) + '" aria-label="' + h(i) + '">' + g(e) + "</button>";
   }
   _renderExtras() {
-    return (this.options.extraButtons || []).map((e, i) => Dt({
+    return (this.options.extraButtons || []).map((e, i) => zt({
       action: "extra",
       icon: e.icon,
       title: e.title || "",
@@ -3837,7 +3838,7 @@ class _s {
     return '<div class="dk-grid-toolbar-search"><span class="dk-grid-toolbar-search-icon" aria-hidden="true">' + g("search") + '</span><input type="search" class="dk-grid-toolbar-search-input" data-role="search" placeholder="' + h(s) + '" value="' + h(i) + '" autocomplete="off"><button type="button" class="dk-grid-toolbar-search-clear" data-action="clearSearch" data-dk-tooltip="' + h(t.clearSearch) + '" aria-label="' + h(t.clearSearch) + '">' + g("x") + "</button></div>";
   }
   _renderMenu(t) {
-    return this._temAcao("toggleMenu") ? '<div class="dk-toolbar-menu-wrap"><button type="button" class="dk-toolbar-btn" data-action="toggleMenu" data-dk-tooltip="' + h(t.menu) + '" aria-label="' + h(t.menu) + '" aria-haspopup="menu" aria-expanded="' + (this.options.menuOpen ? "true" : "false") + '">' + g("more-vertical") + "</button>" + _e({ items: this.options.menuItems, open: this.options.menuOpen, emptyText: t.menuEmpty }) + "</div>" : "";
+    return this._temAcao("toggleMenu") ? '<div class="dk-toolbar-menu-wrap"><button type="button" class="dk-toolbar-btn" data-action="toggleMenu" data-dk-tooltip="' + h(t.menu) + '" aria-label="' + h(t.menu) + '" aria-haspopup="menu" aria-expanded="' + (this.options.menuOpen ? "true" : "false") + '">' + g("more-vertical") + "</button>" + De({ items: this.options.menuItems, open: this.options.menuOpen, emptyText: t.menuEmpty }) + "</div>" : "";
   }
   /**
    * Delegacao no container, que sobrevive ao innerHTML dos filhos ser
@@ -3845,7 +3846,7 @@ class _s {
    */
   _wireEvents(t) {
     this._onClick = (e) => {
-      const i = ge(e, this.options.menuItems);
+      const i = Pe(e, this.options.menuItems);
       if (i) {
         e.stopPropagation(), typeof this.options.onMenuItemClick == "function" && this.options.onMenuItemClick(i);
         return;
@@ -3854,25 +3855,25 @@ class _s {
       if (!s || s.disabled)
         return;
       e.stopPropagation();
-      const a = s.getAttribute("data-action");
-      if (a === "clearSearch") {
+      const o = s.getAttribute("data-action");
+      if (o === "clearSearch") {
         this._clearSearch();
         return;
       }
-      if (a === "extra") {
-        const o = (this.options.extraButtons || [])[Number(s.getAttribute("data-index"))];
-        o && typeof o.onClick == "function" && o.onClick();
+      if (o === "extra") {
+        const n = (this.options.extraButtons || [])[Number(s.getAttribute("data-index"))];
+        n && typeof n.onClick == "function" && n.onClick();
         return;
       }
-      typeof this.options[a] == "function" && this.options[a]();
+      typeof this.options[o] == "function" && this.options[o]();
     }, this._onInput = (e) => {
       const i = e.target.closest('[data-role="search"]'), s = this.options.search;
       if (!i || !s || typeof s.onChange != "function")
         return;
-      const a = i.value;
+      const o = i.value;
       clearTimeout(this._debounce), this._debounce = setTimeout(
-        () => s.onChange(a),
-        s.debounceMs != null ? s.debounceMs : fi
+        () => s.onChange(o),
+        s.debounceMs != null ? s.debounceMs : Hi
       );
     }, this._onKeydown = (e) => {
       e.key === "Escape" && e.target.closest('[data-role="search"]') && this._clearSearch();
@@ -3891,7 +3892,7 @@ class _s {
     clearTimeout(this._debounce), this._debounce = null, this._container && (this._container.removeEventListener("click", this._onClick), this._container.removeEventListener("input", this._onInput), this._container.removeEventListener("keydown", this._onKeydown)), this._container = null, this._onClick = null, this._onInput = null, this._onKeydown = null;
   }
 }
-const _i = {
+const qi = {
   toGrid: "Ver como grade",
   toForm: "Editar em formulário",
   add: "Adicionar",
@@ -3907,19 +3908,19 @@ const _i = {
   menu: "Ações",
   menuEmpty: "Nenhuma ação cadastrada"
 };
-function Mt(n) {
-  return Object.assign({}, _i, n && n.labels);
+function Ut(a) {
+  return Object.assign({}, qi, a && a.labels);
 }
-function w(n, t, e, i) {
+function A(a, t, e, i) {
   const s = i || {};
-  return Dt({ action: n, icon: t, title: e, variant: s.variant, disabled: s.disabled });
+  return zt({ action: a, icon: t, title: e, variant: s.variant, disabled: s.disabled });
 }
-function S(n, t, e) {
-  const i = n && n.icons;
+function T(a, t, e) {
+  const i = a && a.icons;
   return i && i[t] || e;
 }
-function Xt(n, t) {
-  return (n && n.extraButtons || []).map((i, s) => t && (i.position === "start" ? "start" : "end") !== t ? "" : Dt({
+function de(a, t) {
+  return (a && a.extraButtons || []).map((i, s) => t && (i.position === "start" ? "start" : "end") !== t ? "" : zt({
     action: "extra",
     icon: i.icon,
     title: i.title || "",
@@ -3930,52 +3931,52 @@ function Xt(n, t) {
     attrs: 'data-index="' + s + '" '
   })).join("");
 }
-function gi(n) {
-  const t = n || {}, e = Mt(t), i = !!t.hasForm, s = !!t.formMode, a = !!t.hasRecord, o = !t.hideAdd, r = !t.hideDelete, l = t.total || 0, c = t.currentIndex || 0, d = Math.max(0, l - 1);
-  let f = Xt(t, "start");
+function Bi(a) {
+  const t = a || {}, e = Ut(t), i = !!t.hasForm, s = !!t.formMode, o = !!t.hasRecord, n = !t.hideAdd, r = !t.hideDelete, l = t.total || 0, d = t.currentIndex || 0, c = Math.max(0, l - 1);
+  let p = de(t, "start");
   if (!t.readOnly) {
-    if (i && (f += w(
+    if (i && (p += A(
       "toggleMode",
-      s ? S(t, "toGrid", "clipboard-list") : S(t, "toForm", "clipboard-list"),
+      s ? T(t, "toGrid", "arrow-left") : T(t, "toForm", "list"),
       s ? e.toGrid : e.toForm
-    )), o && (f += w("add", S(t, "add", "plus"), e.add, { variant: "primary" })), i) {
-      const _ = !(s && c > 0);
-      f += w("first", S(t, "first", "skip-back"), e.first, { disabled: _ }), f += w("previous", S(t, "previous", "chevron-left"), e.previous, { disabled: _ }), f += w("next", S(t, "next", "chevron-right"), e.next, {
-        disabled: !(s && c < l)
-      }), f += w("last", S(t, "last", "skip-forward"), e.last, {
-        disabled: !(s && l > 0 && c !== d)
+    )), n && (p += A("add", T(t, "add", "plus"), e.add, { variant: "primary" })), i) {
+      const f = !(s && d > 0);
+      p += A("first", T(t, "first", "skip-back"), e.first, { disabled: f }), p += A("previous", T(t, "previous", "chevron-left"), e.previous, { disabled: f }), p += A("next", T(t, "next", "chevron-right"), e.next, {
+        disabled: !(s && d < l)
+      }), p += A("last", T(t, "last", "skip-forward"), e.last, {
+        disabled: !(s && l > 0 && d !== c)
       });
     }
-    r && (f += w("delete", S(t, "delete", "trash-2"), e.delete, {
-      disabled: !a,
+    r && (p += A("delete", T(t, "delete", "trash-2"), e.delete, {
+      disabled: !o,
       variant: "danger"
-    })), i && o && (f += w("duplicate", S(t, "duplicate", "copy"), e.duplicate, {
-      disabled: !(s && a)
-    })), i && (f += w("save", S(t, "save", "check"), e.save, { disabled: !s }));
+    })), i && n && (p += A("duplicate", T(t, "duplicate", "copy"), e.duplicate, {
+      disabled: !(s && o)
+    })), i && t.hideSave !== !0 && (p += A("save", T(t, "save", "check"), e.save, { disabled: !s }));
   }
-  return f += w("refresh", S(t, "refresh", "refresh-cw"), e.refresh), f += Xt(t, "end"), f;
+  return p += A("refresh", T(t, "refresh", "refresh-cw"), e.refresh), p += de(t, "end"), p;
 }
-function mi(n) {
-  const t = n || {}, e = Mt(t);
-  return '<div class="dk-toolbar-menu-wrap"><button type="button" class="dk-toolbar-btn" data-action="toggleMenu" data-dk-tooltip="' + h(e.menu) + '" aria-label="' + h(e.menu) + '" aria-haspopup="menu" aria-expanded="' + (t.menuOpen ? "true" : "false") + '">' + g(S(t, "menu", "more-vertical")) + "</button>" + _e({ items: t.menuItems, open: !!t.menuOpen, emptyText: e.menuEmpty }) + "</div>";
+function Vi(a) {
+  const t = a || {}, e = Ut(t);
+  return '<div class="dk-toolbar-menu-wrap"><button type="button" class="dk-toolbar-btn" data-action="toggleMenu" data-dk-tooltip="' + h(e.menu) + '" aria-label="' + h(e.menu) + '" aria-haspopup="menu" aria-expanded="' + (t.menuOpen ? "true" : "false") + '">' + g(T(t, "menu", "more-vertical")) + "</button>" + De({ items: t.menuItems, open: !!t.menuOpen, emptyText: e.menuEmpty }) + "</div>";
 }
-function bi(n) {
-  const t = n || {}, e = Mt(t);
+function ji(a) {
+  const t = a || {}, e = Ut(t);
   let i = "";
-  return t.hideConfig !== !0 && (i += w("config", S(t, "config", "settings"), e.config)), t.hasForm && (i += mi(t)), i;
+  return t.hideConfig !== !0 && (i += A("config", T(t, "config", "settings"), e.config)), t.hasForm && t.hideMenu !== !0 && (i += Vi(t)), i;
 }
-class gs {
+class Oe {
   /** @param {FormToolbarOptions=} options */
   constructor(t) {
     this.options = t || {}, this._container = null, this._onClick = null;
   }
   /** @param {HTMLElement} containerEl */
   mount(t) {
-    t && (this._container !== t && (this.destroy(), this._container = t, this._wireEvents(t)), t.innerHTML = '<div class="dk-form-toolbar"><div class="dk-form-toolbar-left">' + gi(this.options) + '</div><div class="dk-form-toolbar-right">' + bi(this.options) + "</div></div>");
+    t && (this._container !== t && (this.destroy(), this._container = t, this._wireEvents(t)), t.innerHTML = '<div class="dk-form-toolbar"><div class="dk-form-toolbar-left">' + Bi(this.options) + '</div><div class="dk-form-toolbar-right">' + ji(this.options) + "</div></div>");
   }
   _wireEvents(t) {
     this._onClick = (e) => {
-      const i = ge(e, this.options.menuItems);
+      const i = Pe(e, this.options.menuItems);
       if (i) {
         e.stopPropagation(), typeof this.options.onMenuItemClick == "function" && this.options.onMenuItemClick(i);
         return;
@@ -3983,14 +3984,14 @@ class gs {
       const s = e.target.closest("button[data-action]");
       if (!s || s.disabled)
         return;
-      const a = s.getAttribute("data-action");
-      if (a === "extra") {
+      const o = s.getAttribute("data-action");
+      if (o === "extra") {
         const r = (this.options.extraButtons || [])[Number(s.getAttribute("data-index"))];
         r && typeof r.onClick == "function" && r.onClick();
         return;
       }
-      const o = this.options.actions || {};
-      typeof o[a] == "function" && o[a]();
+      const n = this.options.actions || {};
+      typeof n[o] == "function" && n[o]();
     }, t.addEventListener("click", this._onClick);
   }
   /** Solta o listener do container. */
@@ -3998,7 +3999,7 @@ class gs {
     this._container && this._onClick && this._container.removeEventListener("click", this._onClick), this._container = null, this._onClick = null;
   }
 }
-const vi = "dk-field-", me = {
+const Ki = "dk-field-", Re = {
   empty: "Nenhum campo configurado nesta aba.",
   search: "Pesquisar",
   searchUnavailable: "Pesquisa por código não disponível neste campo",
@@ -4010,134 +4011,134 @@ const vi = "dk-field-", me = {
   datetimePlaceholder: "dd/mm/aaaa hh:mm",
   timePlaceholder: "hh:mm"
 };
-function ki(n) {
-  const t = String(n ?? "");
+function Fe(a) {
+  const t = String(a ?? "");
   return t ? t + "Description" : null;
 }
-const yi = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 }, xi = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/, Si = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/, Ei = /^([A-Za-z]{3})[a-z]*\.? (\d{1,2}), (\d{4}),? (\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?$/;
-function bt(n, t, e) {
-  const i = new Date(n, t - 1, e);
-  return i.getFullYear() === n && i.getMonth() === t - 1 && i.getDate() === e;
+const zi = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 }, Ui = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/, Gi = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/, Wi = /^([A-Za-z]{3})[a-z]*\.? (\d{1,2}), (\d{4}),? (\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?$/;
+function Ct(a, t, e) {
+  const i = new Date(a, t - 1, e);
+  return i.getFullYear() === a && i.getMonth() === t - 1 && i.getDate() === e;
 }
-function be(n) {
-  if (n instanceof Date || typeof n == "number") {
-    const i = n instanceof Date ? n : new Date(n);
+function Ie(a) {
+  if (a instanceof Date || typeof a == "number") {
+    const i = a instanceof Date ? a : new Date(a);
     return isNaN(i.getTime()) ? null : { y: i.getFullYear(), m: i.getMonth() + 1, d: i.getDate(), h: i.getHours(), mi: i.getMinutes() };
   }
-  const t = String(n).trim();
+  const t = String(a).trim();
   let e;
-  if (e = xi.exec(t)) {
+  if (e = Ui.exec(t)) {
     const i = { y: +e[3], m: +e[2], d: +e[1], h: +(e[4] || 0), mi: +(e[5] || 0) };
-    return bt(i.y, i.m, i.d) && i.h < 24 && i.mi < 60 ? i : null;
+    return Ct(i.y, i.m, i.d) && i.h < 24 && i.mi < 60 ? i : null;
   }
-  if (e = Si.exec(t)) {
+  if (e = Gi.exec(t)) {
     const i = { y: +e[1], m: +e[2], d: +e[3], h: +(e[4] || 0), mi: +(e[5] || 0) };
-    if (!bt(i.y, i.m, i.d) || i.h > 23 || i.mi > 59)
+    if (!Ct(i.y, i.m, i.d) || i.h > 23 || i.mi > 59)
       return null;
     if (e[7]) {
       let s = 0;
       if (e[7] !== "Z") {
-        const o = e[7][0] === "-" ? -1 : 1, r = e[7].slice(1).replace(":", "");
-        s = o * (+r.slice(0, 2) * 60 + +r.slice(2, 4));
+        const n = e[7][0] === "-" ? -1 : 1, r = e[7].slice(1).replace(":", "");
+        s = n * (+r.slice(0, 2) * 60 + +r.slice(2, 4));
       }
-      const a = Date.UTC(i.y, i.m - 1, i.d, i.h, i.mi, +(e[6] || 0)) - s * 6e4;
-      return be(new Date(a));
+      const o = Date.UTC(i.y, i.m - 1, i.d, i.h, i.mi, +(e[6] || 0)) - s * 6e4;
+      return Ie(new Date(o));
     }
     return i;
   }
-  if (e = Ei.exec(t)) {
-    const i = yi[e[1].toLowerCase()];
+  if (e = Wi.exec(t)) {
+    const i = zi[e[1].toLowerCase()];
     let s = +e[4];
     if (e[7]) {
-      const o = e[7].toLowerCase() === "pm";
-      s = s % 12 + (o ? 12 : 0);
+      const n = e[7].toLowerCase() === "pm";
+      s = s % 12 + (n ? 12 : 0);
     }
-    const a = { y: +e[3], m: i, d: +e[2], h: s, mi: +e[5] };
-    return i && bt(a.y, a.m, a.d) && a.h < 24 && a.mi < 60 ? a : null;
+    const o = { y: +e[3], m: i, d: +e[2], h: s, mi: +e[5] };
+    return i && Ct(o.y, o.m, o.d) && o.h < 24 && o.mi < 60 ? o : null;
   }
   return null;
 }
-function wi(n, t) {
-  if (n == null || n === "")
+function Ne(a, t) {
+  if (a == null || a === "")
     return "";
-  const e = be(n);
+  const e = Ie(a);
   if (!e)
-    return String(n);
-  const i = (a) => String(a).padStart(2, "0"), s = i(e.d) + "/" + i(e.m) + "/" + e.y;
+    return String(a);
+  const i = (o) => String(o).padStart(2, "0"), s = i(e.d) + "/" + i(e.m) + "/" + e.y;
   return t ? s + " " + i(e.h) + ":" + i(e.mi) : s;
 }
-function Ti(n, t) {
+function Xi(a, t) {
   const e = t.descriptionField;
-  return typeof e == "function" ? e(n) : e && typeof e == "object" ? e[n] || null : ki(n);
+  return typeof e == "function" ? e(a) : e && typeof e == "object" ? e[a] || null : Fe(a);
 }
-function ve(n) {
-  return Object.assign({}, me, n && n.texts || {});
+function He(a) {
+  return Object.assign({}, Re, a && a.texts || {});
 }
-function Li(n, t) {
+function Yi(a, t) {
   const e = t && t.booleanValues || {};
   return {
-    trueValue: n.trueValue !== void 0 ? n.trueValue : e.trueValue !== void 0 ? e.trueValue : !0,
-    falseValue: n.falseValue !== void 0 ? n.falseValue : e.falseValue !== void 0 ? e.falseValue : !1
+    trueValue: a.trueValue !== void 0 ? a.trueValue : e.trueValue !== void 0 ? e.trueValue : !0,
+    falseValue: a.falseValue !== void 0 ? a.falseValue : e.falseValue !== void 0 ? e.falseValue : !1
   };
 }
-function $t(n) {
-  if (n.type === "checkbox") {
-    const t = n.checked ? "data-true-value" : "data-false-value";
+function ce(a) {
+  if (a.type === "checkbox") {
+    const t = a.checked ? "data-true-value" : "data-false-value";
     try {
-      return JSON.parse(n.getAttribute(t));
+      return JSON.parse(a.getAttribute(t));
     } catch {
-      return n.checked;
+      return a.checked;
     }
   }
-  return n.value;
+  return a.value;
 }
-function Ai(n, t, e) {
-  const i = e || {}, s = ve(i), a = n.field, o = h(a), r = n.label || a, l = !!n.readOnly, c = String(n.type || "text").toLowerCase(), d = (t || {})[a];
-  let f;
-  if (c === "lookup") {
-    const _ = Ti(a, i), b = _ ? (t || {})[_] : null, v = !!(i.lookupFields && i.lookupFields.indexOf(a) !== -1), k = v && !l;
-    f = '<div class="dk-dynamic-fields-lookup' + (l ? " dk-dynamic-fields-lookup--readonly" : "") + '"><div class="dk-dynamic-fields-lookup-code"><button type="button" class="dk-dynamic-fields-lookup-btn" data-lookup="' + o + '"' + (k ? "" : " disabled") + ' aria-label="' + h(s.search) + '" data-dk-tooltip="' + h(v ? s.search : s.searchUnavailable) + '">' + g("search") + '</button><input type="text" class="dk-form-input" placeholder="' + h(s.codePlaceholder) + '" data-field="' + o + '" value="' + h(d) + '"' + (l ? " readonly" : "") + '></div><input type="text" class="dk-form-input dk-dynamic-fields-lookup-description" readonly placeholder="' + h(s.descriptionPlaceholder) + '" value="' + h(b) + '"' + (_ ? ' data-field="' + h(_) + '"' : "") + ' tabindex="-1"></div>';
-  } else if (c === "list") {
-    const _ = '<option value="">' + u(s.selectPlaceholder) + "</option>" + (n.options || []).map((b) => {
-      const v = b.value, k = b.label, A = d != null && String(v) === String(d), j = k ?? v;
-      return '<option value="' + h(v) + '"' + (A ? " selected" : "") + ">" + u(j) + "</option>";
+function $i(a, t, e) {
+  const i = e || {}, s = He(i), o = a.field, n = h(o), r = a.label || o, l = !!a.readOnly, d = String(a.type || "text").toLowerCase(), c = (t || {})[o];
+  let p;
+  if (d === "lookup") {
+    const f = Xi(o, i), m = f ? (t || {})[f] : null, b = !!(i.lookupFields && i.lookupFields.indexOf(o) !== -1), y = b && !l;
+    p = '<div class="dk-dynamic-fields-lookup' + (l ? " dk-dynamic-fields-lookup--readonly" : "") + '"><div class="dk-dynamic-fields-lookup-code"><button type="button" class="dk-dynamic-fields-lookup-btn" data-lookup="' + n + '"' + (y ? "" : " disabled") + ' aria-label="' + h(s.search) + '" data-dk-tooltip="' + h(b ? s.search : s.searchUnavailable) + '">' + g("search") + '</button><input type="text" class="dk-form-input" placeholder="' + h(s.codePlaceholder) + '" data-field="' + n + '" value="' + h(c) + '"' + (l ? " readonly" : "") + '></div><input type="text" class="dk-form-input dk-dynamic-fields-lookup-description" readonly placeholder="' + h(s.descriptionPlaceholder) + '" value="' + h(m) + '"' + (f ? ' data-field="' + h(f) + '"' : "") + ' tabindex="-1"></div>';
+  } else if (d === "list") {
+    const f = '<option value="">' + u(s.selectPlaceholder) + "</option>" + (a.options || []).map((m) => {
+      const b = m.value, y = m.label, x = c != null && String(b) === String(c), L = y ?? b;
+      return '<option value="' + h(b) + '"' + (x ? " selected" : "") + ">" + u(L) + "</option>";
     }).join("");
-    f = '<select class="dk-form-input" data-field="' + o + '"' + (l ? " disabled" : "") + ">" + _ + "</select>";
-  } else if (c === "date" || c === "datetime" || c === "time") {
-    const _ = c === "datetime", b = c === "time" ? s.timePlaceholder : _ ? s.datetimePlaceholder : s.datePlaceholder, v = c === "time" ? d : wi(d, _), k = (i.idPrefix || vi) + a;
-    f = '<div class="dk-input-cal-wrap' + (l ? " dk-dynamic-fields-readonly" : "") + '" data-date-input="' + h(k) + '" data-date-type="' + c + '"><input type="text" id="' + h(k) + '" placeholder="' + h(b) + '" data-field="' + o + '" value="' + h(v) + '"' + (l ? " disabled" : "") + '><button type="button" class="dk-btn-cal" tabindex="-1"' + (l ? " disabled" : "") + ' aria-label="' + h(s.openCalendar) + '">' + g(c === "time" ? "clock" : "calendar") + "</button></div>";
-  } else if (c === "integer" || c === "decimal") {
-    const _ = i.placeholders && i.placeholders[a] || "";
-    f = '<input type="number" class="dk-form-input"' + (c === "decimal" ? ' step="0.01"' : "") + ' placeholder="' + h(_) + '" data-field="' + o + '" value="' + h(d) + '"' + (l ? " readonly" : "") + ">";
-  } else if (c === "boolean") {
-    const { trueValue: _, falseValue: b } = Li(n, i), v = d != null && String(d) === String(_);
-    f = '<label class="dk-dynamic-fields-checkbox' + (l ? " dk-dynamic-fields-readonly" : "") + '"><input type="checkbox" data-field="' + o + '" data-true-value="' + h(JSON.stringify(_)) + '" data-false-value="' + h(JSON.stringify(b)) + '" aria-label="' + h(r) + '"' + (v ? " checked" : "") + (l ? " disabled" : "") + "></label>";
-  } else if (c === "textarea")
-    f = '<textarea class="dk-form-input dk-dynamic-fields-textarea" data-field="' + o + '"' + (l ? " readonly" : "") + ">" + u(d ?? "") + "</textarea>";
+    p = '<select class="dk-form-input" data-field="' + n + '"' + (l ? " disabled" : "") + ">" + f + "</select>";
+  } else if (d === "date" || d === "datetime" || d === "time") {
+    const f = d === "datetime", m = d === "time" ? s.timePlaceholder : f ? s.datetimePlaceholder : s.datePlaceholder, b = d === "time" ? c : Ne(c, f), y = (i.idPrefix || Ki) + o;
+    p = '<div class="dk-input-cal-wrap' + (l ? " dk-dynamic-fields-readonly" : "") + '" data-date-input="' + h(y) + '" data-date-type="' + d + '"><input type="text" id="' + h(y) + '" placeholder="' + h(m) + '" data-field="' + n + '" value="' + h(b) + '"' + (l ? " disabled" : "") + '><button type="button" class="dk-btn-cal" tabindex="-1"' + (l ? " disabled" : "") + ' aria-label="' + h(s.openCalendar) + '">' + g(d === "time" ? "clock" : "calendar") + "</button></div>";
+  } else if (d === "integer" || d === "decimal") {
+    const f = i.placeholders && i.placeholders[o] || "";
+    p = '<input type="number" class="dk-form-input"' + (d === "decimal" ? ' step="0.01"' : "") + ' placeholder="' + h(f) + '" data-field="' + n + '" value="' + h(c) + '"' + (l ? " readonly" : "") + ">";
+  } else if (d === "boolean") {
+    const { trueValue: f, falseValue: m } = Yi(a, i), b = c != null && String(c) === String(f);
+    p = '<label class="dk-dynamic-fields-checkbox' + (l ? " dk-dynamic-fields-readonly" : "") + '"><input type="checkbox" data-field="' + n + '" data-true-value="' + h(JSON.stringify(f)) + '" data-false-value="' + h(JSON.stringify(m)) + '" aria-label="' + h(r) + '"' + (b ? " checked" : "") + (l ? " disabled" : "") + "></label>";
+  } else if (d === "textarea")
+    p = '<textarea class="dk-form-input dk-dynamic-fields-textarea" data-field="' + n + '"' + (l ? " readonly" : "") + ">" + u(c ?? "") + "</textarea>";
   else {
-    const _ = i.placeholders && i.placeholders[a] || "";
-    f = '<input type="text" class="dk-form-input" data-field="' + o + '" placeholder="' + h(_) + '" value="' + h(d) + '"' + (l ? " readonly" : "") + ">";
+    const f = i.placeholders && i.placeholders[o] || "";
+    p = '<input type="text" class="dk-form-input" data-field="' + n + '" placeholder="' + h(f) + '" value="' + h(c) + '"' + (l ? " readonly" : "") + ">";
   }
-  return '<div class="dk-dynamic-fields-field" data-field-name="' + o + '"><label class="dk-form-label">' + u(r) + (n.required ? ' <span class="dk-dynamic-fields-required">*</span>' : "") + "</label>" + f + "</div>";
+  return '<div class="dk-dynamic-fields-field" data-field-name="' + n + '"><label class="dk-form-label">' + u(r) + (a.required ? ' <span class="dk-dynamic-fields-required">*</span>' : "") + "</label>" + p + "</div>";
 }
-function Ci(n, t, e) {
+function Ji(a, t, e) {
   const i = e || {};
-  return !n || !n.length ? '<p class="dk-dynamic-fields-empty">' + u(i.emptyText || ve(i).empty) + "</p>" : n.map(
-    (s) => '<div class="dk-dynamic-fields-group">' + (s.title ? '<div class="dk-dynamic-fields-group-title">' + u(s.title) + "</div>" : "") + '<div class="dk-dynamic-fields-group-fields">' + (s.fields || []).map((a) => Ai(a, t || {}, i)).join("") + "</div></div>"
+  return !a || !a.length ? '<p class="dk-dynamic-fields-empty">' + u(i.emptyText || He(i).empty) + "</p>" : a.map(
+    (s) => '<div class="dk-dynamic-fields-group">' + (s.title ? '<div class="dk-dynamic-fields-group-title">' + u(s.title) + "</div>" : "") + '<div class="dk-dynamic-fields-group-fields">' + (s.fields || []).map((o) => $i(o, t || {}, i)).join("") + "</div></div>"
   ).join("");
 }
-class lt {
+class X {
   /** @param {DynamicFieldsOptions=} options */
   constructor(t) {
     this.options = t || {}, this._container = null, this._datePicker = null, this._onChange = null, this._onClick = null;
   }
   /** @param {HTMLElement} containerEl */
   mount(t) {
-    t && (this._container !== t && (this._soltarListeners(), this._container = t, this._wireEvents(t)), t.innerHTML = Ci(
+    t && (this._container !== t && (this._soltarListeners(), this._container = t, this._wireEvents(t)), t.innerHTML = Ji(
       this.options.groups,
       this.options.data,
       this.options
-    ), dt(t), this._wireDatePickers(t));
+    ), bt(t), this._wireDatePickers(t));
   }
   /**
    * Delegacao no container, ligada uma vez. A origem percorria
@@ -4148,8 +4149,8 @@ class lt {
       const i = e.target.closest("[data-field]");
       if (!i || i.readOnly || i.disabled)
         return;
-      const s = i.getAttribute("data-field"), a = $t(i);
-      this.options.data && (this.options.data[s] = a), typeof this.options.onFieldChange == "function" && this.options.onFieldChange(s, a);
+      const s = i.getAttribute("data-field"), o = ce(i);
+      this.options.data && (this.options.data[s] = o), typeof this.options.onFieldChange == "function" && this.options.onFieldChange(s, o);
     }, this._onClick = (e) => {
       const i = e.target.closest("[data-lookup]");
       !i || i.disabled || typeof this.options.onLookupOpen == "function" && this.options.onLookupOpen(i.getAttribute("data-lookup"));
@@ -4162,7 +4163,7 @@ class lt {
    */
   _wireDatePickers(t) {
     const e = t.querySelectorAll("[data-date-input]");
-    e.length && (this._datePicker || (this._datePicker = new q()), e.forEach((i) => {
+    e.length && (this._datePicker || (this._datePicker = new z()), e.forEach((i) => {
       i.querySelector("input[disabled]") || this._datePicker.attachTo(
         i.getAttribute("data-date-input"),
         i.getAttribute("data-date-type") || "date"
@@ -4177,7 +4178,7 @@ class lt {
   getValues() {
     const t = {};
     return this._container && this._container.querySelectorAll("[data-field]").forEach((e) => {
-      t[e.getAttribute("data-field")] = $t(e);
+      t[e.getAttribute("data-field")] = ce(e);
     }), t;
   }
   _soltarListeners() {
@@ -4188,69 +4189,69 @@ class lt {
     this._soltarListeners(), this._datePicker && (this._datePicker.destroy(), this._datePicker = null), this._container = null;
   }
 }
-lt.DEFAULT_TEXTS = me;
-function ms(n, t, e) {
-  const i = e || {}, s = new lt({
+X.DEFAULT_TEXTS = Re;
+function Gs(a, t, e) {
+  const i = e || {}, s = new X({
     data: t,
     onFieldChange: i.onFieldChange,
     onLookupOpen: i.onLookupOpen
   });
-  return s._container = n, s._wireEvents(n), dt(n), s._wireDatePickers(n), s;
+  return s._container = a, s._wireEvents(a), bt(a), s._wireDatePickers(a), s;
 }
-const m = "dk-dynamic-panel", ke = {
+const v = "dk-dynamic-panel", qe = {
   loading: "Carregando layout...",
   loadError: "Não foi possível carregar o layout.",
   retry: "Tentar novamente",
   noTabs: "Nenhuma aba configurada.",
   untitledTab: "Dados"
-}, Di = ["lookupFields", "descriptionField", "placeholders", "idPrefix", "emptyText", "texts"];
-function Jt(n) {
-  if (n === !0 || n === 1)
+}, Zi = ["lookupFields", "descriptionField", "placeholders", "idPrefix", "emptyText", "texts"];
+function he(a) {
+  if (a === !0 || a === 1)
     return !0;
-  if (typeof n == "string") {
-    const t = n.trim().toLowerCase();
+  if (typeof a == "string") {
+    const t = a.trim().toLowerCase();
     return t === "true" || t === "s" || t === "y" || t === "1";
   }
   return !1;
 }
-function Zt(n) {
-  return !(n.visible === !1 || n.visible === "false" || n.visible === "N" || n.visible === 0);
+function ue(a) {
+  return !(a.visible === !1 || a.visible === "false" || a.visible === "N" || a.visible === 0);
 }
-function Qt(n) {
-  return n.map((t, e) => ({ item: t, i: e, o: Number.isFinite(Number(t.order)) && t.order !== null && t.order !== "" ? Number(t.order) : 1 / 0 })).sort((t, e) => t.o - e.o || t.i - e.i).map((t) => t.item);
+function pe(a) {
+  return a.map((t, e) => ({ item: t, i: e, o: Number.isFinite(Number(t.order)) && t.order !== null && t.order !== "" ? Number(t.order) : 1 / 0 })).sort((t, e) => t.o - e.o || t.i - e.i).map((t) => t.item);
 }
-function te(n) {
-  const t = Array.isArray(n) ? n : n && n.tabs || [], e = {};
-  return { tabs: Qt(t.filter((s) => s && Zt(s))).map((s, a) => {
-    const o = Qt((s.fields || []).filter((r) => r && r.field != null && Zt(r))).map((r) => {
+function Ft(a) {
+  const t = Array.isArray(a) ? a : a && a.tabs || [], e = {};
+  return { tabs: pe(t.filter((s) => s && ue(s))).map((s, o) => {
+    const n = pe((s.fields || []).filter((r) => r && r.field != null && ue(r))).map((r) => {
       const l = Object.assign({}, r, {
         label: r.label || String(r.field),
         group: r.group == null || r.group === "" ? null : String(r.group),
-        required: Jt(r.required),
-        readOnly: Jt(r.readOnly),
+        required: he(r.required),
+        readOnly: he(r.readOnly),
         visible: !0
       });
       return e[l.field] = l, l;
     });
     return Object.assign({}, s, {
-      id: s.id == null ? String(a) : String(s.id),
+      id: s.id == null ? String(o) : String(s.id),
       visible: !0,
-      fields: o
+      fields: n
     });
   }), fields: e };
 }
-function vt(n) {
+function ct(a) {
   const t = [], e = /* @__PURE__ */ new Map();
-  return (n || []).forEach((i) => {
+  return (a || []).forEach((i) => {
     const s = i.group == null ? "" : String(i.group);
     if (!e.has(s)) {
-      const a = { title: s || null, fields: [] };
-      e.set(s, a), t.push(a);
+      const o = { title: s || null, fields: [] };
+      e.set(s, o), t.push(o);
     }
     e.get(s).fields.push(i);
   }), t;
 }
-class Mi {
+class Be {
   /** @param {DynamicPanelOptions=} options */
   constructor(t) {
     this.options = t || {}, this._container = null, this._onClick = null, this._onKeydown = null, this._loaded = null, this._status = "idle", this._error = null, this._loadToken = 0, this._activeTab = null, this._lastActiveTabOption = void 0, this._collapsed = /* @__PURE__ */ new Set(), this._children = [], this._ownData = {}, this._destroyed = !1;
@@ -4282,25 +4283,25 @@ class Mi {
       e = Promise.reject(i);
     }
     return e.then((i) => {
-      t !== this._loadToken || this._destroyed || (this._loaded = te(i), this._status = "ready", this._render(), typeof this.options.onLoad == "function" && this.options.onLoad(this._loaded));
+      t !== this._loadToken || this._destroyed || (this._loaded = Ft(i), this._status = "ready", this._render(), typeof this.options.onLoad == "function" && this.options.onLoad(this._loaded));
     }, (i) => {
       t !== this._loadToken || this._destroyed || (this._status = "error", this._error = i, this._render(), typeof this.options.onLoadError == "function" && this.options.onLoadError(i));
     });
   }
   /** Layout normalizado em uso (de `options.layout` ou do ultimo `load()`). */
   _layout() {
-    return this.options.layout ? te(this.options.layout) : this._loaded || { tabs: [], fields: {} };
+    return this.options.layout ? Ft(this.options.layout) : this._loaded || { tabs: [], fields: {} };
   }
   /** Abas exibidas, ja filtradas/ordenadas por `visibleTabs`. */
   _shownTabs(t) {
     const e = t.tabs, i = this.options.visibleTabs;
-    return Array.isArray(i) ? i.map((s) => e.find((a) => a.id === String(s))).filter(Boolean) : e;
+    return Array.isArray(i) ? i.map((s) => e.find((o) => o.id === String(s))).filter(Boolean) : e;
   }
   _data() {
     return this.options.data || this._ownData;
   }
   _texts() {
-    return Object.assign({}, ke, this.options.texts || {});
+    return Object.assign({}, qe, this.options.texts || {});
   }
   _mode() {
     return this.options.mode === "sections" ? "sections" : "tabs";
@@ -4322,79 +4323,79 @@ class Mi {
     this._destroyChildren(), this._tabs = [];
     const t = this._texts(), e = this._container, i = !this.options.layout;
     if (i && this._status === "loading") {
-      e.innerHTML = '<div class="' + m + '"><div class="' + m + '-state" role="status"><span class="' + m + '-spinner" aria-hidden="true"></span>' + u(t.loading) + "</div></div>";
+      e.innerHTML = '<div class="' + v + '"><div class="' + v + '-state" role="status"><span class="' + v + '-spinner" aria-hidden="true"></span>' + u(t.loading) + "</div></div>";
       return;
     }
     if (i && this._status === "error") {
-      e.innerHTML = '<div class="' + m + '"><div class="' + m + "-state " + m + '-state--error" role="alert">' + g("alert-circle", { classe: m + "-state-icon" }) + "<span>" + u(t.loadError) + '</span><button type="button" class="' + m + '-retry" data-action="retry">' + g("refresh-cw") + u(t.retry) + "</button></div></div>";
+      e.innerHTML = '<div class="' + v + '"><div class="' + v + "-state " + v + '-state--error" role="alert">' + g("alert-circle", { classe: v + "-state-icon" }) + "<span>" + u(t.loadError) + '</span><button type="button" class="' + v + '-retry" data-action="retry">' + g("refresh-cw") + u(t.retry) + "</button></div></div>";
       return;
     }
     const s = this._layout();
     this._applyDefaults(s.fields);
-    const a = this._shownTabs(s);
-    this._tabs = a, this._mode() === "sections" ? this._renderSections(e, a, t) : this._renderTabs(e, a, t);
+    const o = this._shownTabs(s);
+    this._tabs = o, this._mode() === "sections" ? this._renderSections(e, o, t) : this._renderTabs(e, o, t);
   }
   _tabTitle(t, e) {
     return t.title || e.untitledTab;
   }
   _renderTabs(t, e, i) {
     if (!e.length) {
-      t.innerHTML = '<div class="' + m + " " + m + '--tabs"><p class="' + m + '-empty">' + u(i.noTabs) + "</p></div>";
+      t.innerHTML = '<div class="' + v + " " + v + '--tabs"><p class="' + v + '-empty">' + u(i.noTabs) + "</p></div>";
       return;
     }
-    if (!e.some((c) => c.id === this._activeTab)) {
-      const c = this.options.activeTab != null && e.some((d) => d.id === String(this.options.activeTab)) ? String(this.options.activeTab) : e[0].id;
-      this._activeTab = c;
+    if (!e.some((d) => d.id === this._activeTab)) {
+      const d = this.options.activeTab != null && e.some((c) => c.id === String(this.options.activeTab)) ? String(this.options.activeTab) : e[0].id;
+      this._activeTab = d;
     }
-    const s = e.find((c) => c.id === this._activeTab), a = '<div class="' + m + '-tabs" role="tablist">' + e.map((c) => {
-      const d = c.id === this._activeTab;
-      return '<button type="button" role="tab" class="' + m + "-tab" + (d ? " " + m + "-tab--active" : "") + '" data-tab="' + h(c.id) + '" aria-selected="' + d + '" tabindex="' + (d ? "0" : "-1") + '">' + (c.icon ? g(c.icon, { classe: m + "-tab-icon" }) : "") + "<span>" + u(this._tabTitle(c, i)) + "</span></button>";
-    }).join("") + "</div>", o = vt(s.fields);
+    const s = e.find((d) => d.id === this._activeTab), o = '<div class="' + v + '-tabs" role="tablist">' + e.map((d) => {
+      const c = d.id === this._activeTab;
+      return '<button type="button" role="tab" class="' + v + "-tab" + (c ? " " + v + "-tab--active" : "") + '" data-tab="' + h(d.id) + '" aria-selected="' + c + '" tabindex="' + (c ? "0" : "-1") + '">' + (d.icon ? g(d.icon, { classe: v + "-tab-icon" }) : "") + "<span>" + u(this._tabTitle(d, i)) + "</span></button>";
+    }).join("") + "</div>", n = ct(s.fields);
     let r;
     const l = [];
-    !this._collapsible() || !o.length ? (r = '<div class="' + m + '-fields" data-unit="0"></div>', l.push(o)) : r = o.map((c, d) => (l.push([{ title: null, fields: c.fields }]), c.title ? this._sectionHtml(s.id + "::" + c.title, c.title, null, d) : '<div class="' + m + "-fields " + m + '-fields--loose" data-unit="' + d + '"></div>')).join(""), t.innerHTML = '<div class="' + m + " " + m + '--tabs">' + a + '<div class="' + m + '-body" role="tabpanel">' + r + "</div></div>", this._mountUnits(t, l);
+    !this._collapsible() || !n.length ? (r = '<div class="' + v + '-fields" data-unit="0"></div>', l.push(n)) : r = n.map((d, c) => (l.push([{ title: null, fields: d.fields }]), d.title ? this._sectionHtml(s.id + "::" + d.title, d.title, null, c) : '<div class="' + v + "-fields " + v + '-fields--loose" data-unit="' + c + '"></div>')).join(""), t.innerHTML = '<div class="' + v + " " + v + '--tabs">' + o + '<div class="' + v + '-body" role="tabpanel">' + r + "</div></div>", this._mountUnits(t, l);
   }
   /**
    * Regra unica dos dois modos: sem nenhuma aba exibida -> `texts.noTabs`;
    * aba/bloco sem campos -> `emptyText` (ou `texts.empty` do DynamicFields).
    */
   _emptyFieldsText(t) {
-    return this.options.emptyText || t.empty || lt.DEFAULT_TEXTS.empty;
+    return this.options.emptyText || t.empty || X.DEFAULT_TEXTS.empty;
   }
   _renderSections(t, e, i) {
     if (!e.length) {
-      t.innerHTML = '<div class="' + m + " " + m + '--sections"><p class="' + m + '-empty">' + u(i.noTabs) + "</p></div>";
+      t.innerHTML = '<div class="' + v + " " + v + '--sections"><p class="' + v + '-empty">' + u(i.noTabs) + "</p></div>";
       return;
     }
     const s = e.filter((r) => r.fields.length);
     if (!s.length) {
-      t.innerHTML = '<div class="' + m + " " + m + '--sections"><p class="' + m + '-empty">' + u(this._emptyFieldsText(i)) + "</p></div>";
+      t.innerHTML = '<div class="' + v + " " + v + '--sections"><p class="' + v + '-empty">' + u(this._emptyFieldsText(i)) + "</p></div>";
       return;
     }
-    const a = [], o = s.map((r, l) => (a.push(vt(r.fields)), this._sectionHtml(r.id, this._tabTitle(r, i), r.icon, l))).join("");
-    t.innerHTML = '<div class="' + m + " " + m + '--sections">' + o + "</div>", this._mountUnits(t, a);
+    const o = [], n = s.map((r, l) => (o.push(ct(r.fields)), this._sectionHtml(r.id, this._tabTitle(r, i), r.icon, l))).join("");
+    t.innerHTML = '<div class="' + v + " " + v + '--sections">' + n + "</div>", this._mountUnits(t, o);
   }
   _sectionHtml(t, e, i, s) {
-    const a = this._collapsible(), o = a && this._collapsed.has(t), r = h(t), l = (i ? g(i, { classe: m + "-section-icon" }) : "") + '<span class="' + m + '-section-title">' + u(e) + "</span>", c = a ? '<button type="button" class="' + m + '-section-header" data-action="toggle-section" data-section="' + r + '" aria-expanded="' + !o + '">' + l + g("chevron-down", { classe: m + "-section-chevron" }) + "</button>" : '<div class="' + m + '-section-header">' + l + "</div>";
-    return '<section class="' + m + "-section" + (o ? " " + m + "-section--collapsed" : "") + '" data-section="' + r + '">' + c + '<div class="' + m + "-section-body " + m + '-fields" data-unit="' + s + '"' + (o ? " hidden" : "") + "></div></section>";
+    const o = this._collapsible(), n = o && this._collapsed.has(t), r = h(t), l = (i ? g(i, { classe: v + "-section-icon" }) : "") + '<span class="' + v + '-section-title">' + u(e) + "</span>", d = o ? '<button type="button" class="' + v + '-section-header" data-action="toggle-section" data-section="' + r + '" aria-expanded="' + !n + '">' + l + g("chevron-down", { classe: v + "-section-chevron" }) + "</button>" : '<div class="' + v + '-section-header">' + l + "</div>";
+    return '<section class="' + v + "-section" + (n ? " " + v + "-section--collapsed" : "") + '" data-section="' + r + '">' + d + '<div class="' + v + "-section-body " + v + '-fields" data-unit="' + s + '"' + (n ? " hidden" : "") + "></div></section>";
   }
   _mountUnits(t, e) {
     const i = this.options;
     t.querySelectorAll("[data-unit]").forEach((s) => {
-      const o = {
+      const n = {
         groups: e[Number(s.getAttribute("data-unit"))] || [],
         data: this._data(),
-        onFieldChange: (l, c) => {
-          typeof this.options.onFieldChange == "function" && this.options.onFieldChange(l, c);
+        onFieldChange: (l, d) => {
+          typeof this.options.onFieldChange == "function" && this.options.onFieldChange(l, d);
         },
         onLookupOpen: (l) => {
           typeof this.options.onLookupOpen == "function" && this.options.onLookupOpen(l);
         }
       };
-      Di.forEach((l) => {
-        i[l] !== void 0 && (o[l] = i[l]);
+      Zi.forEach((l) => {
+        i[l] !== void 0 && (n[l] = i[l]);
       });
-      const r = new lt(o);
+      const r = new X(n);
       r.mount(s), this._children.push(r);
     });
   }
@@ -4408,18 +4409,18 @@ class Mi {
       const s = e.target.closest("[data-action]");
       if (!s || !t.contains(s))
         return;
-      const a = s.getAttribute("data-action");
-      a === "toggle-section" ? this.toggleSection(s.getAttribute("data-section")) : a === "retry" && this.reload();
+      const o = s.getAttribute("data-action");
+      o === "toggle-section" ? this.toggleSection(s.getAttribute("data-section")) : o === "retry" && this.reload();
     }, this._onKeydown = (e) => {
       const i = e.target.closest("[data-tab]");
       if (!i || e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End")
         return;
-      const s = (this._tabs || []).map((l) => l.id), a = s.indexOf(i.getAttribute("data-tab"));
-      if (a < 0 || !s.length)
+      const s = (this._tabs || []).map((l) => l.id), o = s.indexOf(i.getAttribute("data-tab"));
+      if (o < 0 || !s.length)
         return;
-      let o;
-      e.key === "Home" ? o = 0 : e.key === "End" ? o = s.length - 1 : o = (a + (e.key === "ArrowRight" ? 1 : -1) + s.length) % s.length, e.preventDefault(), this.setActiveTab(s[o]);
-      const r = t.querySelector('[data-tab="' + Pi(s[o]) + '"]');
+      let n;
+      e.key === "Home" ? n = 0 : e.key === "End" ? n = s.length - 1 : n = (o + (e.key === "ArrowRight" ? 1 : -1) + s.length) % s.length, e.preventDefault(), this.setActiveTab(s[n]);
+      const r = t.querySelector('[data-tab="' + Qi(s[n]) + '"]');
       r && r.focus();
     }, t.addEventListener("click", this._onClick), t.addEventListener("keydown", this._onKeydown);
   }
@@ -4435,7 +4436,7 @@ class Mi {
    * @returns {boolean} se trocou
    */
   setActiveTab(t) {
-    const e = t == null ? null : String(t), s = (this._tabs || []).find((a) => a.id === e);
+    const e = t == null ? null : String(t), s = (this._tabs || []).find((o) => o.id === e);
     return !s || e === this._activeTab ? !1 : (this._activeTab = e, this._render(), typeof this.options.onTabChange == "function" && this.options.onTabChange(e, s), !0);
   }
   /** @returns {string|null} aba ativa (modo 'tabs') */
@@ -4459,7 +4460,7 @@ class Mi {
    */
   getGroups(t) {
     const e = this.getTab(t);
-    return vt(e ? e.fields : []);
+    return ct(e ? e.fields : []);
   }
   /**
    * Recolhe/expande uma secao sem redesenhar (mantem o que foi digitado).
@@ -4469,14 +4470,14 @@ class Mi {
    */
   toggleSection(t, e) {
     const i = e === void 0 ? !this._collapsed.has(t) : !!e;
-    i ? this._collapsed.add(t) : this._collapsed.delete(t), this._container && this._container.querySelectorAll("." + m + "-section[data-section]").forEach((s) => {
+    i ? this._collapsed.add(t) : this._collapsed.delete(t), this._container && this._container.querySelectorAll("." + v + "-section[data-section]").forEach((s) => {
       if (s.getAttribute("data-section") !== t)
         return;
-      s.classList.toggle(m + "-section--collapsed", i);
-      const a = s.querySelector("." + m + "-section-body");
-      a && (a.hidden = i);
-      const o = s.querySelector('[data-action="toggle-section"]');
-      o && o.setAttribute("aria-expanded", String(!i));
+      s.classList.toggle(v + "-section--collapsed", i);
+      const o = s.querySelector("." + v + "-section-body");
+      o && (o.hidden = i);
+      const n = s.querySelector('[data-action="toggle-section"]');
+      n && n.setAttribute("aria-expanded", String(!i));
     });
   }
   /**
@@ -4488,8 +4489,8 @@ class Mi {
   getValues() {
     const t = this._data(), e = {};
     return (this._tabs || []).forEach((i) => i.fields.forEach((s) => {
-      const a = t[s.field];
-      e[s.field] = a ?? "";
+      const o = t[s.field];
+      e[s.field] = o ?? "";
     })), this._children.forEach((i) => Object.assign(e, i.getValues())), e;
   }
   /** Solta listeners, os DynamicFields internos e descarta carga pendente. */
@@ -4497,12 +4498,1333 @@ class Mi {
     this._destroyed = !0, this._loadToken++, this._destroyChildren(), this._unbind(), this._tabs = [], this._container && (this._container.innerHTML = ""), this._container = null;
   }
 }
-function Pi(n) {
-  return String(n).replace(/["\\]/g, "\\$&");
+function Qi(a) {
+  return String(a).replace(/["\\]/g, "\\$&");
 }
-Mi.DEFAULT_TEXTS = ke;
-const Oi = ["danger", "warning", "info", "success", "neutral"];
-class bs {
+Be.DEFAULT_TEXTS = qe;
+const ts = Object.freeze(["label", "order", "visible", "group", "defaultValue"]), es = /* @__PURE__ */ new Set([!0, "true", "S", "s", "Y", "y", 1, "1"]);
+function M(a) {
+  return es.has(a);
+}
+function It(a) {
+  return !(a === !1 || a === "false" || a === "N" || a === "n" || a === 0 || a === "0");
+}
+function is(a) {
+  const t = Array.isArray(a) ? { fields: a } : a || {}, e = /* @__PURE__ */ new Set(), i = [];
+  (t.fields || []).forEach((o) => {
+    if (!o || o.field == null || String(o.field) === "")
+      return;
+    const n = String(o.field);
+    e.has(n) || (e.add(n), i.push({ ...o, field: n }));
+  });
+  const s = (t.tabs || []).filter((o) => o && o.id != null).map((o) => ({ ...o, id: String(o.id) }));
+  return { fields: i, tabs: s };
+}
+function et(a) {
+  return a.map((t, e) => ({ item: t, indice: e })).sort((t, e) => {
+    const i = Number.isFinite(Number(t.item.order)) && t.item.order != null ? Number(t.item.order) : 1 / 0, s = Number.isFinite(Number(e.item.order)) && e.item.order != null ? Number(e.item.order) : 1 / 0;
+    return i !== s ? i - s : t.indice - e.indice;
+  }).map((t) => t.item);
+}
+function it(a, t, e) {
+  const i = e || {}, { fields: s, tabs: o } = is(a), n = new Map(s.map((f) => [f.field, f])), r = Array.isArray(t) ? t : t && Array.isArray(t.tabs) ? t.tabs : null, l = !!(r && r.length);
+  let d;
+  l ? (d = et(r.filter((f) => f && f.id != null)).map((f) => ({ ...f, id: String(f.id), fields: [] })), o.forEach((f) => {
+    d.some((m) => m.id === f.id) || d.push({ ...f, fields: [] });
+  })) : d = et(o).map((f) => ({ ...f, fields: [] })), d.length || d.push({ id: i.defaultTabId || "main", title: i.defaultTabTitle || "Dados", fields: [] });
+  const c = new Map(d.map((f) => [f.id, f])), p = /* @__PURE__ */ new Set();
+  return l && r.forEach((f) => {
+    if (!f || f.id == null)
+      return;
+    const m = c.get(String(f.id));
+    et(f.fields || []).forEach((b) => {
+      const y = b && b.field != null ? String(b.field) : null, x = y != null ? n.get(y) : null;
+      if (!x || p.has(y))
+        return;
+      p.add(y);
+      const L = { ...x };
+      ts.forEach((q) => {
+        b[q] !== void 0 && (L[q] = b[q]);
+      }), L.visible = It(b.visible), L.required = M(x.required) || M(b.required), L.readOnly = M(x.readOnly) || M(b.readOnly), delete L.tab, m.fields.push(L);
+    });
+  }), et(s).forEach((f) => {
+    if (p.has(f.field))
+      return;
+    const m = f.tab != null && c.get(String(f.tab)) || d[0], b = { ...f };
+    delete b.tab, b.required = M(f.required), b.readOnly = M(f.readOnly), b.visible = l ? !1 : It(f.visible), m.fields.push(b);
+  }), d.forEach((f, m) => {
+    f.order = m + 1;
+    let b = 0;
+    f.fields.forEach((y) => {
+      y.visible ? (b += 1, y.order = b) : y.order = null;
+    }), f.fields = f.fields.filter((y) => y.visible).concat(f.fields.filter((y) => !y.visible));
+  }), { tabs: d };
+}
+const ss = ["id", "title", "icon", "order", "visible"], os = ["field", "label", "order", "visible", "group", "required", "readOnly", "defaultValue"];
+function fe(a, t) {
+  const e = t || {}, i = ss.concat(e.keepTabKeys || []), s = os.concat(e.keepFieldKeys || []);
+  return {
+    tabs: (Array.isArray(a) ? a : a && a.tabs || []).map((n, r) => {
+      const l = {};
+      return i.forEach((d) => {
+        n[d] !== void 0 && (l[d] = n[d]);
+      }), l.id = String(n.id), l.order == null && (l.order = r + 1), l.fields = (n.fields || []).map((d) => {
+        const c = {};
+        return s.forEach((p) => {
+          d[p] !== void 0 && (c[p] = d[p]);
+        }), c;
+      }), l;
+    })
+  };
+}
+function Ve(a, t) {
+  const e = t || {};
+  return (a || []).filter((i) => i && It(i.visible) && M(i.required) && !M(i.readOnly)).filter((i) => {
+    const s = e[i.field];
+    return s == null || typeof s == "string" && s.trim() === "";
+  }).map((i) => ({ field: String(i.field), label: i.label || String(i.field) }));
+}
+function ns(a) {
+  const t = "dk-" + (a || "screen") + ":", e = () => typeof window < "u" && window.localStorage || null;
+  return {
+    get(i) {
+      try {
+        const s = e() && e().getItem(t + i);
+        return Promise.resolve(s ? JSON.parse(s) : null);
+      } catch {
+        return Promise.resolve(null);
+      }
+    },
+    set(i, s) {
+      try {
+        e() && e().setItem(t + i, JSON.stringify(s));
+      } catch {
+      }
+      return Promise.resolve();
+    },
+    remove(i) {
+      try {
+        e() && e().removeItem(t + i);
+      } catch {
+      }
+      return Promise.resolve();
+    }
+  };
+}
+function as(a) {
+  return !(a === !1 || a === "false" || a === "N" || a === 0 || a === "0");
+}
+function Nt(a) {
+  return (a || []).map((t, e) => ({ f: t, i: e })).filter((t) => t.f && t.f.field != null && as(t.f.visible)).sort((t, e) => {
+    const i = t.f.order == null || !Number.isFinite(Number(t.f.order)) ? 1 / 0 : Number(t.f.order), s = e.f.order == null || !Number.isFinite(Number(e.f.order)) ? 1 / 0 : Number(e.f.order);
+    return i !== s ? i - s : t.i - e.i;
+  }).map((t) => ({ ...t.f, required: M(t.f.required), readOnly: M(t.f.readOnly) }));
+}
+function vt(a, t) {
+  const e = t && t[a.field] || {};
+  return a.descriptionField || e.descriptionField || Fe(a.field);
+}
+function rs(a, t, e, i) {
+  const s = t ? t[a.field] : null, o = String(a.type || "text").toLowerCase();
+  if (o === "list") {
+    const n = (a.options || []).find((r) => String(r.value) === String(s));
+    return n ? n.label != null ? String(n.label) : String(n.value) : s == null ? "" : String(s);
+  }
+  if (o === "lookup") {
+    const n = t ? t[vt(a, e)] : null;
+    return n != null && n !== "" ? s == null || s === "" ? String(n) : String(s) + " - " + String(n) : s == null ? "" : String(s);
+  }
+  return o === "date" || o === "datetime" ? s == null || s === "" ? "" : Ne(s, o === "datetime") : o === "boolean" ? s == null || s === "" ? "" : (a.trueValue !== void 0 ? String(s) === String(a.trueValue) : M(s)) ? i && i.yes || "Sim" : i && i.no || "Não" : s == null ? "" : String(s);
+}
+function ls(a, t, e) {
+  return Nt(a).map((i, s) => {
+    const o = { field: i.field, label: i.label || i.field, order: s + 1 };
+    if (i.defaultWidth && (o.defaultWidth = i.defaultWidth), typeof i.format == "function")
+      o.format = i.format, o.html = !!i.html;
+    else {
+      const n = String(i.type || "text").toLowerCase();
+      (n === "list" || n === "lookup" || n === "boolean" || n === "date" || n === "datetime") && (o.format = (r) => rs(i, r, t, e));
+    }
+    return o;
+  });
+}
+function w(a, t) {
+  return a == null ? t : typeof a == "string" ? a || t : a && a.message || t;
+}
+function ds(a) {
+  return (Array.isArray(a) ? a : a && Array.isArray(a.items) ? a.items : []).filter(Boolean).map((e) => ({
+    code: e.code != null ? e.code : e.value,
+    description: e.description != null ? e.description : e.label != null ? e.label : "",
+    hiddenId: e.hiddenId
+  }));
+}
+function je(a, t, e, i, s, o, n) {
+  const r = vt(t, { [t.field]: e }), l = e.debounceMs != null ? e.debounceMs : 300;
+  let d = null;
+  const c = (m, b) => {
+    let y;
+    try {
+      y = Promise.resolve(e.search(m, s));
+    } catch (x) {
+      y = Promise.reject(x);
+    }
+    return y.then((x) => {
+      b() && a.isOpen() && a.renderData(ds(x));
+    }, (x) => n(w(x, "Falha na pesquisa.")));
+  };
+  let p = 0;
+  a.open({
+    title: e.title || "Pesquisa: " + (t.label || t.field),
+    context: t.field,
+    onSearch: (m, b) => {
+      clearTimeout(d), d = setTimeout(() => c(m, b.isCurrent), l);
+    },
+    onSelect: (m) => {
+      i[t.field] = m.code == null ? "" : m.code, i[r] = m.description == null ? "" : m.description, o(m);
+    },
+    onClose: () => clearTimeout(d)
+  });
+  const f = ++p;
+  c("", () => f === p);
+}
+function k(a, ...t) {
+  try {
+    return Promise.resolve(a(...t));
+  } catch (e) {
+    return Promise.reject(e);
+  }
+}
+const Ke = Object.freeze({
+  loading: "Carregando…",
+  loadError: "Falha ao carregar os dados.",
+  retry: "Tentar novamente",
+  empty: "Nenhum registro",
+  noTabs: "Nenhuma aba configurada.",
+  saved: "Registro salvo com sucesso.",
+  deleted: "Registro excluído.",
+  saveError: "Não foi possível salvar.",
+  deleteError: "Não foi possível excluir.",
+  requiredFields: "Preencha os campos obrigatórios: {fields}.",
+  deleteTitle: "Excluir registro",
+  deleteMessage: "Deseja excluir o registro selecionado?",
+  deleteManyMessage: "Deseja excluir os {count} registros selecionados?",
+  deleteConfirm: "Excluir",
+  configure: "Configurar abas",
+  yes: "Sim",
+  no: "Não"
+});
+function cs(a) {
+  return a && a.id != null && !(a.visible === !1 || a.visible === "N" || a.visible === "false" || a.visible === 0);
+}
+function hs(a) {
+  return a.map((t, e) => ({ t, i: e })).sort((t, e) => {
+    const i = t.t.order == null ? 1 / 0 : Number(t.t.order), s = e.t.order == null ? 1 / 0 : Number(e.t.order);
+    return i !== s ? i - s : t.i - e.i;
+  }).map((t) => t.t);
+}
+class ze {
+  /** @param {Object=} options */
+  constructor(t) {
+    this.options = t || {}, this._estado = /* @__PURE__ */ new Map(), this._container = null, this._onClick = null, this._ativa = null, this._seq = 0, this._searchModal = null, this._confirm = null;
+  }
+  get texts() {
+    return { ...Ke, ...this.options.texts || {} };
+  }
+  /** Abas exibidas, ordenadas. */
+  getTabs() {
+    return hs((this.options.tabs || []).filter(cs));
+  }
+  _aba(t) {
+    return this.getTabs().find((e) => String(e.id) === String(t)) || null;
+  }
+  _st(t) {
+    const e = String(t);
+    return this._estado.has(e) || this._estado.set(e, {
+      status: "idle",
+      rows: [],
+      columns: null,
+      count: null,
+      mode: "grid",
+      selectedKey: null,
+      selectedKeys: [],
+      formRow: null,
+      isNew: !1,
+      expanded: null,
+      controller: null,
+      grid: null,
+      fields: null,
+      toolbar: null,
+      custom: null,
+      error: null
+    }), this._estado.get(e);
+  }
+  _display() {
+    return this.options.display === "cards" ? "cards" : "tabs";
+  }
+  _editavel(t) {
+    return typeof t.save == "function" && !t.readOnly && !this.options.readOnly;
+  }
+  _ctx(t, e) {
+    return { context: this.options.context, tab: t, ...e || {} };
+  }
+  _chave(t, e) {
+    const i = t.getRowKey || this.options.getRowKey, s = typeof i == "function" ? i(e) : e ? e.id : null;
+    return s == null ? null : String(s);
+  }
+  _erro(t) {
+    typeof this.options.onError == "function" ? this.options.onError(t) : ut.error(this.options.errorTitle || "Erro", t);
+  }
+  _sucesso(t) {
+    typeof this.options.onSuccess == "function" ? this.options.onSuccess(t) : ut.success(this.options.successTitle || "Sucesso", t);
+  }
+  _modal() {
+    return this.options.searchModal ? this.options.searchModal : (this._searchModal || (this._searchModal = new jt()), this._searchModal);
+  }
+  _confirmar(t) {
+    return this.options.confirmDialog ? this.options.confirmDialog.open(t) : (this._confirm || (this._confirm = new Te()), this._confirm.open(t));
+  }
+  /* ------------------------------------------------------------------ render */
+  /** @param {HTMLElement} containerEl */
+  mount(t) {
+    if (!t)
+      return;
+    this._container !== t && (this._soltar(), this._container = t, this._onClick = (o) => this._clique(o), t.addEventListener("click", this._onClick));
+    const e = this.getTabs(), i = new Set(e.map((o) => String(o.id)));
+    if (Array.from(this._estado.keys()).forEach((o) => {
+      i.has(o) || (this._descartarCorpo(this._estado.get(o)), this._estado.delete(o));
+    }), !e.length) {
+      this._ativa = null, t.innerHTML = '<div class="dk-linked-tabs dk-linked-tabs--empty"><div class="dk-linked-tabs-state">' + u(this.texts.noTabs) + "</div></div>";
+      return;
+    }
+    const s = this.options.activeTab != null && i.has(String(this.options.activeTab)) ? String(this.options.activeTab) : null;
+    (this._ativa == null || !i.has(this._ativa)) && (this._ativa = s || String(e[0].id)), e.forEach((o) => this._descartarCorpo(this._st(o.id))), t.innerHTML = this._display() === "cards" ? this._htmlCards(e) : this._htmlAbas(e), e.forEach((o) => {
+      const n = this._st(o.id);
+      this._aberta(o) && (this._renderCorpo(o), n.status === "idle" && this._carregar(o));
+    });
+  }
+  _aberta(t) {
+    if (this._display() === "tabs")
+      return String(t.id) === this._ativa;
+    const e = this._st(t.id);
+    return e.expanded == null && (e.expanded = !!t.expanded), e.expanded;
+  }
+  _htmlContador(t) {
+    const e = this._st(t.id), i = e.count != null ? e.count : t.count != null ? t.count : null;
+    return '<span class="dk-linked-tabs-count" data-count-for="' + h(t.id) + '"' + (i == null ? " hidden" : "") + ">" + u(i ?? "") + "</span>";
+  }
+  _htmlAbas(t) {
+    let e = '<div class="dk-linked-tabs dk-linked-tabs--tabs">';
+    return e += '<div class="dk-linked-tabs-bar"><div class="dk-linked-tabs-strip" role="tablist">', t.forEach((i) => {
+      const s = String(i.id) === this._ativa;
+      e += '<button type="button" role="tab" class="dk-linked-tabs-tab' + (s ? " dk-linked-tabs-tab--active" : "") + '" data-action="select-tab" data-tab="' + h(i.id) + '" aria-selected="' + s + '" tabindex="' + (s ? 0 : -1) + '">' + (i.icon ? '<span class="dk-linked-tabs-tab-icon">' + g(i.icon, 14) + "</span>" : "") + '<span class="dk-linked-tabs-tab-title">' + u(i.title || i.id) + "</span>" + this._htmlContador(i) + "</button>";
+    }), e += "</div></div>", t.forEach((i) => {
+      const s = String(i.id) === this._ativa;
+      e += '<div class="dk-linked-tabs-panel" role="tabpanel" data-panel="' + h(i.id) + '"' + (s ? "" : " hidden") + ">" + this._htmlSlots(i) + "</div>";
+    }), e + "</div>";
+  }
+  _htmlCards(t) {
+    let e = '<div class="dk-linked-tabs dk-linked-tabs--cards">';
+    return t.forEach((i) => {
+      const s = this._aberta(i);
+      e += '<section class="dk-linked-tabs-card' + (s ? "" : " dk-linked-tabs-card--collapsed") + '" data-card="' + h(i.id) + '"><button type="button" class="dk-linked-tabs-card-header" data-action="toggle-card" data-tab="' + h(i.id) + '" aria-expanded="' + s + '"><span class="dk-linked-tabs-card-icon">' + g(i.icon || "table", 16) + '</span><span class="dk-linked-tabs-card-titles"><span class="dk-linked-tabs-card-title">' + u(i.title || i.id) + this._htmlContador(i) + "</span>" + (i.subtitle ? '<span class="dk-linked-tabs-card-subtitle">' + u(i.subtitle) + "</span>" : "") + '</span><span class="dk-linked-tabs-card-chevron">' + g("chevron-down", 16) + '</span></button><div class="dk-linked-tabs-panel" data-panel="' + h(i.id) + '"' + (s ? "" : " hidden") + ">" + this._htmlSlots(i) + "</div></section>";
+    }), e + "</div>";
+  }
+  _htmlSlots() {
+    return '<div class="dk-linked-tabs-toolbar" data-slot="toolbar"></div><div class="dk-linked-tabs-body" data-slot="body"></div>';
+  }
+  _painel(t) {
+    return this._porAttr("data-panel", t.id)[0] || null;
+  }
+  /** Elementos cujo atributo e igual ao id (comparando o texto, sem montar seletor). */
+  _porAttr(t, e) {
+    if (!this._container)
+      return [];
+    const i = String(e);
+    return Array.from(this._container.querySelectorAll("[" + t + "]")).filter((s) => s.getAttribute(t) === i);
+  }
+  _descartarCorpo(t) {
+    t && (["grid", "fields", "toolbar"].forEach((e) => {
+      t[e] && typeof t[e].destroy == "function" && t[e].destroy(), t[e] = null;
+    }), t.custom && typeof t.custom.destroy == "function" && t.custom.destroy(), t.custom = null);
+  }
+  _renderCorpo(t) {
+    const e = this._painel(t);
+    if (!e)
+      return;
+    const i = this._st(t.id), s = e.querySelector('[data-slot="toolbar"]'), o = e.querySelector('[data-slot="body"]');
+    if (typeof t.render == "function") {
+      if (s.innerHTML = "", s.hidden = !0, !i.custom) {
+        const n = t.render(o, this._ctx(t, {
+          setCount: (r) => this._setCount(t, r),
+          reload: () => this.reload(t.id)
+        }));
+        i.custom = n || {};
+      }
+      i.status = "loaded";
+      return;
+    }
+    if (this._renderToolbar(t, s), i.status === "loading" || i.status === "idle") {
+      o.innerHTML = '<div class="dk-linked-tabs-state" role="status"><span class="dk-linked-tabs-spinner"></span>' + u(this.texts.loading) + "</div>";
+      return;
+    }
+    if (i.status === "error") {
+      o.innerHTML = '<div class="dk-linked-tabs-state dk-linked-tabs-state--error" role="alert"><span>' + u(i.error || this.texts.loadError) + '</span><button type="button" class="dk-linked-tabs-retry" data-action="retry" data-tab="' + h(t.id) + '">' + u(this.texts.retry) + "</button></div>";
+      return;
+    }
+    i.mode === "form" && i.formRow ? this._renderForm(t, o) : this._renderGrade(t, o);
+  }
+  _estadoToolbar(t) {
+    const e = this._st(t.id), i = this._editavel(t), s = e.isNew ? e.rows.length : Math.max(0, e.rows.findIndex((n) => this._chave(t, n) === e.selectedKey)), o = e.mode === "form" ? !e.isNew : e.selectedKey != null || e.selectedKeys.length > 0;
+    return {
+      hasForm: i,
+      formMode: e.mode === "form",
+      hasRecord: o,
+      total: e.rows.length,
+      currentIndex: s,
+      readOnly: !i,
+      hideDelete: typeof t.remove != "function",
+      hideAdd: t.allowAdd === !1,
+      hideConfig: typeof this.options.onConfigure != "function",
+      hideMenu: !(t.menuItems && t.menuItems.length),
+      menuItems: t.menuItems || [],
+      menuOpen: !!e.menuOpen,
+      onMenuItemClick: (n) => {
+        e.menuOpen = !1, this._renderToolbar(t, this._painel(t).querySelector('[data-slot="toolbar"]')), typeof t.onMenuItemClick == "function" && t.onMenuItemClick(n, this._ctx(t, { row: e.formRow }));
+      },
+      labels: { config: this.texts.configure, ...t.labels || {} },
+      extraButtons: typeof t.extraButtons == "function" ? t.extraButtons(this._ctx(t, { row: e.formRow })) : t.extraButtons || [],
+      actions: {
+        toggleMode: () => this._alternar(t),
+        add: () => this._novo(t),
+        first: () => this._navegar(t, "first"),
+        previous: () => this._navegar(t, "previous"),
+        next: () => this._navegar(t, "next"),
+        last: () => this._navegar(t, "last"),
+        duplicate: () => this._duplicar(t),
+        save: () => this.save(t.id),
+        delete: () => this._excluir(t),
+        refresh: () => this.reload(t.id),
+        config: () => this.options.onConfigure(t),
+        toggleMenu: () => {
+          e.menuOpen = !e.menuOpen, this._renderToolbar(t, this._painel(t).querySelector('[data-slot="toolbar"]'));
+        }
+      }
+    };
+  }
+  _renderToolbar(t, e) {
+    const i = this._st(t.id);
+    e.hidden = !1, i.toolbar || (i.toolbar = new Oe({})), i.toolbar.options = this._estadoToolbar(t), i.toolbar.mount(e);
+  }
+  _campos(t) {
+    return t.fields || [];
+  }
+  _renderGrade(t, e) {
+    const i = this._st(t.id);
+    i.fields && (i.fields.destroy(), i.fields = null);
+    const s = i.columns && i.columns.length ? i.columns : t.columns && t.columns.length ? t.columns : ls(this._campos(t), this.options.lookups, this.texts), o = !!(t.multiSelect && typeof t.remove == "function" && this._editavel(t)), n = {
+      plain: this.options.plainGrid !== !1,
+      emptyText: t.emptyText || this.texts.empty,
+      ...this.options.gridOptions || {},
+      ...t.gridOptions || {},
+      columns: s,
+      rows: i.rows,
+      getRowKey: (r) => this._chave(t, r),
+      selectedRowKey: i.selectedKey,
+      multiSelect: o,
+      selectedRowKeys: i.selectedKeys,
+      onSelectionChange: (r) => {
+        i.selectedKeys = (r || []).map(String), this._renderToolbar(t, this._painel(t).querySelector('[data-slot="toolbar"]'));
+      },
+      onRowSelect: (r) => {
+        i.selectedKey = r ? this._chave(t, r) : null, this._renderToolbar(t, this._painel(t).querySelector('[data-slot="toolbar"]')), typeof this.options.onRowSelect == "function" && this.options.onRowSelect(r, t);
+      },
+      onRowOpen: (r) => {
+        this._editavel(t) ? this._abrirForm(t, r, !1) : typeof this.options.onRowOpen == "function" && this.options.onRowOpen(r, t);
+      }
+    };
+    i.grid ? i.grid.options = n : i.grid = new Kt(n), i.grid.mount(e);
+  }
+  _renderForm(t, e) {
+    const i = this._st(t.id);
+    i.grid && (i.grid.destroy && i.grid.destroy(), i.grid = null);
+    const s = Nt(this._campos(t)), o = this.options.lookups || {}, n = s.filter((c) => String(c.type || "").toLowerCase() === "lookup" && !c.readOnly && (typeof c.search == "function" || o[c.field] && typeof o[c.field].search == "function")).map((c) => c.field), r = {};
+    s.forEach((c) => {
+      r[c.field] = vt(c, o);
+    });
+    const l = {
+      groups: ct(s),
+      data: i.formRow,
+      lookupFields: n,
+      descriptionField: r,
+      idPrefix: "dk-lt-" + String(t.id) + "-",
+      booleanValues: this.options.booleanValues,
+      texts: this.options.fieldTexts,
+      onFieldChange: (c, p) => {
+        typeof t.onFieldChange == "function" && t.onFieldChange(c, p, this._ctx(t, { row: i.formRow, isNew: i.isNew })) === !0 && this._renderCorpo(t);
+      },
+      onLookupOpen: (c) => {
+        const p = s.find((m) => m.field === c), f = p && typeof p.search == "function" ? p : o[c];
+        !p || !f || je(this._modal(), p, f, i.formRow, this._ctx(t, { row: i.formRow }), () => {
+          typeof t.onFieldChange == "function" && t.onFieldChange(c, i.formRow[c], this._ctx(t, { row: i.formRow, isNew: i.isNew })), this._renderCorpo(t);
+        }, (m) => this._erro(m));
+      }
+    };
+    i.fields ? i.fields.options = l : i.fields = new X(l);
+    const d = t.fieldLayout || this.options.fieldLayout || "aligned";
+    e.innerHTML = '<div class="dk-linked-tabs-form' + (d === "aligned" ? " dk-dynamic-fields--aligned" : "") + '"></div>', i.fields.mount(e.firstChild);
+  }
+  _setCount(t, e) {
+    const i = this._st(t.id);
+    i.count = e == null ? null : Number(e), this._container && this._porAttr("data-count-for", t.id).forEach((s) => {
+      s.textContent = i.count == null ? "" : String(i.count), s.hidden = i.count == null;
+    }), typeof this.options.onCountChange == "function" && this.options.onCountChange(t.id, i.count);
+  }
+  /* ------------------------------------------------------------------ carga */
+  _carregar(t) {
+    const e = this._st(t.id);
+    if (typeof t.render == "function")
+      return Promise.resolve();
+    if (typeof t.load != "function")
+      return e.status = "loaded", e.rows = [], this._renderCorpo(t), Promise.resolve();
+    e.controller && e.controller.abort();
+    const i = typeof AbortController < "u" ? new AbortController() : null;
+    e.controller = i;
+    const s = ++this._seq;
+    return e.token = s, e.status = "loading", this._renderCorpo(t), k(t.load, this._ctx(t, { signal: i ? i.signal : void 0 })).then((o) => {
+      if (e.token !== s)
+        return;
+      const n = Array.isArray(o) ? o : o && o.rows || [];
+      e.rows = n, e.columns = o && !Array.isArray(o) && Array.isArray(o.columns) && o.columns.length ? o.columns : null, e.status = "loaded", e.error = null, e.controller = null, e.selectedKey != null && !n.some((r) => this._chave(t, r) === e.selectedKey) && (e.selectedKey = null), e.selectedKeys = e.selectedKeys.filter((r) => n.some((l) => this._chave(t, l) === r)), this._setCount(t, o && !Array.isArray(o) && o.count != null ? o.count : n.length), this._renderCorpo(t);
+    }, (o) => {
+      e.token === s && (e.status = "error", e.controller = null, e.error = w(o, this.texts.loadError), this._renderCorpo(t));
+    });
+  }
+  /**
+   * Invalida e recarrega. Sem id = todas (as fechadas carregam ao abrir).
+   * @param {string|number=} id
+   * @returns {Promise<void>}
+   */
+  reload(t) {
+    const e = t == null ? this.getTabs() : [this._aba(t)].filter(Boolean), i = [];
+    return e.forEach((s) => {
+      const o = this._st(s.id);
+      if (typeof s.render == "function") {
+        o.custom && typeof o.custom.reload == "function" && i.push(Promise.resolve(o.custom.reload()));
+        return;
+      }
+      o.mode = o.mode === "form" && o.isNew ? "grid" : o.mode, this._container && this._aberta(s) ? i.push(this._carregar(s)) : (o.controller && (o.controller.abort(), o.controller = null), o.token = ++this._seq, o.status = "idle");
+    }), Promise.all(i).then(() => {
+    });
+  }
+  /**
+   * Troca o registro pai: zera todas as abas (dados, modo, selecao, contadores)
+   * e recarrega as abertas.
+   * @param {*} context
+   */
+  setContext(t) {
+    this.options.context = t, this._estado.forEach((i) => {
+      i.controller && i.controller.abort(), this._descartarCorpo(i);
+    });
+    const e = /* @__PURE__ */ new Map();
+    this._estado.forEach((i, s) => e.set(s, i.expanded)), this._estado.clear(), e.forEach((i, s) => {
+      this._st(s).expanded = i;
+    }), this._container && this.mount(this._container);
+  }
+  /* ------------------------------------------------------------------ acoes */
+  _clique(t) {
+    const e = t.target.closest("[data-action]");
+    if (!e || !this._container.contains(e))
+      return;
+    const i = e.getAttribute("data-action"), s = this._aba(e.getAttribute("data-tab"));
+    if (s)
+      if (i === "select-tab")
+        this.setActiveTab(s.id);
+      else if (i === "toggle-card") {
+        const o = this._st(s.id);
+        o.expanded = !this._aberta(s), e.closest(".dk-linked-tabs-card").classList.toggle("dk-linked-tabs-card--collapsed", !o.expanded), e.setAttribute("aria-expanded", String(o.expanded)), this._painel(s).hidden = !o.expanded, o.expanded && (this._renderCorpo(s), (o.status === "idle" || o.status === "error") && this._carregar(s)), typeof this.options.onToggle == "function" && this.options.onToggle(s.id, o.expanded);
+      } else i === "retry" && this._carregar(s);
+  }
+  /**
+   * Ativa uma aba (modo tabs) ou expande o card (modo cards).
+   * @returns {boolean}
+   */
+  setActiveTab(t) {
+    const e = this._aba(t);
+    if (!e)
+      return !1;
+    if (this._display() === "cards") {
+      const i = this._st(e.id);
+      return this._aberta(e) || (i.expanded = !0, this._container && this.mount(this._container)), !0;
+    }
+    if (String(e.id) === this._ativa)
+      return !1;
+    if (this._ativa = String(e.id), this._container) {
+      this._container.querySelectorAll(".dk-linked-tabs-tab").forEach((s) => {
+        const o = s.getAttribute("data-tab") === this._ativa;
+        s.classList.toggle("dk-linked-tabs-tab--active", o), s.setAttribute("aria-selected", String(o)), s.tabIndex = o ? 0 : -1;
+      }), this._container.querySelectorAll(".dk-linked-tabs-panel").forEach((s) => {
+        s.hidden = s.getAttribute("data-panel") !== this._ativa;
+      });
+      const i = this._st(e.id);
+      this._renderCorpo(e), (i.status === "idle" || i.status === "error") && this._carregar(e);
+    }
+    return typeof this.options.onTabChange == "function" && this.options.onTabChange(e.id, e), !0;
+  }
+  /** @returns {string|null} */
+  getActiveTab() {
+    return this._ativa;
+  }
+  /** Linhas carregadas de uma aba. */
+  getRows(t) {
+    return this._st(t).rows.slice();
+  }
+  /** Registro em edicao no formulario de uma aba (ou null). */
+  getFormRow(t) {
+    const e = this._st(t);
+    return e.mode === "form" ? e.formRow : null;
+  }
+  _abrirForm(t, e, i) {
+    const s = this._st(t.id);
+    s.mode = "form", s.isNew = !!i, s.formRow = { ...e || {} }, i || (s.selectedKey = this._chave(t, e)), s.grid && (s.grid.destroy && s.grid.destroy(), s.grid = null), this._renderCorpo(t);
+  }
+  _alternar(t) {
+    const e = this._st(t.id);
+    if (e.mode === "form") {
+      e.mode = "grid", e.isNew = !1, e.formRow = null, this._renderCorpo(t);
+      return;
+    }
+    const i = e.rows.find((s) => this._chave(t, s) === e.selectedKey) || e.rows[0];
+    i ? this._abrirForm(t, i, !1) : this._novo(t);
+  }
+  _novo(t) {
+    const e = typeof t.newRow == "function" ? t.newRow(this._ctx(t)) : {};
+    this._abrirForm(t, e || {}, !0);
+  }
+  _duplicar(t) {
+    const e = this._st(t.id);
+    if (!e.formRow)
+      return;
+    const i = { ...e.formRow };
+    (t.keyFields || ["id"]).forEach((o) => delete i[o]), this._abrirForm(t, i, !0);
+  }
+  _navegar(t, e) {
+    const i = this._st(t.id);
+    if (!i.rows.length)
+      return;
+    let s = i.isNew ? i.rows.length : i.rows.findIndex((o) => this._chave(t, o) === i.selectedKey);
+    e === "first" ? s = 0 : e === "last" ? s = i.rows.length - 1 : e === "previous" ? s = Math.max(0, s - 1) : s = Math.min(i.rows.length - 1, s + 1), this._abrirForm(t, i.rows[s], !1);
+  }
+  /**
+   * Salva o formulario aberto da aba. Valida obrigatorios + `tab.validate`.
+   * @returns {Promise<boolean>} true se salvou
+   */
+  save(t) {
+    const e = this._aba(t), i = e ? this._st(e.id) : null;
+    if (!e || !i || i.mode !== "form" || !i.formRow || !this._editavel(e))
+      return Promise.resolve(!1);
+    i.fields && Object.assign(i.formRow, this._valoresForm(i));
+    const s = Ve(Nt(this._campos(e)), i.formRow);
+    if (s.length)
+      return this._erro(this.texts.requiredFields.replace("{fields}", s.map((r) => r.label).join(", "))), Promise.resolve(!1);
+    const o = this._ctx(e, { isNew: i.isNew }), n = typeof e.validate == "function" ? e.validate(i.formRow, o) : null;
+    return n ? (this._erro(String(n)), Promise.resolve(!1)) : i.salvando ? Promise.resolve(!1) : (i.salvando = !0, k(e.save, i.formRow, o).then((r) => {
+      i.salvando = !1;
+      const l = r && typeof r == "object" ? this._chave(e, r) : this._chave(e, i.formRow);
+      return i.mode = "grid", i.isNew = !1, i.formRow = null, i.selectedKey = l, this._sucesso(e.savedText || this.texts.saved), this._carregar(e).then(() => !0);
+    }, (r) => (i.salvando = !1, this._erro(w(r, this.texts.saveError)), !1)));
+  }
+  _valoresForm(t) {
+    const e = t.fields.getValues(), i = {};
+    return Object.keys(e).forEach((s) => {
+      (s in t.formRow || e[s] !== "") && (i[s] = e[s]);
+    }), i;
+  }
+  _excluir(t) {
+    const e = this._st(t.id);
+    if (typeof t.remove != "function")
+      return Promise.resolve(!1);
+    let i;
+    if (e.mode === "form" ? i = e.isNew ? [] : [e.formRow] : e.selectedKeys.length ? i = e.rows.filter((o) => e.selectedKeys.includes(this._chave(t, o))) : i = e.rows.filter((o) => this._chave(t, o) === e.selectedKey), !i.length)
+      return Promise.resolve(!1);
+    const s = this.texts;
+    return this._confirmar({
+      title: s.deleteTitle,
+      type: "danger",
+      confirmText: s.deleteConfirm,
+      message: i.length > 1 ? s.deleteManyMessage.replace("{count}", i.length) : s.deleteMessage
+    }).then((o) => o ? k(t.remove, i, this._ctx(t)).then(() => (e.mode = "grid", e.isNew = !1, e.formRow = null, e.selectedKey = null, e.selectedKeys = [], this._sucesso(s.deleted), this._carregar(t).then(() => !0)), (n) => (this._erro(w(n, s.deleteError)), !1)) : !1);
+  }
+  /* ------------------------------------------------------------------ fim */
+  _soltar() {
+    this._container && this._onClick && this._container.removeEventListener("click", this._onClick), this._container = null, this._onClick = null;
+  }
+  destroy() {
+    this._estado.forEach((t) => {
+      t.controller && t.controller.abort(), t.token = -1, this._descartarCorpo(t);
+    }), this._estado.clear(), this._container && (this._container.innerHTML = ""), this._soltar(), this._searchModal && (this._searchModal.destroy(), this._searchModal = null), this._confirm && (this._confirm.destroy(), this._confirm = null);
+  }
+}
+ze.DEFAULT_TEXTS = Ke;
+const Ue = Object.freeze({
+  filters: "Filtros",
+  newRecord: "Novo registro",
+  openRecord: "Abrir registro selecionado",
+  backToList: "Voltar para a listagem",
+  saved: "Registro salvo com sucesso.",
+  deleted: "Registro excluído.",
+  deletedMany: "{count} registros excluídos.",
+  saveError: "Não foi possível salvar.",
+  deleteError: "Não foi possível excluir.",
+  loadError: "Não foi possível carregar os registros.",
+  openError: "Não foi possível abrir o registro.",
+  requiredFields: "Preencha os campos obrigatórios: {fields}.",
+  deleteTitle: "Excluir registro",
+  deleteMessage: "Deseja excluir o registro selecionado?",
+  deleteManyMessage: "Deseja excluir os {count} registros selecionados?",
+  deleteConfirm: "Excluir",
+  configureGrid: "Configurar grade",
+  configureForm: "Configurar formulário",
+  configureTabs: "Configurar abas",
+  configure: "Configurar",
+  formEditorTitle: "Configuração do formulário",
+  tabsEditorTitle: "Configuração das abas",
+  defaultTab: "Dados",
+  empty: "Nenhum registro",
+  loading: "Carregando…",
+  errorTitle: "Erro",
+  successTitle: "Sucesso"
+});
+function Lt(a) {
+  return !(a === !1 || a === "N" || a === "false" || a === 0);
+}
+function us(a) {
+  return Object.keys(a || {}).filter((t) => !/Description$/.test(t)).filter((t) => a[t] != null && String(a[t]).trim() !== "").length;
+}
+class ps {
+  /** @param {Object=} options */
+  constructor(t) {
+    this.options = t || {}, this._root = null, this._mode = "list", this._rows = [], this._total = 0, this._page = 1, this._pageSize = this.options.pageSize || 20, this._filters = { ...this.options.initialFilters || {} }, this._filtersOpen = !!this.options.filtersOpen, this._selectedKey = null, this._selectedKeys = [], this._record = null, this._isNew = !1, this._gridConfig = null, this._layout = null, this._linkedConfig = null, this._listToken = 0, this._listStatus = "idle", this._listError = null, this._configLoaded = null, this._listDirty = !1, this._headerHandle = null, this._store = null, this._openToken = 0, this._abasToken = 0;
+  }
+  get texts() {
+    return { ...Ue, ...this.options.texts || {} };
+  }
+  /** Store em uso (o do host ou o localStorage padrao). */
+  get store() {
+    return this.options.store ? this.options.store : (this._store || (this._store = ns(this.options.storageKey || "crud-screen")), this._store);
+  }
+  /** Instancia do LinkedTabs (ou null sem `linkedTabs`). */
+  get linkedTabs() {
+    return this._linked || null;
+  }
+  _key(t) {
+    const e = this.options.getRowKey, i = typeof e == "function" ? e(t) : t ? t.id : null;
+    return i == null ? null : String(i);
+  }
+  _erro(t) {
+    typeof this.options.onError == "function" ? this.options.onError(t) : ut.error(this.texts.errorTitle, t);
+  }
+  _sucesso(t) {
+    typeof this.options.onSuccess == "function" ? this.options.onSuccess(t) : ut.success(this.texts.successTitle, t);
+  }
+  _modal() {
+    return this.options.searchModal ? this.options.searchModal : (this._searchModal || (this._searchModal = new jt()), this._searchModal);
+  }
+  _confirmDialog() {
+    return this.options.confirmDialog ? this.options.confirmDialog : (this._confirm || (this._confirm = new Te()), this._confirm);
+  }
+  _temFormulario() {
+    const t = this.options;
+    return !!(t.loadSchema || t.schema || t.layout || t.renderHeader || t.linkedTabs || t.saveRecord);
+  }
+  _ctx(t) {
+    return { screen: this, record: this._record, isNew: this._isNew, mode: this._mode, filters: this._filters, ...t || {} };
+  }
+  /* --------------------------------------------------------------- montagem */
+  /** @param {HTMLElement} el */
+  mount(t) {
+    if (!t)
+      return;
+    this._container !== t && (this._container = t, t.innerHTML = this._htmlEsqueleto(), this._root = t.firstChild, this._toolbar = new Oe({}), this._grid = new Kt({}), this._pagination = new ri({}), this.options.filters && this.options.filters.length && (this._filterPanel = new Me({
+      sections: this.options.filters,
+      initialValues: this._filters,
+      searchModal: this._modal(),
+      texts: this.options.filterTexts,
+      onApply: (i) => this.applyFilters(i)
+    })), this.options.linkedTabs && (this._linked = new ze({}))), this._root.querySelector('[data-slot="title"]').textContent = this.options.title || "";
+    const e = this._root.querySelector('[data-slot="subtitle"]');
+    e.textContent = this.options.subtitle || "", e.hidden = !this.options.subtitle, this._filterPanel && this._filterPanel.mount(this._slot("filters")), this._aplicarModo(), this._renderToolbar(), this._configLoaded ? (this._renderToolbar(), this._mode === "list" ? this._renderLista() : this._renderFormulario()) : this._configLoaded = this._carregarConfig().then(() => this.reload());
+  }
+  _htmlEsqueleto() {
+    return '<div class="dk-crud-screen" data-mode="list"><aside class="dk-crud-screen-filters" data-slot="filters"></aside><div class="dk-crud-screen-main"><header class="dk-crud-screen-header"><div class="dk-crud-screen-titles"><h1 class="dk-crud-screen-title" data-slot="title"></h1><p class="dk-crud-screen-subtitle" data-slot="subtitle"></p></div></header><div class="dk-crud-screen-card"><div class="dk-crud-screen-toolbar" data-slot="toolbar"></div><div class="dk-crud-screen-list" data-slot="list"></div><div class="dk-crud-screen-form" data-slot="form" hidden><div class="dk-crud-screen-record-header" data-slot="record-header"></div><div class="dk-crud-screen-panel" data-slot="panel"></div><div class="dk-crud-screen-linked" data-slot="linked"></div></div></div><div class="dk-crud-screen-pagination" data-slot="pagination"></div></div></div>';
+  }
+  _slot(t) {
+    return this._root ? this._root.querySelector('[data-slot="' + t + '"]') : null;
+  }
+  _aplicarModo() {
+    if (!this._root)
+      return;
+    const t = this._mode === "list";
+    this._root.setAttribute("data-mode", this._mode), this._root.classList.toggle("dk-crud-screen--filters-open", !!this._filterPanel && this._filtersOpen), this._slot("filters").hidden = !this._filterPanel || !this._filtersOpen, this._slot("list").hidden = !t, this._slot("pagination").hidden = !t, this._slot("form").hidden = t;
+  }
+  _carregarConfig() {
+    const t = this.store, e = (i) => k(() => t.get(i)).catch(() => null);
+    return e("grid").then((i) => (this._gridConfig = i, e("form"))).then((i) => (this._formSaved = i, e("linkedTabs"))).then((i) => {
+      this._linkedConfig = i;
+    });
+  }
+  /* --------------------------------------------------------------- listagem */
+  /** Colunas da grade com a configuracao salva aplicada. */
+  getColumns() {
+    const t = (this.options.columns || []).map((o, n) => ({ ...o, order: o.order != null ? o.order : n + 1 })), e = this._gridConfig && Array.isArray(this._gridConfig.columns) ? this._gridConfig.columns : null;
+    if (!e)
+      return t;
+    const i = new Map(e.map((o) => [String(o.field), o])), s = e.length + 1;
+    return t.map((o, n) => {
+      const r = i.get(String(o.field));
+      return r ? { ...o, order: r.order, visible: r.visible !== !1 } : { ...o, order: s + n, visible: !1 };
+    });
+  }
+  /**
+   * Recarrega a listagem (mantem pagina e filtros). Em modo cadastro marca a
+   * lista para recarregar na volta.
+   * @returns {Promise<void>}
+   */
+  reload() {
+    if (this._mode !== "list")
+      return this._listDirty = !0, Promise.resolve();
+    if (typeof this.options.loadList != "function")
+      return this._rows = this.options.rows || [], this._total = this._rows.length, this._listStatus = "loaded", this._renderToolbar(), this._renderLista(), Promise.resolve();
+    const t = ++this._listToken;
+    this._listCtrl && this._listCtrl.abort();
+    const e = typeof AbortController < "u" ? new AbortController() : null;
+    return this._listCtrl = e, this._listStatus = "loading", this._renderLista(), k(this.options.loadList, {
+      page: this._page,
+      pageSize: this._pageSize,
+      filters: { ...this._filters },
+      signal: e ? e.signal : void 0
+    }).then((i) => {
+      if (t !== this._listToken)
+        return;
+      const s = Array.isArray(i) ? i : i && i.rows || [];
+      this._rows = s, this._total = i && !Array.isArray(i) && i.total != null ? Number(i.total) : s.length, this._listStatus = "loaded", this._listError = null, this._listDirty = !1, this._selectedKey != null && !s.some((o) => this._key(o) === this._selectedKey) && (this._selectedKey = null), this._selectedKeys = this._selectedKeys.filter((o) => s.some((n) => this._key(n) === o)), this._renderToolbar(), this._renderLista();
+    }, (i) => {
+      t === this._listToken && (this._listStatus = "error", this._listError = w(i, this.texts.loadError), this._renderLista(), this._erro(this._listError));
+    });
+  }
+  /** Aplica filtros (volta para a pagina 1) e recarrega. */
+  applyFilters(t) {
+    return this._filters = { ...t || {} }, this._page = 1, typeof this.options.onFiltersApply == "function" && this.options.onFiltersApply(this._filters), this._renderToolbar(), this.reload();
+  }
+  /** Filtros aplicados. */
+  getFilters() {
+    return { ...this._filters };
+  }
+  /** Abre/fecha a lateral de filtros. */
+  toggleFilters(t) {
+    this._filtersOpen = t == null ? !this._filtersOpen : !!t, this._aplicarModo(), this._renderToolbar();
+  }
+  _renderLista() {
+    const t = this._slot("list");
+    if (!t || this._mode !== "list")
+      return;
+    const e = this.texts;
+    this._grid.options = {
+      emptyText: this._listStatus === "loading" ? e.loading : this.options.emptyText || e.empty,
+      ...this.options.gridOptions || {},
+      columns: this.getColumns(),
+      rows: this._listStatus === "loaded" ? this._rows : [],
+      storageKey: this.options.storageKey ? this.options.storageKey + "-list" : void 0,
+      getRowKey: (i) => this._key(i),
+      selectedRowKey: this._selectedKey,
+      multiSelect: !!this.options.multiSelect,
+      selectedRowKeys: this._selectedKeys,
+      reorderableColumns: !0,
+      onColumnReorder: (i) => this._reordenarColunas(i),
+      onSelectionChange: (i) => {
+        this._selectedKeys = (i || []).map(String), this._renderToolbar();
+      },
+      onRowSelect: (i) => {
+        this._selectedKey = i ? this._key(i) : null, this._renderToolbar(), typeof this.options.onRowSelect == "function" && this.options.onRowSelect(i, this._ctx());
+      },
+      onRowOpen: (i) => {
+        this._temFormulario() && this.openRecord(i);
+      }
+    }, this._grid.mount(t), this._pagination.options = {
+      page: this._page,
+      pageSize: this._pageSize,
+      total: this._total,
+      pageSizes: this.options.pageSizes,
+      onPageChange: ({ page: i, pageSize: s }) => {
+        this._page = i, this._pageSize = s, this.reload();
+      }
+    }, this._pagination.mount(this._slot("pagination"));
+  }
+  _reordenarColunas(t) {
+    const e = this.getColumns(), i = new Set(t.map(String));
+    let s = t.length;
+    const o = e.map((n) => ({
+      field: n.field,
+      visible: i.has(String(n.field)),
+      order: i.has(String(n.field)) ? t.map(String).indexOf(String(n.field)) + 1 : ++s
+    }));
+    this._gridConfig = { ...this._gridConfig || {}, columns: o }, k(() => this.store.set("grid", this._gridConfig)).catch(() => {
+    }), this._renderLista();
+  }
+  /* --------------------------------------------------------------- toolbar */
+  _indiceAtual() {
+    if (this._isNew)
+      return this._rows.length;
+    const t = this._mode === "form" && this._record ? this._key(this._record) : this._selectedKey, e = this._rows.findIndex((i) => this._key(i) === t);
+    return e < 0 ? 0 : e;
+  }
+  _renderToolbar() {
+    const t = this._slot("toolbar");
+    if (!t)
+      return;
+    const e = this.options, i = this.texts, s = this._mode === "form", o = [];
+    this._filterPanel && o.push({
+      icon: "list-filter",
+      title: i.filters,
+      position: "start",
+      active: this._filtersOpen,
+      badge: us(this._filters),
+      onClick: () => this.toggleFilters()
+    });
+    const n = typeof e.extraButtons == "function" ? e.extraButtons(this._ctx()) : e.extraButtons || [], r = e.configureForm !== !1 && !!(e.loadSchema || e.schema || e.layout), l = this._configAbasNaFaixa() && !(this._isNew && !(e.linkedTabs && e.linkedTabs.showOnNew));
+    this._toolbar.options = {
+      hasForm: this._temFormulario(),
+      formMode: s,
+      hasRecord: s ? !!this._record && !this._isNew : this._selectedKey != null || this._selectedKeys.length > 0,
+      total: this._rows.length,
+      currentIndex: this._indiceAtual(),
+      hideAdd: typeof e.saveRecord != "function" || e.allowAdd === !1,
+      hideDelete: typeof e.deleteRecords != "function",
+      hideConfig: s ? !(r || l) : e.configureGrid === !1,
+      menuOpen: !!this._menuOpen,
+      menuItems: typeof e.menuItems == "function" ? e.menuItems(this._ctx()) : e.menuItems || [],
+      hideMenu: !e.menuItems,
+      hideSave: typeof e.saveRecord != "function",
+      onMenuItemClick: (d) => {
+        this._menuOpen = !1, this._renderToolbar(), typeof e.onMenuItemClick == "function" && e.onMenuItemClick(d, this._ctx());
+      },
+      icons: { toForm: "list", toGrid: "arrow-left", ...e.toolbarIcons || {} },
+      labels: {
+        config: s ? r && l ? i.configure : r ? i.configureForm : i.configureTabs : i.configureGrid,
+        toForm: i.openRecord,
+        toGrid: i.backToList,
+        ...e.toolbarLabels || {}
+      },
+      extraButtons: o.concat(n),
+      actions: {
+        toggleMode: () => s ? this.backToList() : this._abrirSelecionado(),
+        add: () => this.newRecord(),
+        first: () => this._navegar("first"),
+        previous: () => this._navegar("previous"),
+        next: () => this._navegar("next"),
+        last: () => this._navegar("last"),
+        duplicate: () => this._duplicar(),
+        save: () => this.save(),
+        delete: () => this.deleteSelected(),
+        refresh: () => s ? this._recarregarRegistro() : this.reload(),
+        config: () => {
+          s ? r && l ? this._alternarMenuConfig() : r ? this.openFormConfig() : this.openLinkedTabsConfig() : this.openGridConfig();
+        },
+        toggleMenu: () => {
+          this._menuOpen = !this._menuOpen, this._renderToolbar();
+        }
+      }
+    }, this._toolbar.mount(t);
+  }
+  /** Engrenagem das abas de vinculo na faixa principal (padrao) em vez de dentro das abas. */
+  _configAbasNaFaixa() {
+    const t = this.options.linkedTabs;
+    return !!t && t.configure !== !1 && t.configureIn !== "tabs";
+  }
+  /** Menu da engrenagem do cadastro quando ha formulario E abas configuraveis. */
+  _alternarMenuConfig(t) {
+    const e = this._slot("toolbar"), i = e ? e.querySelector(".dk-crud-screen-config-menu") : null, s = t == null ? !i : !!t;
+    if (i && i.remove(), this._fecharMenuConfig && (document.removeEventListener("click", this._fecharMenuConfig, !0), this._fecharMenuConfig = null), !s || !e)
+      return;
+    const o = this.texts, n = document.createElement("div");
+    n.className = "dk-toolbar-menu dk-crud-screen-config-menu", n.setAttribute("role", "menu"), n.innerHTML = '<button type="button" class="dk-toolbar-menu-item" role="menuitem" data-config="form">' + u(o.configureForm) + '</button><button type="button" class="dk-toolbar-menu-item" role="menuitem" data-config="tabs">' + u(o.configureTabs) + "</button>", n.addEventListener("click", (r) => {
+      const l = r.target.closest("[data-config]");
+      l && (this._alternarMenuConfig(!1), l.getAttribute("data-config") === "form" ? this.openFormConfig() : this.openLinkedTabsConfig());
+    }), e.appendChild(n), this._fecharMenuConfig = (r) => {
+      !n.contains(r.target) && !r.target.closest('[data-action="config"]') && this._alternarMenuConfig(!1);
+    }, document.addEventListener("click", this._fecharMenuConfig, !0);
+  }
+  /* --------------------------------------------------------------- cadastro */
+  _abrirSelecionado() {
+    const t = this._rows.find((e) => this._key(e) === this._selectedKey) || this._rows[0];
+    t ? this.openRecord(t) : typeof this.options.saveRecord == "function" && this.newRecord();
+  }
+  _garantirLayout() {
+    if (this._layout)
+      return Promise.resolve(this._layout);
+    const t = this.options;
+    return t.loadSchema || t.schema || t.layout ? (typeof t.loadSchema == "function" ? k(t.loadSchema, this._ctx()) : Promise.resolve(t.schema || null)).then((i) => {
+      if (!i && t.layout) {
+        const s = t.layout, o = Array.isArray(s) ? s : s.tabs, n = [];
+        o.forEach((r) => (r.fields || []).forEach((l) => n.push({ ...l, tab: r.id }))), i = { tabs: o.map((r) => ({ id: r.id, title: r.title, icon: r.icon, order: r.order })), fields: n };
+      }
+      return this._schema = i, this._layout = it(i, this._formSaved, { defaultTabTitle: this.texts.defaultTab }), this._layout;
+    }) : Promise.resolve(null);
+  }
+  /** Layout do formulario em uso (esquema + configuracao salva), ou null. */
+  getLayout() {
+    return this._layout;
+  }
+  /**
+   * Abre um registro (linha da grade, ou objeto com a chave).
+   * @returns {Promise<boolean>}
+   */
+  openRecord(t) {
+    const e = this.options, i = typeof e.loadRecord == "function" ? k(e.loadRecord, t, this._ctx({ row: t })) : Promise.resolve({ ...t || {} }), s = ++this._openToken;
+    return Promise.all([i, this._garantirLayout()]).then(([o]) => s !== this._openToken ? !1 : (this._record = o || { ...t || {} }, this._isNew = !1, this._selectedKey = this._key(this._record) != null ? this._key(this._record) : this._key(t), this._entrarFormulario(), typeof e.onRecordOpen == "function" && e.onRecordOpen(this._record, this._ctx()), !0), (o) => (this._erro(w(o, this.texts.openError)), !1));
+  }
+  /** Abre o formulario em branco (valores de `newRecord()`). */
+  newRecord() {
+    const t = this.options;
+    return Promise.all([
+      typeof t.newRecord == "function" ? k(t.newRecord, this._ctx()) : Promise.resolve({}),
+      this._garantirLayout()
+    ]).then(([e]) => (this._record = { ...e || {} }, this._isNew = !0, this._entrarFormulario(), !0), (e) => (this._erro(w(e, this.texts.openError)), !1));
+  }
+  _duplicar() {
+    if (!this._record)
+      return;
+    const t = { ...this._record };
+    (this.options.keyFields || ["id"]).forEach((e) => delete t[e]), this._record = t, this._isNew = !0, this._entrarFormulario();
+  }
+  _navegar(t) {
+    if (!this._rows.length)
+      return;
+    let e = this._indiceAtual();
+    t === "first" ? e = 0 : t === "last" ? e = this._rows.length - 1 : t === "previous" ? e = Math.max(0, e - 1) : e = Math.min(this._rows.length - 1, e + 1), this.openRecord(this._rows[e]);
+  }
+  _recarregarRegistro() {
+    return this._isNew || !this._record ? Promise.resolve() : this.openRecord(this._record);
+  }
+  _entrarFormulario() {
+    const t = this._mode;
+    this._mode = "form", this._menuOpen = !1, this._aplicarModo(), this._renderToolbar(), this._renderFormulario(!0), t !== "form" && typeof this.options.onModeChange == "function" && this.options.onModeChange("form", this._ctx());
+  }
+  /** Volta para a listagem (recarrega se algo mudou). */
+  backToList() {
+    const t = this._mode;
+    return this._mode = "list", this._record = null, this._isNew = !1, this._menuOpen = !1, this._descartarCabecalho(), this._aplicarModo(), this._renderToolbar(), t !== "list" && typeof this.options.onModeChange == "function" && this.options.onModeChange("list", this._ctx()), this._listDirty || this._listStatus !== "loaded" ? this.reload() : (this._renderLista(), Promise.resolve());
+  }
+  /** 'list' | 'form' */
+  getMode() {
+    return this._mode;
+  }
+  /** Registro aberto (o objeto mutado pelo formulario) ou null. */
+  getRecord() {
+    return this._record;
+  }
+  /** true se o registro aberto ainda nao foi salvo. */
+  isNewRecord() {
+    return this._isNew;
+  }
+  _descartarCabecalho() {
+    this._headerHandle && typeof this._headerHandle.destroy == "function" && this._headerHandle.destroy(), this._headerHandle = null;
+  }
+  _renderFormulario(t) {
+    if (this._mode !== "form" || !this._root)
+      return;
+    const e = this.options, i = this._slot("record-header");
+    typeof e.renderHeader == "function" ? (t && (this._descartarCabecalho(), i.innerHTML = "", this._headerHandle = e.renderHeader(i, this._ctx()) || null), i.hidden = !1) : typeof e.recordTitle == "function" ? (i.innerHTML = '<h2 class="dk-crud-screen-record-title">' + u(e.recordTitle(this._record, this._ctx()) || (this._isNew ? this.texts.newRecord : "")) + "</h2>", i.hidden = !1) : (i.innerHTML = "", i.hidden = !0), this._renderPainel(), this._renderAbas(t);
+  }
+  _renderPainel() {
+    const t = this._slot("panel");
+    if (!this._layout) {
+      t.hidden = !0, this._panel && (this._panel.destroy(), this._panel = null);
+      return;
+    }
+    t.hidden = !1;
+    const e = this.options, i = e.lookups || {}, s = [];
+    this._layout.tabs.forEach((l) => (l.fields || []).forEach((d) => s.push(d)));
+    const o = s.filter((l) => String(l.type || "").toLowerCase() === "lookup" && (typeof l.search == "function" || i[l.field] && typeof i[l.field].search == "function")).map((l) => l.field), n = {};
+    s.forEach((l) => {
+      n[l.field] = vt(l, i);
+    });
+    const r = {
+      layout: this._layout,
+      mode: e.formMode || "sections",
+      collapsible: e.collapsible,
+      data: this._record,
+      lookupFields: o,
+      descriptionField: n,
+      idPrefix: "dk-crud-" + (e.storageKey || "f") + "-",
+      texts: e.formTexts,
+      onFieldChange: (l, d) => {
+        typeof e.onFieldChange == "function" && e.onFieldChange(l, d, this._ctx()) === !0 && this._renderPainel();
+      },
+      onLookupOpen: (l) => {
+        const d = s.find((p) => p.field === l), c = d && typeof d.search == "function" ? d : i[l];
+        c && (this._lerPainel(), je(this._modal(), d, c, this._record, this._ctx({ field: l }), () => {
+          typeof e.onFieldChange == "function" && e.onFieldChange(l, this._record[l], this._ctx()), this._renderPainel();
+        }, (p) => this._erro(p)));
+      }
+    };
+    this._panel ? this._panel.options = r : this._panel = new Be(r), this._panel.mount(t);
+  }
+  _lerPainel() {
+    if (this._panel && this._record) {
+      const t = this._panel.getValues();
+      Object.keys(t).forEach((e) => {
+        this._record[e] = t[e];
+      });
+    }
+  }
+  /** Valores do formulario agora (registro + o que esta digitado). */
+  getValues() {
+    return this._lerPainel(), { ...this._record || {} };
+  }
+  /* ------------------------------------------------------------ abas de vinculo */
+  _abasBase() {
+    const e = (this.options.linkedTabs || {}).tabs || [], i = this._abasDinamicas || [];
+    return e.concat(i.filter((s) => !e.some((o) => String(o.id) === String(s.id))));
+  }
+  /** Abas de vinculo com a configuracao salva (titulo, icone, ordem, visivel, campos). */
+  getLinkedTabs(t) {
+    const e = this._linkedConfig && Array.isArray(this._linkedConfig.tabs) ? this._linkedConfig.tabs : [], i = new Map(e.map((r) => [String(r.id), r])), s = e.length, n = this._abasBase().map((r, l) => {
+      const d = i.get(String(r.id)), c = { ...r };
+      if (d ? (["title", "icon", "order"].forEach((p) => {
+        d[p] != null && d[p] !== "" && (c[p] = d[p]);
+      }), c.visible = d.visible !== !1 && Lt(r.visible)) : c.order == null && (c.order = s + l + 1), Array.isArray(r.fields) && r.fields.length && typeof r.render != "function") {
+        const p = it({ fields: r.fields }, d && d.fields ? [{ id: "x", fields: d.fields }] : null);
+        c.fields = p.tabs[0].fields;
+      }
+      return c;
+    }).map((r, l) => ({ t: r, i: l })).sort((r, l) => {
+      const d = r.t.order == null ? 1 / 0 : Number(r.t.order), c = l.t.order == null ? 1 / 0 : Number(l.t.order);
+      return d !== c ? d - c : r.i - l.i;
+    }).map((r) => r.t);
+    return t ? n : n.filter((r) => Lt(r.visible));
+  }
+  _renderAbas(t) {
+    const e = this.options.linkedTabs, i = this._slot("linked");
+    if (!e || !this._linked) {
+      i.hidden = !0;
+      return;
+    }
+    if (this._isNew && !e.showOnNew) {
+      i.hidden = !0;
+      return;
+    }
+    i.hidden = !1;
+    const s = () => {
+      const o = this._linked, n = this._record;
+      o.options = {
+        display: e.display || "tabs",
+        lookups: { ...this.options.lookups || {}, ...e.lookups || {} },
+        searchModal: this._modal(),
+        confirmDialog: this._confirmDialog(),
+        getRowKey: e.getRowKey,
+        gridOptions: e.gridOptions,
+        booleanValues: e.booleanValues,
+        readOnly: e.readOnly,
+        texts: { configure: this.texts.configureTabs, ...e.texts || {} },
+        onError: (r) => this._erro(r),
+        onSuccess: (r) => this._sucesso(r),
+        // a engrenagem das abas fica na faixa principal do cadastro (padrao); 'tabs' devolve para dentro das abas
+        onConfigure: e.configure !== !1 && e.configureIn === "tabs" ? () => this.openLinkedTabsConfig() : void 0,
+        onTabChange: e.onTabChange,
+        onCountChange: e.onCountChange,
+        onRowOpen: e.onRowOpen,
+        tabs: this.getLinkedTabs(),
+        context: n
+      }, t && o.setContext(n), o.mount(i);
+    };
+    if (typeof e.loadTabs == "function" && (t || !this._abasDinamicas)) {
+      const o = ++this._abasToken;
+      return k(e.loadTabs, this._ctx()).then((n) => {
+        o === this._abasToken && (this._abasDinamicas = Array.isArray(n) ? n : [], s());
+      }, (n) => {
+        this._abasDinamicas = [], this._erro(w(n, this.texts.loadError)), s();
+      });
+    }
+    return s(), Promise.resolve();
+  }
+  /* --------------------------------------------------------------- salvar/excluir */
+  /**
+   * Salva o registro aberto: le o formulario, valida obrigatorios e
+   * `validate`, chama `saveRecord`. O retorno do host (objeto) vira o
+   * registro aberto.
+   * @returns {Promise<boolean>}
+   */
+  save() {
+    const t = this.options;
+    if (this._mode !== "form" || !this._record || typeof t.saveRecord != "function" || this._salvando)
+      return Promise.resolve(!1);
+    this._lerPainel();
+    const e = this._layout ? Object.values(Ft(this._layout).fields) : [], i = Ve(e, this._record);
+    if (i.length)
+      return this._erro(this.texts.requiredFields.replace("{fields}", i.map((n) => n.label).join(", "))), Promise.resolve(!1);
+    const s = typeof t.validate == "function" ? t.validate(this._record, this._ctx()) : null;
+    if (s)
+      return this._erro(String(s)), Promise.resolve(!1);
+    this._salvando = !0;
+    const o = this._isNew;
+    return k(t.saveRecord, this._record, this._ctx()).then((n) => (this._salvando = !1, n && typeof n == "object" && (this._record = n), this._isNew = !1, this._selectedKey = this._key(this._record), this._listDirty = !0, t.showSavedMessage !== !1 && this._sucesso(this.texts.saved), this._renderToolbar(), this._renderFormulario(o), !0), (n) => (this._salvando = !1, this._erro(w(n, this.texts.saveError)), !1));
+  }
+  /**
+   * Exclui o registro aberto (cadastro) ou os selecionados (listagem), com
+   * confirmacao.
+   * @returns {Promise<boolean>}
+   */
+  deleteSelected() {
+    const t = this.options;
+    if (typeof t.deleteRecords != "function")
+      return Promise.resolve(!1);
+    let e;
+    if (this._mode === "form" ? e = this._isNew || !this._record ? [] : [this._record] : this._selectedKeys.length ? e = this._rows.filter((s) => this._selectedKeys.includes(this._key(s))) : e = this._rows.filter((s) => this._key(s) === this._selectedKey), !e.length)
+      return Promise.resolve(!1);
+    const i = this.texts;
+    return this._confirmDialog().open({
+      title: i.deleteTitle,
+      type: "danger",
+      confirmText: i.deleteConfirm,
+      message: e.length > 1 ? i.deleteManyMessage.replace("{count}", e.length) : i.deleteMessage
+    }).then((s) => s ? k(t.deleteRecords, e, this._ctx()).then(() => (this._sucesso(e.length > 1 ? i.deletedMany.replace("{count}", e.length) : i.deleted), this._selectedKey = null, this._selectedKeys = [], this._listDirty = !0, (this._mode === "form" ? this.backToList() : this.reload()).then(() => !0)), (o) => (this._erro(w(o, i.deleteError)), !1)) : !1);
+  }
+  /* --------------------------------------------------------------- configuracoes */
+  /**
+   * Abre o GridColumnConfig da listagem; salva no store ('grid').
+   * "Mostrar apenas as colunas selecionadas para os demais usuarios" fica
+   * habilitado com `allowGridSharing` (booleano ou funcao) ou quando o store
+   * tem `canShare()` verdadeiro; marcado, grava tambem o padrao global
+   * (`store.set('grid', cfg, {scope: 'global'})`).
+   */
+  openGridConfig() {
+    this._gridCfg || (this._gridCfg = new Mi());
+    const t = this.options, e = this.store, i = (t.columns || []).map((o, n) => ({
+      field: o.field,
+      label: o.label || o.field,
+      order: o.order != null ? o.order : n + 1,
+      visible: o.visible !== !1
+    }));
+    return (t.allowGridSharing != null ? k(() => typeof t.allowGridSharing == "function" ? t.allowGridSharing(this._ctx()) : t.allowGridSharing) : k(() => typeof e.canShare == "function" ? e.canShare() : !1)).catch(() => !1).then((o) => {
+      this._gridCfg.open({
+        title: this.texts.configureGrid,
+        subtitle: t.title,
+        allowSharing: !!o,
+        load: (n) => n({
+          columns: this.getColumns().map((r) => ({ field: r.field, label: r.label || r.field, order: r.order, visible: r.visible !== !1 })),
+          defaultColumns: i,
+          showOnlySelected: !!(this._gridConfig && this._gridConfig.showOnlySelected)
+        }),
+        save: (n, r, l) => {
+          const d = { columns: n.columns, showOnlySelected: !!(o && n.showOnlySelected) };
+          k(() => e.set("grid", d)).then(() => d.showOnlySelected ? k(() => e.set("grid", d, { scope: "global" })) : null).then(() => {
+            this._gridConfig = d, r(), this._renderLista();
+          }, (c) => l(w(c, this.texts.saveError)));
+        },
+        onError: (n) => this._erro(n)
+      });
+    });
+  }
+  /** Abre o FieldLayoutEditor do formulario; salva no store ('form'). */
+  openFormConfig() {
+    return this._garantirLayout().then((t) => {
+      if (!t)
+        return;
+      this._formEditor || (this._formEditor = new le());
+      const e = this.options, i = e.formEditor || {};
+      this._formEditor.open({
+        title: this.texts.formEditorTitle,
+        subtitle: e.title,
+        fieldScope: "shared",
+        tabIcons: i.tabIcons,
+        tabProperties: i.tabIcons ? ["icon"] : void 0,
+        properties: i.properties,
+        texts: i.texts,
+        load: (s) => s(JSON.parse(JSON.stringify(it(
+          this._schema,
+          this._formSaved,
+          { defaultTabTitle: this.texts.defaultTab }
+        ).tabs, (o, n) => typeof n == "function" ? void 0 : n))),
+        save: (s, o, n) => {
+          const r = fe(s);
+          (typeof i.save == "function" ? k(i.save, s.map ? s : s.tabs || [], this._ctx({ overrides: r })) : k(() => this.store.set("form", r))).then(() => {
+            this._formSaved = r, this._layout = it(this._schema, r, { defaultTabTitle: this.texts.defaultTab }), o(), this._lerPainel(), this._renderPainel();
+          }, (d) => n(w(d, this.texts.saveError)));
+        },
+        onError: (s) => this._erro(s)
+      });
+    });
+  }
+  /** Abre o FieldLayoutEditor das abas de vinculo; salva no store ('linkedTabs'). */
+  openLinkedTabsConfig() {
+    const t = this.options.linkedTabs;
+    if (!t)
+      return;
+    this._tabsEditor || (this._tabsEditor = new le());
+    const e = t.editor || {}, i = (o) => {
+      const n = {};
+      return Object.keys(o).forEach((r) => {
+        typeof o[r] != "function" && r !== "fields" && r !== "columns" && (n[r] = o[r]);
+      }), n;
+    }, s = () => this.getLinkedTabs(!0).map((o) => ({
+      ...i(o),
+      id: String(o.id),
+      title: o.title,
+      icon: o.icon,
+      visible: Lt(o.visible),
+      removable: o.removable === !0,
+      hasFields: typeof o.render != "function" && Array.isArray(o.fields) && o.fields.length > 0,
+      fields: (o.fields || []).map((n) => {
+        const r = {};
+        return Object.keys(n).forEach((l) => {
+          typeof n[l] != "function" && (r[l] = n[l]);
+        }), r;
+      })
+    }));
+    this._tabsEditor.open({
+      title: this.texts.tabsEditorTitle,
+      subtitle: this.options.title,
+      fieldScope: "perTab",
+      tabIcons: e.tabIcons || ["table", "file-text", "clock", "users", "wrench", "layers", "calendar", "clipboard-list", "alert-triangle", "banknote", "image", "grid"],
+      allowRenameTab: e.allowRenameTab !== !1,
+      allowRemoveTab: !!e.onRemoveTab,
+      onCreateTab: e.onCreateTab ? (o, n, r) => {
+        k(e.onCreateTab, o, this._ctx()).then((l) => {
+          this._abasDinamicas = null, l && typeof l == "object" ? n({ ...l, id: String(l.id) }) : n();
+        }, (l) => r(w(l, this.texts.saveError)));
+      } : void 0,
+      searchSources: e.searchSources,
+      listSourceFields: e.listSourceFields,
+      allowCreateWithoutSource: e.allowCreateWithoutSource,
+      texts: e.texts,
+      load: (o) => {
+        if (typeof t.loadTabs == "function" && !this._abasDinamicas) {
+          k(t.loadTabs, this._ctx()).then((n) => {
+            this._abasDinamicas = Array.isArray(n) ? n : [], o(s());
+          }, (n) => o(null, w(n, this.texts.loadError)));
+          return;
+        }
+        o(s());
+      },
+      save: (o, n, r) => {
+        const l = fe(o);
+        (typeof e.save == "function" ? k(e.save, o.map ? o : o.tabs || [], this._ctx({ overrides: l })) : k(() => this.store.set("linkedTabs", l))).then(() => {
+          this._linkedConfig = l, typeof e.save == "function" && typeof t.loadTabs == "function" && (this._abasDinamicas = null), n(), typeof e.onSave == "function" && e.onSave(l, this._ctx()), this._mode === "form" && this._renderAbas(!1);
+        }, (c) => r(w(c, this.texts.saveError)));
+      },
+      onError: (o) => this._erro(o)
+    });
+  }
+  /* --------------------------------------------------------------- fim */
+  destroy() {
+    this._listToken++, this._listCtrl && this._listCtrl.abort(), this._descartarCabecalho(), ["_grid", "_pagination", "_toolbar", "_filterPanel", "_panel", "_linked", "_gridCfg", "_formEditor", "_tabsEditor", "_searchModal", "_confirm"].forEach((t) => {
+      this[t] && typeof this[t].destroy == "function" && this[t].destroy(), this[t] = null;
+    }), this._container && (this._container.innerHTML = ""), this._container = null, this._root = null;
+  }
+}
+ps.DEFAULT_TEXTS = Ue;
+const fs = ["danger", "warning", "info", "success", "neutral"];
+class Ws {
   /** @param {TreeOptions=} options */
   constructor(t) {
     this.options = t || {}, this._container = null, this._arvore = [], this._contexto = {}, this._expandidos = {}, this._expandidosFonte = void 0, this._focoId = null, this._listeners = [];
@@ -4525,12 +5847,12 @@ class bs {
       i.innerHTML = '<div class="dk-tree-empty">' + u(this.options.emptyText || "Nenhum nó cadastrado.") + "</div>";
       return;
     }
-    const a = this._arvore.map((o) => this._htmlNo(o, 0)).join("");
-    if (this._contexto.filterActive && !a.trim()) {
+    const o = this._arvore.map((n) => this._htmlNo(n, 0)).join("");
+    if (this._contexto.filterActive && !o.trim()) {
       i.innerHTML = '<div class="dk-tree-empty">' + u(this.options.emptyFilterText || "Nenhum item encontrado para a pesquisa.") + "</div>";
       return;
     }
-    i.innerHTML = a, this._ajustarFoco(s);
+    i.innerHTML = o, this._ajustarFoco(s);
   }
   /**
    * Foco itinerante: exatamente uma linha com tabindex=0 - a que tinha o
@@ -4540,7 +5862,7 @@ class bs {
     const e = this._linhasVisiveis();
     if (!e.length)
       return;
-    const i = (a) => a == null ? null : e.find((o) => o.getAttribute("data-node-id") === String(a)) || null, s = i(this._focoId) || i(this._contexto.selectedId) || e[0];
+    const i = (o) => o == null ? null : e.find((n) => n.getAttribute("data-node-id") === String(o)) || null, s = i(this._focoId) || i(this._contexto.selectedId) || e[0];
     this._focoId = s.getAttribute("data-node-id"), s.setAttribute("tabindex", "0"), t && s.focus();
   }
   /** @returns {HTMLElement[]} linhas desenhadas, na ordem visual */
@@ -4556,15 +5878,15 @@ class bs {
     if (i.visible && !i.visible[t.id])
       return "";
     let s = !!(t.children && t.children.length);
-    s && i.visible && (s = t.children.some((A) => !!i.visible[A.id]));
-    const a = i.filterActive ? !0 : this._expandidos[t.id] !== !1, o = i.selectedId != null && String(i.selectedId) === String(t.id), r = i.draggable !== !1, l = !t.leaf, c = h(t.id), d = this.getLabel(t), f = this.options.statusClass || {}, _ = t.status != null ? f[t.status] : null, b = [
+    s && i.visible && (s = t.children.some((x) => !!i.visible[x.id]));
+    const o = i.filterActive ? !0 : this._expandidos[t.id] !== !1, n = i.selectedId != null && String(i.selectedId) === String(t.id), r = i.draggable !== !1, l = !t.leaf, d = h(t.id), c = this.getLabel(t), p = this.options.statusClass || {}, f = t.status != null ? p[t.status] : null, m = [
       "dk-tree-row",
       l ? "dk-tree-row--group" : "dk-tree-row--leaf",
-      o ? "dk-tree-row--selected" : "",
-      _ ? "dk-tree-row--" + _ : ""
-    ].filter(Boolean).join(" "), v = s ? '<button type="button" class="dk-tree-chevron' + (a ? " dk-tree-chevron--open" : "") + '" data-toggle="' + c + '" data-dk-tooltip="' + (a ? "Recolher" : "Expandir") + '" aria-label="' + (a ? "Recolher" : "Expandir") + '" aria-expanded="' + a + '">' + g("chevron-right") + "</button>" : "";
-    let k = '<div class="dk-tree-node"' + (r ? ' draggable="true" data-drag-id="' + c + '"' : "") + ">";
-    return k += '<div class="' + b + '" data-node-id="' + c + '" style="--dk-tree-indent:' + e * 28 + 'px" role="treeitem" tabindex="-1" aria-level="' + (e + 1) + '" aria-selected="' + o + '"' + (s ? ' aria-expanded="' + a + '"' : "") + '><span class="dk-tree-chevron-area">' + v + "</span>" + this._htmlIcone(t) + '<span class="dk-tree-labels">' + (t.code != null && t.code !== "" ? '<span class="dk-tree-code">' + u(t.code) + "</span>" : "") + '<span class="dk-tree-label" data-dk-tooltip="' + h(d) + '">' + u(d) + "</span></span>" + this._htmlBadge(t) + "</div>", s && a && (k += '<div class="dk-tree-children" role="group">' + t.children.map((A) => this._htmlNo(A, e + 1)).join("") + "</div>"), k + "</div>";
+      n ? "dk-tree-row--selected" : "",
+      f ? "dk-tree-row--" + f : ""
+    ].filter(Boolean).join(" "), b = s ? '<button type="button" class="dk-tree-chevron' + (o ? " dk-tree-chevron--open" : "") + '" data-toggle="' + d + '" data-dk-tooltip="' + (o ? "Recolher" : "Expandir") + '" aria-label="' + (o ? "Recolher" : "Expandir") + '" aria-expanded="' + o + '">' + g("chevron-right") + "</button>" : "";
+    let y = '<div class="dk-tree-node"' + (r ? ' draggable="true" data-drag-id="' + d + '"' : "") + ">";
+    return y += '<div class="' + m + '" data-node-id="' + d + '" style="--dk-tree-indent:' + e * 28 + 'px" role="treeitem" tabindex="-1" aria-level="' + (e + 1) + '" aria-selected="' + n + '"' + (s ? ' aria-expanded="' + o + '"' : "") + '><span class="dk-tree-chevron-area">' + b + "</span>" + this._htmlIcone(t) + '<span class="dk-tree-labels">' + (t.code != null && t.code !== "" ? '<span class="dk-tree-code">' + u(t.code) + "</span>" : "") + '<span class="dk-tree-label" data-dk-tooltip="' + h(c) + '">' + u(c) + "</span></span>" + this._htmlBadge(t) + "</div>", s && o && (y += '<div class="dk-tree-children" role="group">' + t.children.map((x) => this._htmlNo(x, e + 1)).join("") + "</div>"), y + "</div>";
   }
   _htmlIcone(t) {
     const e = this.options.getIcon;
@@ -4573,7 +5895,7 @@ class bs {
   }
   _htmlBadge(t) {
     const e = t.badge;
-    return !e || e.text == null || e.text === "" ? "" : '<span class="dk-tree-badge dk-tree-badge--' + (Oi.indexOf(e.variant) >= 0 ? e.variant : "neutral") + '"' + (e.tooltip ? ' data-dk-tooltip="' + h(e.tooltip) + '"' : "") + ">" + u(e.text) + "</span>";
+    return !e || e.text == null || e.text === "" ? "" : '<span class="dk-tree-badge dk-tree-badge--' + (fs.indexOf(e.variant) >= 0 ? e.variant : "neutral") + '"' + (e.tooltip ? ' data-dk-tooltip="' + h(e.tooltip) + '"' : "") + ">" + u(e.text) + "</span>";
   }
   /**
    * Rotulo exibido. O `id` nunca aparece na UI.
@@ -4630,8 +5952,8 @@ class bs {
         return;
       }
       e.preventDefault(), e.stopPropagation(), this.clearDragOver();
-      const s = e.dataTransfer.getData("text/plain"), a = i ? i.getAttribute("data-drag-id") : null;
-      !s || String(s) === String(a) || typeof this.options.onNodeMove == "function" && this.options.onNodeMove({ sourceId: s, targetId: a });
+      const s = e.dataTransfer.getData("text/plain"), o = i ? i.getAttribute("data-drag-id") : null;
+      !s || String(s) === String(o) || typeof this.options.onNodeMove == "function" && this.options.onNodeMove({ sourceId: s, targetId: o });
     });
   }
   /** `dropOnLeaf: false` recusa folha como destino. */
@@ -4659,10 +5981,10 @@ class bs {
       return t;
     const e = this._container.getBoundingClientRect(), i = this._container.scrollTop || 0;
     return this._linhasVisiveis().forEach((s) => {
-      const a = s.getBoundingClientRect();
+      const o = s.getBoundingClientRect();
       t[s.getAttribute("data-node-id")] = {
-        top: a.top - e.top + i,
-        height: a.height
+        top: o.top - e.top + i,
+        height: o.height
       };
     }), t;
   }
@@ -4675,14 +5997,14 @@ class bs {
     const e = t.target.closest(".dk-tree-row[data-node-id]");
     if (!e || t.target.closest("[data-toggle]") && (t.key === "Enter" || t.key === " "))
       return;
-    const i = e.getAttribute("data-node-id"), s = this._linhasVisiveis(), a = s.indexOf(e), o = e.querySelector("[data-toggle]"), r = e.getAttribute("aria-expanded") === "true";
+    const i = e.getAttribute("data-node-id"), s = this._linhasVisiveis(), o = s.indexOf(e), n = e.querySelector("[data-toggle]"), r = e.getAttribute("aria-expanded") === "true";
     let l = !0;
     switch (t.key) {
       case "ArrowDown":
-        this._focar(s[a + 1]);
+        this._focar(s[o + 1]);
         break;
       case "ArrowUp":
-        this._focar(s[a - 1]);
+        this._focar(s[o - 1]);
         break;
       case "Home":
         this._focar(s[0]);
@@ -4691,14 +6013,14 @@ class bs {
         this._focar(s[s.length - 1]);
         break;
       case "ArrowRight":
-        o && !r ? (this._focoId = i, this._alternarExpansao(i), this._focar(this._linhaPorId(i))) : o && r && this._focar(s[a + 1]);
+        n && !r ? (this._focoId = i, this._alternarExpansao(i), this._focar(this._linhaPorId(i))) : n && r && this._focar(s[o + 1]);
         break;
       case "ArrowLeft":
-        if (o && r && !this._contexto.filterActive)
+        if (n && r && !this._contexto.filterActive)
           this._focoId = i, this._alternarExpansao(i), this._focar(this._linhaPorId(i));
         else {
-          const c = e.parentElement && e.parentElement.parentElement, d = c && c.classList.contains("dk-tree-children") ? c.parentElement : null;
-          this._focar(d ? d.querySelector(":scope > .dk-tree-row") : null);
+          const d = e.parentElement && e.parentElement.parentElement, c = d && d.classList.contains("dk-tree-children") ? d.parentElement : null;
+          this._focar(c ? c.querySelector(":scope > .dk-tree-row") : null);
         }
         break;
       case "Enter":
@@ -4742,13 +6064,13 @@ class bs {
     this._soltarListeners(), this._container = null;
   }
 }
-function ye(n) {
-  n.sort((t, e) => (t.order || 0) - (e.order || 0)), n.forEach((t) => {
-    t.children.length && ye(t.children);
+function Ge(a) {
+  a.sort((t, e) => (t.order || 0) - (e.order || 0)), a.forEach((t) => {
+    t.children.length && Ge(t.children);
   });
 }
-const Ii = ["code", "label"];
-class Fi {
+const _s = ["code", "label"];
+class gs {
   /**
    * Lista flat -> raizes com `children` preenchido e irmaos ordenados por
    * `order`. Um no cujo `parentId` nao exista na lista vira raiz.
@@ -4763,8 +6085,8 @@ class Fi {
     });
     const i = [];
     return t.forEach((s) => {
-      !L(s.parentId) && e[s.parentId] ? e[s.parentId].children.push(s) : i.push(s);
-    }), ye(i), i;
+      !P(s.parentId) && e[s.parentId] ? e[s.parentId].children.push(s) : i.push(s);
+    }), Ge(i), i;
   }
   /**
    * Recalcula `depth` (profundidade, base 1) e `order` (posicao entre
@@ -4775,8 +6097,8 @@ class Fi {
    */
   recalculateDepthAndOrder(t) {
     (function e(i, s) {
-      i.forEach((a, o) => {
-        a.depth = s, a.order = o + 1, a.children && a.children.length && e(a.children, s + 1);
+      i.forEach((o, n) => {
+        o.depth = s, o.order = n + 1, o.children && o.children.length && e(o.children, s + 1);
       });
     })(t, 1);
   }
@@ -4790,10 +6112,10 @@ class Fi {
    * @returns {Object|null}
    */
   findFlatNode(t, e) {
-    if (L(e))
+    if (P(e))
       return null;
     for (let i = 0; i < t.length; i++)
-      if ($(t[i].id, e))
+      if (st(t[i].id, e))
         return t[i];
     return null;
   }
@@ -4812,18 +6134,18 @@ class Fi {
     const s = (e || "").trim().toLowerCase();
     if (!s)
       return null;
-    const a = i && i.fields || Ii, o = {}, r = {};
-    t.forEach((c) => {
-      o[c.id] = L(c.parentId) ? null : c.parentId, a.some((f) => {
-        const _ = c[f];
-        return _ != null && String(_).toLowerCase().indexOf(s) >= 0;
-      }) && (r[c.id] = !0);
+    const o = i && i.fields || _s, n = {}, r = {};
+    t.forEach((d) => {
+      n[d.id] = P(d.parentId) ? null : d.parentId, o.some((p) => {
+        const f = d[p];
+        return f != null && String(f).toLowerCase().indexOf(s) >= 0;
+      }) && (r[d.id] = !0);
     });
     const l = {};
-    return Object.keys(r).forEach((c) => {
-      let d = c;
-      for (; !L(d) && !l[d]; )
-        l[d] = !0, d = o[d];
+    return Object.keys(r).forEach((d) => {
+      let c = d;
+      for (; !P(c) && !l[c]; )
+        l[c] = !0, c = n[c];
     }), l;
   }
   /**
@@ -4835,7 +6157,7 @@ class Fi {
     let i = (t.children || []).slice();
     for (; i.length; ) {
       const s = i.shift();
-      if ($(s.id, e.id))
+      if (st(s.id, e.id))
         return !0;
       i = i.concat(s.children || []);
     }
@@ -4854,13 +6176,13 @@ class Fi {
    * @returns {{ok: boolean, message?: string}}
    */
   moveNode(t, e, i) {
-    if (L(e) || $(e, i))
+    if (P(e) || st(e, i))
       return { ok: !1 };
     const s = this.findFlatNode(t, e);
     if (!s)
       return { ok: !1 };
-    const a = L(i) ? null : this.findFlatNode(t, i);
-    return a && (this.isDescendant(s, a) || this._ehAncestralPorPai(t, s, a)) ? { ok: !1, message: "Não é possível mover um nó para dentro dele mesmo." } : (s.parentId = a ? a.id : null, { ok: !0 });
+    const o = P(i) ? null : this.findFlatNode(t, i);
+    return o && (this.isDescendant(s, o) || this._ehAncestralPorPai(t, s, o)) ? { ok: !1, message: "Não é possível mover um nó para dentro dele mesmo." } : (s.parentId = o ? o.id : null, { ok: !0 });
   }
   /**
    * `isDescendant` depende de `children`, que so existe depois de
@@ -4874,26 +6196,26 @@ class Fi {
    */
   _ehAncestralPorPai(t, e, i) {
     const s = {};
-    let a = i;
-    for (; a && !L(a.parentId) && !s[String(a.id)]; ) {
-      if (s[String(a.id)] = !0, $(a.parentId, e.id))
+    let o = i;
+    for (; o && !P(o.parentId) && !s[String(o.id)]; ) {
+      if (s[String(o.id)] = !0, st(o.parentId, e.id))
         return !0;
-      a = this.findFlatNode(t, a.parentId);
+      o = this.findFlatNode(t, o.parentId);
     }
     return !1;
   }
 }
-function L(n) {
-  return n == null || n === "";
+function P(a) {
+  return a == null || a === "";
 }
-function $(n, t) {
-  return !L(n) && !L(t) && String(n) === String(t);
+function st(a, t) {
+  return !P(a) && !P(t) && String(a) === String(t);
 }
-class vs {
+class Xs {
   /** @param {TreeDragDropOptions} options */
   constructor(t) {
     const e = t || {};
-    this.options = e, this.structure = e.structure || new Fi();
+    this.options = e, this.structure = e.structure || new gs();
   }
   /**
    * Move `sourceId` para dentro de `targetId`.
@@ -4903,13 +6225,13 @@ class vs {
    * @returns {{ok: boolean, reason?: 'structure'|'target', messages?: string[]}}
    */
   moveNode(t, e) {
-    const i = typeof this.options.getNodes == "function" ? this.options.getNodes() : [], s = this.structure.findFlatNode(i, t), a = s ? s.parentId : null, o = this.structure.moveNode(i, t, e == null || e === "" ? null : e);
-    if (o.message && typeof this.options.onError == "function" && this.options.onError(o.message), !o.ok)
-      return { ok: !1, reason: "structure", messages: o.message ? [o.message] : [] };
+    const i = typeof this.options.getNodes == "function" ? this.options.getNodes() : [], s = this.structure.findFlatNode(i, t), o = s ? s.parentId : null, n = this.structure.moveNode(i, t, e == null || e === "" ? null : e);
+    if (n.message && typeof this.options.onError == "function" && this.options.onError(n.message), !n.ok)
+      return { ok: !1, reason: "structure", messages: n.message ? [n.message] : [] };
     if (typeof this.options.validateTarget == "function" && s) {
       const r = this.options.validateTarget(s, i) || {};
       if (!r.ok)
-        return s.parentId = a, typeof this.options.onInvalidTarget == "function" && this.options.onInvalidTarget(r.messages || []), { ok: !1, reason: "target", messages: r.messages || [] };
+        return s.parentId = o, typeof this.options.onInvalidTarget == "function" && this.options.onInvalidTarget(r.messages || []), { ok: !1, reason: "target", messages: r.messages || [] };
     }
     return typeof this.options.onNodeMove == "function" && this.options.onNodeMove(), { ok: !0 };
   }
@@ -4923,18 +6245,18 @@ class vs {
     return t && t.options && (t.options.onNodeMove = ({ sourceId: e, targetId: i }) => this.moveNode(e, i)), this;
   }
 }
-const Ri = 45, Hi = 44, Ni = "minmax(84px, 1fr)";
-function Tt(n) {
-  const t = String(n).slice(0, 10).split("-").map(Number);
+const ms = 45, bs = 44, vs = "minmax(84px, 1fr)";
+function Ht(a) {
+  const t = String(a).slice(0, 10).split("-").map(Number);
   return Date.UTC(t[0], t[1] - 1, t[2]);
 }
-function Lt(n, t) {
-  return Math.round((Tt(t) - Tt(n)) / 864e5);
+function qt(a, t) {
+  return Math.round((Ht(t) - Ht(a)) / 864e5);
 }
-function qi(n, t) {
-  return new Date(Tt(n) + t * 864e5).toISOString().slice(0, 10);
+function ys(a, t) {
+  return new Date(Ht(a) + t * 864e5).toISOString().slice(0, 10);
 }
-class ks {
+class Ys {
   /** @param {PlanningTimelineOptions=} options */
   constructor(t) {
     this.options = t || {}, this._container = null, this._linhas = [], this._colunas = [], this._barras = [], this._contexto = {}, this._slots = {}, this._listeners = [];
@@ -4951,23 +6273,23 @@ class ks {
    */
   render(t, e, i, s) {
     this._linhas = t || [], this._colunas = e || [], this._barras = i || [], this._contexto = s || {};
-    const a = this._container;
-    if (!a)
+    const o = this._container;
+    if (!o)
       return;
     if (!this._colunas.length) {
-      a.innerHTML = "";
+      o.innerHTML = "";
       return;
     }
-    const { colStart: o, colSlots: r } = this._calcularSlots(), l = {};
-    this._barras.forEach((_) => {
-      (l[_.rowId] = l[_.rowId] || []).push(_);
+    const { colStart: n, colSlots: r } = this._calcularSlots(), l = {};
+    this._barras.forEach((f) => {
+      (l[f.rowId] = l[f.rowId] || []).push(f);
     });
-    const c = this._colunas.map((_, b) => new Array(r[b]).fill(Ni).join(" ")).join(" "), d = [Ri + "px"].concat(this._linhas.map((_) => (_.heightPx || Hi) + "px")).join(" ");
-    let f = this._colunas.map((_, b) => this._htmlCabecalho(_, b, o, r)).join("");
-    this._linhas.forEach((_, b) => {
-      const v = b + 2;
-      f += this._colunas.map((k, A) => this._htmlCelula(_, k, A, v, o, r)).join(""), f += (l[_.id] || []).map((k) => this._htmlBarra(k, v, o, r)).join("");
-    }), a.innerHTML = '<div class="dk-planning-timeline-grid" style="grid-template-columns:' + c + ";grid-template-rows:" + d + '">' + f + "</div>";
+    const d = this._colunas.map((f, m) => new Array(r[m]).fill(vs).join(" ")).join(" "), c = [ms + "px"].concat(this._linhas.map((f) => (f.heightPx || bs) + "px")).join(" ");
+    let p = this._colunas.map((f, m) => this._htmlCabecalho(f, m, n, r)).join("");
+    this._linhas.forEach((f, m) => {
+      const b = m + 2;
+      p += this._colunas.map((y, x) => this._htmlCelula(f, y, x, b, n, r)).join(""), p += (l[f.id] || []).map((y) => this._htmlBarra(y, b, n, r)).join("");
+    }), o.innerHTML = '<div class="dk-planning-timeline-grid" style="grid-template-columns:' + d + ";grid-template-rows:" + c + '">' + p + "</div>";
   }
   /**
    * Quantas trilhas cada dia precisa e onde cada uma começa.
@@ -4977,48 +6299,48 @@ class ks {
     const t = this._colunas.map(() => 1);
     this._slots = {};
     const e = {};
-    this._barras.forEach((a) => {
-      if (a.start !== a.end)
+    this._barras.forEach((o) => {
+      if (o.start !== o.end)
         return;
-      const o = this._colunas.findIndex((l) => l.date === a.start);
-      if (o === -1)
+      const n = this._colunas.findIndex((l) => l.date === o.start);
+      if (n === -1)
         return;
-      const r = a.rowId + "|" + o;
-      (e[r] = e[r] || []).push(a);
-    }), Object.keys(e).forEach((a) => {
-      const o = e[a];
-      if (o.length < 2)
+      const r = o.rowId + "|" + n;
+      (e[r] = e[r] || []).push(o);
+    }), Object.keys(e).forEach((o) => {
+      const n = e[o];
+      if (n.length < 2)
         return;
-      const r = Number(a.split("|")[1]);
-      t[r] = Math.max(t[r], o.length), o.sort((l, c) => String(l.id) < String(c.id) ? -1 : String(l.id) > String(c.id) ? 1 : 0), o.forEach((l, c) => {
-        this._slots[l.id] = { slot: c, total: o.length };
+      const r = Number(o.split("|")[1]);
+      t[r] = Math.max(t[r], n.length), n.sort((l, d) => String(l.id) < String(d.id) ? -1 : String(l.id) > String(d.id) ? 1 : 0), n.forEach((l, d) => {
+        this._slots[l.id] = { slot: d, total: n.length };
       });
     });
     const i = [];
     let s = 0;
-    return this._colunas.forEach((a, o) => {
-      i[o] = s, s += t[o];
+    return this._colunas.forEach((o, n) => {
+      i[n] = s, s += t[n];
     }), { colStart: i, colSlots: t };
   }
   _htmlCabecalho(t, e, i, s) {
     return '<div class="' + ("dk-planning-timeline-header-col" + (t.weekend ? " dk-planning-timeline-weekend" : "") + (t.today ? " dk-planning-timeline-today" : "")) + '" style="grid-row:1;grid-column:' + (i[e] + 1) + " / " + (i[e] + 1 + s[e]) + '"><span class="dk-planning-timeline-header-day">' + u(t.topLabel || "") + '</span><span class="dk-planning-timeline-header-date">' + u(t.dayLabel || "") + "</span></div>";
   }
-  _htmlCelula(t, e, i, s, a, o) {
-    return '<div class="' + ("dk-planning-timeline-cell" + (e.weekend ? " dk-planning-timeline-weekend" : "") + (e.today ? " dk-planning-timeline-today" : "") + (t.highlighted ? " dk-planning-timeline-cell--highlighted" : "")) + '" style="grid-row:' + s + ";grid-column:" + (a[i] + 1) + " / " + (a[i] + 1 + o[i]) + '" data-row-id="' + h(t.id) + '" data-date="' + h(e.date) + '"></div>';
+  _htmlCelula(t, e, i, s, o, n) {
+    return '<div class="' + ("dk-planning-timeline-cell" + (e.weekend ? " dk-planning-timeline-weekend" : "") + (e.today ? " dk-planning-timeline-today" : "") + (t.highlighted ? " dk-planning-timeline-cell--highlighted" : "")) + '" style="grid-row:' + s + ";grid-column:" + (o[i] + 1) + " / " + (o[i] + 1 + n[i]) + '" data-row-id="' + h(t.id) + '" data-date="' + h(e.date) + '"></div>';
   }
   _htmlBarra(t, e, i, s) {
-    const a = this._colunas;
-    let o = -1, r = -1;
-    if (a.forEach((j, It) => {
-      o === -1 && Lt(t.start, j.date) >= 0 && (o = It), Lt(j.date, t.end) >= 0 && (r = It);
-    }), o === -1 || r === -1 || r < o)
+    const o = this._colunas;
+    let n = -1, r = -1;
+    if (o.forEach((L, q) => {
+      n === -1 && qt(t.start, L.date) >= 0 && (n = q), qt(L.date, t.end) >= 0 && (r = q);
+    }), n === -1 || r === -1 || r < n)
       return "";
-    let l = i[o] + 1, c = i[r] + 1 + s[r];
-    const d = this._slots[t.id];
-    d && d.total >= 2 && (l = i[o] + 1 + d.slot, c = l + 1);
-    const f = this._contexto.selectedId != null && String(this._contexto.selectedId) === String(t.id), _ = t.draggable !== !1, b = t.label == null ? "" : String(t.label), v = t.variant === "outline" || t.variant === "muted" ? t.variant : "solid";
-    let k = "grid-row:" + e + ";grid-column:" + l + " / " + c + ";--dk-planning-timeline-bar-color:" + h(t.color || "#64748b");
-    return v !== "outline" && t.color && (k += ";background:" + h(t.color)), '<div class="' + ("dk-planning-timeline-bar" + (v !== "solid" ? " dk-planning-timeline-bar--" + v : "") + (f ? " dk-planning-timeline-bar--selected" : "")) + '" style="' + k + '" data-bar-id="' + h(t.id) + '" data-dk-tooltip="' + h(b) + '"' + (_ ? ' draggable="true"' : "") + '><span class="dk-planning-timeline-bar-label">' + u(b) + "</span>" + (t.count ? '<span class="dk-planning-timeline-bar-count">' + u(t.count) + "</span>" : "") + (t.warning ? '<span class="dk-planning-timeline-bar-warning" data-dk-tooltip="' + h(this.options.warningTooltip || "Pendência") + '">' + g("alert-triangle") + "</span>" : "") + "</div>";
+    let l = i[n] + 1, d = i[r] + 1 + s[r];
+    const c = this._slots[t.id];
+    c && c.total >= 2 && (l = i[n] + 1 + c.slot, d = l + 1);
+    const p = this._contexto.selectedId != null && String(this._contexto.selectedId) === String(t.id), f = t.draggable !== !1, m = t.label == null ? "" : String(t.label), b = t.variant === "outline" || t.variant === "muted" ? t.variant : "solid";
+    let y = "grid-row:" + e + ";grid-column:" + l + " / " + d + ";--dk-planning-timeline-bar-color:" + h(t.color || "#64748b");
+    return b !== "outline" && t.color && (y += ";background:" + h(t.color)), '<div class="' + ("dk-planning-timeline-bar" + (b !== "solid" ? " dk-planning-timeline-bar--" + b : "") + (p ? " dk-planning-timeline-bar--selected" : "")) + '" style="' + y + '" data-bar-id="' + h(t.id) + '" data-dk-tooltip="' + h(m) + '"' + (f ? ' draggable="true"' : "") + '><span class="dk-planning-timeline-bar-label">' + u(m) + "</span>" + (t.count ? '<span class="dk-planning-timeline-bar-count">' + u(t.count) + "</span>" : "") + (t.warning ? '<span class="dk-planning-timeline-bar-warning" data-dk-tooltip="' + h(this.options.warningTooltip || "Pendência") + '">' + g("alert-triangle") + "</span>" : "") + "</div>";
   }
   /* --------------------------------------------------------------- eventos */
   _on(t, e, i) {
@@ -5071,7 +6393,7 @@ class ks {
     this._soltarListeners(), this._container = null;
   }
 }
-class ys {
+class $s {
   /** @param {PlanningTimelineDragDropOptions} options */
   constructor(t) {
     this.options = t || {};
@@ -5085,13 +6407,13 @@ class ys {
   moveBar(t, e, i) {
     if (!t || !i)
       return { ok: !1, reason: "no-bar" };
-    const a = (typeof this.options.getBars == "function" ? this.options.getBars() : []).find((l) => String(l.id) === String(t));
-    if (!a)
+    const o = (typeof this.options.getBars == "function" ? this.options.getBars() : []).find((l) => String(l.id) === String(t));
+    if (!o)
       return { ok: !1, reason: "no-bar" };
-    if (a.start === i && String(a.rowId) === String(e))
+    if (o.start === i && String(o.rowId) === String(e))
       return { ok: !1, reason: "no-change" };
-    const o = Lt(a.start, a.end), r = qi(i, o);
-    return typeof this.options.onBarMove == "function" && this.options.onBarMove({ barId: t, rowId: e, start: i, end: r, bar: a }), { ok: !0, start: i, end: r };
+    const n = qt(o.start, o.end), r = ys(i, n);
+    return typeof this.options.onBarMove == "function" && this.options.onBarMove({ barId: t, rowId: e, start: i, end: r, bar: o }), { ok: !0, start: i, end: r };
   }
   /**
    * Conveniência: liga este controller a uma instância de PlanningTimeline.
@@ -5102,8 +6424,8 @@ class ys {
     return t && t.options && (t.options.onBarMove = ({ barId: e, rowId: i, date: s }) => this.moveBar(e, i, s)), this;
   }
 }
-const Bi = "minmax(200px, 240px)", Vi = "minmax(190px, 230px)", zi = "minmax(120px, 1fr)", ji = ["danger", "warning", "neutral"];
-class xs {
+const ks = "minmax(200px, 240px)", xs = "minmax(190px, 230px)", Ss = "minmax(120px, 1fr)", ws = ["danger", "warning", "neutral"];
+class Js {
   /** @param {ResourceScheduleOptions=} options */
   constructor(t) {
     this.options = t || {}, this._container = null, this._linhas = [], this._colunas = [], this._cartoes = [], this._contexto = {}, this._listeners = [];
@@ -5120,33 +6442,33 @@ class xs {
    */
   render(t, e, i, s) {
     this._linhas = t || [], this._colunas = e || [], this._cartoes = i || [], this._contexto = s || {};
-    const a = this._container;
-    if (!a)
+    const o = this._container;
+    if (!o)
       return;
     if (!this._colunas.length) {
-      a.innerHTML = "";
+      o.innerHTML = "";
       return;
     }
-    const o = {};
-    this._cartoes.forEach((d) => {
-      const f = d.rowId + "::" + d.columnKey;
-      (o[f] = o[f] || []).push(d);
+    const n = {};
+    this._cartoes.forEach((c) => {
+      const p = c.rowId + "::" + c.columnKey;
+      (n[p] = n[p] || []).push(c);
     });
-    const r = Bi + " " + this._colunas.map((d) => d.backlog ? Vi : zi).join(" "), l = '<div class="dk-resource-schedule-header" style="grid-template-columns:' + r + '"><div class="dk-resource-schedule-header-col dk-resource-schedule-label-col"></div>' + this._colunas.map((d) => '<div class="' + ("dk-resource-schedule-header-col" + (d.backlog ? " dk-resource-schedule-backlog" : "") + (d.weekend ? " dk-resource-schedule-weekend" : "") + (d.today ? " dk-resource-schedule-today" : "")) + '"><span class="dk-resource-schedule-header-day">' + u(d.topLabel || "") + '</span><span class="dk-resource-schedule-header-date">' + u(d.dayLabel || "") + "</span></div>").join("") + "</div>", c = this._linhas.map((d) => this._htmlLinha(d, o, r)).join("");
-    a.innerHTML = l + '<div class="dk-resource-schedule-body">' + c + "</div>";
+    const r = ks + " " + this._colunas.map((c) => c.backlog ? xs : Ss).join(" "), l = '<div class="dk-resource-schedule-header" style="grid-template-columns:' + r + '"><div class="dk-resource-schedule-header-col dk-resource-schedule-label-col"></div>' + this._colunas.map((c) => '<div class="' + ("dk-resource-schedule-header-col" + (c.backlog ? " dk-resource-schedule-backlog" : "") + (c.weekend ? " dk-resource-schedule-weekend" : "") + (c.today ? " dk-resource-schedule-today" : "")) + '"><span class="dk-resource-schedule-header-day">' + u(c.topLabel || "") + '</span><span class="dk-resource-schedule-header-date">' + u(c.dayLabel || "") + "</span></div>").join("") + "</div>", d = this._linhas.map((c) => this._htmlLinha(c, n, r)).join("");
+    o.innerHTML = l + '<div class="dk-resource-schedule-body">' + d + "</div>";
   }
   _htmlLinha(t, e, i) {
     const s = h(t.id);
-    let a = '<div class="dk-resource-schedule-row' + (t.dropDisabled ? " dk-resource-schedule-row--drop-disabled" : "") + '" style="grid-template-columns:' + i + '" data-row-id="' + s + '">';
-    return a += '<div class="dk-resource-schedule-label-col"><div class="dk-resource-schedule-label-title">' + u(t.title || "") + "</div>" + (t.subtitle ? '<div class="dk-resource-schedule-label-subtitle">' + u(t.subtitle) + "</div>" : "") + ((t.badges || []).length ? '<div class="dk-resource-schedule-label-badges">' + t.badges.map((o) => '<span class="dk-resource-schedule-badge">' + u(o) + "</span>").join("") + "</div>" : "") + "</div>", a += this._colunas.map((o) => {
-      const r = t.id + "::" + o.key, l = e[r] || [], c = !o.backlog && this._contexto.capacityByCell ? this._contexto.capacityByCell[r] : null;
-      return '<div class="' + ("dk-resource-schedule-cell" + (o.backlog ? " dk-resource-schedule-backlog" : "") + (o.weekend ? " dk-resource-schedule-weekend" : "")) + '"' + (t.dropDisabled ? "" : ' data-cell-row="' + h(t.id) + '" data-cell-column="' + h(o.key) + '"') + ">" + (c ? '<span class="dk-resource-schedule-capacity">' + u(c) + "</span>" : "") + l.map((f) => this._htmlCartao(f)).join("") + "</div>";
-    }).join(""), a + "</div>";
+    let o = '<div class="dk-resource-schedule-row' + (t.dropDisabled ? " dk-resource-schedule-row--drop-disabled" : "") + '" style="grid-template-columns:' + i + '" data-row-id="' + s + '">';
+    return o += '<div class="dk-resource-schedule-label-col"><div class="dk-resource-schedule-label-title">' + u(t.title || "") + "</div>" + (t.subtitle ? '<div class="dk-resource-schedule-label-subtitle">' + u(t.subtitle) + "</div>" : "") + ((t.badges || []).length ? '<div class="dk-resource-schedule-label-badges">' + t.badges.map((n) => '<span class="dk-resource-schedule-badge">' + u(n) + "</span>").join("") + "</div>" : "") + "</div>", o += this._colunas.map((n) => {
+      const r = t.id + "::" + n.key, l = e[r] || [], d = !n.backlog && this._contexto.capacityByCell ? this._contexto.capacityByCell[r] : null;
+      return '<div class="' + ("dk-resource-schedule-cell" + (n.backlog ? " dk-resource-schedule-backlog" : "") + (n.weekend ? " dk-resource-schedule-weekend" : "")) + '"' + (t.dropDisabled ? "" : ' data-cell-row="' + h(t.id) + '" data-cell-column="' + h(n.key) + '"') + ">" + (d ? '<span class="dk-resource-schedule-capacity">' + u(d) + "</span>" : "") + l.map((p) => this._htmlCartao(p)).join("") + "</div>";
+    }).join(""), o + "</div>";
   }
   _htmlCartao(t) {
-    const e = this._contexto.selectedId != null && String(this._contexto.selectedId) === String(t.id), i = t.draggable !== !1, s = (t.badges || []).map((a) => {
-      const o = ji.indexOf(a.variant) >= 0 ? a.variant : "neutral";
-      return '<span class="dk-resource-schedule-badge' + (o !== "neutral" ? " dk-resource-schedule-badge--" + o : "") + '">' + u(a.text) + "</span>";
+    const e = this._contexto.selectedId != null && String(this._contexto.selectedId) === String(t.id), i = t.draggable !== !1, s = (t.badges || []).map((o) => {
+      const n = ws.indexOf(o.variant) >= 0 ? o.variant : "neutral";
+      return '<span class="dk-resource-schedule-badge' + (n !== "neutral" ? " dk-resource-schedule-badge--" + n : "") + '">' + u(o.text) + "</span>";
     }).join("");
     return '<div class="dk-resource-schedule-card' + (e ? " dk-resource-schedule-card--selected" : "") + '" data-card-id="' + h(t.id) + '"' + (i ? ' draggable="true"' : "") + '><div class="dk-resource-schedule-card-top">' + (t.tag ? '<span class="dk-resource-schedule-card-tag" style="background:' + h(t.tagColor || "#94a3b8") + '">' + u(t.tag) + "</span>" : "") + '<span class="dk-resource-schedule-card-title">' + u(t.title || "") + "</span></div>" + (t.subtitle ? '<div class="dk-resource-schedule-card-subtitle">' + u(t.subtitle) + "</div>" : "") + (s ? '<div class="dk-resource-schedule-card-badges">' + s + "</div>" : "") + (t.overdue ? '<div class="dk-resource-schedule-card-overdue">' + g("alert-circle") + "<span>" + u(t.overdueText || "Atrasada") + "</span></div>" : "") + (t.statusText ? '<div class="dk-resource-schedule-card-status"><span class="dk-resource-schedule-status-dot" style="background:' + h(t.statusColor || "#94a3b8") + '"></span>' + u(t.statusText) + "</div>" : "") + "</div>";
   }
@@ -5201,7 +6523,7 @@ class xs {
     this._soltarListeners(), this._container = null;
   }
 }
-class Ss {
+class Zs {
   /** @param {ResourceScheduleDragDropOptions=} options */
   constructor(t) {
     this.options = t || {};
@@ -5217,7 +6539,7 @@ class Ss {
       return { ok: !1, reason: "no-card" };
     let s = null;
     if (typeof this.options.getCards == "function") {
-      if (s = (this.options.getCards() || []).find((o) => String(o.id) === String(t)) || null, !s)
+      if (s = (this.options.getCards() || []).find((n) => String(n.id) === String(t)) || null, !s)
         return { ok: !1, reason: "no-card" };
       if (String(s.rowId) === String(e) && String(s.columnKey) === String(i))
         return { ok: !1, reason: "no-change" };
@@ -5233,7 +6555,7 @@ class Ss {
     return t && t.options && (t.options.onCardMove = ({ cardId: e, rowId: i, columnKey: s }) => this.moveCard(e, i, s)), this;
   }
 }
-const Ki = ["success", "danger", "warning", "info", "neutral"], Ui = {
+const Es = ["success", "danger", "warning", "info", "neutral"], Ts = {
   emptyColumn: "Arraste um cartão para cá",
   emptyBacklog: "Nenhum cartão pendente",
   emptyChips: "Arraste recursos para cá",
@@ -5241,8 +6563,8 @@ const Ki = ["success", "danger", "warning", "info", "neutral"], Ui = {
   highlight: "Destacar",
   highlighted: "Destacado",
   removeChip: "Remover"
-}, Gi = '<svg class="dk-icon dk-day-board-star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>', Wi = '<svg class="dk-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg>', ee = () => g("star", { className: "dk-day-board-star" }) || Gi, Yi = () => g("grip-vertical") || Wi, J = "dk-day-board-column--drop-target", Z = "dk-day-board-card--drop-target";
-class Es {
+}, Cs = '<svg class="dk-icon dk-day-board-star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>', Ls = '<svg class="dk-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg>', _e = () => g("star", { className: "dk-day-board-star" }) || Cs, As = () => g("grip-vertical") || Ls, ot = "dk-day-board-column--drop-target", nt = "dk-day-board-card--drop-target";
+class Qs {
   /** @param {DayBoardOptions=} options */
   constructor(t) {
     this.options = t || {}, this._container = null, this._paletteEl = null, this._listeners = [], this._paletteListeners = [], this._dragging = null;
@@ -5266,8 +6588,8 @@ class Es {
   /** Remove o realce de coluna/cartão-alvo. */
   clearDragOver() {
     [this._container, this._paletteEl].forEach((t) => {
-      t && t.querySelectorAll("." + J + ", ." + Z).forEach((e) => {
-        e.classList.remove(J, Z);
+      t && t.querySelectorAll("." + ot + ", ." + nt).forEach((e) => {
+        e.classList.remove(ot, nt);
       });
     });
   }
@@ -5277,7 +6599,7 @@ class Es {
   }
   /* ---------------------------------------------------------------- render */
   _texts() {
-    return Object.assign({}, Ui, this.options.texts || {});
+    return Object.assign({}, Ts, this.options.texts || {});
   }
   _render() {
     const t = this.options, e = this._texts(), i = Array.isArray(t.resources);
@@ -5288,34 +6610,34 @@ class Es {
       const l = String(r.columnKey);
       (s[l] = s[l] || []).push(r);
     });
-    const a = (t.columns || []).map((r) => this._htmlColumn(r, s[String(r.key)] || [], e)).join(""), o = i && !this._paletteEl ? '<aside class="dk-day-board-sidebar dk-scrollbar">' + this._htmlPalette(t.resources, e) + "</aside>" : "";
-    this._container.innerHTML = '<div class="dk-day-board">' + o + '<div class="dk-day-board-columns dk-scrollbar">' + a + "</div></div>";
+    const o = (t.columns || []).map((r) => this._htmlColumn(r, s[String(r.key)] || [], e)).join(""), n = i && !this._paletteEl ? '<aside class="dk-day-board-sidebar dk-scrollbar">' + this._htmlPalette(t.resources, e) + "</aside>" : "";
+    this._container.innerHTML = '<div class="dk-day-board">' + n + '<div class="dk-day-board-columns dk-scrollbar">' + o + "</div></div>";
   }
   _htmlColumn(t, e, i) {
-    const s = "dk-day-board-column" + (t.backlog ? " dk-day-board-column--backlog" : "") + (t.weekend ? " dk-day-board-column--weekend" : "") + (t.today ? " dk-day-board-column--today" : ""), a = t.emptyText != null ? t.emptyText : t.backlog ? i.emptyBacklog : i.emptyColumn;
-    return '<section class="' + s + '" data-column-key="' + h(t.key) + '"><header class="dk-day-board-column-header"><span class="dk-day-board-column-top">' + u(t.topLabel || "") + '</span><span class="dk-day-board-column-day">' + u(t.dayLabel || "") + "</span>" + (t.footer ? '<span class="dk-day-board-column-footer">' + u(t.footer) + "</span>" : "") + '</header><div class="dk-day-board-column-body dk-scrollbar">' + (e.length ? e.map((o) => this._htmlCard(o, i)).join("") : '<div class="dk-day-board-empty">' + u(a) + "</div>") + "</div></section>";
+    const s = "dk-day-board-column" + (t.backlog ? " dk-day-board-column--backlog" : "") + (t.weekend ? " dk-day-board-column--weekend" : "") + (t.today ? " dk-day-board-column--today" : ""), o = t.emptyText != null ? t.emptyText : t.backlog ? i.emptyBacklog : i.emptyColumn;
+    return '<section class="' + s + '" data-column-key="' + h(t.key) + '"><header class="dk-day-board-column-header"><span class="dk-day-board-column-top">' + u(t.topLabel || "") + '</span><span class="dk-day-board-column-day">' + u(t.dayLabel || "") + "</span>" + (t.footer ? '<span class="dk-day-board-column-footer">' + u(t.footer) + "</span>" : "") + '</header><div class="dk-day-board-column-body dk-scrollbar">' + (e.length ? e.map((n) => this._htmlCard(n, i)).join("") : '<div class="dk-day-board-empty">' + u(o) + "</div>") + "</div></section>";
   }
   _htmlBadge(t) {
     const e = typeof t == "string" ? { text: t } : t || {};
-    return '<span class="dk-day-board-badge dk-day-board-badge--' + (Ki.indexOf(e.variant) >= 0 ? e.variant : "neutral") + '">' + u(e.text) + "</span>";
+    return '<span class="dk-day-board-badge dk-day-board-badge--' + (Es.indexOf(e.variant) >= 0 ? e.variant : "neutral") + '">' + u(e.text) + "</span>";
   }
   _htmlChip(t, e) {
-    const i = typeof this.options.onChipHighlight == "function", s = typeof this.options.onChipRemove == "function" && t.removable !== !1, a = "dk-day-board-chip" + (t.highlighted ? " dk-day-board-chip--highlighted" : "") + (t.warning ? " dk-day-board-chip--warning" : "");
-    let o = "";
+    const i = typeof this.options.onChipHighlight == "function", s = typeof this.options.onChipRemove == "function" && t.removable !== !1, o = "dk-day-board-chip" + (t.highlighted ? " dk-day-board-chip--highlighted" : "") + (t.warning ? " dk-day-board-chip--warning" : "");
+    let n = "";
     if (i) {
       const r = t.highlighted ? e.highlighted : e.highlight;
-      o = '<button type="button" class="dk-day-board-chip-btn" data-action="chip-highlight" data-chip-id="' + h(t.id) + '" data-dk-tooltip="' + h(r) + '" aria-label="' + h(r) + '" aria-pressed="' + (t.highlighted ? "true" : "false") + '">' + ee() + "</button>";
-    } else t.highlighted && (o = '<span class="dk-day-board-chip-icon">' + ee() + "</span>");
-    return '<span class="' + a + '" data-chip-id="' + h(t.id) + '"' + (t.warning ? ' data-dk-tooltip="' + h(t.warning) + '"' : "") + ">" + o + '<span class="dk-day-board-chip-text">' + u(t.text) + "</span>" + (s ? '<button type="button" class="dk-day-board-chip-btn" data-action="chip-remove" data-chip-id="' + h(t.id) + '" data-dk-tooltip="' + h(e.removeChip) + '" aria-label="' + h(e.removeChip) + '">' + g("x") + "</button>" : "") + "</span>";
+      n = '<button type="button" class="dk-day-board-chip-btn" data-action="chip-highlight" data-chip-id="' + h(t.id) + '" data-dk-tooltip="' + h(r) + '" aria-label="' + h(r) + '" aria-pressed="' + (t.highlighted ? "true" : "false") + '">' + _e() + "</button>";
+    } else t.highlighted && (n = '<span class="dk-day-board-chip-icon">' + _e() + "</span>");
+    return '<span class="' + o + '" data-chip-id="' + h(t.id) + '"' + (t.warning ? ' data-dk-tooltip="' + h(t.warning) + '"' : "") + ">" + n + '<span class="dk-day-board-chip-text">' + u(t.text) + "</span>" + (s ? '<button type="button" class="dk-day-board-chip-btn" data-action="chip-remove" data-chip-id="' + h(t.id) + '" data-dk-tooltip="' + h(e.removeChip) + '" aria-label="' + h(e.removeChip) + '">' + g("x") + "</button>" : "") + "</span>";
   }
   _htmlCard(t, e) {
-    const i = this.options.selectedId, s = i != null && String(i) === String(t.id), a = t.draggable !== !1, o = t.acceptsResources !== !1, r = (t.badges || []).map((d) => this._htmlBadge(d)).join(""), l = (t.chips || []).map((d) => this._htmlChip(d, e)).join(""), c = t.chipsEmptyText != null ? t.chipsEmptyText : e.emptyChips;
-    return '<div class="dk-day-board-card' + (s ? " dk-day-board-card--selected" : "") + '" data-card-id="' + h(t.id) + '"' + (a ? ' draggable="true"' : "") + (o ? ' data-accepts-resources="true"' : "") + '><div class="dk-day-board-card-top">' + (t.tag ? '<span class="dk-day-board-card-tag" style="background:' + h(t.tagColor || "var(--dk-text-faint)") + '">' + u(t.tag) + "</span>" : "") + '<span class="dk-day-board-card-title">' + u(t.title || "") + "</span></div>" + (t.subtitle ? '<div class="dk-day-board-card-subtitle">' + u(t.subtitle) + "</div>" : "") + (r ? '<div class="dk-day-board-card-badges">' + r + "</div>" : "") + '<div class="dk-day-board-card-chips">' + (l || '<span class="dk-day-board-chips-empty">' + u(c) + "</span>") + "</div>" + (t.statusText ? '<div class="dk-day-board-card-status"><span class="dk-day-board-status-dot" style="background:' + h(t.statusColor || "var(--dk-text-faint)") + '"></span>' + u(t.statusText) + "</div>" : "") + "</div>";
+    const i = this.options.selectedId, s = i != null && String(i) === String(t.id), o = t.draggable !== !1, n = t.acceptsResources !== !1, r = (t.badges || []).map((c) => this._htmlBadge(c)).join(""), l = (t.chips || []).map((c) => this._htmlChip(c, e)).join(""), d = t.chipsEmptyText != null ? t.chipsEmptyText : e.emptyChips;
+    return '<div class="dk-day-board-card' + (s ? " dk-day-board-card--selected" : "") + '" data-card-id="' + h(t.id) + '"' + (o ? ' draggable="true"' : "") + (n ? ' data-accepts-resources="true"' : "") + '><div class="dk-day-board-card-top">' + (t.tag ? '<span class="dk-day-board-card-tag" style="background:' + h(t.tagColor || "var(--dk-text-faint)") + '">' + u(t.tag) + "</span>" : "") + '<span class="dk-day-board-card-title">' + u(t.title || "") + "</span></div>" + (t.subtitle ? '<div class="dk-day-board-card-subtitle">' + u(t.subtitle) + "</div>" : "") + (r ? '<div class="dk-day-board-card-badges">' + r + "</div>" : "") + '<div class="dk-day-board-card-chips">' + (l || '<span class="dk-day-board-chips-empty">' + u(d) + "</span>") + "</div>" + (t.statusText ? '<div class="dk-day-board-card-status"><span class="dk-day-board-status-dot" style="background:' + h(t.statusColor || "var(--dk-text-faint)") + '"></span>' + u(t.statusText) + "</div>" : "") + "</div>";
   }
   _htmlPalette(t, e) {
     return t.length ? '<div class="dk-day-board-palette">' + t.map((i) => {
       const s = i.draggable !== !1;
-      return '<div class="dk-day-board-palette-item' + (s ? "" : " dk-day-board-palette-item--disabled") + '" data-resource-id="' + h(i.id) + '"' + (s ? ' draggable="true"' : "") + '><span class="dk-day-board-palette-grip">' + Yi() + '</span><div class="dk-day-board-palette-texts"><span class="dk-day-board-palette-title">' + u(i.title || "") + "</span>" + (i.subtitle ? '<span class="dk-day-board-palette-subtitle">' + u(i.subtitle) + "</span>" : "") + ((i.badges || []).length ? '<span class="dk-day-board-palette-badges">' + i.badges.map((a) => this._htmlBadge(a)).join("") + "</span>" : "") + "</div>" + (i.info ? '<span class="dk-day-board-palette-info">' + u(i.info) + "</span>" : "") + "</div>";
+      return '<div class="dk-day-board-palette-item' + (s ? "" : " dk-day-board-palette-item--disabled") + '" data-resource-id="' + h(i.id) + '"' + (s ? ' draggable="true"' : "") + '><span class="dk-day-board-palette-grip">' + As() + '</span><div class="dk-day-board-palette-texts"><span class="dk-day-board-palette-title">' + u(i.title || "") + "</span>" + (i.subtitle ? '<span class="dk-day-board-palette-subtitle">' + u(i.subtitle) + "</span>" : "") + ((i.badges || []).length ? '<span class="dk-day-board-palette-badges">' + i.badges.map((o) => this._htmlBadge(o)).join("") + "</span>" : "") + "</div>" + (i.info ? '<span class="dk-day-board-palette-info">' + u(i.info) + "</span>" : "") + "</div>";
     }).join("") + "</div>" : '<div class="dk-day-board-palette"><div class="dk-day-board-empty">' + u(e.emptyResources) + "</div></div>";
   }
   /* --------------------------------------------------------------- eventos */
@@ -5342,10 +6664,10 @@ class Es {
       return null;
     if (e.type === "card") {
       const s = t.target.closest("[data-column-key]");
-      return s && this._container && this._container.contains(s) ? { el: s, classe: J } : null;
+      return s && this._container && this._container.contains(s) ? { el: s, classe: ot } : null;
     }
     const i = t.target.closest("[data-card-id]");
-    return i && i.hasAttribute("data-accepts-resources") ? { el: i, classe: Z } : null;
+    return i && i.hasAttribute("data-accepts-resources") ? { el: i, classe: nt } : null;
   }
   /** dragstart/dragend: valem para a paleta (embutida ou separada) e para os cartões. */
   _wirePalette(t, e) {
@@ -5357,47 +6679,47 @@ class Es {
         this._iniciarArraste(i, s, { type: "resource", id: s.getAttribute("data-resource-id") });
         return;
       }
-      const a = s.closest("[data-column-key]");
+      const o = s.closest("[data-column-key]");
       this._iniciarArraste(i, s, {
         type: "card",
         id: s.getAttribute("data-card-id"),
-        fromColumnKey: a ? a.getAttribute("data-column-key") : null
+        fromColumnKey: o ? o.getAttribute("data-column-key") : null
       });
     }), this._on(e, t, "dragend", (i) => this._fimArraste(i));
   }
   _wireBoard(t) {
     const e = this._listeners;
     this._on(e, t, "click", (i) => {
-      const s = i.target.closest("[data-action]"), a = i.target.closest("[data-card-id]");
-      if (s && a) {
+      const s = i.target.closest("[data-action]"), o = i.target.closest("[data-card-id]");
+      if (s && o) {
         i.stopPropagation();
-        const o = { cardId: a.getAttribute("data-card-id"), chipId: s.getAttribute("data-chip-id") }, r = s.getAttribute("data-action");
-        r === "chip-remove" && typeof this.options.onChipRemove == "function" ? this.options.onChipRemove(o) : r === "chip-highlight" && typeof this.options.onChipHighlight == "function" && (o.highlighted = s.getAttribute("aria-pressed") === "true", this.options.onChipHighlight(o));
+        const n = { cardId: o.getAttribute("data-card-id"), chipId: s.getAttribute("data-chip-id") }, r = s.getAttribute("data-action");
+        r === "chip-remove" && typeof this.options.onChipRemove == "function" ? this.options.onChipRemove(n) : r === "chip-highlight" && typeof this.options.onChipHighlight == "function" && (n.highlighted = s.getAttribute("aria-pressed") === "true", this.options.onChipHighlight(n));
         return;
       }
-      a && typeof this.options.onCardSelect == "function" && this.options.onCardSelect(a.getAttribute("data-card-id"));
+      o && typeof this.options.onCardSelect == "function" && this.options.onCardSelect(o.getAttribute("data-card-id"));
     }), this._wirePalette(t, e), this._on(e, t, "dragover", (i) => {
       const s = this._alvo(i);
       s && (i.preventDefault(), i.stopPropagation(), i.dataTransfer && (i.dataTransfer.dropEffect = this._dragging.type === "resource" ? "copy" : "move"), this._marcar(s.el, s.classe));
     }), this._on(e, t, "dragleave", (i) => {
       const s = i.target.closest ? i.target.closest("[data-column-key], [data-card-id]") : null;
-      s && !s.contains(i.relatedTarget) && s.classList.remove(J, Z);
+      s && !s.contains(i.relatedTarget) && s.classList.remove(ot, nt);
     }), this._on(e, t, "drop", (i) => {
       const s = this._alvo(i);
       if (!s)
         return;
       i.preventDefault(), i.stopPropagation();
-      const a = this._dragging;
-      this._dragging = null, this.clearDragOver(), a.type === "card" ? typeof this.options.onCardMove == "function" && this.options.onCardMove({
-        cardId: a.id,
+      const o = this._dragging;
+      this._dragging = null, this.clearDragOver(), o.type === "card" ? typeof this.options.onCardMove == "function" && this.options.onCardMove({
+        cardId: o.id,
         columnKey: s.el.getAttribute("data-column-key"),
-        fromColumnKey: a.fromColumnKey == null ? null : a.fromColumnKey
-      }) : typeof this.options.onResourceDrop == "function" && this.options.onResourceDrop({ resourceId: a.id, cardId: s.el.getAttribute("data-card-id") });
+        fromColumnKey: o.fromColumnKey == null ? null : o.fromColumnKey
+      }) : typeof this.options.onResourceDrop == "function" && this.options.onResourceDrop({ resourceId: o.id, cardId: s.el.getAttribute("data-card-id") });
     });
   }
 }
-const Q = (n) => n == null || n === "";
-class ws {
+const at = (a) => a == null || a === "";
+class to {
   /** @param {DayBoardDragDropOptions=} options */
   constructor(t) {
     this.options = t || {};
@@ -5411,7 +6733,7 @@ class ws {
    * @returns {{ok: boolean, reason?: 'no-card'|'no-change'}}
    */
   moveCard(t, e) {
-    if (Q(t) || Q(e))
+    if (at(t) || at(e))
       return { ok: !1, reason: "no-card" };
     const { cartao: i, conhecido: s } = this._acharCartao(t);
     return s && !i ? { ok: !1, reason: "no-card" } : i && String(i.columnKey) === String(e) ? { ok: !1, reason: "no-change" } : (typeof this.options.onCardMove == "function" && this.options.onCardMove({
@@ -5427,12 +6749,12 @@ class ws {
    * @returns {{ok: boolean, reason?: 'no-resource'|'no-card'|'not-accepted'|'duplicate'}}
    */
   dropResource(t, e) {
-    if (Q(t))
+    if (at(t))
       return { ok: !1, reason: "no-resource" };
-    if (Q(e))
+    if (at(e))
       return { ok: !1, reason: "no-card" };
     const { cartao: i, conhecido: s } = this._acharCartao(e);
-    return s && !i ? { ok: !1, reason: "no-card" } : i && i.acceptsResources === !1 ? { ok: !1, reason: "not-accepted" } : i && (i.chips || []).some((a) => String(a.id) === String(t)) ? { ok: !1, reason: "duplicate" } : (typeof this.options.onResourceDrop == "function" && this.options.onResourceDrop({ resourceId: String(t), cardId: String(e), card: i }), { ok: !0 });
+    return s && !i ? { ok: !1, reason: "no-card" } : i && i.acceptsResources === !1 ? { ok: !1, reason: "not-accepted" } : i && (i.chips || []).some((o) => String(o.id) === String(t)) ? { ok: !1, reason: "duplicate" } : (typeof this.options.onResourceDrop == "function" && this.options.onResourceDrop({ resourceId: String(t), cardId: String(e), card: i }), { ok: !0 });
   }
   /**
    * Conveniência: assume o `onCardMove` e o `onResourceDrop` de um DayBoard.
@@ -5443,11 +6765,11 @@ class ws {
     return t && t.options && (t.options.onCardMove = ({ cardId: e, columnKey: i }) => this.moveCard(e, i), t.options.onResourceDrop = ({ resourceId: e, cardId: i }) => this.dropResource(e, i)), this;
   }
 }
-const Xi = "dk-tree-resizer.width", xe = 420, $i = 260, Ji = 720;
-function ie(n) {
-  return !n || !y() ? null : typeof n != "string" ? n : /^[#.\[]/.test(n) ? document.querySelector(n) : document.getElementById(n);
+const Ms = "dk-tree-resizer.width", We = 420, Ds = 260, Ps = 720;
+function ge(a) {
+  return !a || !S() ? null : typeof a != "string" ? a : /^[#.\[]/.test(a) ? document.querySelector(a) : document.getElementById(a);
 }
-class Zi {
+class Os {
   /**
    * @param {Object} opts
    * @param {HTMLElement|string} opts.panel painel redimensionado
@@ -5461,7 +6783,7 @@ class Zi {
    */
   constructor(t) {
     const e = t || {};
-    this.panel = e.panel, this.handle = e.handle, this.onChange = e.onChange || null, this.storageKey = e.storageKey || Xi, this.defaultWidth = e.defaultWidth || xe, this.minWidth = e.minWidth || $i, this.maxWidth = e.maxWidth || Ji, this._painelEl = null, this._trilhoEl = null, this._arrastando = !1, this._inicioX = 0, this._inicioW = 0, this._onDown = this._onDown.bind(this), this._onMove = this._onMove.bind(this), this._onUp = this._onUp.bind(this), this._onReset = this._onReset.bind(this);
+    this.panel = e.panel, this.handle = e.handle, this.onChange = e.onChange || null, this.storageKey = e.storageKey || Ms, this.defaultWidth = e.defaultWidth || We, this.minWidth = e.minWidth || Ds, this.maxWidth = e.maxWidth || Ps, this._painelEl = null, this._trilhoEl = null, this._arrastando = !1, this._inicioX = 0, this._inicioW = 0, this._onDown = this._onDown.bind(this), this._onMove = this._onMove.bind(this), this._onUp = this._onUp.bind(this), this._onReset = this._onReset.bind(this);
   }
   _limitar(t) {
     const e = Math.floor(window.innerWidth * 0.65), i = Math.min(this.maxWidth, e > this.minWidth ? e : this.maxWidth);
@@ -5491,7 +6813,7 @@ class Zi {
    * @returns {number} largura aplicada (ou a salva, se os elementos nao existirem)
    */
   init() {
-    if (this._painelEl = ie(this.panel), this._trilhoEl = ie(this.handle), !this._painelEl || !this._trilhoEl)
+    if (this._painelEl = ge(this.panel), this._trilhoEl = ge(this.handle), !this._painelEl || !this._trilhoEl)
       return this._lerSalva();
     const t = this._aplicar(this._lerSalva());
     return this._trilhoEl.addEventListener("mousedown", this._onDown), this._trilhoEl.addEventListener("dblclick", this._onReset), t;
@@ -5514,50 +6836,50 @@ class Zi {
     t.preventDefault(), this._painelEl && this._persistir(this._aplicar(this.defaultWidth));
   }
 }
-Zi.DEFAULT_WIDTH = xe;
-const Qi = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i, ct = (n, t, e) => Math.max(t, Math.min(e, n));
-function I(n) {
-  return typeof n == "string" && Qi.test(n.trim());
+Os.DEFAULT_WIDTH = We;
+const Rs = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i, mt = (a, t, e) => Math.max(t, Math.min(e, a));
+function H(a) {
+  return typeof a == "string" && Rs.test(a.trim());
 }
-function se(n) {
-  if (!I(n))
+function me(a) {
+  if (!H(a))
     return null;
-  let t = n.trim().slice(1).toLowerCase();
+  let t = a.trim().slice(1).toLowerCase();
   return t.length === 3 && (t = t.split("").map((e) => e + e).join("")), "#" + t;
 }
-function Se(n) {
-  let t = String(n || "").trim().replace("#", "");
-  t.length === 3 && (t = t.split("").map((o) => o + o).join(""));
-  const e = parseInt(t.substring(0, 2), 16) || 0, i = parseInt(t.substring(2, 4), 16) || 0, s = parseInt(t.substring(4, 6), 16) || 0, a = t.length >= 8 ? (parseInt(t.substring(6, 8), 16) || 0) / 255 : 1;
-  return { r: e, g: i, b: s, a };
+function Xe(a) {
+  let t = String(a || "").trim().replace("#", "");
+  t.length === 3 && (t = t.split("").map((n) => n + n).join(""));
+  const e = parseInt(t.substring(0, 2), 16) || 0, i = parseInt(t.substring(2, 4), 16) || 0, s = parseInt(t.substring(4, 6), 16) || 0, o = t.length >= 8 ? (parseInt(t.substring(6, 8), 16) || 0) / 255 : 1;
+  return { r: e, g: i, b: s, a: o };
 }
-function Ee({ r: n, g: t, b: e, a: i = 1 }) {
-  const s = (o) => ct(Math.round(o), 0, 255).toString(16).padStart(2, "0");
-  let a = "#" + s(n) + s(t) + s(e);
-  return i < 0.999 && (a += s(ct(i, 0, 1) * 255)), a;
+function Ye({ r: a, g: t, b: e, a: i = 1 }) {
+  const s = (n) => mt(Math.round(n), 0, 255).toString(16).padStart(2, "0");
+  let o = "#" + s(a) + s(t) + s(e);
+  return i < 0.999 && (o += s(mt(i, 0, 1) * 255)), o;
 }
-function we({ r: n, g: t, b: e }) {
-  n /= 255, t /= 255, e /= 255;
-  const i = Math.max(n, t, e), s = Math.min(n, t, e), a = i - s;
-  let o = 0;
-  a !== 0 && (i === n ? o = (t - e) / a % 6 : i === t ? o = (e - n) / a + 2 : o = (n - t) / a + 4, o *= 60, o < 0 && (o += 360));
-  const r = i === 0 ? 0 : a / i;
-  return { h: o, s: r * 100, v: i * 100 };
+function $e({ r: a, g: t, b: e }) {
+  a /= 255, t /= 255, e /= 255;
+  const i = Math.max(a, t, e), s = Math.min(a, t, e), o = i - s;
+  let n = 0;
+  o !== 0 && (i === a ? n = (t - e) / o % 6 : i === t ? n = (e - a) / o + 2 : n = (a - t) / o + 4, n *= 60, n < 0 && (n += 360));
+  const r = i === 0 ? 0 : o / i;
+  return { h: n, s: r * 100, v: i * 100 };
 }
-function Te({ h: n, s: t, v: e }) {
-  n = (n % 360 + 360) % 360, t = ct(t, 0, 100) / 100, e = ct(e, 0, 100) / 100;
-  const i = e * t, s = i * (1 - Math.abs(n / 60 % 2 - 1)), a = e - i;
-  let o, r, l;
-  return n < 60 ? [o, r, l] = [i, s, 0] : n < 120 ? [o, r, l] = [s, i, 0] : n < 180 ? [o, r, l] = [0, i, s] : n < 240 ? [o, r, l] = [0, s, i] : n < 300 ? [o, r, l] = [s, 0, i] : [o, r, l] = [i, 0, s], { r: (o + a) * 255, g: (r + a) * 255, b: (l + a) * 255 };
+function Je({ h: a, s: t, v: e }) {
+  a = (a % 360 + 360) % 360, t = mt(t, 0, 100) / 100, e = mt(e, 0, 100) / 100;
+  const i = e * t, s = i * (1 - Math.abs(a / 60 % 2 - 1)), o = e - i;
+  let n, r, l;
+  return a < 60 ? [n, r, l] = [i, s, 0] : a < 120 ? [n, r, l] = [s, i, 0] : a < 180 ? [n, r, l] = [0, i, s] : a < 240 ? [n, r, l] = [0, s, i] : a < 300 ? [n, r, l] = [s, 0, i] : [n, r, l] = [i, 0, s], { r: (n + o) * 255, g: (r + o) * 255, b: (l + o) * 255 };
 }
-function Ts(n) {
-  const t = Se(n);
-  return { ...we(t), a: t.a };
+function eo(a) {
+  const t = Xe(a);
+  return { ...$e(t), a: t.a };
 }
-function ae({ h: n, s: t, v: e, a: i = 1 }) {
-  return Ee({ ...Te({ h: n, s: t, v: e }), a: i });
+function be({ h: a, s: t, v: e, a: i = 1 }) {
+  return Ye({ ...Je({ h: a, s: t, v: e }), a: i });
 }
-const ts = Object.freeze([
+const Fs = Object.freeze([
   "#0174c7",
   "#ff9d00",
   "#8b5cf6",
@@ -5574,20 +6896,20 @@ const ts = Object.freeze([
   "#10b981",
   "#ef4444",
   "#c026d3"
-]), Pt = "dk-color-picker-recent", Le = 16;
-function Ot() {
+]), Gt = "dk-color-picker-recent", Ze = 16;
+function Wt() {
   try {
     return typeof localStorage < "u" ? localStorage : null;
   } catch {
     return null;
   }
 }
-function Ae(n) {
-  const t = n || {}, e = (t.palette || ts).filter(I), i = t.maxRecent || Le, s = Ot();
+function Qe(a) {
+  const t = a || {}, e = (t.palette || Fs).filter(H), i = t.maxRecent || Ze, s = Wt();
   try {
-    const a = s ? s.getItem(t.storageKey || Pt) : null, o = a ? JSON.parse(a) : null;
-    if (Array.isArray(o)) {
-      const r = o.filter(I);
+    const o = s ? s.getItem(t.storageKey || Gt) : null, n = o ? JSON.parse(o) : null;
+    if (Array.isArray(n)) {
+      const r = n.filter(H);
       if (r.length > 0)
         return r.slice(0, i);
     }
@@ -5595,25 +6917,25 @@ function Ae(n) {
   }
   return e.slice(0, i);
 }
-function es(n, t) {
-  const e = t || {}, i = Ae(e);
-  if (!I(n))
+function Is(a, t) {
+  const e = t || {}, i = Qe(e);
+  if (!H(a))
     return i;
-  const s = se(n), a = [n.trim()].concat(i.filter((r) => se(r) !== s)).slice(0, e.maxRecent || Le), o = Ot();
+  const s = me(a), o = [a.trim()].concat(i.filter((r) => me(r) !== s)).slice(0, e.maxRecent || Ze), n = Wt();
   try {
-    o && o.setItem(e.storageKey || Pt, JSON.stringify(a));
+    n && n.setItem(e.storageKey || Gt, JSON.stringify(o));
   } catch {
   }
-  return a;
+  return o;
 }
-function Ls(n) {
-  const t = Ot();
+function io(a) {
+  const t = Wt();
   try {
-    t && t.removeItem(n && n.storageKey || Pt);
+    t && t.removeItem(a && a.storageKey || Gt);
   } catch {
   }
 }
-const kt = 260, F = 8, yt = 8, is = 340, xt = "#3b82f6", ss = {
+const At = 260, B = 8, Mt = 8, Ns = 340, Dt = "#3b82f6", Hs = {
   title: "Seletor de cor",
   saturation: "Saturação e brilho",
   hue: "Matiz",
@@ -5622,19 +6944,19 @@ const kt = 260, F = 8, yt = 8, is = 340, xt = "#3b82f6", ss = {
   eyedropper: "Conta-gotas",
   recent: "Últimas cores"
 };
-let R = null;
-const M = (n, t, e) => Math.max(t, Math.min(e, n));
-class As {
+let V = null;
+const F = (a, t, e) => Math.max(t, Math.min(e, a));
+class so {
   constructor() {
-    this.options = {}, this._el = null, this._hsv = { h: 0, s: 0, v: 0 }, this._alpha = 1, this._value = xt, this._initial = xt, this._recentOpen = !0, this._drag = null, this._onDocPointerDown = null, this._onKeyDown = null, this._onScrollResize = null;
+    this.options = {}, this._el = null, this._hsv = { h: 0, s: 0, v: 0 }, this._alpha = 1, this._value = Dt, this._initial = Dt, this._recentOpen = !0, this._drag = null, this._onDocPointerDown = null, this._onKeyDown = null, this._onScrollResize = null;
   }
   /** @param {ColorPickerOptions} options */
   open(t) {
-    if (!y())
+    if (!S())
       return;
-    this._teardown(!1), R && R !== this && R.close(), this.options = t || {}, this._texts = Object.assign({}, ss, this.options.texts || {});
-    const e = I(this.options.value) ? this.options.value.trim() : xt;
-    this._setFromHex(e), this._value = this._computeHex(), this._initial = this._value, this._recentOpen = !0, this._createEl(), this._sync(), this._renderRecent(), this._position(), this._wireGlobals(), R = this;
+    this._teardown(!1), V && V !== this && V.close(), this.options = t || {}, this._texts = Object.assign({}, Hs, this.options.texts || {});
+    const e = H(this.options.value) ? this.options.value.trim() : Dt;
+    this._setFromHex(e), this._value = this._computeHex(), this._initial = this._value, this._recentOpen = !0, this._createEl(), this._sync(), this._renderRecent(), this._position(), this._wireGlobals(), V = this;
   }
   /** Fecha e avisa `onClose(hex)` com a cor final. */
   close() {
@@ -5647,9 +6969,9 @@ class As {
   _teardown(t) {
     if (!this._el)
       return;
-    this._stopDrag(), document.removeEventListener("pointerdown", this._onDocPointerDown, !0), document.removeEventListener("keydown", this._onKeyDown), window.removeEventListener("scroll", this._onScrollResize, !0), window.removeEventListener("resize", this._onScrollResize), this._onDocPointerDown = this._onKeyDown = this._onScrollResize = null, this._el.parentElement && this._el.parentElement.removeChild(this._el), this._el = null, R === this && (R = null);
+    this._stopDrag(), document.removeEventListener("pointerdown", this._onDocPointerDown, !0), document.removeEventListener("keydown", this._onKeyDown), window.removeEventListener("scroll", this._onScrollResize, !0), window.removeEventListener("resize", this._onScrollResize), this._onDocPointerDown = this._onKeyDown = this._onScrollResize = null, this._el.parentElement && this._el.parentElement.removeChild(this._el), this._el = null, V === this && (V = null);
     const e = this._value;
-    e !== this._initial && this.options.showRecent !== !1 && es(e, this._paletteOpts()), t && typeof this.options.onClose == "function" && this.options.onClose(e);
+    e !== this._initial && this.options.showRecent !== !1 && Is(e, this._paletteOpts()), t && typeof this.options.onClose == "function" && this.options.onClose(e);
   }
   /** @returns {boolean} */
   isOpen() {
@@ -5675,11 +6997,11 @@ class As {
     };
   }
   _setFromHex(t) {
-    const e = Se(t);
-    this._hsv = we(e), this._alpha = this._alphaEnabled() ? e.a : 1;
+    const e = Xe(t);
+    this._hsv = $e(e), this._alpha = this._alphaEnabled() ? e.a : 1;
   }
   _computeHex() {
-    return ae({ ...this._hsv, a: this._alphaEnabled() ? this._alpha : 1 });
+    return be({ ...this._hsv, a: this._alphaEnabled() ? this._alpha : 1 });
   }
   /** Recalcula o hex, atualiza a UI e avisa o host se a cor mudou. */
   _commit(t) {
@@ -5698,20 +7020,20 @@ class As {
   _sync({ hex: t = !0, opacity: e = !0 } = {}) {
     if (!this._el)
       return;
-    const { h: i, s, v: a } = this._hsv, o = Te(this._hsv), r = Ee({ ...o, a: 1 }), l = ae({ h: i, s: 100, v: 100 }), c = Math.round(o.r) + "," + Math.round(o.g) + "," + Math.round(o.b), d = this._q('[data-action="sv"]');
-    d.style.backgroundColor = l, d.setAttribute("aria-valuetext", Math.round(s) + "% / " + Math.round(a) + "%");
-    const f = d.firstChild;
-    f.style.left = s + "%", f.style.top = 100 - a + "%", f.style.backgroundColor = r;
-    const _ = this._q('[data-action="hue"]');
-    _.setAttribute("aria-valuenow", String(Math.round(i))), _.lastChild.style.left = i / 360 * 100 + "%", _.lastChild.style.backgroundColor = l;
-    const b = this._q('[data-action="alpha"]');
-    b && (b.setAttribute("aria-valuenow", String(Math.round(this._alpha * 100))), b.firstChild.style.background = "linear-gradient(to right, rgba(" + c + ",0), " + r + ")", b.lastChild.style.left = this._alpha * 100 + "%", b.lastChild.style.backgroundColor = "rgba(" + c + "," + this._alpha + ")"), t && (this._q('[data-field="hex"]').value = this._computeHex());
-    const v = this._q('[data-field="opacity"]');
-    v && e && (v.value = Math.round(this._alpha * 100) + "%");
+    const { h: i, s, v: o } = this._hsv, n = Je(this._hsv), r = Ye({ ...n, a: 1 }), l = be({ h: i, s: 100, v: 100 }), d = Math.round(n.r) + "," + Math.round(n.g) + "," + Math.round(n.b), c = this._q('[data-action="sv"]');
+    c.style.backgroundColor = l, c.setAttribute("aria-valuetext", Math.round(s) + "% / " + Math.round(o) + "%");
+    const p = c.firstChild;
+    p.style.left = s + "%", p.style.top = 100 - o + "%", p.style.backgroundColor = r;
+    const f = this._q('[data-action="hue"]');
+    f.setAttribute("aria-valuenow", String(Math.round(i))), f.lastChild.style.left = i / 360 * 100 + "%", f.lastChild.style.backgroundColor = l;
+    const m = this._q('[data-action="alpha"]');
+    m && (m.setAttribute("aria-valuenow", String(Math.round(this._alpha * 100))), m.firstChild.style.background = "linear-gradient(to right, rgba(" + d + ",0), " + r + ")", m.lastChild.style.left = this._alpha * 100 + "%", m.lastChild.style.backgroundColor = "rgba(" + d + "," + this._alpha + ")"), t && (this._q('[data-field="hex"]').value = this._computeHex());
+    const b = this._q('[data-field="opacity"]');
+    b && e && (b.value = Math.round(this._alpha * 100) + "%");
   }
   _renderRecent() {
     const t = this._q('[data-role="recent"]');
-    t && (t.innerHTML = Ae(this._paletteOpts()).map((e) => '<button type="button" class="dk-color-picker-swatch" data-color="' + h(e) + '" title="' + h(e) + '" aria-label="' + h(e) + '"><span style="background-color:' + h(e) + '"></span></button>').join(""));
+    t && (t.innerHTML = Qe(this._paletteOpts()).map((e) => '<button type="button" class="dk-color-picker-swatch" data-color="' + h(e) + '" title="' + h(e) + '" aria-label="' + h(e) + '"><span style="background-color:' + h(e) + '"></span></button>').join(""));
   }
   /* ------------------------------------------------------------ eventos */
   _wireLocal() {
@@ -5729,7 +7051,7 @@ class As {
   }
   _applyHexInput(t) {
     let e = t.value.trim();
-    if (e && e[0] !== "#" && (e = "#" + e), !I(e)) {
+    if (e && e[0] !== "#" && (e = "#" + e), !H(e)) {
       t.value = this._computeHex();
       return;
     }
@@ -5741,12 +7063,12 @@ class As {
       t.value = Math.round(this._alpha * 100) + "%";
       return;
     }
-    this._alpha = M(e, 0, 100) / 100, this._commit();
+    this._alpha = F(e, 0, 100) / 100, this._commit();
   }
   async _pickFromScreen() {
     try {
       const t = await new window.EyeDropper().open();
-      this._el && t && I(t.sRGBHex) && (this._setFromHex(t.sRGBHex), this._alpha = 1, this._commit());
+      this._el && t && H(t.sRGBHex) && (this._setFromHex(t.sRGBHex), this._alpha = 1, this._commit());
     } catch {
     }
   }
@@ -5760,24 +7082,24 @@ class As {
     t.preventDefault();
     const s = t.shiftKey;
     if (e === "sv") {
-      const a = s ? 10 : 1;
-      this._hsv.s = M(this._hsv.s + i[0] * a, 0, 100), this._hsv.v = M(this._hsv.v + i[1] * a, 0, 100);
+      const o = s ? 10 : 1;
+      this._hsv.s = F(this._hsv.s + i[0] * o, 0, 100), this._hsv.v = F(this._hsv.v + i[1] * o, 0, 100);
     } else if (e === "hue") {
-      const a = (i[0] || i[1]) * (s ? 10 : 1);
-      this._hsv.h = M(this._hsv.h + a, 0, 360);
+      const o = (i[0] || i[1]) * (s ? 10 : 1);
+      this._hsv.h = F(this._hsv.h + o, 0, 360);
     } else {
-      const a = (i[0] || i[1]) * (s ? 0.1 : 0.01);
-      this._alpha = Math.round(M(this._alpha + a, 0, 1) * 100) / 100;
+      const o = (i[0] || i[1]) * (s ? 0.1 : 0.01);
+      this._alpha = Math.round(F(this._alpha + o, 0, 1) * 100) / 100;
     }
     this._commit();
   }
   _startDrag(t, e) {
     this._stopDrag();
-    const i = t.dataset.action, s = (o) => {
-      const r = t.getBoundingClientRect(), l = r.width ? M((o.clientX - r.left) / r.width, 0, 1) : 0, c = r.height ? M((o.clientY - r.top) / r.height, 0, 1) : 0;
-      i === "sv" ? (this._hsv.s = l * 100, this._hsv.v = (1 - c) * 100) : i === "hue" ? this._hsv.h = l * 360 : this._alpha = Math.round(l * 100) / 100, this._commit();
-    }, a = () => this._stopDrag();
-    this._drag = { move: s, up: a }, document.addEventListener("pointermove", s), document.addEventListener("pointerup", a), document.addEventListener("pointercancel", a), s(e);
+    const i = t.dataset.action, s = (n) => {
+      const r = t.getBoundingClientRect(), l = r.width ? F((n.clientX - r.left) / r.width, 0, 1) : 0, d = r.height ? F((n.clientY - r.top) / r.height, 0, 1) : 0;
+      i === "sv" ? (this._hsv.s = l * 100, this._hsv.v = (1 - d) * 100) : i === "hue" ? this._hsv.h = l * 360 : this._alpha = Math.round(l * 100) / 100, this._commit();
+    }, o = () => this._stopDrag();
+    this._drag = { move: s, up: o }, document.addEventListener("pointermove", s), document.addEventListener("pointerup", o), document.addEventListener("pointercancel", o), s(e);
   }
   _stopDrag() {
     this._drag && (document.removeEventListener("pointermove", this._drag.move), document.removeEventListener("pointerup", this._drag.up), document.removeEventListener("pointercancel", this._drag.up), this._drag = null);
@@ -5794,86 +7116,95 @@ class As {
   _position() {
     if (!this._el || !this.options.anchorEl)
       return;
-    const t = this.options.anchorEl.getBoundingClientRect(), e = window.innerWidth, i = window.innerHeight, s = this._el.offsetHeight || is;
-    let a = t.left;
-    a + kt > e - F && (a = e - kt - F), a = Math.max(F, a);
-    let o = t.bottom + yt;
-    o + s > i - F && t.top - yt - s >= F && (o = t.top - yt - s), o = Math.max(F, o), this._el.style.width = kt + "px", this._el.style.left = a + "px", this._el.style.top = o + "px";
+    const t = this.options.anchorEl.getBoundingClientRect(), e = window.innerWidth, i = window.innerHeight, s = this._el.offsetHeight || Ns;
+    let o = t.left;
+    o + At > e - B && (o = e - At - B), o = Math.max(B, o);
+    let n = t.bottom + Mt;
+    n + s > i - B && t.top - Mt - s >= B && (n = t.top - Mt - s), n = Math.max(B, n), this._el.style.width = At + "px", this._el.style.left = o + "px", this._el.style.top = n + "px";
   }
 }
-const Cs = "0.1.5";
+const oo = "0.2.0";
 export {
-  He as BADGE_VARIANTS,
-  As as ColorPicker,
-  Ye as ColumnFilter,
-  ls as ConfirmDialog,
-  dt as CustomSelect,
-  ts as DEFAULT_COLOR_PALETTE,
-  Pt as DEFAULT_RECENT_STORAGE_KEY,
-  si as DataGrid,
-  q as DatePicker,
-  Es as DayBoard,
-  ws as DayBoardDragDrop,
-  lt as DynamicFields,
-  Mi as DynamicPanel,
-  ri as FIELD_LAYOUT_PROPERTIES,
-  $e as FILE_TYPE_ICONS,
-  gt as FILTER_CONDITIONS,
-  fs as FieldLayoutEditor,
-  pe as FileGallery,
-  ti as FilterPanel,
-  gs as FormToolbar,
-  ps as GridColumnConfig,
-  _s as GridToolbar,
-  st as ICONS,
-  Xe as IMAGE_TYPES,
-  ds as InfoCard,
-  it as LazySections,
-  us as MultiSelect,
-  cs as Pagination,
-  ks as PlanningTimeline,
-  ys as PlanningTimelineDragDrop,
-  xs as ResourceSchedule,
-  Ss as ResourceScheduleDragDrop,
-  Ge as SearchModal,
-  ns as Toast,
-  rs as Tooltip,
-  bs as Tree,
-  vs as TreeDragDrop,
-  Zi as TreeResizer,
-  Fi as TreeStructure,
-  Cs as VERSION,
-  qi as addDays,
-  es as addRecentColor,
-  Ls as clearRecentColors,
-  D as closeAllSelects,
-  ki as defaultDescriptionField,
-  Lt as diffDays,
+  di as BADGE_VARIANTS,
+  so as ColorPicker,
+  vi as ColumnFilter,
+  Te as ConfirmDialog,
+  ps as CrudScreen,
+  bt as CustomSelect,
+  Fs as DEFAULT_COLOR_PALETTE,
+  Gt as DEFAULT_RECENT_STORAGE_KEY,
+  Kt as DataGrid,
+  z as DatePicker,
+  Qs as DayBoard,
+  to as DayBoardDragDrop,
+  X as DynamicFields,
+  Be as DynamicPanel,
+  Di as FIELD_LAYOUT_PROPERTIES,
+  ki as FILE_TYPE_ICONS,
+  Et as FILTER_CONDITIONS,
+  le as FieldLayoutEditor,
+  Le as FileGallery,
+  Me as FilterPanel,
+  Oe as FormToolbar,
+  Mi as GridColumnConfig,
+  Us as GridToolbar,
+  ht as ICONS,
+  yi as IMAGE_TYPES,
+  js as InfoCard,
+  ts as LAYOUT_FIELD_PROPERTIES,
+  dt as LazySections,
+  ze as LinkedTabs,
+  zs as MultiSelect,
+  ri as Pagination,
+  Ys as PlanningTimeline,
+  $s as PlanningTimelineDragDrop,
+  Js as ResourceSchedule,
+  Zs as ResourceScheduleDragDrop,
+  jt as SearchModal,
+  ut as Toast,
+  Vs as Tooltip,
+  Ws as Tree,
+  Xs as TreeDragDrop,
+  Os as TreeResizer,
+  gs as TreeStructure,
+  oo as VERSION,
+  ys as addDays,
+  Is as addRecentColor,
+  io as clearRecentColors,
+  R as closeAllSelects,
+  ns as createLocalStore,
+  Fe as defaultDescriptionField,
+  qt as diffDays,
   h as escapeAttr,
   u as escapeHtml,
-  wi as formatDisplayDate,
-  Ae as getRecentColors,
-  vt as groupFields,
-  Ts as hexToHsv,
-  Se as hexToRgba,
-  ae as hsvToHex,
-  Te as hsvToRgb,
+  Ne as formatDisplayDate,
+  Qe as getRecentColors,
+  ct as groupFields,
+  eo as hexToHsv,
+  Xe as hexToRgba,
+  be as hsvToHex,
+  Je as hsvToRgb,
   g as iconSvg,
-  I as isValidHex,
-  se as normalizeHex,
-  te as normalizeLayout,
-  as as registerIcon,
-  hs as renderBadge,
-  Ai as renderDynamicField,
-  Ci as renderDynamicFields,
-  gi as renderFormToolbarLeft,
-  mi as renderFormToolbarMenu,
-  bi as renderFormToolbarRight,
-  os as renderIcons,
-  we as rgbToHsv,
-  Ee as rgbaToHex,
-  Me as toastDismiss,
-  B as toastShow,
-  ms as wireDynamicFields
+  M as isTruthyFlag,
+  H as isValidHex,
+  it as mergeSchemaLayout,
+  me as normalizeHex,
+  Ft as normalizeLayout,
+  is as normalizeSchema,
+  qs as registerIcon,
+  Ks as renderBadge,
+  $i as renderDynamicField,
+  Ji as renderDynamicFields,
+  Bi as renderFormToolbarLeft,
+  Vi as renderFormToolbarMenu,
+  ji as renderFormToolbarRight,
+  Bs as renderIcons,
+  $e as rgbToHsv,
+  Ye as rgbaToHex,
+  fe as toLayoutOverrides,
+  ii as toastDismiss,
+  U as toastShow,
+  Ve as validateRequired,
+  Gs as wireDynamicFields
 };
 //# sourceMappingURL=dev-kit-ui.js.map
