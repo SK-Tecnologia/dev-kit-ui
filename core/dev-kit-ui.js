@@ -1,0 +1,5835 @@
+function u(r) {
+  const t = document.createElement("div");
+  return t.textContent = r == null ? "" : String(r), t.innerHTML;
+}
+function d(r) {
+  return (r == null ? "" : String(r)).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function x() {
+  return typeof window < "u" && typeof document < "u";
+}
+const st = {
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  "alert-circle": '<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+  "alert-triangle": '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  "help-circle": '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  "chevron-left": '<path d="m15 18-6-6 6-6"/>',
+  "chevron-right": '<path d="m9 18 6-6-6-6"/>',
+  "chevron-down": '<path d="m6 9 6 6 6-6"/>',
+  "chevron-up": '<path d="m18 15-6-6-6 6"/>',
+  "arrow-left": '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  "arrow-up": '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+  "arrow-down": '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+  eye: '<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>',
+  "eye-off": '<path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M14.08 14.08a3 3 0 1 1-4.16-4.16"/><path d="m2 2 20 20"/>',
+  pipette: '<path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  "trash-2": '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>',
+  "refresh-cw": '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  "more-vertical": '<circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>',
+  printer: '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V2h12v7"/><rect width="12" height="8" x="6" y="14" rx="1"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  save: '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
+  "clipboard-list": '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+  filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+  "file-text": '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
+  table: '<path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/>',
+  code: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+  "check-circle": '<path d="M21.8 10A10 10 0 1 1 17 3.3"/><path d="m9 11 3 3L22 4"/>',
+  image: '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+  "chevrons-up": '<path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/>',
+  "chevrons-up-down": '<path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>',
+  "chevrons-down": '<path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/>',
+  "chevrons-left": '<path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/>',
+  "chevrons-right": '<path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/>',
+  "rotate-ccw": '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  "skip-back": '<polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/>',
+  "skip-forward": '<polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/>',
+  "file-plus": '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="M9 15h6"/>',
+  // Icones comuns em telas de cadastro/planejamento (lacuna L7 da migracao).
+  locate: '<line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  // Preenchido: o fill no proprio elemento vence o `fill: none` herdado do .dk-icon.
+  "star-filled": '<polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+  "id-card": '<path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  "message-square": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  "message-square-more": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/>',
+  banknote: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+  // Grade 2x2 (Lucide `layout-grid`), o equivalente visual do `grid-outline` do Ionicons.
+  grid: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>'
+}, Te = {
+  "chevron-back": "chevron-left",
+  "chevron-forward": "chevron-right",
+  "chevron-down-outline": "chevron-down",
+  close: "x",
+  "close-outline": "x",
+  checkmark: "check",
+  "checkmark-outline": "check",
+  "search-outline": "search",
+  "calendar-outline": "calendar",
+  time: "clock",
+  "time-outline": "clock",
+  "information-circle-outline": "info",
+  "warning-outline": "alert-triangle",
+  "alert-circle-outline": "alert-circle",
+  "add-outline": "plus",
+  "trash-outline": "trash-2",
+  "settings-outline": "settings",
+  "ellipsis-vertical": "more-vertical",
+  "print-outline": "printer",
+  "download-outline": "download",
+  "funnel-outline": "filter",
+  "document-text-outline": "file-text",
+  "list-outline": "clipboard-list",
+  // Sinonimos Lucide/descritivos dos icones acima.
+  people: "users",
+  construct: "wrench",
+  chatbox: "message-square",
+  cash: "banknote",
+  "layout-grid": "grid",
+  // Nomes Ionicons gravados em layouts de tela (abas, cards).
+  "locate-outline": "locate",
+  "people-outline": "users",
+  "star-outline": "star",
+  "layers-outline": "layers",
+  "id-card-outline": "id-card",
+  "construct-outline": "wrench",
+  "chatbox-outline": "message-square",
+  "chatbox-ellipses-outline": "message-square-more",
+  "cash-outline": "banknote",
+  "grid-outline": "grid"
+};
+function es(r, t) {
+  st[r] = t;
+}
+function Le(r) {
+  if (!r)
+    return null;
+  if (st[r])
+    return r;
+  const t = Te[r];
+  return t && st[t] ? t : null;
+}
+function g(r, t) {
+  const e = Le(r);
+  if (!e)
+    return "";
+  const i = t || {}, s = i.className != null ? i.className : i.classe, a = i.size != null ? i.size : i.tamanho, o = s ? "dk-icon " + d(s) : "dk-icon";
+  let n = "";
+  if (a != null && a !== "") {
+    const l = typeof a == "number" ? a + "px" : String(a).trim();
+    l && !/[;:{}"'<>\\]/.test(l) && (n = ' style="width:' + d(l) + ";height:" + d(l) + '"');
+  }
+  return '<svg class="' + o + '" viewBox="0 0 24 24" aria-hidden="true"' + n + ">" + st[e] + "</svg>";
+}
+function is(r) {
+  (r || document).querySelectorAll("[data-dk-icon],[data-lucide],ion-icon[name]").forEach((i) => {
+    const s = i.getAttribute("data-dk-icon") || i.getAttribute("data-lucide") || i.getAttribute("name"), a = g(s, { className: i.getAttribute("class") || "" });
+    a && (i.outerHTML = a);
+  });
+}
+const xt = "dk-toast", It = {
+  success: { cls: "dk-toast--success", icon: "check" },
+  error: { cls: "dk-toast--error", icon: "alert-circle" },
+  warning: { cls: "dk-toast--warning", icon: "alert-triangle" },
+  info: { cls: "dk-toast--info", icon: "info" }
+};
+let O = null, tt = null;
+function Et(r) {
+  !r || !document.body.contains(r) || (O && (clearTimeout(O), O = null), r.classList.add("dk-toast--leave"), tt = setTimeout(() => {
+    r.parentElement && r.parentElement.removeChild(r);
+  }, 400));
+}
+function B(r, t, e, i) {
+  if (!x())
+    return;
+  const s = i || {}, a = document.getElementById(xt);
+  a && a.remove(), O && (clearTimeout(O), O = null), tt && (clearTimeout(tt), tt = null);
+  const o = It[r] || It.info, n = s.icon || o.icon, l = r === "error" || r === "warning", c = document.createElement("div");
+  if (c.id = xt, c.className = "dk-toast dk-toast--enter " + o.cls, c.setAttribute("role", r === "error" ? "alert" : "status"), c.innerHTML = '<div class="dk-toast-icon" aria-hidden="true">' + g(n) + '</div><div class="dk-toast-body"><h4 class="dk-toast-title">' + u(t) + '</h4><p class="dk-toast-msg">' + u(e) + '</p></div><button type="button" class="dk-toast-close" aria-label="Fechar">' + g("x") + "</button>", document.body.appendChild(c), c.querySelector(".dk-toast-close").addEventListener("click", () => Et(c)), requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      c.classList.remove("dk-toast--enter");
+    });
+  }), s.durationMs === 0)
+    return;
+  const h = typeof s.durationMs == "number" && s.durationMs > 0 ? s.durationMs : l ? 8e3 : 3600;
+  O = setTimeout(() => Et(c), h);
+}
+function Ae() {
+  x() && Et(
+    /** @type {HTMLElement} */
+    document.getElementById(xt)
+  );
+}
+const ss = {
+  show: B,
+  dismiss: Ae,
+  /** @param {string} title @param {string} message @param {{icon?: string, durationMs?: number}=} opts */
+  success: (r, t, e) => B("success", r, t, e),
+  /** @param {string} title @param {string} message @param {{icon?: string, durationMs?: number}=} opts */
+  error: (r, t, e) => B("error", r, t, e),
+  /** @param {string} title @param {string} message @param {{icon?: string, durationMs?: number}=} opts */
+  warning: (r, t, e) => B("warning", r, t, e),
+  /** @param {string} title @param {string} message @param {{icon?: string, durationMs?: number}=} opts */
+  info: (r, t, e) => B("info", r, t, e)
+}, Lt = "data-dk-tooltip", K = 14, ie = 1500;
+let at = !1, At = ie, E = null, C = null, N = null, ot = null;
+function se() {
+  return E || (E = document.createElement("div"), E.className = "dk-tooltip", E.setAttribute("role", "tooltip"), document.body.appendChild(E), E);
+}
+function ae(r) {
+  const t = se();
+  let e = r.clientX + K, i = r.clientY + K;
+  const s = t.getBoundingClientRect();
+  e + s.width > window.innerWidth - 8 && (e = r.clientX - s.width - K), i + s.height > window.innerHeight - 8 && (i = r.clientY - s.height - K), t.style.left = Math.max(4, e) + "px", t.style.top = Math.max(4, i) + "px";
+}
+function oe(r) {
+  ot = r, ae(r);
+}
+function ne() {
+  N && (clearTimeout(N), N = null);
+}
+function z() {
+  ne(), E && E.classList.remove("dk-tooltip--visible"), C = null, document.removeEventListener("mousemove", oe);
+}
+function Ce(r) {
+  N = null;
+  const t = r.getAttribute(Lt);
+  if (!t || !ot)
+    return;
+  const e = se();
+  e.textContent = t, e.classList.add("dk-tooltip--visible"), ae(ot), document.addEventListener("mousemove", oe);
+}
+function re(r) {
+  const t = r.target.closest ? r.target.closest("[" + Lt + "]") : null;
+  !t || t === C || (C = t, ot = r, ne(), N = setTimeout(() => Ce(t), At));
+}
+function le(r) {
+  if (!C || (r.target.closest ? r.target.closest("[" + Lt + "]") : null) !== C)
+    return;
+  const e = r.relatedTarget;
+  e && typeof C.contains == "function" && C.contains(e) || z();
+}
+function nt() {
+  (N || C) && z();
+}
+function De(r) {
+  x() && (r && typeof r.delayMs == "number" && (At = r.delayMs), !at && (at = !0, document.addEventListener("mouseover", re, !0), document.addEventListener("mouseout", le, !0), document.addEventListener("mousedown", nt, !0), document.addEventListener("focus", nt, !0), document.addEventListener("scroll", z, !0)));
+}
+function Me() {
+  !x() || !at || (at = !1, z(), document.removeEventListener("mouseover", re, !0), document.removeEventListener("mouseout", le, !0), document.removeEventListener("mousedown", nt, !0), document.removeEventListener("focus", nt, !0), document.removeEventListener("scroll", z, !0), E && E.parentElement && E.parentElement.removeChild(E), E = null, At = ie);
+}
+const as = { init: De, destroy: Me };
+let Pe = 0;
+const V = [];
+class os {
+  constructor() {
+    this.overlay = null, this.content = null, this.titleEl = null, this.messageEl = null, this.iconWrap = null, this.btnCancel = null, this.btnConfirm = null, this._fechar = null, this._ensureDom();
+  }
+  _ensureDom() {
+    if (!x())
+      return;
+    if (this.overlay) {
+      this.overlay.isConnected || document.body.appendChild(this.overlay);
+      return;
+    }
+    const t = document.createElement("div");
+    t.id = "dk-confirm-dialog-" + ++Pe, t.className = "dk-confirm-overlay dk-hidden", t.setAttribute("data-dk-confirm-dialog", ""), t.innerHTML = '<div class="dk-confirm-card" role="dialog" aria-modal="true" aria-labelledby="' + t.id + '-title"><div class="dk-confirm-body"><div class="dk-confirm-icon">' + g("help-circle") + '</div><h3 class="dk-confirm-title" id="' + t.id + '-title">Confirmação</h3><p class="dk-confirm-message"></p></div><div class="dk-confirm-actions"><button type="button" class="dk-confirm-btn dk-confirm-btn-ghost" data-action="cancel">Cancelar</button><button type="button" class="dk-confirm-btn dk-confirm-btn-primary" data-action="confirm">Confirmar</button></div></div>', document.body.appendChild(t), this.overlay = t, this.content = t.querySelector(".dk-confirm-card"), this.titleEl = t.querySelector(".dk-confirm-title"), this.messageEl = t.querySelector(".dk-confirm-message"), this.iconWrap = t.querySelector(".dk-confirm-icon"), this.btnCancel = t.querySelector('[data-action="cancel"]'), this.btnConfirm = t.querySelector('[data-action="confirm"]');
+  }
+  /**
+   * @param {'danger'|'warning'|'info'} type
+   * @returns {{icon: string, iconClass: string, confirmClass: string}}
+   */
+  _tema(t) {
+    return t === "danger" ? {
+      icon: "alert-triangle",
+      iconClass: "dk-confirm-icon--danger",
+      confirmClass: "dk-confirm-btn-danger"
+    } : t === "info" ? {
+      icon: "info",
+      iconClass: "dk-confirm-icon--info",
+      confirmClass: "dk-confirm-btn-primary"
+    } : {
+      icon: "help-circle",
+      iconClass: "dk-confirm-icon--warning",
+      confirmClass: "dk-confirm-btn-primary"
+    };
+  }
+  _setIcon(t) {
+    this.iconWrap && (this.iconWrap.innerHTML = g(t));
+  }
+  /**
+   * @param {ConfirmDialogOptions=} options
+   * @returns {Promise<boolean>}
+   */
+  open(t) {
+    const e = t || {};
+    return this._fechar && this._fechar(!1), this._ensureDom(), this.overlay ? (this.overlay.nextSibling && document.body.appendChild(this.overlay), new Promise((i) => {
+      const s = this._tema(e.type || "warning"), a = !!e.onlyOk;
+      this.titleEl.textContent = e.title || "Confirmação", this.messageEl.textContent = e.message || "", this.btnConfirm.textContent = e.confirmText || (a ? "Entendi" : "Confirmar"), this.btnCancel.textContent = e.cancelText || "Cancelar", this.iconWrap.className = "dk-confirm-icon " + s.iconClass, this._setIcon(s.icon), this.btnConfirm.className = "dk-confirm-btn " + s.confirmClass, this.btnCancel.classList.toggle("dk-hidden", a);
+      const o = (f) => {
+        this._fechar = null;
+        const _ = V.indexOf(this);
+        _ !== -1 && V.splice(_, 1), this.overlay.classList.add("dk-hidden"), this.btnConfirm.removeEventListener("click", n), this.btnCancel.removeEventListener("click", l), this.overlay.removeEventListener("click", c), document.removeEventListener("keydown", h, !0), i(f);
+      }, n = () => o(!0), l = () => o(!1), c = (f) => {
+        f.target === this.overlay && o(a);
+      }, h = (f) => {
+        f.key !== "Escape" || V[V.length - 1] !== this || (f.preventDefault(), f.stopImmediatePropagation(), o(a));
+      };
+      this._fechar = o, V.push(this), this.btnConfirm.addEventListener("click", n), this.btnCancel.addEventListener("click", l), this.overlay.addEventListener("click", c), document.addEventListener("keydown", h, !0), this.overlay.classList.remove("dk-hidden"), this.btnConfirm.focus();
+    })) : Promise.resolve(!1);
+  }
+  /**
+   * Fecha o dialogo aberto por esta instancia, resolvendo a Promise de
+   * open() com `false` (como "cancelar"). Seguro sem dialogo aberto.
+   */
+  close() {
+    this._fechar && this._fechar(!1);
+  }
+  /** @returns {boolean} */
+  isOpen() {
+    return !!this._fechar;
+  }
+  /**
+   * Fecha (resolvendo false) e remove o overlay DESTA instancia do body. Um
+   * open() depois recria o DOM; outras instancias nao sao afetadas.
+   */
+  destroy() {
+    this.close(), this.overlay && this.overlay.parentElement && this.overlay.parentElement.removeChild(this.overlay), this.overlay = null, this.content = null, this.titleEl = null, this.messageEl = null, this.iconWrap = null, this.btnCancel = null, this.btnConfirm = null;
+  }
+}
+const dt = [10, 20, 50, 100];
+class ns {
+  /** @param {PaginationOptions=} options */
+  constructor(t) {
+    this.options = t || {}, this._containerLigado = null, this._onClick = null, this._onChange = null;
+  }
+  /** @param {HTMLElement} containerEl */
+  mount(t) {
+    if (!t)
+      return;
+    const e = this._total();
+    if (e <= this._pageSize() && e <= this._menorTamanho()) {
+      t.innerHTML = "";
+      return;
+    }
+    t.innerHTML = this._renderHTML(), this._wireEvents(t);
+  }
+  _tamanhos() {
+    const t = this.options.pageSizes;
+    return Array.isArray(t) && t.length ? t : dt;
+  }
+  _menorTamanho() {
+    return Math.min(...this._tamanhos());
+  }
+  _pagina() {
+    return this.options.page || 1;
+  }
+  _pageSize() {
+    return this.options.pageSize || dt[1];
+  }
+  _total() {
+    return this.options.total || 0;
+  }
+  _totalPaginas() {
+    return Math.max(1, Math.ceil(this._total() / this._pageSize()));
+  }
+  _renderHTML() {
+    const t = this._pagina(), e = this._pageSize(), i = this._total(), s = this._totalPaginas(), a = i === 0 ? 0 : (t - 1) * e + 1, o = Math.min(t * e, i), n = i <= e, l = this._tamanhos().map(
+      (f) => '<option value="' + f + '"' + (f === e ? " selected" : "") + ">" + f + "/página</option>"
+    ).join(""), c = '<span class="dk-pagination-info">' + a + "–" + o + " de " + i + "</span>", h = n ? c : '<button type="button" class="dk-pagination-btn" data-action="prev"' + (t <= 1 ? " disabled" : "") + ">" + g("chevron-left") + "<span>anterior</span></button>" + c + '<button type="button" class="dk-pagination-btn" data-action="next"' + (t >= s ? " disabled" : "") + "><span>próximo</span>" + g("chevron-right") + "</button>";
+    return '<div class="dk-pagination' + (n ? " dk-pagination--single-page" : "") + '">' + h + '<select class="dk-form-input dk-pagination-size" data-action="size" aria-label="Registros por página">' + l + "</select></div>";
+  }
+  /**
+   * Delegacao no container: os listeners ficam no proprio container (que
+   * sobrevive ao innerHTML dos filhos ser refeito a cada mount), por isso
+   * sao ligados uma unica vez.
+   */
+  _wireEvents(t) {
+    this._containerLigado !== t && (this.destroy(), this._containerLigado = t, this._onClick = (e) => {
+      const i = e.target.closest("[data-action]");
+      if (!i || i.tagName === "SELECT")
+        return;
+      const s = i.getAttribute("data-action");
+      s === "prev" && this._pagina() > 1 && this._disparar(this._pagina() - 1, this._pageSize()), s === "next" && this._pagina() < this._totalPaginas() && this._disparar(this._pagina() + 1, this._pageSize());
+    }, this._onChange = (e) => {
+      const i = e.target.closest('[data-action="size"]');
+      i && this._disparar(1, parseInt(i.value, 10) || dt[1]);
+    }, t.addEventListener("click", this._onClick), t.addEventListener("change", this._onChange));
+  }
+  /** Solta os listeners do container. Idempotente. */
+  destroy() {
+    const t = this._containerLigado;
+    t && this._onClick && (t.removeEventListener("click", this._onClick), t.removeEventListener("change", this._onChange)), this._onClick = null, this._onChange = null, this._containerLigado = null;
+  }
+  _disparar(t, e) {
+    this.options.page = t, this.options.pageSize = e, typeof this.options.onPageChange == "function" && this.options.onPageChange({ page: t, pageSize: e });
+  }
+}
+const Oe = "Nenhuma informação.";
+class rs {
+  /** @param {InfoCardOptions=} options */
+  constructor(t) {
+    this.options = Object.assign({}, t), this.container = null;
+  }
+  /**
+   * Desenha o card no container (o card ocupa o container inteiro - quem
+   * chama decide o wrapper/gap entre varios cards empilhados). Chamar de novo
+   * substitui o conteudo; sem argumento, redesenha no container atual.
+   * @param {HTMLElement=} containerEl
+   */
+  mount(t) {
+    if (t && (this.container = t), !this.container)
+      return;
+    const e = this.options || {}, i = e.icon ? g(e.icon, { classe: "dk-info-card-icon" }) : "", s = e.emptyText == null ? Oe : e.emptyText;
+    this.container.innerHTML = '<div class="dk-info-card"><div class="dk-info-card-header"><h3 class="dk-info-card-title">' + i + "<span>" + u(e.title) + "</span></h3>" + (e.actionsHtml ? '<div class="dk-info-card-actions">' + e.actionsHtml + "</div>" : "") + '</div><div class="dk-info-card-body" data-empty-text="' + d(s) + '">' + (e.bodyHtml || "") + "</div></div>";
+  }
+  /** Limpa o container. */
+  destroy() {
+    this.container && (this.container.innerHTML = ""), this.container = null;
+  }
+}
+const Ie = Object.freeze(["neutral", "info", "success", "warning", "danger", "brand"]);
+function Ft(r) {
+  if (r == null || r === "")
+    return null;
+  const t = String(r).trim();
+  return t && !/[;:{}"'<>\\]/.test(t) ? t : null;
+}
+function ls(r) {
+  const t = typeof r == "object" && r !== null ? r : { text: r };
+  if (t.text == null || t.text === "")
+    return "";
+  let i = "dk-badge dk-badge--" + (Ie.includes(t.variant) ? t.variant : "neutral");
+  t.className && (i += " " + t.className);
+  const s = [], a = Ft(t.color), o = Ft(t.background);
+  return a && s.push("--dk-badge-color:" + a), o && s.push("--dk-badge-bg:" + o), '<span class="' + d(i) + '"' + (s.length ? ' style="' + d(s.join(";")) + '"' : "") + (t.title ? ' title="' + d(t.title) + '"' : "") + ">" + d(String(t.text)) + "</span>";
+}
+const ht = 240, U = 4;
+function D() {
+  x() && (document.querySelectorAll(".dk-custom-select-dropdown").forEach((r) => {
+    r.classList.add("dk-hidden"), r.style.cssText = "", r.parentNode === document.body && r._skHostWrapper && r._skHostWrapper.appendChild(r);
+  }), document.querySelectorAll(".dk-custom-select-trigger").forEach((r) => {
+    r.classList.remove("dk-custom-select-trigger--open"), r.setAttribute("aria-expanded", "false");
+  }));
+}
+function Fe(r, t) {
+  const e = r.getBoundingClientRect(), i = window.innerHeight - e.bottom - U, s = e.top - U, a = i < Math.min(ht, t.scrollHeight || ht) && s > i, o = Math.min(ht, Math.max(120, a ? s : i));
+  t.style.position = "fixed", t.style.left = e.left + "px", t.style.width = Math.max(e.width, 120) + "px", t.style.maxHeight = o + "px", t.style.overflowY = "auto", t.style.right = "auto", t.style.margin = "0", a ? (t.style.top = "auto", t.style.bottom = window.innerHeight - e.top + U + "px") : (t.style.bottom = "auto", t.style.top = e.bottom + U + "px");
+}
+function Re(r, t, e) {
+  D(), t._skHostWrapper = e, document.body.appendChild(t), t.classList.remove("dk-hidden"), r.classList.add("dk-custom-select-trigger--open"), Fe(r, t);
+  const i = t.querySelector(".dk-custom-select-option--active");
+  i && typeof i.scrollIntoView == "function" && i.scrollIntoView({ block: "nearest" });
+}
+function He(r, t, e) {
+  Array.prototype.forEach.call(r.children, (i) => {
+    i.classList.remove("dk-custom-select-option--active"), i.setAttribute("aria-selected", "false");
+    const s = i.querySelector(".dk-custom-select-check");
+    s && s.remove();
+  }), t.classList.add("dk-custom-select-option--active"), t.setAttribute("aria-selected", "true"), t.innerHTML = '<span class="dk-custom-select-option-text">' + u(e) + "</span>" + g("check", { classe: "dk-custom-select-check" });
+}
+function ct(r, t) {
+  const e = t && t.disabledTitle || "Campo protegido";
+  if (!x())
+    return;
+  (r || document).querySelectorAll("select.dk-form-input, select.form-input").forEach((a) => {
+    if (a.nextElementSibling && a.nextElementSibling.classList.contains("dk-custom-select-wrapper")) {
+      const m = a.nextElementSibling, b = m.querySelector(".dk-custom-select-dropdown");
+      b && b.parentNode === document.body && b.remove(), m.remove();
+    }
+    document.querySelectorAll(".dk-custom-select-dropdown").forEach((m) => {
+      m._skSelect === a && m.remove();
+    }), a.classList.add("dk-hidden", "customized");
+    const o = document.createElement("div");
+    o.className = "dk-custom-select-wrapper";
+    const n = a.options[a.selectedIndex], l = n ? n.text : "", c = document.createElement("button");
+    c.type = "button", c.className = "dk-form-input dk-custom-select-trigger", c.disabled = !!a.disabled, c.setAttribute("aria-haspopup", "listbox"), c.setAttribute("aria-expanded", "false"), a.disabled && (c.classList.add("dk-custom-select-trigger--disabled"), c.setAttribute("title", e)), c.innerHTML = '<span class="dk-custom-select-value">' + u(l) + "</span>" + g("chevron-down", { classe: "dk-custom-select-arrow" });
+    const h = document.createElement("div");
+    h.className = "dk-hidden dk-custom-select-dropdown dk-scrollbar", h.setAttribute("role", "listbox"), h._skSelect = a, h._skHostWrapper = o;
+    const f = (m, b) => {
+      a.disabled || (a.value = m.value, c.querySelector(".dk-custom-select-value").textContent = m.text, D(), c.setAttribute("aria-expanded", "false"), a.dispatchEvent(new Event("change", { bubbles: !0 })), He(h, b, m.text));
+    };
+    Array.prototype.forEach.call(a.options, (m) => {
+      const b = document.createElement("div");
+      b.className = "dk-custom-select-option", b.setAttribute("role", "option"), b.tabIndex = -1, m.selected ? (b.classList.add("dk-custom-select-option--active"), b.setAttribute("aria-selected", "true"), b.innerHTML = '<span class="dk-custom-select-option-text">' + u(m.text) + "</span>" + g("check", { classe: "dk-custom-select-check" })) : (b.setAttribute("aria-selected", "false"), b.innerHTML = '<span class="dk-custom-select-option-text">' + u(m.text) + "</span>"), b.addEventListener("click", (k) => {
+        k.stopPropagation(), f(m, b);
+      }), h.appendChild(b);
+    });
+    const _ = () => !h.classList.contains("dk-hidden") && h.parentNode === document.body;
+    c.addEventListener("click", (m) => {
+      if (m.stopPropagation(), !(a.disabled || c.disabled)) {
+        if (_()) {
+          D(), c.setAttribute("aria-expanded", "false");
+          return;
+        }
+        Re(c, h, o), c.setAttribute("aria-expanded", "true");
+      }
+    }), c.addEventListener("keydown", (m) => {
+      if (a.disabled)
+        return;
+      const b = Array.prototype.slice.call(h.children), k = a.selectedIndex;
+      if (m.key === "Escape") {
+        D(), c.setAttribute("aria-expanded", "false");
+        return;
+      }
+      if (m.key === "Enter" || m.key === " ") {
+        m.preventDefault(), c.click();
+        return;
+      }
+      let y = -1;
+      m.key === "ArrowDown" ? y = Math.min(b.length - 1, k + 1) : m.key === "ArrowUp" ? y = Math.max(0, k - 1) : m.key === "Home" ? y = 0 : m.key === "End" && (y = b.length - 1), !(y < 0 || y === k || !b[y]) && (m.preventDefault(), f(a.options[y], b[y]));
+    }), o.appendChild(c), o.appendChild(h), a.parentNode.insertBefore(o, a.nextSibling);
+  });
+}
+x() && (document.addEventListener("click", D), window.addEventListener("resize", D), document.addEventListener("scroll", D, !0));
+ct.closeAll = D;
+const ut = 280, G = 4, pt = /* @__PURE__ */ new Set();
+function Rt(r) {
+  return String(r ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+function W(r, t) {
+  return r === t || String(r) === String(t);
+}
+class cs {
+  /** @param {MultiSelectOptions=} options */
+  constructor(t) {
+    this.options = Object.assign({}, t || {}), this._values = [], this._container = null, this._containerLigado = null, this._dropdown = null, this._busca = "", this._foco = -1, this._aberto = !1, this._onDocClick = this._onDocClick.bind(this), this._onScroll = this._onScroll.bind(this), this._onResize = () => this.close(), this._onKeydown = this._onKeydown.bind(this);
+  }
+  /* ------------------------------------------------------------------
+   * API publica
+   * ---------------------------------------------------------------- */
+  /** @param {HTMLElement} containerEl */
+  mount(t) {
+    if (!(!t || !x()) && (this._container && this._container !== t && this.close(), this._container = t, this._values = this._normalizarValores(this.options.value), t.innerHTML = this._renderTrigger(), this._wireContainer(t), this._aberto || (this._dropdown = null), this._aberto)) {
+      if (this.options.disabled) {
+        this.close();
+        return;
+      }
+      this._renderLista(), this._posicionar(), this._trigger().classList.add("dk-multi-select-trigger--open"), this._trigger().setAttribute("aria-expanded", "true");
+    }
+  }
+  /** @returns {Array} copia dos valores selecionados, na ordem de `options` */
+  getValues() {
+    return this._values.slice();
+  }
+  /** @returns {boolean} */
+  isOpen() {
+    return this._aberto;
+  }
+  open() {
+    if (this._aberto || !this._container || this.options.disabled)
+      return;
+    pt.forEach((s) => s.close()), this._aberto = !0, pt.add(this), this._busca = "", this._foco = -1;
+    const t = this._garantirDropdown();
+    document.body.appendChild(t), this._renderLista(), this._posicionar();
+    const e = this._trigger();
+    e.classList.add("dk-multi-select-trigger--open"), e.setAttribute("aria-expanded", "true"), document.addEventListener("click", this._onDocClick, !0), document.addEventListener("scroll", this._onScroll, !0), window.addEventListener("resize", this._onResize);
+    const i = t.querySelector(".dk-multi-select-search");
+    i && i.focus();
+  }
+  close() {
+    if (!this._aberto)
+      return;
+    this._aberto = !1, pt.delete(this), document.removeEventListener("click", this._onDocClick, !0), document.removeEventListener("scroll", this._onScroll, !0), window.removeEventListener("resize", this._onResize), this._dropdown && this._dropdown.parentNode && this._dropdown.parentNode.removeChild(this._dropdown);
+    const t = this._trigger();
+    t && (t.classList.remove("dk-multi-select-trigger--open"), t.setAttribute("aria-expanded", "false"));
+  }
+  destroy() {
+    this.close(), this._dropdown = null, this._containerLigado && (this._containerLigado.removeEventListener("click", this._onContainerClick), this._containerLigado.removeEventListener("keydown", this._onKeydown), this._containerLigado.innerHTML = ""), this._containerLigado = null, this._container = null;
+  }
+  /**
+   * Alias de destroy() para o useMontagem do @sk-tecnologia/dev-kit-ui-react, que ainda
+   * chama `destruir()` no unmount. Nao faz parte da API documentada.
+   */
+  destruir() {
+    this.destroy();
+  }
+  /* ------------------------------------------------------------------
+   * Estado
+   * ---------------------------------------------------------------- */
+  _itens() {
+    return Array.isArray(this.options.options) ? this.options.options : [];
+  }
+  /** Mantem so valores que existem nas opcoes, na ordem das opcoes. */
+  _normalizarValores(t) {
+    const e = Array.isArray(t) ? t : [];
+    return this._itens().filter((i) => e.some((s) => W(s, i.value))).map((i) => i.value);
+  }
+  _selecionado(t) {
+    return this._values.some((e) => W(e, t));
+  }
+  _visiveis() {
+    const t = Rt(this._busca).trim(), e = this._itens();
+    return t ? e.filter((i) => Rt(i.label).includes(t)) : e;
+  }
+  _mostrarTodos() {
+    return this.options.showSelectAll !== !1 && this._visiveis().length > 0;
+  }
+  /**
+   * Linhas navegaveis por teclado, na ordem da tela: o "Selecionar todos"
+   * (quando visivel) e depois cada item filtrado.
+   */
+  _linhas() {
+    return (this._mostrarTodos() ? [{ todos: !0 }] : []).concat(this._visiveis().map((e) => ({ op: e })));
+  }
+  _definir(t) {
+    this._values = this._normalizarValores(t), this.options = Object.assign({}, this.options, { value: this._values.slice() }), this._atualizarTrigger(), this._aberto && (this._renderLista(), this._posicionar()), typeof this.options.onChange == "function" && this.options.onChange(this._values.slice());
+  }
+  _alternar(t) {
+    if (this.options.disabled)
+      return;
+    const e = this._selecionado(t) ? this._values.filter((i) => !W(i, t)) : this._values.concat([t]);
+    this._definir(e);
+  }
+  /**
+   * "Selecionar todos" age sobre os itens VISIVEIS: com busca ativa marca
+   * ou desmarca so o que a busca achou, sem mexer no resto da selecao.
+   */
+  _alternarTodos() {
+    if (this.options.disabled)
+      return;
+    const t = this._visiveis(), e = t.every((s) => this._selecionado(s.value));
+    let i;
+    e ? i = this._values.filter((s) => !t.some((a) => W(a.value, s))) : i = this._values.concat(t.map((s) => s.value)), this._definir(i);
+  }
+  /* ------------------------------------------------------------------
+   * Render
+   * ---------------------------------------------------------------- */
+  _trigger() {
+    return this._container ? this._container.querySelector(".dk-multi-select-trigger") : null;
+  }
+  _renderTrigger() {
+    const t = this.options;
+    return '<div class="dk-multi-select' + (t.disabled ? " dk-multi-select--disabled" : "") + '"><button type="button" class="dk-form-input dk-multi-select-trigger" aria-haspopup="listbox" aria-expanded="false"' + (t.disabled ? " disabled" : "") + '><span class="dk-multi-select-value">' + this._renderResumo() + "</span>" + g("chevron-down", { classe: "dk-multi-select-arrow" }) + "</button></div>";
+  }
+  _renderResumo() {
+    const t = this.options, e = this._itens(), i = this._itens().filter((n) => this._selecionado(n.value)), s = i.length;
+    if (s === 0)
+      return '<span class="dk-multi-select-placeholder">' + u(t.placeholder != null ? t.placeholder : "Selecione...") + "</span>";
+    if (typeof t.maxTagCount == "number" && t.maxTagCount >= 0) {
+      const n = i.slice(0, t.maxTagCount), l = s - n.length;
+      return '<span class="dk-multi-select-tags">' + n.map((c) => {
+        const h = e.indexOf(c);
+        return '<span class="dk-multi-select-tag"><span class="dk-multi-select-tag-text">' + u(c.label) + "</span>" + (t.disabled ? "" : '<span class="dk-multi-select-tag-remove" role="button" data-action="remove" data-index="' + h + '" aria-label="' + d("Remover " + c.label) + '">' + g("x") + "</span>") + "</span>";
+      }).join("") + (l > 0 ? '<span class="dk-multi-select-tag dk-multi-select-tag--more">+' + l + "</span>" : "") + "</span>";
+    }
+    const a = t.allLabel != null ? t.allLabel : "Todos";
+    let o;
+    return a && s === e.length && e.length > 1 ? o = a : s === 1 ? o = i[0].label : o = (t.selectedText || "{count} selecionados").replace("{count}", String(s)), '<span class="dk-multi-select-summary">' + u(o) + "</span>";
+  }
+  _atualizarTrigger() {
+    const t = this._container && this._container.querySelector(".dk-multi-select-value");
+    t && (t.innerHTML = this._renderResumo());
+  }
+  _garantirDropdown() {
+    if (this._dropdown)
+      return this._dropdown;
+    const t = this.options, e = document.createElement("div");
+    return e.className = "dk-multi-select-dropdown", e.innerHTML = (t.searchable ? '<div class="dk-multi-select-search-wrap">' + g("search", { classe: "dk-multi-select-search-icon" }) + '<input type="text" class="dk-multi-select-search" autocomplete="off" placeholder="' + d(t.searchPlaceholder != null ? t.searchPlaceholder : "Buscar...") + '" aria-label="' + d(t.searchPlaceholder != null ? t.searchPlaceholder : "Buscar") + '"></div>' : "") + '<div class="dk-multi-select-list dk-scrollbar" role="listbox" aria-multiselectable="true"></div>', e.addEventListener("click", (i) => {
+      i.stopPropagation();
+      const s = i.target.closest("[data-action]");
+      if (s) {
+        if (s.getAttribute("data-action") === "select-all")
+          this._alternarTodos();
+        else if (s.getAttribute("data-action") === "toggle") {
+          const a = this._itens()[Number(s.getAttribute("data-index"))];
+          a && this._alternar(a.value);
+        }
+      }
+    }), e.addEventListener("mousedown", (i) => {
+      i.target.closest(".dk-multi-select-search") || i.preventDefault();
+    }), e.addEventListener("input", (i) => {
+      i.target.classList.contains("dk-multi-select-search") && (this._busca = i.target.value, this._foco = -1, this._renderLista(), this._posicionar());
+    }), e.addEventListener("keydown", this._onKeydown), this._dropdown = e, e;
+  }
+  _renderLista() {
+    const e = this._garantirDropdown().querySelector(".dk-multi-select-list"), i = this._itens(), s = this._visiveis(), a = this.options, o = this._linhas();
+    this._foco >= o.length && (this._foco = o.length - 1);
+    let n = 0;
+    const l = () => n++ === this._foco ? " dk-multi-select-option--focused" : "";
+    if (s.length === 0) {
+      e.innerHTML = '<div class="dk-multi-select-empty">' + u(a.emptyText != null ? a.emptyText : "Nenhuma opção encontrada") + "</div>";
+      return;
+    }
+    let c = "";
+    if (this._mostrarTodos()) {
+      const h = s.filter((_) => this._selecionado(_.value)).length, f = h === 0 ? "none" : h === s.length ? "all" : "some";
+      c += '<div class="dk-multi-select-option dk-multi-select-all' + l() + '" role="option" data-action="select-all" aria-selected="' + (f === "all") + '"' + (f === "some" ? ' data-state="indeterminate"' : "") + ">" + this._checkbox(f) + '<span class="dk-multi-select-option-text">' + u(a.selectAllLabel != null ? a.selectAllLabel : "Selecionar todos") + "</span></div>";
+    }
+    c += s.map((h) => {
+      const f = this._selecionado(h.value);
+      return '<div class="dk-multi-select-option' + (f ? " dk-multi-select-option--selected" : "") + l() + '" role="option" data-action="toggle" data-index="' + i.indexOf(h) + '" aria-selected="' + f + '">' + this._checkbox(f ? "all" : "none") + '<span class="dk-multi-select-option-text">' + u(h.label) + "</span></div>";
+    }).join(""), e.innerHTML = c;
+  }
+  /** @param {'none'|'some'|'all'} estado */
+  _checkbox(t) {
+    const e = "dk-multi-select-checkbox" + (t === "all" ? " dk-multi-select-checkbox--checked" : "") + (t === "some" ? " dk-multi-select-checkbox--indeterminate" : ""), i = t === "all" ? g("check") : t === "some" ? '<span class="dk-multi-select-checkbox-dash"></span>' : "";
+    return '<span class="' + e + '" aria-hidden="true">' + i + "</span>";
+  }
+  _posicionar() {
+    const t = this._trigger(), e = this._dropdown;
+    if (!t || !e)
+      return;
+    const i = t.getBoundingClientRect(), s = window.innerHeight - i.bottom - G, a = i.top - G, o = s < Math.min(ut, e.scrollHeight || ut) && a > s, n = Math.min(ut, Math.max(120, o ? a : s));
+    e.style.position = "fixed", e.style.left = i.left + "px", e.style.width = Math.max(i.width, 160) + "px", e.style.maxHeight = n + "px", o ? (e.style.top = "auto", e.style.bottom = window.innerHeight - i.top + G + "px", e.classList.add("dk-multi-select-dropdown--up")) : (e.style.bottom = "auto", e.style.top = i.bottom + G + "px", e.classList.remove("dk-multi-select-dropdown--up"));
+  }
+  /* ------------------------------------------------------------------
+   * Eventos
+   * ---------------------------------------------------------------- */
+  /**
+   * Delegacao no container, ligada uma vez por container: o innerHTML dos
+   * filhos e refeito a cada mount, o container sobrevive.
+   */
+  _wireContainer(t) {
+    this._containerLigado !== t && (this._containerLigado && (this._containerLigado.removeEventListener("click", this._onContainerClick), this._containerLigado.removeEventListener("keydown", this._onKeydown)), this._containerLigado = t, this._onContainerClick = (e) => {
+      const i = e.target.closest('[data-action="remove"]');
+      if (i) {
+        e.stopPropagation();
+        const s = this._itens()[Number(i.getAttribute("data-index"))];
+        s && this._alternar(s.value);
+        return;
+      }
+      !e.target.closest(".dk-multi-select-trigger") || this.options.disabled || (this._aberto ? this.close() : this.open());
+    }, t.addEventListener("click", this._onContainerClick), t.addEventListener("keydown", this._onKeydown));
+  }
+  _onDocClick(t) {
+    const e = t.target;
+    this._container && this._container.contains(e) || this._dropdown && this._dropdown.contains(e) || this.close();
+  }
+  /** Rolar a pagina fecha (como no CustomSelect); rolar a propria lista nao. */
+  _onScroll(t) {
+    this._dropdown && t.target instanceof Node && this._dropdown.contains(t.target) || this.close();
+  }
+  _onKeydown(t) {
+    if (this.options.disabled)
+      return;
+    const e = t.target.classList && t.target.classList.contains("dk-multi-select-search"), i = !!(t.target.closest && t.target.closest(".dk-multi-select-trigger"));
+    if (!e && !i)
+      return;
+    if (!this._aberto) {
+      i && (t.key === "ArrowDown" || t.key === "Enter" || t.key === " ") && (t.preventDefault(), this.open(), t.key === "ArrowDown" && this._moverFoco(0, !0));
+      return;
+    }
+    const s = this._linhas().length;
+    switch (t.key) {
+      case "Escape":
+        t.preventDefault(), this.close(), this._trigger() && this._trigger().focus();
+        return;
+      case "Tab":
+        this.close();
+        return;
+      case "ArrowDown":
+        t.preventDefault(), this._moverFoco(Math.min(s - 1, this._foco + 1), !0);
+        return;
+      case "ArrowUp":
+        t.preventDefault(), this._moverFoco(Math.max(0, this._foco - 1), !0);
+        return;
+      case "Home":
+        if (e)
+          return;
+        t.preventDefault(), this._moverFoco(0, !0);
+        return;
+      case "End":
+        if (e)
+          return;
+        t.preventDefault(), this._moverFoco(s - 1, !0);
+        return;
+      case "Enter":
+      case " ":
+        if (t.key === " " && e)
+          return;
+        if (t.preventDefault(), this._foco < 0) {
+          i && this.close();
+          return;
+        }
+        this._acionarFoco();
+        return;
+    }
+  }
+  _moverFoco(t, e) {
+    if (this._foco = t, this._renderLista(), !e || !this._dropdown)
+      return;
+    const i = this._dropdown.querySelector(".dk-multi-select-option--focused");
+    i && typeof i.scrollIntoView == "function" && i.scrollIntoView({ block: "nearest" });
+  }
+  _acionarFoco() {
+    const t = this._linhas()[this._foco];
+    t && (t.todos ? this._alternarTodos() : this._alternar(t.op.value));
+  }
+}
+const H = "date", P = "datetime", L = "time", Ht = /* @__PURE__ */ new Set(), et = ".dk-input-cal-wrap, .input-cal-wrap", Ne = ".dk-btn-cal, .btn-cal", qe = ".dk-date-picker.dk-date-picker--open", ce = {
+  months: [
+    "Janeiro",
+    "Fevereiro",
+    "Março",
+    "Abril",
+    "Maio",
+    "Junho",
+    "Julho",
+    "Agosto",
+    "Setembro",
+    "Outubro",
+    "Novembro",
+    "Dezembro"
+  ],
+  weekdays: ["D", "S", "T", "Q", "Q", "S", "S"],
+  now: "Agora",
+  ok: "OK",
+  prevMonth: "Mês anterior",
+  nextMonth: "Próximo mês",
+  hour: "Hora",
+  minute: "Minuto"
+};
+let Nt = 0, qt = !1;
+function St() {
+  document.querySelectorAll(qe).forEach((r) => r.classList.remove("dk-date-picker--open"));
+}
+function Be() {
+  qt || (qt = !0, document.addEventListener("click", (r) => {
+    r.target.closest(et) || St();
+  }), document.addEventListener("keydown", (r) => {
+    r.key === "Escape" && St();
+  }));
+}
+class q {
+  /** @param {DatePickerOptions=} options */
+  constructor(t) {
+    this.options = t || {}, this.texts = Object.assign({}, ce, this.options.texts || {}), this.pickerState = {}, this.fieldType = {}, this._listeners = [], this.activePickers = /* @__PURE__ */ new Set(), this._boundEl = /* @__PURE__ */ new Map(), x() && (Nt++, Be());
+  }
+  _on(t, e, i, s) {
+    t.addEventListener(e, i), this._listeners.push({ el: t, type: e, fn: i, id: s });
+  }
+  /** Solta os listeners ligados a um id (o elemento anterior daquele id). */
+  _unbindId(t) {
+    this._listeners = this._listeners.filter((e) => e.id !== t ? !0 : (e.el.removeEventListener(e.type, e.fn), !1)), this._boundEl.delete(t);
+  }
+  /**
+   * @param {HTMLInputElement|string} input elemento ou id
+   * @param {'date'|'datetime'|'time'=} type default 'date'. Tipo fora da
+   *   lista cai em 'date' com um console.warn (uma vez por tipo)
+   */
+  attachTo(t, e) {
+    if (!x())
+      return;
+    const i = typeof t == "string" ? document.getElementById(t) : t;
+    if (!i)
+      return;
+    i.id || (i.id = "dk-dp-" + ++Nt + "-" + Math.random().toString(36).slice(2, 8));
+    const s = i.id, a = e === P || e === L ? e : H;
+    if (e != null && e !== "" && e !== a && !Ht.has(String(e)) && (Ht.add(String(e)), typeof console < "u" && console.warn && console.warn('[DatePicker] tipo desconhecido "' + e + `" em attachTo: usando "date". Tipos aceitos: 'date', 'datetime', 'time'.`)), this.fieldType[s] = a, this._boundEl.get(s) === i)
+      return;
+    const o = i.closest(et);
+    if (!o)
+      return;
+    this._boundEl.has(s) && this._unbindId(s), this._boundEl.set(s, i), this.activePickers.add(s);
+    const n = o.querySelector(Ne);
+    let l = document.getElementById("dk-date-picker-" + s);
+    l && l.parentElement !== o && (l.parentElement.removeChild(l), l = null), l || (l = document.createElement("div"), l.id = "dk-date-picker-" + s, l.className = "dk-date-picker", o.appendChild(l)), n && this._on(n, "click", (c) => {
+      c.stopPropagation(), !(i.disabled || n.disabled) && this.togglePicker(s);
+    }, s), this._on(i, "input", (c) => {
+      i.disabled || (c.target.value = this.maskInput(c.target.value, this.fieldType[s]));
+    }, s), this._on(i, "blur", () => {
+      const c = this.parseValue(i.value, this.fieldType[s]);
+      i.value && !c ? o.classList.add("dk-invalid", "invalid") : (o.classList.remove("dk-invalid", "invalid"), c && (i.value = c));
+    }, s), this._on(i, "keydown", (c) => {
+      (c.key === "h" || c.key === "H") && (c.preventDefault(), i.value = this.nowStr(this.fieldType[s]), i.dispatchEvent(new Event("change", { bubbles: !0 })), this.closePicker(s));
+    }, s);
+  }
+  /** Solta os listeners deste picker e remove os popups que ele criou. */
+  destroy() {
+    this._listeners.forEach(({ el: t, type: e, fn: i }) => t.removeEventListener(e, i)), this._listeners = [], this.activePickers.forEach((t) => {
+      const e = document.getElementById("dk-date-picker-" + t);
+      e && e.parentElement && e.parentElement.removeChild(e);
+    }), this.activePickers.clear(), this._boundEl.clear(), this.pickerState = {}, this.fieldType = {};
+  }
+  togglePicker(t) {
+    const e = this.fieldType[t] || H, i = document.getElementById("dk-date-picker-" + t);
+    if (!i)
+      return;
+    const s = i.classList.contains("dk-date-picker--open");
+    if (St(), s)
+      return;
+    const a = document.getElementById(t), o = /* @__PURE__ */ new Date(), n = this.parseValue(a.value, e);
+    let l = o, c = o.getHours(), h = o.getMinutes();
+    if (n)
+      if (e === L) {
+        const f = n.split(":");
+        c = +f[0], h = +f[1];
+      } else {
+        const f = n.split(" ");
+        if (l = this.parseFieldDate(f[0]), f[1]) {
+          const _ = f[1].split(":");
+          c = +_[0], h = +_[1];
+        }
+      }
+    this.pickerState[t] = {
+      type: e,
+      navYear: l.getFullYear(),
+      navMonth: l.getMonth(),
+      selYear: l.getFullYear(),
+      selMonth: l.getMonth(),
+      selDay: l.getDate(),
+      hour: c,
+      minute: h
+    }, this.renderPicker(t), i.classList.add("dk-date-picker--open"), this.adjustAlignment(t);
+  }
+  /**
+   * O popup abre alinhado a esquerda e para BAIXO por padrao. Num campo
+   * estreito ou perto da borda de um container que recorta
+   * (overflow != visible), isso o deixa cortado. Aqui medimos o primeiro
+   * ancestral que recorta, nos dois eixos, e corrigimos: alinhar pela
+   * direita (.dk-date-picker--right), abrir para cima (.dk-date-picker--up) ou -
+   * quando aquele ancestral e `overflow:hidden`, isto e, nem rolar ate o
+   * conteudo cortado e possivel - fugir para `position:fixed` na viewport.
+   */
+  adjustAlignment(t) {
+    const e = document.getElementById(t), i = e && e.closest(et), s = document.getElementById("dk-date-picker-" + t);
+    if (!i || !s)
+      return;
+    s.classList.remove("dk-date-picker--right", "dk-date-picker--up", "dk-date-picker--fixed"), s.style.cssText = "";
+    const a = i.getBoundingClientRect(), o = Math.max(a.width, s.offsetWidth || 240, 240), n = this.clipLimit(i, "right");
+    a.left + o > n && s.classList.add("dk-date-picker--right");
+    const l = s.offsetHeight, h = this.clipLimit(i, "bottom") - a.bottom, f = a.top - this.clipLimit(i, "top");
+    if (!(h >= l + 4)) {
+      if (f >= l + 4) {
+        s.classList.add("dk-date-picker--up");
+        return;
+      }
+      this.ancestorAllowsScroll(i) || this._fixarNaViewport(s, a, o, l);
+    }
+  }
+  /**
+   * True se o primeiro ancestral que recorta verticalmente deixa rolar ate
+   * o conteudo cortado (auto/scroll); false se for hidden/clip. Chegar na
+   * viewport sem nenhum ancestral que recorte conta como true (e a rolagem
+   * da propria pagina).
+   */
+  ancestorAllowsScroll(t) {
+    let e = t.parentElement;
+    for (; e && e !== document.body && e !== document.documentElement; ) {
+      const i = window.getComputedStyle(e);
+      if (i.overflowY === "auto" || i.overflowY === "scroll")
+        return !0;
+      if (i.overflow !== "visible" || i.overflowX !== "visible" || i.overflowY !== "visible")
+        return !1;
+      e = e.parentElement;
+    }
+    return !0;
+  }
+  /**
+   * Ultimo recurso: nem embaixo nem em cima coube dentro do ancestral que
+   * recorta, e ele e `overflow:hidden`. Sai do fluxo (coordenadas de
+   * viewport) para nao ficar cortado e inacessivel para sempre.
+   */
+  _fixarNaViewport(t, e, i, s) {
+    t.classList.add("dk-date-picker--fixed");
+    const a = document.documentElement.clientWidth, o = document.documentElement.clientHeight, n = Math.max(8, Math.min(e.left, a - i - 8));
+    let l = e.bottom + 4;
+    l + s > o && (l = e.top - s - 4), l = Math.max(8, Math.min(l, o - s - 8)), t.style.position = "fixed", t.style.left = n + "px", t.style.top = l + "px", t.style.right = "auto", t.style.bottom = "auto", t.style.width = i + "px";
+  }
+  /**
+   * Borda do primeiro ancestral com overflow != visible nesse lado (em
+   * coordenada de viewport), ou a borda da viewport se nenhum recortar.
+   * @param {HTMLElement} el
+   * @param {'right'|'bottom'|'top'} lado
+   */
+  clipLimit(t, e) {
+    let i = t.parentElement;
+    for (; i && i !== document.body && i !== document.documentElement; ) {
+      const s = window.getComputedStyle(i);
+      if (s.overflow !== "visible" || s.overflowX !== "visible" || s.overflowY !== "visible")
+        return i.getBoundingClientRect()[e];
+      i = i.parentElement;
+    }
+    return e === "right" ? document.documentElement.clientWidth : e === "top" ? 0 : document.documentElement.clientHeight;
+  }
+  closePicker(t) {
+    const e = document.getElementById("dk-date-picker-" + t);
+    e && e.classList.remove("dk-date-picker--open");
+  }
+  renderPicker(t) {
+    const e = this.pickerState[t], i = document.getElementById("dk-date-picker-" + t);
+    if (!e || !i)
+      return;
+    const s = e.type;
+    let a = "";
+    s !== L && (a += this.buildCalendarHtml(e)), s !== H && (a += this.buildTimeRowHtml(e), a += this.buildActionsHtml()), i.innerHTML = a, s !== L && (i.querySelector(".dk-date-picker-prev-month").onclick = (o) => {
+      o.stopPropagation(), this.shiftMonth(t, -1);
+    }, i.querySelector(".dk-date-picker-next-month").onclick = (o) => {
+      o.stopPropagation(), this.shiftMonth(t, 1);
+    }, i.querySelectorAll(".dk-date-picker-day:not(.dk-date-picker-day--empty)").forEach((o) => {
+      o.onclick = (n) => {
+        n.stopPropagation(), this.pickDay(t, parseInt(o.dataset.day, 10));
+      };
+    })), s !== H && (i.querySelector(".dk-date-picker-hour").onchange = function() {
+      e.hour = +this.value;
+    }, i.querySelector(".dk-date-picker-minute").onchange = function() {
+      e.minute = +this.value;
+    }, i.querySelector('[data-action="now"]').onclick = (o) => {
+      o.stopPropagation(), this.setNow(t);
+    }, i.querySelector('[data-action="ok"]').onclick = (o) => {
+      o.stopPropagation(), this.commit(t);
+    });
+  }
+  buildCalendarHtml(t) {
+    const e = /* @__PURE__ */ new Date(), i = new Date(t.navYear, t.navMonth, 1).getDay(), s = new Date(t.navYear, t.navMonth + 1, 0).getDate(), a = this.texts;
+    let o = '<div class="dk-date-picker-nav"><button type="button" class="dk-date-picker-prev-month" aria-label="' + d(a.prevMonth) + '">&#8249;</button><span class="dk-date-picker-month-label">' + u(a.months[t.navMonth]) + " " + t.navYear + '</span><button type="button" class="dk-date-picker-next-month" aria-label="' + d(a.nextMonth) + '">&#8250;</button></div><div class="dk-date-picker-grid">';
+    a.weekdays.forEach((n) => {
+      o += '<span class="dk-date-picker-weekday">' + u(n) + "</span>";
+    });
+    for (let n = 0; n < i; n++)
+      o += '<span class="dk-date-picker-day dk-date-picker-day--empty"></span>';
+    for (let n = 1; n <= s; n++) {
+      let l = "dk-date-picker-day";
+      const c = n === e.getDate() && t.navMonth === e.getMonth() && t.navYear === e.getFullYear(), h = n === t.selDay && t.navMonth === t.selMonth && t.navYear === t.selYear;
+      c && (l += " dk-date-picker-day--today"), h && (l += " dk-date-picker-day--selected"), o += '<button type="button" class="' + l + '" data-day="' + n + '">' + n + "</button>";
+    }
+    return o += "</div>", o;
+  }
+  buildTimeRowHtml(t) {
+    let e = "", i = "";
+    for (let s = 0; s < 24; s++)
+      e += '<option value="' + s + '"' + (s === t.hour ? " selected" : "") + ">" + this.pad(s) + "</option>";
+    for (let s = 0; s < 60; s++)
+      i += '<option value="' + s + '"' + (s === t.minute ? " selected" : "") + ">" + this.pad(s) + "</option>";
+    return '<div class="dk-date-picker-time-row">' + g("clock", { classe: "dk-date-picker-time-icon" }) + '<select class="dk-date-picker-hour" aria-label="' + d(this.texts.hour) + '">' + e + '</select><span class="dk-date-picker-time-sep">:</span><select class="dk-date-picker-minute" aria-label="' + d(this.texts.minute) + '">' + i + "</select></div>";
+  }
+  buildActionsHtml() {
+    return '<div class="dk-date-picker-actions"><button type="button" class="dk-date-picker-btn-link" data-action="now">' + u(this.texts.now) + '</button><button type="button" class="dk-date-picker-btn-ok" data-action="ok">' + u(this.texts.ok) + "</button></div>";
+  }
+  shiftMonth(t, e) {
+    const i = this.pickerState[t];
+    i.navMonth += e, i.navMonth > 11 && (i.navMonth = 0, i.navYear++), i.navMonth < 0 && (i.navMonth = 11, i.navYear--), this.renderPicker(t);
+  }
+  pickDay(t, e) {
+    const i = this.pickerState[t];
+    i.selDay = e, i.selMonth = i.navMonth, i.selYear = i.navYear, i.type === H ? this.commit(t) : this.renderPicker(t);
+  }
+  setNow(t) {
+    const e = this.pickerState[t], i = /* @__PURE__ */ new Date();
+    e.hour = i.getHours(), e.minute = i.getMinutes(), e.type === P && (e.navYear = i.getFullYear(), e.selYear = i.getFullYear(), e.navMonth = i.getMonth(), e.selMonth = i.getMonth(), e.selDay = i.getDate()), this.renderPicker(t);
+  }
+  commit(t) {
+    const e = this.pickerState[t], i = document.getElementById(t);
+    let s;
+    if (e.type === L)
+      s = this.pad(e.hour) + ":" + this.pad(e.minute);
+    else {
+      const o = this.pad(e.selDay) + "/" + this.pad(e.selMonth + 1) + "/" + e.selYear;
+      s = e.type === P ? o + " " + this.pad(e.hour) + ":" + this.pad(e.minute) : o;
+    }
+    i.value = s;
+    const a = i.closest(et);
+    a && a.classList.remove("dk-invalid", "invalid"), i.dispatchEvent(new Event("change", { bubbles: !0 })), this.closePicker(t);
+  }
+  /**
+   * Normaliza um valor digitado, ou null se invalido.
+   * @param {string} raw
+   * @param {'date'|'datetime'|'time'} type
+   * @returns {string|null}
+   */
+  parseValue(t, e) {
+    if (!t)
+      return null;
+    if (e === L)
+      return this.parseTimeOnly(t);
+    if (e === P) {
+      const i = t.trim().split(/\s+/), s = this.parseDateOnly(i[0]);
+      if (!s)
+        return null;
+      const a = this.parseTimeOnly(i[1] || "00:00");
+      return a ? s + " " + a : null;
+    }
+    return this.parseDateOnly(t);
+  }
+  parseDateOnly(t) {
+    if (!t)
+      return null;
+    const e = t.trim().replace(/[.\s]/g, "/").replace(/-/g, "/").replace(/\//g, "");
+    if (!/^\d{8}$/.test(e))
+      return null;
+    const i = e.substring(0, 2), s = e.substring(2, 4), a = e.substring(4, 8), o = new Date(+a, +s - 1, +i);
+    return o.getFullYear() === +a && o.getMonth() === +s - 1 && o.getDate() === +i ? this.pad(i) + "/" + this.pad(s) + "/" + a : null;
+  }
+  parseTimeOnly(t) {
+    if (!t)
+      return null;
+    const e = t.replace(/\D/g, "");
+    if (e.length !== 4)
+      return null;
+    const i = +e.slice(0, 2), s = +e.slice(2, 4);
+    return i > 23 || s > 59 ? null : this.pad(i) + ":" + this.pad(s);
+  }
+  parseFieldDate(t) {
+    const e = t.split("/");
+    return new Date(+e[2], +e[1] - 1, +e[0]);
+  }
+  /**
+   * Mascara progressiva enquanto o usuario digita.
+   * @param {string} raw
+   * @param {'date'|'datetime'|'time'} type
+   * @returns {string}
+   */
+  maskInput(t, e) {
+    let i = t.replace(/\D/g, "");
+    if (e === L)
+      return i = i.slice(0, 4), i.length >= 3 ? i.slice(0, 2) + ":" + i.slice(2) : i;
+    if (e === P) {
+      i = i.slice(0, 12);
+      const s = this.maskDatePart(i.slice(0, 8)), a = i.slice(8);
+      return a.length ? s + " " + (a.length >= 3 ? a.slice(0, 2) + ":" + a.slice(2) : a) : s;
+    }
+    return this.maskDatePart(i.slice(0, 8));
+  }
+  maskDatePart(t) {
+    return t.length >= 5 ? t.slice(0, 2) + "/" + t.slice(2, 4) + "/" + t.slice(4) : t.length >= 3 ? t.slice(0, 2) + "/" + t.slice(2) : t;
+  }
+  pad(t) {
+    return String(t).padStart(2, "0");
+  }
+  /** Valor de "agora" no formato do tipo. */
+  nowStr(t) {
+    const e = /* @__PURE__ */ new Date(), i = this.pad(e.getDate()) + "/" + this.pad(e.getMonth() + 1) + "/" + e.getFullYear(), s = this.pad(e.getHours()) + ":" + this.pad(e.getMinutes());
+    return t === L ? s : t === P ? i + " " + s : i;
+  }
+}
+q.TYPE_DATE = H;
+q.TYPE_DATETIME = P;
+q.TYPE_TIME = L;
+q.DEFAULT_TEXTS = ce;
+let Ve = 0;
+const w = {
+  title: "Pesquisa",
+  placeholder: "Buscar por código ou descrição...",
+  codeLabel: "Código",
+  descriptionLabel: "Descrição",
+  emptyText: "Nenhum registro encontrado.",
+  selectText: "Selecionar",
+  hiddenIdTooltip: "Código sistêmico"
+};
+class ze {
+  constructor() {
+    this.overlay = null, this.titleEl = null, this.inputEl = null, this.tbodyEl = null, this.closeBtn = null, this.options = {}, this.allItems = [], this._dadosVisiveis = [], this._elementoAnterior = null, this._buscaAtual = 0, this._ensureDom();
+  }
+  _ensureDom() {
+    if (!x())
+      return;
+    if (this.overlay) {
+      this.overlay.isConnected || document.body.appendChild(this.overlay);
+      return;
+    }
+    const t = "dk-search-modal-" + ++Ve, e = t + "-title", i = document.createElement("div");
+    i.id = t, i.className = "dk-search-modal-overlay dk-hidden", i.setAttribute("data-dk-search-modal", ""), i.innerHTML = '<div class="dk-search-modal-card" role="dialog" aria-modal="true" aria-labelledby="' + e + '"><div class="dk-search-modal-header"><h3 class="dk-search-modal-title" id="' + e + '">' + u(w.title) + '</h3><button type="button" class="dk-search-modal-close" aria-label="Fechar">' + g("x") + '</button></div><div class="dk-search-modal-search"><span class="dk-search-modal-search-icon" aria-hidden="true">' + g("search") + '</span><input type="text" class="dk-form-input dk-search-modal-input" id="' + t + '-input" placeholder="' + d(w.placeholder) + '" autocomplete="off"></div><div class="dk-search-modal-body dk-scrollbar"><table class="dk-search-modal-table"><thead><tr><th class="dk-search-modal-th dk-search-modal-th--code">' + u(w.codeLabel) + '</th><th class="dk-search-modal-th">' + u(w.descriptionLabel) + '</th><th class="dk-search-modal-th dk-search-modal-th--action"></th></tr></thead><tbody class="dk-search-modal-tbody"></tbody></table></div></div>', document.body.appendChild(i), this.overlay = i, this.titleEl = i.querySelector(".dk-search-modal-title"), this.inputEl = i.querySelector(".dk-search-modal-input"), this.tbodyEl = i.querySelector(".dk-search-modal-tbody"), this.closeBtn = i.querySelector(".dk-search-modal-close"), this._wireEvents();
+  }
+  /**
+   * Ligados UMA vez, no elemento que sobrevive ao innerHTML das linhas ser
+   * refeito a cada render. Nada aqui publica funcao global.
+   */
+  _wireEvents() {
+    this.closeBtn.addEventListener("click", () => this.close()), this.inputEl.addEventListener("input", () => {
+      if (typeof this.options.onSearch == "function") {
+        this._buscarRemoto(this.inputEl.value);
+        return;
+      }
+      this.filterData();
+    }), this.tbodyEl.addEventListener("click", (t) => {
+      const e = t.target.closest("[data-index]");
+      e && this._selecionar(Number(e.getAttribute("data-index")));
+    }), this.overlay.addEventListener("click", (t) => {
+      t.target === this.overlay && this.close();
+    }), this.overlay.addEventListener("keydown", (t) => {
+      if (t.key === "Escape") {
+        t.stopPropagation(), this.close();
+        return;
+      }
+      if (t.key === "Enter" && t.target === this.inputEl && this._dadosVisiveis.length === 1) {
+        t.preventDefault(), this._selecionar(0);
+        return;
+      }
+      (t.key === "Enter" || t.key === " " || t.key === "Spacebar") && t.target instanceof Element && t.target.matches(".dk-search-modal-row[data-index]") && (t.preventDefault(), this._selecionar(Number(t.target.getAttribute("data-index"))));
+    });
+  }
+  /**
+   * Chama onSearch e, se ele devolver lista/Promise, desenha so a resposta
+   * da busca mais recente. Cada termo novo (e cada open/close) invalida as
+   * buscas anteriores.
+   *
+   * @param {string} termo
+   */
+  _buscarRemoto(t) {
+    const e = ++this._buscaAtual, i = () => e === this._buscaAtual && this.isOpen();
+    let s;
+    try {
+      s = this.options.onSearch(t, { isCurrent: i });
+    } catch (a) {
+      console.error("[SearchModal] onSearch falhou:", a);
+      return;
+    }
+    if (Array.isArray(s)) {
+      this.renderData(s);
+      return;
+    }
+    s && typeof s.then == "function" && s.then((a) => {
+      Array.isArray(a) && i() && this.renderData(a);
+    }, (a) => console.error("[SearchModal] onSearch falhou:", a));
+  }
+  /** @param {number} indice posicao na lista VISIVEL */
+  _selecionar(t) {
+    const e = this._dadosVisiveis[t];
+    e && (typeof this.options.onSelect == "function" && this.options.onSelect({
+      code: e.code,
+      description: e.description,
+      hiddenId: e.hiddenId != null ? e.hiddenId : null,
+      context: this.options.context != null ? this.options.context : null
+    }), this.close());
+  }
+  /** @param {SearchModalOptions=} options */
+  open(t) {
+    if (this._ensureDom(), !this.overlay)
+      return;
+    this.options = t || {}, this._buscaAtual++, this.allItems = this.options.items || [], this._elementoAnterior = document.activeElement, this.titleEl.textContent = this.options.title || w.title, this.inputEl.value = "", this.inputEl.setAttribute("placeholder", this.options.placeholder || w.placeholder);
+    const e = this.overlay.querySelectorAll(".dk-search-modal-th");
+    e[0].textContent = this.options.codeLabel || w.codeLabel, e[1].textContent = this.options.descriptionLabel || w.descriptionLabel, this.renderData(this.allItems), this.overlay.classList.remove("dk-hidden"), this.inputEl.focus();
+  }
+  /** @returns {boolean} */
+  isOpen() {
+    return !!this.overlay && !this.overlay.classList.contains("dk-hidden");
+  }
+  close() {
+    this.overlay && (this.overlay.classList.add("dk-hidden"), this._buscaAtual++, typeof this.options.onClose == "function" && this.options.onClose(), this._elementoAnterior && typeof this._elementoAnterior.focus == "function" && this._elementoAnterior.focus(), this._elementoAnterior = null);
+  }
+  /**
+   * Redesenha a lista. E o ponto de entrada da busca server-side: quem usa
+   * `onSearch` chama este metodo com o resultado de cada consulta.
+   *
+   * @param {SearchModalItem[]} items
+   */
+  renderData(t) {
+    if (!this.tbodyEl)
+      return;
+    const e = t || [];
+    this._dadosVisiveis = e;
+    const i = this.options;
+    if (!e.length) {
+      this.tbodyEl.innerHTML = '<tr><td colspan="3" class="dk-search-modal-empty">' + u(i.emptyText || w.emptyText) + "</td></tr>";
+      return;
+    }
+    const s = u(i.selectText || w.selectText), a = d(i.hiddenIdTooltip || w.hiddenIdTooltip);
+    this.tbodyEl.innerHTML = e.map((o, n) => {
+      const l = o.hiddenId != null && o.hiddenId !== "";
+      return '<tr class="dk-search-modal-row" data-index="' + n + '" tabindex="0"><td class="dk-search-modal-td dk-search-modal-td--code"><div class="dk-search-modal-code">' + u(String(o.code)) + "</div>" + (l ? '<div class="dk-search-modal-hidden-id" data-dk-tooltip="' + a + '">' + u(String(o.hiddenId)) + "</div>" : "") + '</td><td class="dk-search-modal-td dk-search-modal-td--description">' + u(String(o.description)) + '</td><td class="dk-search-modal-td dk-search-modal-td--action"><span class="dk-search-modal-select-btn">' + s + "</span></td></tr>";
+    }).join("");
+  }
+  /** Filtro client-side sobre `items` - code, description e hiddenId. */
+  filterData() {
+    const t = (this.inputEl ? this.inputEl.value : "").toLowerCase();
+    if (!t) {
+      this.renderData(this.allItems);
+      return;
+    }
+    const e = (i) => i != null && String(i).toLowerCase().indexOf(t) !== -1;
+    this.renderData(this.allItems.filter(
+      (i) => e(i.code) || e(i.description) || e(i.hiddenId)
+    ));
+  }
+  /** Remove o overlay DESTA instancia do DOM (as outras nao sao afetadas). */
+  destroy() {
+    this._buscaAtual++, this.overlay && this.overlay.parentElement && this.overlay.parentElement.removeChild(this.overlay), this.overlay = null, this.tbodyEl = null, this.inputEl = null, this.titleEl = null, this.closeBtn = null, this._dadosVisiveis = [];
+  }
+}
+ze.DEFAULTS = w;
+const ft = 280, Y = 8, je = 220, _t = [
+  { value: "contains", label: "Contém", needsValue: !0 },
+  { value: "equals", label: "Igual a", needsValue: !0 },
+  { value: "notEquals", label: "Diferente de", needsValue: !0 },
+  { value: "greaterThan", label: "Maior que", needsValue: !0 },
+  { value: "greaterThanOrEqual", label: "Maior ou igual a", needsValue: !0 },
+  { value: "lessThan", label: "Menor que", needsValue: !0 },
+  { value: "lessThanOrEqual", label: "Menor ou igual a", needsValue: !0 },
+  { value: "empty", label: "Está vazio", needsValue: !1 },
+  { value: "notEmpty", label: "Não está vazio", needsValue: !1 }
+];
+class Ke {
+  constructor() {
+    this.options = {}, this._el = null, this._valoresTodos = [], this._selecionadas = [], this._buscaValores = "", this._condicao = "contains", this._valorCondicao = "", this._onDocMouseDown = null, this._onKeyDown = null, this._onScrollResize = null;
+  }
+  /** @param {ColumnFilterOptions} options */
+  open(t) {
+    if (!x())
+      return;
+    this.close(), this.options = t || {}, this._valoresTodos = (this.options.values || []).map((i) => ({
+      ...i,
+      value: i.value == null ? "" : String(i.value)
+    })), this._buscaValores = "";
+    const e = this.options.currentState || {};
+    this._condicao = e.condition || "contains", this._valorCondicao = e.conditionValue || "", this._selecionadas = e.selectedValues ? e.selectedValues.map((i) => i == null ? "" : String(i)) : this._valoresTodos.map((i) => i.value), this._criarEl(), this._render(), this._posicionar(), this._wireGlobais();
+  }
+  close() {
+    this._onDocMouseDown && (document.removeEventListener("mousedown", this._onDocMouseDown, !0), this._onDocMouseDown = null), this._onKeyDown && (document.removeEventListener("keydown", this._onKeyDown), this._onKeyDown = null), this._onScrollResize && (window.removeEventListener("scroll", this._onScrollResize, !0), window.removeEventListener("resize", this._onScrollResize), this._onScrollResize = null), this._el && this._el.parentElement && this._el.parentElement.removeChild(this._el), this._el = null;
+  }
+  /** Alias de close(), para simetria com os demais componentes. */
+  destroy() {
+    this.close();
+  }
+  /** @returns {boolean} */
+  isOpen() {
+    return !!this._el;
+  }
+  _criarEl() {
+    const t = document.createElement("div");
+    t.className = "dk-column-filter", t.setAttribute("role", "dialog"), document.body.appendChild(t), this._el = t, this._wireEventosLocais();
+  }
+  _wireGlobais() {
+    this._onDocMouseDown = (t) => {
+      const e = this.options.anchorEl, i = this._el && this._el.contains(t.target), s = e && e.contains(t.target);
+      !i && !s && this.close();
+    }, this._onKeyDown = (t) => {
+      t.key === "Escape" && this.close();
+    }, this._onScrollResize = () => this._posicionar(), document.addEventListener("mousedown", this._onDocMouseDown, !0), document.addEventListener("keydown", this._onKeyDown), window.addEventListener("scroll", this._onScrollResize, !0), window.addEventListener("resize", this._onScrollResize);
+  }
+  /**
+   * Fixa o popover logo abaixo da ancora, alinhado pela direita; abre para
+   * cima quando falta espaco embaixo (coluna perto do rodape da tela).
+   */
+  _posicionar() {
+    if (!this._el || !this.options.anchorEl)
+      return;
+    const t = this.options.anchorEl.getBoundingClientRect(), e = t.bottom + 6;
+    let i = window.innerWidth - t.right;
+    i + ft > window.innerWidth - Y && (i = Math.max(Y, window.innerWidth - ft - Y));
+    const s = window.innerHeight - e - Y;
+    s < je && t.top > s ? (this._el.style.top = "", this._el.style.bottom = window.innerHeight - t.top + 6 + "px") : (this._el.style.bottom = "", this._el.style.top = e + "px"), this._el.style.right = i + "px", this._el.style.width = ft + "px";
+  }
+  /* --------------------------------------------------------------- estado */
+  /** @returns {ColumnFilterValue[]} */
+  _valoresVisiveis() {
+    const t = this._buscaValores.trim().toLowerCase();
+    return t ? this._valoresTodos.filter(
+      (e) => String(e.label || "").toLowerCase().indexOf(t) >= 0
+    ) : this._valoresTodos;
+  }
+  _todasMarcadas() {
+    return this._valoresTodos.length > 0 && this._valoresTodos.every((t) => this._selecionadas.indexOf(t.value) >= 0);
+  }
+  /**
+   * "Nada para limpar": condicao no default e sem texto, e toda a lista
+   * marcada. Mesmo criterio do atalho em `_aplicar()` — aplicar sem ter
+   * mexido em nada vira `onClear`, e nao um filtro vazio guardado.
+   */
+  _semFiltroAtivo() {
+    return this._condicao === "contains" && !this._valorCondicao.trim() && this._todasMarcadas();
+  }
+  /* --------------------------------------------------------------- render */
+  _render() {
+    const t = _t.find((i) => i.value === this._condicao) || _t[0], e = _t.map(
+      (i) => '<option value="' + i.value + '"' + (i.value === this._condicao ? " selected" : "") + ">" + u(i.label) + "</option>"
+    ).join("");
+    this._el.innerHTML = '<div class="dk-column-filter-header"><span class="dk-column-filter-title">Filtrar: <strong>' + u(this.options.label || "") + '</strong></span><button type="button" class="dk-column-filter-close" data-action="close" aria-label="Fechar">' + g("x") + '</button></div><div class="dk-column-filter-body dk-scrollbar"><div class="dk-column-filter-section"><span class="dk-column-filter-label">Condição</span><select class="dk-form-input dk-column-filter-condition" data-action="condition" aria-label="Condição">' + e + "</select>" + (t.needsValue ? '<input type="text" class="dk-form-input dk-column-filter-value" data-action="condition-value" placeholder="Valor" value="' + d(this._valorCondicao) + '">' : "") + '</div><div class="dk-column-filter-section"><span class="dk-column-filter-label">Valores</span><input type="text" class="dk-form-input dk-column-filter-search" data-action="search" placeholder="Pesquisar valores..." value="' + d(this._buscaValores) + '"><label class="dk-column-filter-item dk-column-filter-item--all"><input type="checkbox" class="dk-checkbox" data-action="all"' + (this._todasMarcadas() ? " checked" : "") + '><span class="dk-column-filter-item-label">(Selecionar todos)</span></label><div class="dk-column-filter-list dk-scrollbar" data-role="list">' + this._renderItens() + '</div><p class="dk-column-filter-count" data-role="count">' + this._textoContagem() + '</p></div></div><div class="dk-column-filter-footer"><button type="button" class="dk-column-filter-btn" data-action="clear"' + (this._semFiltroAtivo() ? " disabled" : "") + '>Limpar filtro</button><button type="button" class="dk-column-filter-btn dk-column-filter-btn--primary" data-action="apply">Aplicar</button></div>';
+  }
+  /** Só a lista — redesenhada sozinha na busca, sem refazer o popover. */
+  _renderItens() {
+    const t = this._valoresVisiveis();
+    return t.length ? t.map((e) => {
+      const i = this._selecionadas.indexOf(e.value) >= 0;
+      return '<label class="dk-column-filter-item"><input type="checkbox" class="dk-checkbox" data-value="' + d(e.value) + '"' + (i ? " checked" : "") + '><span class="dk-column-filter-item-label">' + u(e.label || "(Em branco)") + '</span><span class="dk-column-filter-item-count">' + (e.count != null ? e.count : "") + "</span></label>";
+    }).join("") : '<p class="dk-column-filter-empty">Nenhum valor encontrado.</p>';
+  }
+  _textoContagem() {
+    return this._selecionadas.length + " valor(es) selecionado(s)";
+  }
+  /** Repinta só a lista, o "selecionar todos", a contagem e o Limpar. */
+  _atualizarLista() {
+    const t = this._el.querySelector('[data-role="list"]');
+    t && (t.innerHTML = this._renderItens());
+    const e = this._el.querySelector('[data-role="count"]');
+    e && (e.textContent = this._textoContagem());
+    const i = this._el.querySelector('[data-action="all"]');
+    i && (i.checked = this._todasMarcadas());
+    const s = this._el.querySelector('[data-action="clear"]');
+    s && (s.disabled = this._semFiltroAtivo());
+  }
+  /**
+   * Delegação no popover: os listeners ficam no `_el`, que sobrevive ao
+   * innerHTML ser refeito, então são ligados uma vez, quando o `_el` nasce
+   * em `_criarEl()` — nunca por render nem por item.
+   */
+  _wireEventosLocais() {
+    const t = this._el;
+    t.addEventListener("click", (e) => {
+      const i = e.target.closest("[data-action]");
+      if (!i || i.tagName === "SELECT" || i.tagName === "INPUT")
+        return;
+      const s = i.getAttribute("data-action");
+      s === "close" ? this.close() : s === "clear" ? this._limpar() : s === "apply" && this._aplicar();
+    }), t.addEventListener("change", (e) => {
+      const i = e.target;
+      if (i.matches('[data-action="condition"]')) {
+        this._condicao = i.value, this._render();
+        return;
+      }
+      if (i.matches('[data-action="all"]')) {
+        this._selecionadas = i.checked ? this._valoresTodos.map((s) => s.value) : [], this._atualizarLista();
+        return;
+      }
+      if (i.matches("[data-value]")) {
+        const s = i.getAttribute("data-value"), a = this._selecionadas.indexOf(s);
+        i.checked && a < 0 ? this._selecionadas.push(s) : !i.checked && a >= 0 && this._selecionadas.splice(a, 1);
+        const o = t.querySelector('[data-role="count"]');
+        o && (o.textContent = this._textoContagem());
+        const n = t.querySelector('[data-action="all"]');
+        n && (n.checked = this._todasMarcadas());
+        const l = t.querySelector('[data-action="clear"]');
+        l && (l.disabled = this._semFiltroAtivo());
+      }
+    }), t.addEventListener("input", (e) => {
+      const i = e.target;
+      if (i.matches('[data-action="condition-value"]')) {
+        this._valorCondicao = i.value;
+        const s = t.querySelector('[data-action="clear"]');
+        s && (s.disabled = this._semFiltroAtivo());
+      } else i.matches('[data-action="search"]') && (this._buscaValores = i.value, this._atualizarLista());
+    }), t.addEventListener("keydown", (e) => {
+      e.key === "Enter" && e.target.matches('[data-action="condition-value"]') && (e.preventDefault(), this._aplicar());
+    });
+  }
+  /* -------------------------------------------------------------- acoes */
+  _limpar() {
+    typeof this.options.onClear == "function" && this.options.onClear(), this.close();
+  }
+  _aplicar() {
+    if (this._semFiltroAtivo()) {
+      this._limpar();
+      return;
+    }
+    const t = {
+      condition: this._condicao,
+      conditionValue: this._valorCondicao,
+      selectedValues: this._todasMarcadas() ? null : this._selecionadas.slice()
+    };
+    typeof this.options.onApply == "function" && this.options.onApply(t), this.close();
+  }
+}
+const Ue = { PNG: !0, JPEG: !0, JPG: !0, GIF: !0, WEBP: !0 }, Ge = {
+  PDF: { icon: "file-text", variant: "pdf" },
+  DOC: { icon: "file-text", variant: "doc" },
+  DOCX: { icon: "file-text", variant: "doc" },
+  XLS: { icon: "table", variant: "xls" },
+  XLSX: { icon: "table", variant: "xls" },
+  CSV: { icon: "table", variant: "xls" },
+  XML: { icon: "code", variant: "xml" },
+  JSON: { icon: "code", variant: "xml" }
+}, We = { icon: "file-text", variant: "default" };
+class de {
+  /** @param {FileGalleryOptions=} options */
+  constructor(t) {
+    this.options = t || {}, this._host = null, this._onClique = null, this._onTecla = null;
+  }
+  /**
+   * Monta/remonta no host. Sem binding reativo: chame de novo depois de
+   * alterar `.options`.
+   * @param {HTMLElement} host
+   */
+  mount(t) {
+    t && (this._host !== t && (this.destroy(), this._host = t, this._wireEvents()), this._render());
+  }
+  /**
+   * UM listener no host, que sobrevive ao innerHTML dos cartoes ser refeito
+   * a cada selecao. Na origem era um listener por cartao, religado a cada
+   * render.
+   */
+  _wireEvents() {
+    this._onClique = (t) => {
+      const e = t.target.closest('[data-action="download"]');
+      if (e) {
+        t.stopPropagation(), this._baixar(e.getAttribute("data-key"));
+        return;
+      }
+      const i = t.target.closest("[data-key]");
+      i && this._selecionar(i.getAttribute("data-key"));
+    }, this._onTecla = (t) => {
+      if (t.key !== "Enter" && t.key !== " " && t.key !== "Spacebar" || t.target.closest('[data-action="download"]'))
+        return;
+      const e = t.target.closest(".dk-file-gallery-card[data-key]");
+      if (!e)
+        return;
+      t.preventDefault();
+      const i = e.getAttribute("data-key");
+      this._selecionar(i);
+      const s = [...this._host.querySelectorAll(".dk-file-gallery-card[data-key]")].find((a) => a.getAttribute("data-key") === i);
+      s && s.focus();
+    }, this._host.addEventListener("click", this._onClique), this._host.addEventListener("keydown", this._onTecla);
+  }
+  /** @param {FileGalleryItem} linha */
+  _chaveDe(t) {
+    const e = this.options.getItemKey;
+    return e ? e(t) : t && t.id;
+  }
+  /** @param {string} chave @returns {FileGalleryItem|null} */
+  _linhaPorChave(t) {
+    return (this.options.items || []).find((i) => String(this._chaveDe(i)) === String(t)) || null;
+  }
+  /** Clicar no cartao ja selecionado DESseleciona - e o toggle da origem. */
+  _selecionar(t) {
+    const e = this.options.selectedItemKey != null && String(this.options.selectedItemKey) === String(t), i = e ? null : this._linhaPorChave(t);
+    this.options.selectedItemKey = e ? null : t, this._render(), typeof this.options.onSelect == "function" && this.options.onSelect(i);
+  }
+  _baixar(t) {
+    const e = this._linhaPorChave(t);
+    if (e) {
+      if (typeof this.options.onDownload == "function") {
+        this.options.onDownload(e);
+        return;
+      }
+      e.url && de.downloadFile(e.url, e.name);
+    }
+  }
+  /* --------------------------------------------------------------- render */
+  _render() {
+    const t = this._host;
+    if (!t)
+      return;
+    const e = this.options.items || [];
+    if (!e.length) {
+      t.innerHTML = '<div class="dk-file-gallery-empty">' + u(this.options.emptyText || "Nenhum item") + "</div>";
+      return;
+    }
+    const i = this.options.selectedItemKey, s = e.map((a) => {
+      const o = this._chaveDe(a), n = i != null && String(o) === String(i);
+      return this._montarCartao(a, o, n);
+    }).join("");
+    t.innerHTML = '<div class="dk-file-gallery dk-scrollbar">' + s + "</div>";
+  }
+  /** @returns {boolean} */
+  _ehImagem(t) {
+    return !!Ue[String(t || "").toUpperCase()];
+  }
+  _montarCartao(t, e, i) {
+    const s = String(t.type || "").toUpperCase(), a = t.name || "(sem descrição)", o = d(e ?? ""), n = d(a), l = u(a), c = this._ehImagem(s) ? '<div class="dk-file-gallery-thumb"><img src="' + d(t.url || "") + '" alt="' + n + '" loading="lazy"></div>' : (() => {
+      const f = (this.options.iconByType || Ge)[s] || We;
+      return '<div class="dk-file-gallery-icon dk-file-gallery-icon--' + f.variant + '">' + g(f.icon) + '<span class="dk-file-gallery-type-tag">' + u(s) + "</span></div>";
+    })();
+    return '<div class="dk-file-gallery-card' + (i ? " dk-file-gallery-card--active" : "") + '" data-key="' + o + '" role="button" tabindex="0" aria-pressed="' + (i ? "true" : "false") + '">' + (i ? '<div class="dk-file-gallery-check" aria-hidden="true">' + g("check") + "</div>" : "") + c + '<div class="dk-file-gallery-footer"><span class="dk-file-gallery-name" title="' + n + '">' + l + '</span><button type="button" class="dk-file-gallery-download" data-action="download" data-key="' + o + '" data-dk-tooltip="Baixar" aria-label="Baixar">' + g("download") + "</button></div></div>";
+  }
+  /** Solta o listener do host. */
+  destroy() {
+    this._host && this._onClique && this._host.removeEventListener("click", this._onClique), this._host && this._onTecla && this._host.removeEventListener("keydown", this._onTecla), this._onClique = null, this._onTecla = null, this._host = null;
+  }
+  /**
+   * Forca o download (em vez de so abrir numa aba) buscando o conteudo via
+   * fetch e disparando um `<a download>` sobre o Blob.
+   *
+   * Depende de o servidor remoto permitir fetch cross-origin. Se falhar
+   * (CORS bloqueado, rede fora), cai para `window.open` como ultimo recurso:
+   * o usuario ainda consegue salvar pela propria aba.
+   *
+   * Cancelamento: passe `{signal}` de um `AbortController`. Abortado, o
+   * fetch rejeita com `AbortError` e a funcao devolve false SEM abrir aba
+   * - cancelar nao e falha de CORS.
+   *
+   * Estatico para poder ser reusado fora de uma instancia.
+   *
+   * @param {string} url URL pronta
+   * @param {string=} fileName nome sugerido
+   * @param {{signal?: AbortSignal}=} opts
+   * @returns {Promise<boolean>} true se baixou via Blob, false se caiu no
+   *   fallback ou foi abortado
+   */
+  static async downloadFile(t, e, i) {
+    const s = i && i.signal;
+    try {
+      const a = await fetch(t, s ? { mode: "cors", signal: s } : { mode: "cors" });
+      if (!a.ok)
+        throw new Error("status " + a.status);
+      const o = await a.blob(), n = URL.createObjectURL(o), l = document.createElement("a");
+      return l.href = n, l.download = e || "", document.body.appendChild(l), l.click(), l.remove(), URL.revokeObjectURL(n), !0;
+    } catch (a) {
+      return a && a.name === "AbortError" || s && s.aborted || window.open(t, "_blank", "noopener"), !1;
+    }
+  }
+}
+let Ye = 1;
+const Xe = 300, he = {
+  apply: "Aplicar",
+  all: "Todos",
+  periodStart: "Dt. Inicial",
+  periodEnd: "Dt. Final",
+  search: "Pesquisar",
+  searchTitle: "Pesquisa",
+  codePlaceholder: "Cód.",
+  descriptionPlaceholder: "(todos)",
+  datePlaceholder: "dd/mm/aaaa",
+  openCalendar: "Abrir calendário"
+};
+class $e {
+  /** @param {FilterPanelOptions=} options */
+  constructor(t) {
+    this.options = t || {}, this._id = Ye++, this._secaoAberta = this.options.defaultOpenSection != null ? this.options.defaultOpenSection : 0, this._valores = Object.assign({}, this.options.initialValues || {}), this._containerEl = null, this._datePicker = null, this._debouncePesquisa = null, this._onClick = null;
+  }
+  /** Textos efetivos: default + `options.texts`. */
+  get texts() {
+    return Object.assign({}, he, this.options.texts || {});
+  }
+  /** @param {HTMLElement} containerEl */
+  mount(t) {
+    t && (this._containerEl !== t ? (this._soltarListeners(), this._containerEl = t, this._wireEvents(t)) : this._capturarValores(), this._render());
+  }
+  /**
+   * Valores atuais de TODOS os campos renderizados, lidos direto do DOM -
+   * reflete digitacao em andamento, aplicada ou nao.
+   * @returns {Object<string, *>}
+   */
+  getValues() {
+    return this._capturarValores(), Object.assign({}, this._valores);
+  }
+  /** Reseta todos os campos (inclusive os dois lados de um 'period'). */
+  clear() {
+    this._valores = {}, this._render();
+  }
+  /** @param {number} index -1 fecha todas */
+  openSection(t) {
+    this._capturarValores(), this._secaoAberta = t, this._render();
+  }
+  /**
+   * Captura o que esta no DOM para servir de seed do proximo render. Le todo
+   * `[data-field]`, o que inclui o input de descricao dos lookups (que
+   * carrega `data-field="<field>Description"`).
+   */
+  _capturarValores() {
+    if (!this._containerEl)
+      return;
+    const t = {};
+    this._containerEl.querySelectorAll("[data-field]").forEach((e) => {
+      t[e.getAttribute("data-field")] = e.value;
+    }), this._valores = t;
+  }
+  /* --------------------------------------------------------------- render */
+  _render() {
+    this._containerEl && (this._containerEl.innerHTML = this._renderHTML(), ct(this._containerEl), this._wireDatePickers(this._containerEl));
+  }
+  _renderHTML() {
+    const t = this.options.sections || [], e = this._renderRodape();
+    return '<div class="dk-filter-panel"><button type="button" class="dk-filter-panel-apply" data-action="apply">' + u(this.texts.apply) + '</button><div class="dk-filter-panel-body dk-scrollbar">' + t.map((i, s) => this._renderSecao(i, s)).join("") + "</div>" + (e ? '<div class="dk-filter-panel-footer">' + e + "</div>" : "") + "</div>";
+  }
+  _renderSecao(t, e) {
+    const i = this._secaoAberta !== e;
+    return '<div class="dk-filter-panel-section' + (i ? " dk-filter-panel-section--collapsed" : "") + '"><button type="button" class="dk-filter-panel-section-header" data-section="' + e + '" aria-expanded="' + !i + '"><span class="dk-filter-panel-section-title">' + u(t.title || "") + '</span><span class="dk-filter-panel-section-chevron" aria-hidden="true">' + g("chevron-down") + '</span></button><div class="dk-filter-panel-section-body">' + (t.fields || []).map((s) => this._renderCampo(s)).join("") + "</div></div>";
+  }
+  _renderRodape() {
+    const t = this.options.footerButtons || [];
+    return t.length ? t.map(
+      (e, i) => '<button type="button" class="dk-filter-panel-footer-btn" data-footer="' + i + '">' + (e.icon ? g(e.icon) : "") + "<span>" + u(e.label || "") + "</span></button>"
+    ).join("") : "";
+  }
+  _renderCampo(t) {
+    if ((t.type || "text") === "period") {
+      const e = this.texts;
+      return '<div class="dk-filter-panel-field dk-filter-panel-field--period">' + this._renderCampoData(t.field + "Start", e.periodStart, t.required) + this._renderCampoData(t.field + "End", e.periodEnd, t.required) + "</div>";
+    }
+    return '<div class="dk-filter-panel-field">' + this._renderCampoSimples(t) + "</div>";
+  }
+  _renderLabel(t, e) {
+    return '<label class="dk-form-label">' + u(t || "") + (e ? ' <span class="dk-filter-panel-required">*</span>' : "") + "</label>";
+  }
+  _renderCampoSimples(t) {
+    const e = t.type || "text", i = this._valores[t.field], s = d(t.field), a = this._renderLabel(t.label, t.required), o = this.texts;
+    if (e === "list") {
+      const n = '<option value="">' + u(o.all) + "</option>" + (t.options || []).map((l) => {
+        const c = l.value, h = l.label, f = String(c) === String(i) ? " selected" : "";
+        return '<option value="' + d(c) + '"' + f + ">" + u(h ?? c) + "</option>";
+      }).join("");
+      return a + '<select class="dk-form-input" data-field="' + s + '">' + n + "</select>";
+    }
+    if (e === "number")
+      return a + '<input type="number" class="dk-form-input" data-field="' + s + '" value="' + d(i) + '">';
+    if (e === "date")
+      return a + this._htmlCampoData(t.field, i);
+    if (e === "lookup") {
+      const n = this._valores[t.field + "Description"];
+      return a + '<div class="dk-filter-panel-lookup"><div class="dk-filter-panel-lookup-code"><button type="button" class="dk-filter-panel-lookup-btn" data-lookup="' + s + '" data-dk-tooltip="' + d(o.search) + '" aria-label="' + d(o.search) + '">' + g("search") + '</button><input type="text" class="dk-form-input" placeholder="' + d(o.codePlaceholder) + '" data-field="' + s + '" value="' + d(i) + '"></div><input type="text" class="dk-form-input dk-filter-panel-lookup-description" readonly placeholder="' + d(o.descriptionPlaceholder) + '" data-field="' + s + 'Description" value="' + d(n) + '" tabindex="-1"></div>';
+    }
+    return a + '<input type="text" class="dk-form-input" data-field="' + s + '" value="' + d(i) + '">';
+  }
+  _renderCampoData(t, e, i) {
+    return '<div class="dk-filter-panel-date-field">' + this._renderLabel(e, i) + this._htmlCampoData(t, this._valores[t]) + "</div>";
+  }
+  _htmlCampoData(t, e) {
+    const i = this.texts, s = "dk-fl-" + this._id + "-" + t;
+    return '<div class="dk-input-cal-wrap" data-date-input="' + d(s) + '"><input type="text" id="' + d(s) + '" placeholder="' + d(i.datePlaceholder) + '" data-field="' + d(t) + '" value="' + d(e) + '"><button type="button" class="dk-btn-cal" tabindex="-1" aria-label="' + d(i.openCalendar) + '">' + g("calendar") + "</button></div>";
+  }
+  /* -------------------------------------------------------------- eventos */
+  /**
+   * UM listener no container, que sobrevive ao innerHTML ser refeito a cada
+   * toggle de secao.
+   */
+  _wireEvents(t) {
+    this._onClick = (e) => {
+      const i = e.target.closest("[data-section]");
+      if (i) {
+        const o = Number(i.getAttribute("data-section"));
+        this.openSection(this._secaoAberta === o ? -1 : o);
+        return;
+      }
+      const s = e.target.closest("[data-lookup]");
+      if (s) {
+        this._abrirPesquisa(s.getAttribute("data-lookup"));
+        return;
+      }
+      const a = e.target.closest("[data-footer]");
+      if (a) {
+        const o = (this.options.footerButtons || [])[Number(a.getAttribute("data-footer"))];
+        o && typeof o.onClick == "function" && o.onClick();
+        return;
+      }
+      e.target.closest('[data-action="apply"]') && typeof this.options.onApply == "function" && this.options.onApply(this.getValues());
+    }, t.addEventListener("click", this._onClick);
+  }
+  _wireDatePickers(t) {
+    this._datePicker || (this._datePicker = new q()), t.querySelectorAll("[data-date-input]").forEach((e) => {
+      this._datePicker.attachTo(e.getAttribute("data-date-input"), "date");
+    });
+  }
+  /** @returns {FilterPanelField|null} */
+  _campoPorCodigo(t) {
+    let e = null;
+    return (this.options.sections || []).forEach((i) => {
+      (i.fields || []).forEach((s) => {
+        s.field === t && (e = s);
+      });
+    }), e;
+  }
+  /**
+   * Abre o modal compartilhado (`options.searchModal`) chamando
+   * `field.search(term)`.
+   */
+  _abrirPesquisa(t) {
+    const e = this._campoPorCodigo(t), i = this.options.searchModal;
+    if (!e || typeof e.search != "function" || !i)
+      return;
+    const s = (l) => (Array.isArray(l) ? l : l && l.items || []).map((h) => ({
+      code: h.code != null ? h.code : "",
+      description: h.description || "",
+      hiddenId: h.hiddenId
+    })), a = (l) => {
+      clearTimeout(this._debouncePesquisa), this._debouncePesquisa = setTimeout(() => {
+        Promise.resolve(e.search(l)).then((c) => i.renderData(s(c)));
+      }, Xe);
+    }, o = ({ code: l, description: c }) => {
+      this._capturarValores(), this._valores[t] = l, this._valores[t + "Description"] = c, this._render();
+    }, n = this.texts;
+    return Promise.resolve(e.search("")).then((l) => {
+      i.open({
+        title: e.label ? n.searchTitle + ": " + e.label : n.searchTitle,
+        items: s(l),
+        context: t,
+        onSearch: a,
+        onSelect: o
+      });
+    });
+  }
+  _soltarListeners() {
+    this._containerEl && this._onClick && this._containerEl.removeEventListener("click", this._onClick), this._onClick = null;
+  }
+  /** Solta listeners, date picker e debounce pendente. */
+  destroy() {
+    clearTimeout(this._debouncePesquisa), this._debouncePesquisa = null, this._soltarListeners(), this._datePicker && (this._datePicker.destroy(), this._datePicker = null), this._containerEl = null;
+  }
+}
+$e.DEFAULT_TEXTS = he;
+const Je = 160, Bt = 64, Ze = "dk-data-grid-col-widths-";
+class Qe {
+  /** @param {DataGridOptions=} options */
+  constructor(t) {
+    this.options = t || {}, this.filters = {}, this._columnFilterPopover = null, this._larguras = {}, this._largurasCarregadas = !1, this._resizeState = null, this._ordenacao = null, this._containerEl = null, this._listeners = [], this._onMoveDoc = null, this._onUpDoc = null;
+  }
+  /** @param {HTMLElement} containerEl */
+  mount(t) {
+    t && (this._containerEl !== t && (this._soltarListeners(), this._containerEl = t, this._wireDelegacao(t)), this._carregarLargurasSeNecessario(), t.innerHTML = this._renderHTML(), this._ajustarIndeterminado(t));
+  }
+  /* ------------------------------------------------------ dados/derivados */
+  _chaveLinha(t) {
+    return typeof this.options.getRowKey == "function" ? this.options.getRowKey(t) : t.id;
+  }
+  _colunasVisiveis() {
+    return (this.options.columns || []).slice().sort((t, e) => (t.order || 0) - (e.order || 0)).filter((t) => t.visible !== !1);
+  }
+  _colunaPorCampo(t) {
+    return this._colunasVisiveis().find((e) => e.field === t);
+  }
+  /** Texto da celula - o retorno de `format` tambem e texto, salvo html:true. */
+  _valorFormatado(t, e) {
+    if (typeof t.format == "function")
+      return t.format(e) || "";
+    const i = e[t.field];
+    return i == null ? "" : String(i);
+  }
+  /**
+   * Texto PURO da celula, para filtro por condicao e rotulo do funil. Com
+   * `html: true` o `format` devolve markup (ex.: renderBadge): as tags saem
+   * e as entidades basicas voltam a caractere, senao o funil listaria
+   * `<span class=...>` e "contem 'span'" casaria toda linha.
+   */
+  _textoPlano(t, e) {
+    const i = this._valorFormatado(t, e);
+    return t.html !== !0 ? i : String(i).replace(/<[^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").trim();
+  }
+  _celulaHtml(t, e) {
+    const i = this._valorFormatado(t, e);
+    return t.html === !0 ? i : u(i);
+  }
+  /* ----------------------------------------------------------- filtragem */
+  /**
+   * `linha` passa no filtro de UMA coluna se passar nos dois criterios,
+   * combinados por E:
+   *   - condicao/conditionValue: comparacao numerica quando os dois lados
+   *     parseiam como numero, textual sobre o valor JA FORMATADO (o mesmo
+   *     texto que a celula mostra) caso contrario. `vazio`/`nao_vazio`
+   *     ignoram conditionValue; sem conditionValue preenchido, este criterio
+   *     nao filtra nada;
+   *   - selectedValues: null = todos; array = so passam as linhas cujo
+   *     valor BRUTO esteja na lista.
+   */
+  _passaColumnFilter(t, e, i) {
+    if (!i)
+      return !0;
+    const s = e[t.field], a = i.condition || "contains", o = (i.conditionValue || "").trim(), n = s == null || String(s).trim() === "";
+    if (a === "empty" && !n || a === "notEmpty" && n)
+      return !1;
+    if (a !== "empty" && a !== "notEmpty" && o) {
+      const l = this._textoPlano(t, e).toLowerCase(), c = o.toLowerCase(), h = parseFloat(String(s ?? "").replace(",", ".")), f = parseFloat(o.replace(",", ".")), _ = !isNaN(h) && !isNaN(f);
+      if (a === "contains" && l.indexOf(c) < 0 || a === "equals" && (_ ? h !== f : l !== c) || a === "notEquals" && (_ ? h === f : l === c) || a === "greaterThan" && !(_ && h > f) || a === "greaterThanOrEqual" && !(_ && h >= f) || a === "lessThan" && !(_ && h < f) || a === "lessThanOrEqual" && !(_ && h <= f))
+        return !1;
+    }
+    if (i.selectedValues) {
+      const l = s == null ? "" : String(s);
+      if (i.selectedValues.indexOf(l) < 0)
+        return !1;
+    }
+    return !0;
+  }
+  /**
+   * @param {{excluirCampo?: string}=} opts `excluirCampo` ignora o filtro da
+   *   propria coluna - usado pelo funil para contar valores considerando so
+   *   os filtros DAS OUTRAS colunas, igual ao Excel.
+   */
+  _linhasFiltradas(t) {
+    const e = t || {}, i = this.options.rows || [], s = Object.keys(this.filters).filter((a) => this.filters[a] && a !== e.excluirCampo);
+    return s.length ? i.filter((a) => s.every((o) => {
+      const n = this._colunaPorCampo(o);
+      return !n || this._passaColumnFilter(n, a, this.filters[o]);
+    })) : i;
+  }
+  /* ----------------------------------------------------------- ordenacao */
+  _ordenavel(t) {
+    return this.options.sortable !== !1 && t.sortable !== !1;
+  }
+  /** nenhuma -> ASC -> DESC -> nenhuma; volta para ASC se o campo mudou. */
+  _alternarOrdenacao(t) {
+    const e = this._ordenacao;
+    !e || e.field !== t ? this._ordenacao = { field: t, direction: "asc" } : e.direction === "asc" ? this._ordenacao = { field: t, direction: "desc" } : this._ordenacao = null, typeof this.options.onSort == "function" && this.options.onSort(this._ordenacao), this.mount(this._containerEl);
+  }
+  /** Filtradas + ordenadas pelo valor BRUTO (nao pelo `format`). */
+  _linhasExibidas() {
+    const t = this._linhasFiltradas(), e = this._ordenacao;
+    if (!e || !e.field)
+      return t;
+    const i = e.field, s = e.direction === "desc" ? -1 : 1;
+    return t.slice().sort((a, o) => {
+      const n = a[i], l = o[i];
+      return n == null && l == null ? 0 : n == null ? -1 * s : l == null ? 1 * s : typeof n == "number" && typeof l == "number" ? (n - l) * s : String(n).localeCompare(String(l), "pt-BR") * s;
+    });
+  }
+  /* ------------------------------------------------------------ larguras */
+  _chaveArmazenamento() {
+    return this.options.storageKey ? (typeof this.options.storagePrefix == "string" ? this.options.storagePrefix : Ze) + this.options.storageKey : null;
+  }
+  _carregarLargurasSeNecessario() {
+    if (this._largurasCarregadas)
+      return;
+    this._largurasCarregadas = !0;
+    const t = this._chaveArmazenamento();
+    if (t)
+      try {
+        const e = window.localStorage.getItem(t);
+        e && (this._larguras = JSON.parse(e) || {});
+      } catch {
+      }
+  }
+  _salvarLarguras() {
+    const t = this._chaveArmazenamento();
+    if (t)
+      try {
+        window.localStorage.setItem(t, JSON.stringify(this._larguras));
+      } catch {
+      }
+  }
+  _larguraDe(t) {
+    const e = this._larguras[t.field];
+    return e && e >= Bt ? e : t.defaultWidth || Je;
+  }
+  _redimensionavel() {
+    return this.options.resizable !== void 0 ? !!this.options.resizable : !this.options.plain;
+  }
+  _filtravel() {
+    return this.options.filterable !== void 0 ? !!this.options.filterable : !this.options.plain;
+  }
+  _reordenavelColunas() {
+    return !!this.options.reorderableColumns;
+  }
+  _selecaoMultiplaAtiva() {
+    return !!this.options.multiSelect;
+  }
+  _chavesSelecionadas() {
+    return (this.options.selectedRowKeys || []).map(String);
+  }
+  /**
+   * Largura inline do <th>/<td>. SEM `max-width` de proposito: com max-width
+   * travado igual a width, a tabela ficava presa na soma das colunas e
+   * sobrava um vazio a direita sempre que o container ficasse mais largo
+   * (ex.: ao esconder a sidebar). width/min-width sao o PISO; sem max-width
+   * a coluna cresce para preencher a sobra.
+   */
+  _estiloLarguraColuna(t) {
+    if (!this._redimensionavel())
+      return "";
+    const e = this._larguraDe(t);
+    return ' style="width:' + e + "px;min-width:" + e + 'px"';
+  }
+  /* -------------------------------------------------------------- render */
+  _renderHTML() {
+    const t = !!this.options.plain, e = this._redimensionavel(), i = this._colunasVisiveis(), s = this._linhasExibidas(), a = !t && typeof this.options.onConfigure == "function", o = typeof this.options.rowActions == "function", n = this._selecaoMultiplaAtiva(), l = i.reduce((f, _) => f + this._larguraDe(_), 0) + (a ? 36 : 0) + (n ? 36 : 0), c = e ? ' style="table-layout:fixed;width:100%;min-width:' + l + 'px"' : "";
+    return '<table class="' + ("dk-data-grid" + (t ? " dk-data-grid--plain" : "") + (e ? " dk-data-grid--resizable" : "")) + '"' + c + "><thead><tr>" + this._renderThSelecao(s) + i.map((f) => this._renderTh(f)).join("") + (a ? '<th class="dk-data-grid-th dk-data-grid-th--config"><button type="button" class="dk-data-grid-config-btn" data-action="configure" data-dk-tooltip="Configurar colunas" aria-label="Configurar colunas">' + g("settings") + "</button></th>" : "") + (o ? '<th class="dk-data-grid-th dk-data-grid-th--actions"></th>' : "") + (e ? '<th class="dk-data-grid-th dk-data-grid-th--flex" aria-hidden="true"></th>' : "") + "</tr></thead><tbody>" + this._renderCorpo(i, s, a) + "</tbody>" + this._renderRodape(i, s, a) + "</table>";
+  }
+  _renderTh(t) {
+    const e = this._reordenavelColunas(), i = this._filtravel(), s = this._ordenavel(t), a = this._ordenacao && this._ordenacao.field === t.field ? this._ordenacao.direction : null, o = a === "asc" ? "chevron-up" : a === "desc" ? "chevron-down" : "chevrons-up-down", n = d(t.field), l = u(t.label || t.field), c = s ? '<button type="button" class="dk-data-grid-sort' + (a ? " dk-data-grid-sort--active" : "") + '" data-sort="' + n + '" data-dk-tooltip="Ordenar"><span>' + l + '</span><span class="dk-data-grid-sort-icon" aria-hidden="true">' + g(o) + "</span></button>" : "<span>" + l + "</span>", h = !!this.filters[t.field];
+    return '<th class="dk-data-grid-th' + (e ? " dk-data-grid-th--draggable" : "") + '" data-column="' + n + '"' + (e ? ' draggable="true"' : "") + this._estiloLarguraColuna(t) + '><div class="dk-data-grid-th-row">' + c + (i ? '<button type="button" class="dk-data-grid-filter-btn' + (h ? " dk-data-grid-filter-btn--active" : "") + '" data-filter="' + n + '" data-dk-tooltip="Filtrar" aria-label="Filtrar">' + g("filter") + "</button>" : "") + "</div>" + (this._redimensionavel() ? '<span class="dk-data-grid-resize" data-resize="' + n + '" title="Arraste para redimensionar"></span>' : "") + "</th>";
+  }
+  _renderThSelecao(t) {
+    if (!this._selecaoMultiplaAtiva())
+      return "";
+    const e = t.map((n) => String(this._chaveLinha(n))), i = this._chavesSelecionadas(), s = e.filter((n) => i.indexOf(n) !== -1).length, a = e.length > 0 && s === e.length, o = s > 0 && s < e.length;
+    return '<th class="dk-data-grid-th dk-data-grid-th--select"><input type="checkbox" class="dk-checkbox" data-select="all" aria-label="Selecionar todas"' + (a ? " checked" : "") + (o ? ' data-partial="1"' : "") + "></th>";
+  }
+  /** Colunas extras sem largura propria - entram nos colspan. */
+  _colunasExtras(t) {
+    return (this._selecaoMultiplaAtiva() ? 1 : 0) + (t ? 1 : 0) + (typeof this.options.rowActions == "function" ? 1 : 0) + (this._redimensionavel() ? 1 : 0);
+  }
+  _renderCorpo(t, e, i) {
+    const s = this._selecaoMultiplaAtiva(), a = t.length + this._colunasExtras(i), o = this.options.plain ? '<tr class="dk-data-grid-tr-filler" aria-hidden="true"><td colspan="' + a + '"></td></tr>' : "";
+    return e.length ? e.map((n) => {
+      const l = this._chaveLinha(n), c = d(l);
+      return '<tr class="dk-data-grid-tr' + (this.options.selectedRowKey != null && String(this.options.selectedRowKey) === String(l) ? " dk-data-grid-tr--selected" : "") + '" data-row="' + c + '">' + (s ? '<td class="dk-data-grid-td dk-data-grid-td--select"><input type="checkbox" class="dk-checkbox" data-select="row" data-key="' + c + '" aria-label="Selecionar linha"' + (this._chavesSelecionadas().indexOf(String(l)) !== -1 ? " checked" : "") + "></td>" : "") + t.map((f) => this._renderTd(f, n, c)).join("") + (i ? '<td class="dk-data-grid-td"></td>' : "") + this._renderAcoesLinha(n, c) + (this._redimensionavel() ? '<td class="dk-data-grid-td dk-data-grid-td--flex"></td>' : "") + "</tr>";
+    }).join("") + o : '<tr><td class="dk-data-grid-empty" colspan="' + a + '">' + u(this.options.emptyText || "Nenhum registro") + "</td></tr>" + o;
+  }
+  _renderTd(t, e, i) {
+    const s = this._estiloLarguraColuna(t), a = d(t.field);
+    if (t.editable) {
+      const o = e[t.field];
+      return '<td class="dk-data-grid-td" data-column="' + a + '"' + s + '><input type="number" step="0.01" class="dk-data-grid-cell-input" data-edit="' + a + '" data-key="' + i + '" value="' + d(o ?? "") + '"></td>';
+    }
+    return '<td class="dk-data-grid-td" data-column="' + a + '"' + s + ">" + this._celulaHtml(t, e) + "</td>";
+  }
+  _renderAcoesLinha(t, e) {
+    if (typeof this.options.rowActions != "function")
+      return "";
+    const i = this.options.rowActions(t) || [];
+    return i.length ? '<td class="dk-data-grid-td dk-data-grid-td--actions"><div class="dk-data-grid-actions">' + i.map(
+      (a, o) => '<button type="button" class="dk-data-grid-action-btn' + (a.variant === "danger" ? " dk-data-grid-action-btn--danger" : "") + '" data-row-action="' + o + '" data-key="' + e + '"' + (a.title ? ' data-dk-tooltip="' + d(a.title) + '" aria-label="' + d(a.title) + '"' : "") + ">" + g(a.icon) + "</button>"
+    ).join("") + "</div></td>" : '<td class="dk-data-grid-td dk-data-grid-td--actions"></td>';
+  }
+  /** @returns {Object|null} */
+  _totaisCalculados(t) {
+    const e = this.options.totals;
+    return e ? typeof e == "function" ? e(t) || {} : e : null;
+  }
+  /** <tfoot> opcional - mesma largura/visibilidade do <thead>, para alinhar. */
+  _renderRodape(t, e, i) {
+    const s = this._totaisCalculados(e);
+    if (!s)
+      return "";
+    const a = t.map((n) => {
+      const l = s[n.field];
+      return '<td class="dk-data-grid-td dk-data-grid-td--total" data-column="' + d(n.field) + '"' + this._estiloLarguraColuna(n) + ">" + u(l ?? "") + "</td>";
+    }).join(""), o = '<td class="dk-data-grid-td dk-data-grid-td--total"></td>';
+    return '<tfoot><tr class="dk-data-grid-tr-total">' + (this._selecaoMultiplaAtiva() ? o : "") + a + (i ? o : "") + (typeof this.options.rowActions == "function" ? o : "") + (this._redimensionavel() ? o : "") + "</tr></tfoot>";
+  }
+  /** `indeterminate` nao e atributo HTML - so existe como propriedade. */
+  _ajustarIndeterminado(t) {
+    const e = t.querySelector('[data-select="all"]');
+    e && (e.indeterminate = e.getAttribute("data-partial") === "1");
+  }
+  /* ------------------------------------------------------------ eventos */
+  _on(t, e, i, s) {
+    t.addEventListener(e, i, s), this._listeners.push({ el: t, tipo: e, fn: i, captura: s });
+  }
+  /**
+   * TODOS os eventos por delegacao no container, ligados uma vez. Na origem
+   * eram oito varreduras de `querySelectorAll` dando addEventListener item a
+   * item, refeitas a cada `mount()` - e `mount()` roda a cada selecao,
+   * filtro, ordenacao e edicao de celula.
+   */
+  _wireDelegacao(t) {
+    this._on(t, "click", (e) => this._aoClicar(e)), this._on(t, "dblclick", (e) => this._aoDuploClique(e)), this._on(t, "change", (e) => this._aoMudar(e)), this._on(t, "mousedown", (e) => this._aoMouseDown(e)), this._wireDragColunas(t);
+  }
+  _aoClicar(t) {
+    if (t.target.closest("[data-select], [data-edit]")) {
+      t.stopPropagation();
+      return;
+    }
+    const e = t.target.closest("[data-filter]");
+    if (e) {
+      t.stopPropagation();
+      const o = this._colunaPorCampo(e.getAttribute("data-filter"));
+      o && this._abrirColumnFilter(o, e);
+      return;
+    }
+    const i = t.target.closest("[data-sort]");
+    if (i) {
+      t.stopPropagation(), this._alternarOrdenacao(i.getAttribute("data-sort"));
+      return;
+    }
+    if (t.target.closest('[data-action="configure"]')) {
+      t.stopPropagation(), typeof this.options.onConfigure == "function" && this.options.onConfigure();
+      return;
+    }
+    const s = t.target.closest("[data-row-action]");
+    if (s) {
+      t.stopPropagation(), this._executarAcaoLinha(
+        Number(s.getAttribute("data-row-action")),
+        s.getAttribute("data-key")
+      );
+      return;
+    }
+    const a = t.target.closest("[data-row]");
+    a && this._selecionarLinha(a.getAttribute("data-row"));
+  }
+  _aoDuploClique(t) {
+    const e = t.target.closest("[data-row]");
+    if (!e || typeof this.options.onRowOpen != "function")
+      return;
+    const i = this._linhaPorChave(e.getAttribute("data-row"));
+    i && this.options.onRowOpen(i);
+  }
+  _aoMudar(t) {
+    const e = t.target.closest("[data-select]");
+    if (e) {
+      e.getAttribute("data-select") === "all" ? this._alternarTodas(e.checked) : this._alternarLinhaMultipla(e.getAttribute("data-key"), e.checked);
+      return;
+    }
+    const i = t.target.closest("[data-edit]");
+    if (i) {
+      const s = this._linhaPorChave(i.getAttribute("data-key"));
+      if (!s || typeof this.options.onCellEdit != "function")
+        return;
+      const a = i.value === "" ? null : Number(i.value);
+      this.options.onCellEdit(s, i.getAttribute("data-edit"), a);
+    }
+  }
+  _aoMouseDown(t) {
+    if (t.target.closest("[data-edit]")) {
+      t.stopPropagation();
+      return;
+    }
+    const e = t.target.closest("[data-resize]");
+    if (!e)
+      return;
+    t.preventDefault(), t.stopPropagation();
+    const i = e.getAttribute("data-resize"), s = this._colunaPorCampo(i);
+    s && this._iniciarResize(i, t.clientX, this._larguraDe(s));
+  }
+  _linhaPorChave(t) {
+    return (this.options.rows || []).find(
+      (e) => String(this._chaveLinha(e)) === String(t)
+    );
+  }
+  /* ------------------------------------------------------------- resize */
+  /**
+   * Os listeners de `document` so existem enquanto ha arrasto. Na origem,
+   * `_bindResizeGlobal()` rodava no construtor e deixava dois listeners em
+   * `document` por instancia, para sempre.
+   */
+  _iniciarResize(t, e, i) {
+    this._resizeState = { field: t, startX: e, startWidth: i }, document.body.classList.add("dk-data-grid-resizing"), this._onMoveDoc = (s) => {
+      if (!this._resizeState)
+        return;
+      const a = s.clientX - this._resizeState.startX, o = Math.max(Bt, this._resizeState.startWidth + a);
+      this._larguras[this._resizeState.field] = o, this._aplicarLarguraNoDom(this._resizeState.field, o);
+    }, this._onUpDoc = () => {
+      this._encerrarResize(), this._salvarLarguras();
+    }, document.addEventListener("mousemove", this._onMoveDoc), document.addEventListener("mouseup", this._onUpDoc);
+  }
+  _encerrarResize() {
+    this._resizeState = null, document.body.classList.remove("dk-data-grid-resizing"), this._onMoveDoc && (document.removeEventListener("mousemove", this._onMoveDoc), this._onMoveDoc = null), this._onUpDoc && (document.removeEventListener("mouseup", this._onUpDoc), this._onUpDoc = null);
+  }
+  /** Durante o arrasto so o estilo inline muda - nada de re-render. */
+  _aplicarLarguraNoDom(t, e) {
+    this._containerEl && this._containerEl.querySelectorAll("[data-column]").forEach((i) => {
+      i.getAttribute("data-column") === t && (i.style.width = e + "px", i.style.minWidth = e + "px", i.style.maxWidth = "");
+    });
+  }
+  /* -------------------------------------------------------------- filtro */
+  /**
+   * Abre o funil da coluna. Os VALORES distintos (e a contagem) saem das
+   * linhas filtradas por TODAS AS OUTRAS colunas - mesmo comportamento do
+   * autofiltro do Excel, onde a lista de uma coluna reflete os filtros ja
+   * aplicados nas demais.
+   */
+  _abrirColumnFilter(t, e) {
+    const i = this._linhasFiltradas({ excluirCampo: t.field }), s = {}, a = [];
+    i.forEach((n) => {
+      const l = n[t.field], c = l == null ? "" : String(l);
+      s[c] || (s[c] = { value: c, label: this._textoPlano(t, n), count: 0 }, a.push(c)), s[c].count++;
+    });
+    const o = a.sort((n, l) => s[n].label.localeCompare(
+      s[l].label,
+      "pt-BR",
+      { numeric: !0, sensitivity: "base" }
+    )).map((n) => s[n]);
+    this._columnFilterPopover || (this._columnFilterPopover = new Ke()), this._columnFilterPopover.open({
+      anchorEl: e,
+      label: t.label,
+      values: o,
+      currentState: this.filters[t.field] || null,
+      onApply: (n) => {
+        this.filters[t.field] = n, typeof this.options.onFilter == "function" && this.options.onFilter(t.field, n), this.mount(this._containerEl);
+      },
+      onClear: () => {
+        delete this.filters[t.field], typeof this.options.onFilter == "function" && this.options.onFilter(t.field, null), this.mount(this._containerEl);
+      }
+    });
+  }
+  /* ------------------------------------------------------------- selecao */
+  _selecionarLinha(t) {
+    const i = this.options.selectedRowKey != null && String(this.options.selectedRowKey) === String(t) ? null : this._linhaPorChave(t);
+    this.options.selectedRowKey = i ? t : null, typeof this.options.onRowSelect == "function" && this.options.onRowSelect(i || null), this.mount(this._containerEl);
+  }
+  _executarAcaoLinha(t, e) {
+    const i = this._linhaPorChave(e);
+    if (!i || typeof this.options.rowActions != "function")
+      return;
+    const s = (this.options.rowActions(i) || [])[t];
+    s && typeof s.onClick == "function" && s.onClick(i);
+  }
+  /**
+   * "Selecionar todas" so afeta as linhas EXIBIDAS agora: marcar acrescenta
+   * so essas, desmarcar remove so essas - o que estava marcado fora do
+   * filtro atual continua marcado.
+   */
+  _alternarTodas(t) {
+    const e = this._linhasExibidas().map((a) => String(this._chaveLinha(a))), i = this._chavesSelecionadas(), s = t ? i.concat(e.filter((a) => i.indexOf(a) === -1)) : i.filter((a) => e.indexOf(a) === -1);
+    this._notificarSelecaoMultipla(s);
+  }
+  _alternarLinhaMultipla(t, e) {
+    const i = String(t), s = this._chavesSelecionadas(), a = e ? s.concat(s.indexOf(i) === -1 ? [i] : []) : s.filter((o) => o !== i);
+    this._notificarSelecaoMultipla(a);
+  }
+  /** A grade nao guarda esse estado: avisa e re-renderiza com o que voltar. */
+  _notificarSelecaoMultipla(t) {
+    typeof this.options.onSelectionChange == "function" && this.options.onSelectionChange(t), this.mount(this._containerEl);
+  }
+  /* ------------------------------------------------- reordenar colunas */
+  _limparIndicadoresDragColuna() {
+    this._containerEl && this._containerEl.querySelectorAll(".dk-data-grid-th--drag-before, .dk-data-grid-th--drag-after").forEach((t) => t.classList.remove("dk-data-grid-th--drag-before", "dk-data-grid-th--drag-after"));
+  }
+  _wireDragColunas(t) {
+    this._on(t, "dragstart", (e) => {
+      const i = e.target.closest(".dk-data-grid-th--draggable");
+      if (i) {
+        if (e.target.closest("[data-sort], [data-filter], [data-resize]")) {
+          e.preventDefault();
+          return;
+        }
+        e.dataTransfer.setData("text/plain", i.getAttribute("data-column")), e.dataTransfer.effectAllowed = "move", i.classList.add("dk-data-grid-th--dragging");
+      }
+    }), this._on(t, "dragend", (e) => {
+      const i = e.target.closest(".dk-data-grid-th--draggable");
+      i && i.classList.remove("dk-data-grid-th--dragging"), this._limparIndicadoresDragColuna();
+    }), this._on(t, "dragover", (e) => {
+      const i = e.target.closest(".dk-data-grid-th--draggable");
+      if (!i)
+        return;
+      e.preventDefault(), e.dataTransfer.dropEffect = "move", this._limparIndicadoresDragColuna();
+      const s = i.getBoundingClientRect(), a = e.clientX < s.left + s.width / 2;
+      i.classList.add(a ? "dk-data-grid-th--drag-before" : "dk-data-grid-th--drag-after");
+    }), this._on(t, "dragleave", (e) => {
+      const i = e.target.closest(".dk-data-grid-th--draggable");
+      i && i.classList.remove("dk-data-grid-th--drag-before", "dk-data-grid-th--drag-after");
+    }), this._on(t, "drop", (e) => {
+      const i = e.target.closest(".dk-data-grid-th--draggable");
+      if (!i)
+        return;
+      e.preventDefault();
+      const s = e.dataTransfer.getData("text/plain"), a = i.getAttribute("data-column");
+      if (this._limparIndicadoresDragColuna(), !s || s === a)
+        return;
+      const o = i.getBoundingClientRect(), n = e.clientX < o.left + o.width / 2;
+      this._moverColuna(s, a, n);
+    });
+  }
+  /**
+   * Calcula a nova ordem e avisa o host. A grade NAO persiste nem
+   * re-renderiza sozinha - quem a criou decide onde guardar.
+   */
+  _moverColuna(t, e, i) {
+    if (typeof this.options.onColumnReorder != "function")
+      return;
+    const s = this._colunasVisiveis().map((c) => c.field), a = s.indexOf(t);
+    let o = s.indexOf(e);
+    if (a === -1 || o === -1)
+      return;
+    const n = s.splice(a, 1)[0];
+    a < o && (o -= 1);
+    const l = Math.max(0, Math.min(i ? o : o + 1, s.length));
+    s.splice(l, 0, n), this.options.onColumnReorder(s);
+  }
+  /* ----------------------------------------------------------- limpeza */
+  _soltarListeners() {
+    this._listeners.forEach(({ el: t, tipo: e, fn: i, captura: s }) => t.removeEventListener(e, i, s)), this._listeners = [];
+  }
+  /** Solta tudo: delegacao, listeners de arrasto e o popover de filtro. */
+  destroy() {
+    this._encerrarResize(), this._soltarListeners(), this._columnFilterPopover && (this._columnFilterPopover.close(), this._columnFilterPopover = null), this._containerEl = null;
+  }
+}
+const ti = "table";
+function gt(...r) {
+  return r.filter((t) => t != null && String(t).trim() !== "").map((t) => String(t).trim()).join(" ");
+}
+class it {
+  /** @param {LazySectionsOptions=} options */
+  constructor(t) {
+    this.options = t || {}, this._estado = /* @__PURE__ */ new Map(), this._containerEl = null, this._onClick = null, this._rootEl = null, this._seq = 0;
+  }
+  /** @param {HTMLElement} containerEl */
+  mount(t) {
+    t && (this._containerEl !== t && (this._soltarListener(), this._containerEl = t, this._onClick = (e) => this._aoClicar(e), t.addEventListener("click", this._onClick)), this._sincronizarEstado(), this._render(), this._secoes().forEach((e) => {
+      const i = this._estado.get(String(e.id));
+      i.expanded && i.status === "idle" && this._carregar(e);
+    }));
+  }
+  /**
+   * Invalida o cache e recarrega as secoes expandidas. As recolhidas voltam
+   * para `idle` e carregam no proximo expandir.
+   * @param {string|number=} sectionId omitido = todas
+   */
+  reload(t) {
+    this._secoes().filter((e) => t == null || String(e.id) === String(t)).forEach((e) => {
+      const i = this._estado.get(String(e.id));
+      i && (this._invalidar(i), this._mudarStatus(e, i, "idle"), i.expanded ? this._carregar(e) : this._renderCorpo(e));
+    });
+  }
+  /** @param {string|number} sectionId */
+  expand(t) {
+    this._alternar(t, !0);
+  }
+  /** @param {string|number} sectionId */
+  collapse(t) {
+    this._alternar(t, !1);
+  }
+  /**
+   * @param {string|number} sectionId
+   * @returns {boolean}
+   */
+  isExpanded(t) {
+    const e = this._estado.get(String(t));
+    return !!(e && e.expanded);
+  }
+  /**
+   * @param {string|number} sectionId
+   * @returns {LazySectionStatus|null}
+   */
+  getStatus(t) {
+    const e = this._estado.get(String(t));
+    return e ? e.status : null;
+  }
+  /** Descarta cargas pendentes, destroi as grades e solta o listener. */
+  destroy() {
+    this._estado.forEach((t) => {
+      this._invalidar(t), t.grid && (t.grid.destroy(), t.grid = null);
+    }), this._estado.clear(), this._soltarListener(), this._containerEl = null, this._rootEl = null;
+  }
+  /* ------------------------------------------------------------- estado */
+  _secoes() {
+    return Array.isArray(this.options.sections) ? this.options.sections : [];
+  }
+  _secaoPorId(t) {
+    return this._secoes().find((e) => String(e.id) === String(t)) || null;
+  }
+  /** Cria estado para secoes novas e descarta o das que sumiram. */
+  _sincronizarEstado() {
+    const t = /* @__PURE__ */ new Set();
+    this._secoes().forEach((e) => {
+      const i = String(e.id);
+      t.add(i), this._estado.has(i) || this._estado.set(i, {
+        expanded: !!e.expanded,
+        status: "idle",
+        data: null,
+        error: null,
+        token: 0,
+        abort: null,
+        grid: null,
+        el: null
+      });
+    }), Array.from(this._estado.keys()).forEach((e) => {
+      if (!t.has(e)) {
+        const i = this._estado.get(e);
+        this._invalidar(i), i.grid && i.grid.destroy(), this._estado.delete(e);
+      }
+    });
+  }
+  /** Descarta a carga em curso (se houver) e o cache. */
+  _invalidar(t) {
+    t.token = ++this._seq, t.abort && (t.abort.abort(), t.abort = null), t.data = null, t.error = null, t.grid && (t.grid.destroy(), t.grid = null);
+  }
+  _mudarStatus(t, e, i) {
+    e.status !== i && (e.status = i, typeof this.options.onStatusChange == "function" && this.options.onStatusChange(t.id, i));
+  }
+  _alternar(t, e) {
+    const i = this._secaoPorId(t), s = i ? this._estado.get(String(i.id)) : null;
+    !s || s.expanded === e || (s.expanded = e, this._aplicarExpandido(s), typeof this.options.onToggle == "function" && this.options.onToggle(i.id, e), e && (s.status === "idle" || s.status === "error") && this._carregar(i));
+  }
+  _carregar(t) {
+    const e = this._estado.get(String(t.id));
+    if (!e || e.status === "loading" || e.status === "loaded")
+      return;
+    const i = ++this._seq;
+    e.token = i, e.error = null, e.abort = typeof AbortController == "function" ? new AbortController() : null, this._mudarStatus(t, e, "loading"), this._renderCorpo(t);
+    const s = () => this._estado.get(String(t.id)) === e && e.token === i;
+    let a;
+    try {
+      if (typeof this.options.loadSection != "function")
+        throw new Error("LazySections: options.loadSection não informado.");
+      a = Promise.resolve(this.options.loadSection(t, { signal: e.abort ? e.abort.signal : void 0 }));
+    } catch (o) {
+      a = Promise.reject(o);
+    }
+    a.then((o) => {
+      s() && (e.abort = null, e.data = Array.isArray(o) ? { rows: o } : { columns: o && o.columns, rows: o && o.rows || [] }, this._mudarStatus(t, e, "loaded"), this._renderCorpo(this._secaoPorId(t.id) || t));
+    }, (o) => {
+      s() && (e.abort = null, e.error = o, this._mudarStatus(t, e, "error"), this._renderCorpo(this._secaoPorId(t.id) || t));
+    });
+  }
+  /* ------------------------------------------------------------- render */
+  _render() {
+    const t = this._secoes();
+    this._containerEl.innerHTML = '<div class="' + d(gt("dk-lazy-sections", this.options.className)) + '">' + t.map((i) => this._renderSecaoHTML(i)).join("") + "</div>", this._rootEl = this._containerEl.firstChild, this._rootEl.querySelectorAll(":scope > [data-section]").forEach((i, s) => {
+      const a = this._estado.get(String(t[s].id));
+      a.el = i;
+    }), t.forEach((i) => this._renderCorpo(i));
+  }
+  _renderSecaoHTML(t) {
+    const e = this._estado.get(String(t.id)), i = "dk-lazy-sections-body-" + this._uid() + "-" + String(t.id).replace(/[^\w-]/g, "_"), s = this.options, a = typeof s.sectionClassName == "function" ? s.sectionClassName(t) : s.sectionClassName, o = gt("dk-lazy-sections-item", e.expanded ? "" : "dk-lazy-sections-item--collapsed", a), n = typeof s.renderTitle == "function" ? s.renderTitle(t) || "" : '<span class="dk-lazy-sections-title">' + u(t.title) + "</span>" + (t.subtitle ? '<span class="dk-lazy-sections-subtitle">' + u(t.subtitle) + "</span>" : "");
+    return '<div class="' + d(o) + '" data-section="' + d(t.id) + '"><button type="button" class="' + d(gt("dk-lazy-sections-header", s.headerClassName)) + '" data-action="toggle" aria-expanded="' + (e.expanded ? "true" : "false") + '" aria-controls="' + d(i) + '">' + g(t.icon || ti, { classe: "dk-lazy-sections-icon" }) + '<span class="dk-lazy-sections-titles">' + n + "</span>" + g("chevron-down", { classe: "dk-lazy-sections-chevron" }) + '</button><div class="dk-lazy-sections-body" id="' + d(i) + '"' + (e.expanded ? "" : " hidden") + "></div></div>";
+  }
+  _uid() {
+    return this._id || (it._contador = (it._contador || 0) + 1, this._id = it._contador), this._id;
+  }
+  _aplicarExpandido(t) {
+    if (!t.el)
+      return;
+    t.el.classList.toggle("dk-lazy-sections-item--collapsed", !t.expanded), t.el.querySelector(".dk-lazy-sections-header").setAttribute("aria-expanded", t.expanded ? "true" : "false");
+    const i = t.el.querySelector(".dk-lazy-sections-body");
+    t.expanded ? i.removeAttribute("hidden") : i.setAttribute("hidden", "");
+  }
+  _renderCorpo(t) {
+    const e = this._estado.get(String(t.id));
+    if (!e || !e.el || !this._containerEl || !this._containerEl.contains(e.el))
+      return;
+    const i = this.options, s = e.el.querySelector(".dk-lazy-sections-body");
+    if (e.el.setAttribute("data-status", e.status), s.setAttribute("aria-busy", e.status === "loading" ? "true" : "false"), e.status === "loaded") {
+      s.innerHTML = '<div class="dk-lazy-sections-grid"></div>', this._montarGrade(t, e, s.firstChild);
+      return;
+    }
+    if (e.grid && (e.grid.destroy(), e.grid = null), e.status === "loading") {
+      s.innerHTML = '<div class="dk-lazy-sections-state dk-lazy-sections-state--loading" role="status"><span class="dk-lazy-sections-spinner" aria-hidden="true"></span><span>' + u(i.loadingText || "Carregando…") + "</span></div>";
+      return;
+    }
+    if (e.status === "error") {
+      const a = typeof i.errorText == "function" ? i.errorText(e.error, t) : i.errorText || "Falha ao carregar os dados.";
+      s.innerHTML = '<div class="dk-lazy-sections-state dk-lazy-sections-state--error" role="alert">' + g("alert-circle", { classe: "dk-lazy-sections-state-icon" }) + "<span>" + u(a) + '</span><button type="button" class="dk-lazy-sections-retry" data-action="retry">' + g("refresh-cw") + u(i.retryText || "Tentar novamente") + "</button></div>";
+      return;
+    }
+    s.innerHTML = "";
+  }
+  _opcoesGrade(t, e) {
+    const i = this.options, s = i.gridOptions || {}, a = {
+      ...s,
+      columns: (e.data.columns && e.data.columns.length ? e.data.columns : t.columns) || [],
+      rows: e.data.rows,
+      emptyText: i.emptyText || s.emptyText || "Nenhum registro",
+      onRowSelect: (o) => {
+        typeof i.onRowSelect == "function" && i.onRowSelect(o, t);
+      },
+      onRowOpen: typeof i.onRowOpen == "function" ? (o) => i.onRowOpen(o, t) : void 0
+    };
+    return s.storageKey && (a.storageKey = s.storageKey + "-" + t.id), e.grid && !("selectedRowKey" in s) && (a.selectedRowKey = e.grid.options.selectedRowKey), a;
+  }
+  _montarGrade(t, e, i) {
+    const s = this._opcoesGrade(t, e);
+    e.grid ? e.grid.options = s : e.grid = new Qe(s), e.grid.mount(i);
+  }
+  /* ------------------------------------------------------------- eventos */
+  _aoClicar(t) {
+    const e = t.target.closest(".dk-lazy-sections-header, .dk-lazy-sections-retry");
+    if (!e || !this._containerEl.contains(e))
+      return;
+    const i = e.closest("[data-section]");
+    if (!i || i.parentNode !== this._rootEl)
+      return;
+    const s = this._idDoElemento(i);
+    if (s == null)
+      return;
+    const a = e.getAttribute("data-action");
+    if (a === "toggle")
+      this._alternar(s, !this.isExpanded(s));
+    else if (a === "retry") {
+      const o = this._secaoPorId(s);
+      o && this._carregar(o);
+    }
+  }
+  _idDoElemento(t) {
+    for (const [e, i] of this._estado)
+      if (i.el === t)
+        return e;
+    return null;
+  }
+  _soltarListener() {
+    this._containerEl && this._onClick && this._containerEl.removeEventListener("click", this._onClick), this._onClick = null;
+  }
+}
+const ei = "Recurso futuro: a configuração de colunas hoje é salva neste navegador, não por usuário.", ii = [
+  { acao: "allToSelected", icon: "chevrons-right", titulo: "Selecionar todas" },
+  { acao: "toSelected", icon: "chevron-right", titulo: "Selecionar" },
+  { acao: "toAvailable", icon: "chevron-left", titulo: "Remover" },
+  { acao: "allToAvailable", icon: "chevrons-left", titulo: "Remover todas" }
+], Vt = [
+  { acao: "top", icon: "chevrons-up", titulo: "Mover para o topo" },
+  { acao: "up", icon: "arrow-up", titulo: "Mover para cima" },
+  { acao: "down", icon: "arrow-down", titulo: "Mover para baixo" },
+  { acao: "bottom", icon: "chevrons-down", titulo: "Mover para o fim" }
+];
+class ds {
+  constructor() {
+    this.options = {}, this._overlayEl = null, this._colunas = [], this._colunasPadrao = null, this._mostrarSomenteSelecionadas = !1, this._secoes = { columns: !0 }, this._buscaDisponiveis = "", this._buscaSelecionadas = "", this._selecaoDisponiveis = {}, this._selecaoSelecionadas = {}, this._salvando = !1, this._onKeyDown = null;
+  }
+  /* ------------------------------------------------------- abrir/fechar */
+  /** @param {GridColumnConfigOptions} options */
+  open(t) {
+    if (x()) {
+      if (this._overlayEl && this.close(), this.options = t || {}, this._criarOverlay(), this._renderCarregando(), typeof this.options.load != "function") {
+        this._renderErro("Nenhuma função de carregamento configurada.");
+        return;
+      }
+      this.options.load((e, i) => {
+        if (i) {
+          this._renderErro(i);
+          return;
+        }
+        const s = e || {};
+        this._colunas = (s.columns || []).map((a) => ({
+          field: a.field,
+          label: a.label,
+          order: a.order || 0,
+          visible: a.visible !== !1
+        })), this._colunasPadrao = s.defaultColumns || null, this._mostrarSomenteSelecionadas = !!s.showOnlySelected, this._secoes = { columns: !0 }, this._buscaDisponiveis = "", this._buscaSelecionadas = "", this._selecaoDisponiveis = {}, this._selecaoSelecionadas = {}, this._render();
+      });
+    }
+  }
+  close() {
+    const t = !!this._overlayEl;
+    this._onKeyDown && (document.removeEventListener("keydown", this._onKeyDown), this._onKeyDown = null), this._overlayEl && this._overlayEl.parentElement && this._overlayEl.parentElement.removeChild(this._overlayEl), this._overlayEl = null, this._salvando = !1, t && typeof this.options.onClose == "function" && this.options.onClose();
+  }
+  /** Alias de close(), para simetria com os demais componentes. */
+  destroy() {
+    this.close();
+  }
+  /** @returns {boolean} */
+  isOpen() {
+    return !!this._overlayEl;
+  }
+  _criarOverlay() {
+    const t = document.createElement("div");
+    t.className = "dk-grid-column-config-overlay", document.body.appendChild(t), this._overlayEl = t, this._wireDelegacao(t), this._onKeyDown = (e) => {
+      e.key === "Escape" && this.close();
+    }, document.addEventListener("keydown", this._onKeyDown);
+  }
+  /* ------------------------------------------------------- chassi/estados */
+  _renderCarregando() {
+    this._overlayEl.innerHTML = this._shell(
+      '<div class="dk-grid-column-config-state">Carregando...</div>',
+      !1
+    );
+  }
+  _renderErro(t) {
+    this._overlayEl.innerHTML = this._shell(
+      '<div class="dk-grid-column-config-state dk-grid-column-config-state--error">' + u(t) + "</div>",
+      !1
+    );
+  }
+  _shell(t, e) {
+    const i = this.options.subtitle ? '<span class="dk-grid-column-config-subtitle">' + u(this.options.subtitle) + "</span>" : "";
+    return '<div class="dk-grid-column-config" role="dialog" aria-modal="true"><div class="dk-grid-column-config-header"><div class="dk-grid-column-config-titles"><h3>' + u(this.options.title || "Configuração da grade") + "</h3>" + i + '</div><button type="button" class="dk-grid-column-config-close" data-action="close" data-dk-tooltip="Fechar" aria-label="Fechar">' + g("x") + '</button></div><div class="dk-grid-column-config-body dk-scrollbar">' + t + "</div>" + (e ? this._renderRodape() : "") + "</div>";
+  }
+  _renderRodape() {
+    return '<div class="dk-grid-column-config-footer"><button type="button" class="dk-grid-column-config-btn dk-grid-column-config-btn--brand" data-action="restore">Restaurar padrão</button><div class="dk-grid-column-config-footer-right"><button type="button" class="dk-grid-column-config-btn" data-action="cancel">Cancelar</button><button type="button" class="dk-grid-column-config-btn dk-grid-column-config-btn--dark" data-action="save">Salvar</button></div></div>';
+  }
+  /* ------------------------------------------------------------- render */
+  _render() {
+    this._overlayEl.innerHTML = this._shell(this._renderSecaoColunas(), !0), this._renderListaDisponiveis(), this._renderListaSelecionadas();
+  }
+  _renderSecaoColunas() {
+    const t = this._secoes.columns, e = this.options.allowSharing === !0;
+    return '<section class="dk-grid-column-config-section' + (t ? "" : " dk-grid-column-config-section--collapsed") + '" data-section="columns"><button type="button" class="dk-grid-column-config-section-header" data-toggle-section="columns" aria-expanded="' + (t ? "true" : "false") + '"><span>Seleção de coluna</span><span class="dk-grid-column-config-section-chevron" aria-hidden="true">' + g("chevron-down") + '</span></button><div class="dk-grid-column-config-section-body"><label class="dk-grid-column-config-checkbox"' + (e ? "" : ' data-dk-tooltip="' + d(ei) + '"') + '><input type="checkbox" class="dk-checkbox" data-role="share"' + (e ? "" : " disabled") + (this._mostrarSomenteSelecionadas ? " checked" : "") + '><span>Mostrar apenas as "Colunas selecionadas" para os demais usuários</span></label><div class="dk-grid-column-config-dual">' + this._renderColunaLista("available", "Colunas disponíveis") + '<div class="dk-grid-column-config-buttons">' + ii.map((i) => this._renderBotaoIcone("move", i)).join("") + "</div>" + this._renderColunaLista("selected", "Colunas selecionadas") + '<div class="dk-grid-column-config-buttons">' + Vt.map((i) => this._renderBotaoIcone("reorder", i)).join("") + "</div></div></div></section>";
+  }
+  _renderColunaLista(t, e) {
+    const i = t === "available" ? this._buscaDisponiveis : this._buscaSelecionadas;
+    return '<div class="dk-grid-column-config-column"><div class="dk-grid-column-config-column-title">' + e + '</div><div class="dk-grid-column-config-search"><span aria-hidden="true">' + g("search") + '</span><input type="text" placeholder="Pesquisar..." data-search="' + t + '" value="' + d(i) + '" aria-label="Pesquisar em ' + e + '"></div><div class="dk-grid-column-config-list dk-scrollbar" data-list="' + t + '"></div></div>';
+  }
+  _renderBotaoIcone(t, e) {
+    return '<button type="button" class="dk-grid-column-config-btn-icon" data-' + t + '="' + e.acao + '" data-dk-tooltip="' + d(e.titulo) + '" aria-label="' + d(e.titulo) + '">' + g(e.icon) + "</button>";
+  }
+  _itemHtml(t, e) {
+    const s = !!(e === "available" ? this._selecaoDisponiveis : this._selecaoSelecionadas)[t.field];
+    return '<div class="dk-grid-column-config-item' + (s ? " dk-grid-column-config-item--active" : "") + '" data-field="' + d(t.field) + '" draggable="true" role="option" aria-selected="' + s + '"><span class="dk-grid-column-config-item-grip" aria-hidden="true">' + g("more-vertical") + '</span><span class="dk-grid-column-config-item-label">' + u(t.label || t.field) + "</span></div>";
+  }
+  _renderListaDisponiveis() {
+    const t = this._overlayEl && this._overlayEl.querySelector('[data-list="available"]');
+    if (!t)
+      return;
+    const e = this._colunasDisponiveisFiltradas();
+    t.innerHTML = e.length ? e.map((i) => this._itemHtml(i, "available")).join("") : '<div class="dk-grid-column-config-empty">Nenhuma coluna disponível.</div>', this._atualizarBotoes();
+  }
+  _renderListaSelecionadas() {
+    const t = this._overlayEl && this._overlayEl.querySelector('[data-list="selected"]');
+    if (!t)
+      return;
+    const e = this._colunasSelecionadasFiltradas();
+    t.innerHTML = e.length ? e.map((i) => this._itemHtml(i, "selected")).join("") : '<div class="dk-grid-column-config-empty">Nenhuma coluna selecionada.</div>', this._atualizarBotoes();
+  }
+  _atualizarBotoes() {
+    const t = this._overlayEl;
+    if (!t)
+      return;
+    const e = this._colunas.filter((n) => n.visible === !1).length, i = this._colunas.filter((n) => n.visible !== !1).length, s = this._codigosSelecionadosEm(this._selecaoDisponiveis).length > 0, a = this._codigosSelecionadosEm(this._selecaoSelecionadas).length > 0, o = (n, l) => {
+      const c = t.querySelector(n);
+      c && (c.disabled = !!l);
+    };
+    o('[data-move="allToSelected"]', e === 0), o('[data-move="toSelected"]', !s), o('[data-move="toAvailable"]', !a), o('[data-move="allToAvailable"]', i === 0), Vt.forEach((n) => o('[data-reorder="' + n.acao + '"]', !a));
+  }
+  /* ------------------------------------------------------ dados derivados */
+  _codigosSelecionadosEm(t) {
+    return Object.keys(t).filter((e) => t[e]);
+  }
+  _colunaPorCampo(t) {
+    return this._colunas.find((e) => String(e.field) === String(t));
+  }
+  /** Disponiveis saem em ordem ALFABETICA - nao ha ordem a respeitar ali. */
+  _colunasDisponiveisFiltradas() {
+    const t = this._buscaDisponiveis.trim().toLowerCase();
+    return this._colunas.filter((e) => e.visible === !1).filter((e) => !t || String(e.label || "").toLowerCase().indexOf(t) !== -1).sort((e, i) => String(e.label || "").localeCompare(String(i.label || ""), "pt-BR"));
+  }
+  /** Selecionadas saem na ORDEM configurada - e o que a grade vai usar. */
+  _colunasSelecionadasFiltradas() {
+    const t = this._buscaSelecionadas.trim().toLowerCase();
+    return this._colunas.filter((e) => e.visible !== !1).sort((e, i) => (e.order || 0) - (i.order || 0)).filter((e) => !t || String(e.label || "").toLowerCase().indexOf(t) !== -1);
+  }
+  /* ------------------------------------------------------------- eventos */
+  /**
+   * UM conjunto de listeners no overlay. Na origem eram 6 listeners por item
+   * de lista, religados a cada re-render - e as listas se re-renderizam a
+   * cada clique, tecla de busca e movimentacao.
+   */
+  _wireDelegacao(t) {
+    t.addEventListener("click", (e) => {
+      if (e.target === t) {
+        this.close();
+        return;
+      }
+      const i = e.target.closest("[data-action]");
+      if (i) {
+        this._executarAcao(i.getAttribute("data-action"), i);
+        return;
+      }
+      const s = e.target.closest("[data-toggle-section]");
+      if (s) {
+        this._alternarSecao(s.getAttribute("data-toggle-section"), s);
+        return;
+      }
+      const a = e.target.closest("[data-move]");
+      if (a && !a.disabled) {
+        this._executarMover(a.getAttribute("data-move"));
+        return;
+      }
+      const o = e.target.closest("[data-reorder]");
+      if (o && !o.disabled) {
+        this._reordenarSelecionados(o.getAttribute("data-reorder"));
+        return;
+      }
+      const n = e.target.closest(".dk-grid-column-config-item");
+      n && this._alternarSelecaoItem(this._listaDoItem(n), n.getAttribute("data-field"));
+    }), t.addEventListener("dblclick", (e) => {
+      const i = e.target.closest(".dk-grid-column-config-item");
+      if (!i)
+        return;
+      const s = i.getAttribute("data-field");
+      this._listaDoItem(i) === "available" ? this._moverParaSelecionadas([s]) : this._moverParaDisponiveis([s]);
+    }), t.addEventListener("input", (e) => {
+      const i = e.target.closest("[data-search]");
+      i && (i.getAttribute("data-search") === "available" ? (this._buscaDisponiveis = i.value, this._renderListaDisponiveis()) : (this._buscaSelecionadas = i.value, this._renderListaSelecionadas()));
+    }), this._wireDragDrop(t);
+  }
+  _listaDoItem(t) {
+    const e = t.closest("[data-list]");
+    return e ? e.getAttribute("data-list") : "available";
+  }
+  _executarAcao(t, e) {
+    t === "close" || t === "cancel" ? this.close() : t === "restore" ? this._restaurarPadrao() : t === "save" && this._salvar(e);
+  }
+  _executarMover(t) {
+    t === "allToSelected" ? this._moverParaSelecionadas(this._colunasDisponiveisFiltradas().map((e) => e.field)) : t === "toSelected" ? this._moverParaSelecionadas(this._codigosSelecionadosEm(this._selecaoDisponiveis)) : t === "toAvailable" ? this._moverParaDisponiveis(this._codigosSelecionadosEm(this._selecaoSelecionadas)) : t === "allToAvailable" && this._moverParaDisponiveis(this._colunasSelecionadasFiltradas().map((e) => e.field));
+  }
+  _alternarSecao(t, e) {
+    this._secoes[t] = !this._secoes[t];
+    const i = this._overlayEl.querySelector('[data-section="' + t + '"]');
+    i && i.classList.toggle("dk-grid-column-config-section--collapsed", !this._secoes[t]), e.setAttribute("aria-expanded", this._secoes[t] ? "true" : "false");
+  }
+  _alternarSelecaoItem(t, e) {
+    const i = t === "available" ? this._selecaoDisponiveis : this._selecaoSelecionadas;
+    i[e] = !i[e], t === "available" ? this._renderListaDisponiveis() : this._renderListaSelecionadas();
+  }
+  /* --------------------------------------------------------------- mover */
+  /** Entram no FIM da lista de selecionadas, na ordem em que foram pedidas. */
+  _moverParaSelecionadas(t) {
+    if (!t || !t.length)
+      return;
+    let e = this._colunas.filter((i) => i.visible !== !1).reduce((i, s) => Math.max(i, s.order || 0), 0);
+    t.forEach((i) => {
+      const s = this._colunaPorCampo(i);
+      s && s.visible === !1 && (e += 1, s.visible = !0, s.order = e), delete this._selecaoDisponiveis[i];
+    }), this._renderListaDisponiveis(), this._renderListaSelecionadas();
+  }
+  _moverParaDisponiveis(t) {
+    !t || !t.length || (t.forEach((e) => {
+      const i = this._colunaPorCampo(e);
+      i && (i.visible = !1), delete this._selecaoSelecionadas[e];
+    }), this._renderListaDisponiveis(), this._renderListaSelecionadas());
+  }
+  /* ----------------------------------------------------------- reordenar */
+  /**
+   * "up" varre do inicio para o fim e "down" do fim para o inicio: com
+   * varias linhas selecionadas, varrer no sentido errado faria uma empurrar a
+   * outra e o bloco se desmontaria.
+   *
+   * @param {'top'|'up'|'down'|'bottom'} direcao
+   */
+  _reordenarSelecionados(t) {
+    let e = this._colunas.filter((s) => s.visible !== !1).sort((s, a) => (s.order || 0) - (a.order || 0));
+    const i = (s) => !!this._selecaoSelecionadas[s.field];
+    if (e.some(i)) {
+      if (t === "top" || t === "bottom") {
+        const s = e.filter(i), a = e.filter((o) => !i(o));
+        e = t === "top" ? s.concat(a) : a.concat(s);
+      } else if (t === "up")
+        for (let s = 1; s < e.length; s++)
+          i(e[s]) && !i(e[s - 1]) && ([e[s - 1], e[s]] = [e[s], e[s - 1]]);
+      else if (t === "down")
+        for (let s = e.length - 2; s >= 0; s--)
+          i(e[s]) && !i(e[s + 1]) && ([e[s + 1], e[s]] = [e[s], e[s + 1]]);
+      e.forEach((s, a) => {
+        s.order = a + 1;
+      }), this._renderListaSelecionadas();
+    }
+  }
+  /* --------------------------------------------------------- drag & drop */
+  _lerDadosDrag(t) {
+    try {
+      const e = t.dataTransfer.getData("text/plain");
+      return e ? JSON.parse(e) : null;
+    } catch {
+      return null;
+    }
+  }
+  _limparIndicadoresDrag() {
+    this._overlayEl && this._overlayEl.querySelectorAll(".dk-grid-column-config-item--drag-before, .dk-grid-column-config-item--drag-after, .dk-grid-column-config-list--drag-over").forEach((t) => t.classList.remove("dk-grid-column-config-item--drag-before", "dk-grid-column-config-item--drag-after", "dk-grid-column-config-list--drag-over"));
+  }
+  _wireDragDrop(t) {
+    t.addEventListener("dragstart", (e) => {
+      const i = e.target.closest(".dk-grid-column-config-item");
+      i && (e.dataTransfer.setData("text/plain", JSON.stringify({
+        field: i.getAttribute("data-field"),
+        source: this._listaDoItem(i)
+      })), e.dataTransfer.effectAllowed = "move", i.classList.add("dk-grid-column-config-item--dragging"));
+    }), t.addEventListener("dragend", (e) => {
+      const i = e.target.closest(".dk-grid-column-config-item");
+      i && i.classList.remove("dk-grid-column-config-item--dragging"), this._limparIndicadoresDrag();
+    }), t.addEventListener("dragover", (e) => {
+      const i = e.target.closest(".dk-grid-column-config-item"), s = e.target.closest("[data-list]");
+      if (s)
+        if (e.preventDefault(), e.dataTransfer.dropEffect = "move", this._limparIndicadoresDrag(), i && s.getAttribute("data-list") === "selected") {
+          const a = i.getBoundingClientRect(), o = e.clientY < a.top + a.height / 2;
+          i.classList.add(o ? "dk-grid-column-config-item--drag-before" : "dk-grid-column-config-item--drag-after");
+        } else
+          s.classList.add("dk-grid-column-config-list--drag-over");
+    }), t.addEventListener("dragleave", (e) => {
+      const i = e.target.closest("[data-list]");
+      i && e.target === i && i.classList.remove("dk-grid-column-config-list--drag-over");
+    }), t.addEventListener("drop", (e) => {
+      const i = e.target.closest("[data-list]");
+      if (!i)
+        return;
+      e.preventDefault();
+      const s = this._lerDadosDrag(e), a = e.target.closest(".dk-grid-column-config-item");
+      if (this._limparIndicadoresDrag(), !s)
+        return;
+      const o = i.getAttribute("data-list");
+      if (a && o === "selected" && s.field !== a.getAttribute("data-field")) {
+        const n = a.getBoundingClientRect(), l = e.clientY < n.top + n.height / 2;
+        this._soltarSobreItemSelecionado(s, a.getAttribute("data-field"), l);
+        return;
+      }
+      o === "selected" && s.source === "available" ? this._moverParaSelecionadas([s.field]) : o === "available" && s.source === "selected" && this._moverParaDisponiveis([s.field]);
+    });
+  }
+  /** Reordena antes/depois do alvo - trazendo de disponiveis antes, se preciso. */
+  _soltarSobreItemSelecionado(t, e, i) {
+    t.source === "available" && this._moverParaSelecionadas([t.field]);
+    const s = this._colunas.filter((c) => c.visible !== !1).sort((c, h) => (c.order || 0) - (h.order || 0)), a = s.findIndex((c) => String(c.field) === String(t.field));
+    let o = s.findIndex((c) => String(c.field) === String(e));
+    if (a === -1 || o === -1) {
+      this._renderListaSelecionadas();
+      return;
+    }
+    const n = s.splice(a, 1)[0];
+    a < o && (o -= 1);
+    const l = Math.max(0, Math.min(i ? o : o + 1, s.length));
+    s.splice(l, 0, n), s.forEach((c, h) => {
+      c.order = h + 1;
+    }), this._renderListaSelecionadas();
+  }
+  /* ---------------------------------------------------- restaurar/salvar */
+  _restaurarPadrao() {
+    const t = this._colunasPadrao || this._colunas;
+    this._colunas = t.map((i) => ({
+      field: i.field,
+      label: i.label,
+      order: i.order,
+      visible: i.visible !== !1
+    })), this._mostrarSomenteSelecionadas = !1, this._selecaoDisponiveis = {}, this._selecaoSelecionadas = {}, this._buscaDisponiveis = "", this._buscaSelecionadas = "", this._overlayEl.querySelectorAll("[data-search]").forEach((i) => {
+      i.value = "";
+    });
+    const e = this._overlayEl.querySelector('[data-role="share"]');
+    e && (e.checked = !1), this._renderListaDisponiveis(), this._renderListaSelecionadas();
+  }
+  _salvar(t) {
+    if (this._salvando || typeof this.options.save != "function")
+      return;
+    this._salvando = !0;
+    const e = t.textContent;
+    t.disabled = !0, t.textContent = "Salvando...";
+    const i = this._overlayEl.querySelector('[data-role="share"]'), s = {
+      columns: this._colunas.map((a, o) => ({
+        field: a.field,
+        order: a.order || o + 1,
+        visible: a.visible !== !1
+      })),
+      showOnlySelected: i ? i.checked : this._mostrarSomenteSelecionadas
+    };
+    this.options.save(
+      s,
+      () => {
+        this._salvando = !1, this.close();
+      },
+      (a) => {
+        this._salvando = !1, this._overlayEl && (t.disabled = !1, t.textContent = e), typeof this.options.onError == "function" && this.options.onError(a || "Falha ao salvar.");
+      }
+    );
+  }
+}
+const p = "dk-field-layout-editor", si = ["label", "group", "tab", "required", "readOnly", "defaultValue"], zt = {
+  title: "Configuração da Tela",
+  back: "Voltar",
+  cancel: "Cancelar",
+  save: "Salvar",
+  saving: "Salvando...",
+  loading: "Carregando configuração...",
+  loadFailed: "Falha ao carregar a configuração.",
+  noLoad: "Nenhuma função de carregamento configurada.",
+  availableTitle: "Campos disponíveis",
+  searchPlaceholder: "Procurar campo",
+  showPicked: "Enviar selecionados para a aba atual",
+  emptyAvailable: "Nenhum campo disponível.",
+  emptyCanvas: 'Nenhum campo visível nesta aba. Arraste campos de "Campos disponíveis" para cá.',
+  noTabs: "Nenhuma aba.",
+  noFieldsTab: "Esta aba não tem campos configuráveis por aqui.",
+  prevTab: "Aba anterior",
+  nextTab: "Próxima aba",
+  moveTabLeft: "Mover aba para a esquerda",
+  moveTabRight: "Mover aba para a direita",
+  addTab: "Nova aba",
+  removeTab: "Excluir aba",
+  removeTabConfirm: 'Excluir a aba "{title}"?',
+  removeTabConfirmShared: 'Os campos dela voltam para "Campos disponíveis".',
+  removeTabConfirmPerTab: "Os campos configurados nela serão descartados.",
+  removeTabConfirmOk: "Excluir",
+  lockedTab: "Esta aba não pode ser excluída (apenas renomeada)",
+  hiddenTabSuffix: " (oculta)",
+  fieldMoveBefore: "Mover para antes",
+  fieldMoveAfter: "Mover para depois",
+  fieldHide: "Ocultar campo",
+  fieldSelect: "Propriedades / arraste para reordenar",
+  closePanel: "Fechar",
+  propLabel: "Nome do campo",
+  propGroup: "Agrupamento",
+  propGroupPlaceholder: "Opcional",
+  propTab: "Aba",
+  propRequired: "Campo obrigatório",
+  propReadOnly: "Campo protegido",
+  propDefaultMode: "Tipo de valor padrão",
+  propDefaultNone: "Nenhum",
+  propDefaultFixed: "Valor fixo",
+  propDefaultValue: "Valor padrão",
+  tabVisible: "Aba exibida na tela",
+  tabHidden: "Oculta: não aparece na tela",
+  showTab: "Mostrar aba",
+  hideTab: "Ocultar aba",
+  changeIcon: "Trocar ícone",
+  closeIcons: "Fechar",
+  tabTitle: "Título da aba",
+  tabIcon: "Ícone da aba",
+  newTabTitle: "Nova aba",
+  sourceLabel: "Origem dos dados",
+  sourceSearchPlaceholder: "Buscar origem...",
+  sourceEmpty: "Nenhuma origem encontrada.",
+  keyFieldLabel: "Campo de ligação",
+  createWithoutSource: "Criar aba sem origem agora (vincular depois)",
+  next: "Avançar",
+  create: "Criar aba",
+  rename: "Salvar",
+  sourceRequired: "Escolha uma origem.",
+  minOneTab: "A tela precisa de pelo menos uma aba.",
+  tabLocked: 'A aba "{title}" não pode ser excluída. Você pode apenas renomeá-la (duplo clique).',
+  saveFailed: "Falha ao salvar a configuração.",
+  createFailed: "Falha ao criar a aba."
+};
+let jt = 0;
+function ai(r) {
+  return r.type === "text" || r.type === "number" || r.tagName === "TEXTAREA";
+}
+function X(r) {
+  if (r.type === "number") {
+    if (r.value === "")
+      return null;
+    const t = Number(r.value);
+    return Number.isFinite(t) ? t : null;
+  }
+  return r.value;
+}
+function Kt(r) {
+  return String(r || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+}
+function Ut(r) {
+  return r == null ? "" : typeof r == "string" ? r : r.message ? String(r.message) : "";
+}
+function Gt(r, t) {
+  return (r.order || 0) - (t.order || 0);
+}
+class hs {
+  constructor() {
+    this.options = {}, this._root = null, this._resetState();
+  }
+  _resetState() {
+    this._tabs = [], this._mode = "shared", this._texts = zt, this._activeTabId = null, this._selected = null, this._picked = {}, this._search = "", this._error = "", this._loading = !1, this._loadError = "", this._saving = !1, this._iconPickerOpen = !1, this._dialog = null, this._drag = null, this._loadToken = 0;
+  }
+  /* ------------------------------------------------------ ciclo de vida */
+  /** @param {FieldLayoutEditorOptions} options */
+  open(t) {
+    x() && (this._teardown(), this._resetState(), this.options = t || {}, this._mode = this.options.fieldScope === "perTab" ? "perTab" : "shared", this._texts = Object.assign({}, zt, this.options.texts || {}), this._buildShell(), this._load());
+  }
+  close() {
+    const t = !!this._root;
+    this._teardown(), t && typeof this.options.onClose == "function" && this.options.onClose();
+  }
+  /** @returns {boolean} */
+  isOpen() {
+    return !!this._root;
+  }
+  destroy() {
+    this.close(), this._resetState(), this.options = {};
+  }
+  /**
+   * Retrato do layout como seria salvo agora (mesmo formato de `save`).
+   * @returns {{tabs: FieldLayoutTab[]}}
+   */
+  getLayout() {
+    return {
+      tabs: this._tabs.map((t, e) => {
+        const i = t.fields.filter((a) => a.visible).sort(Gt), s = t.fields.filter((a) => !a.visible);
+        return Object.assign({}, t, {
+          order: e + 1,
+          fields: i.concat(s).map((a) => Object.assign({}, a, {
+            defaultValue: a.defaultValue == null || a.defaultValue === "" ? null : String(a.defaultValue)
+          }))
+        });
+      })
+    };
+  }
+  _teardown() {
+    this._root && this._root.parentElement && this._root.parentElement.removeChild(this._root), this._root = null, this._loadToken += 1;
+  }
+  /* --------------------------------------------------------- carregar */
+  _load() {
+    const t = this.options.load;
+    if (this._loading = !0, this._loadError = "", this._render(), typeof t != "function") {
+      this._loading = !1, this._loadError = this._texts.noLoad, this._render();
+      return;
+    }
+    const e = ++this._loadToken;
+    let i = !1;
+    const s = (o, n) => {
+      if (i || e !== this._loadToken || !this._root)
+        return;
+      if (i = !0, this._loading = !1, n) {
+        this._loadError = String(n), this._render();
+        return;
+      }
+      const l = Array.isArray(o) ? o : o && o.tabs || [], c = this._activeTabId;
+      this._tabs = l.map((h) => this._normalizeTab(h)), this._activeTabId = this._tab(c) ? c : this._tabs.length ? this._tabs[0].id : null, this._selected = null, this._picked = {}, this._render();
+    }, a = t(s);
+    a && typeof a.then == "function" && a.then((o) => {
+      o !== void 0 && s(o);
+    }, (o) => s(null, Ut(o) || this._texts.loadFailed));
+  }
+  _normalizeTab(t) {
+    const e = t || {}, i = Object.assign({}, e);
+    return i.id = e.id != null && e.id !== "" ? String(e.id) : this._newTabId(), i.title = e.title != null ? String(e.title) : i.id, i.visible = e.visible !== !1, i.removable = e.removable !== !1, i.hasFields = e.hasFields !== !1, i.fields = (e.fields || []).map((s) => Object.assign({}, s, {
+      field: String(s.field),
+      label: s.label != null ? String(s.label) : "",
+      order: Number(s.order) || 0,
+      visible: s.visible !== !1,
+      group: s.group ? String(s.group) : null,
+      required: !!s.required,
+      readOnly: !!s.readOnly,
+      defaultValue: s.defaultValue == null ? null : String(s.defaultValue)
+    })), this._renumber(i), i;
+  }
+  _newTabId() {
+    let t;
+    do
+      jt += 1, t = "new-tab-" + jt;
+    while (this._tab(t));
+    return t;
+  }
+  /* --------------------------------------------------- dados derivados */
+  _tab(t) {
+    return t == null ? null : this._tabs.find((e) => e.id === String(t)) || null;
+  }
+  _activeTab() {
+    return this._tab(this._activeTabId);
+  }
+  _activeIndex() {
+    return this._tabs.findIndex((t) => t.id === this._activeTabId);
+  }
+  _field(t, e) {
+    return t && t.fields.find((i) => i.field === String(e)) || null;
+  }
+  _visible(t) {
+    return t.fields.filter((e) => e.visible).sort(Gt);
+  }
+  _renumber(t) {
+    this._visible(t).forEach((e, i) => {
+      e.order = i + 1;
+    });
+  }
+  _pickKey(t, e) {
+    return t + "\0" + e;
+  }
+  /** Ocultos exibidos no painel lateral: de todas as abas ('shared') ou so da ativa ('perTab'). */
+  _available() {
+    const t = Kt(this._search), e = this._mode === "shared" ? this._tabs.filter((s) => s.hasFields) : [this._activeTab()].filter((s) => s && s.hasFields), i = [];
+    return e.forEach((s) => {
+      s.fields.forEach((a) => {
+        !a.visible && (!t || Kt(a.label || a.field).indexOf(t) !== -1) && i.push({ tab: s, field: a });
+      });
+    }), i;
+  }
+  _properties() {
+    return (Array.isArray(this.options.properties) ? this.options.properties : si).map((e) => typeof e == "string" ? { key: e } : e).filter((e) => e && e.key).filter((e) => e.key !== "tab" || this._mode === "shared");
+  }
+  _tabProperties() {
+    const t = this._mode === "perTab" ? ["visible", "icon"] : [];
+    return (Array.isArray(this.options.tabProperties) ? this.options.tabProperties : t).filter((i) => i === "visible" || i === "icon" && this._tabIcons().length || i && typeof i == "object" && i.key);
+  }
+  _tabIcons() {
+    return (this.options.tabIcons || []).filter((t) => !!g(t));
+  }
+  _canAddTab() {
+    return this.options.allowAddTab === !1 ? !1 : typeof this.options.onCreateTab == "function" || this._mode === "shared";
+  }
+  /* ------------------------------------------------ operacoes de campo */
+  /**
+   * Torna o campo visivel na aba de destino, no FIM da ordem. Em 'shared' o
+   * campo muda de aba se pertencer a outra; em 'perTab' so vale na propria.
+   * @returns {boolean} mudou algo
+   */
+  _showField(t, e, i) {
+    const s = this._tab(t), a = this._tab(i), o = this._field(s, e);
+    if (!o || !a || !a.hasFields)
+      return !1;
+    if (delete this._picked[this._pickKey(s.id, o.field)], s !== a) {
+      if (this._mode !== "shared")
+        return !1;
+      s.fields.splice(s.fields.indexOf(o), 1), a.fields.push(o), this._renumber(s), this._selected && this._selected.tab === s.id && this._selected.field === o.field && (this._selected = null);
+    } else if (o.visible)
+      return !1;
+    const n = this._visible(a).reduce((l, c) => Math.max(l, c.order || 0), 0);
+    return o.visible = !0, o.order = n + 1, this._renumber(a), !0;
+  }
+  _hideField(t, e) {
+    const i = this._tab(t), s = this._field(i, e);
+    return !s || !s.visible ? !1 : (s.visible = !1, this._renumber(i), this._selected && this._selected.tab === i.id && this._selected.field === s.field && (this._selected = null), !0);
+  }
+  /** Troca de lugar com o vizinho entre os VISIVEIS (oculto no meio nao conta). */
+  _moveField(t, e, i) {
+    const s = this._tab(t);
+    if (!s)
+      return !1;
+    const a = this._visible(s), o = a.findIndex((l) => l.field === String(e)), n = o + i;
+    return o === -1 || n < 0 || n >= a.length ? !1 : ([a[o], a[n]] = [a[n], a[o]], a.forEach((l, c) => {
+      l.order = c + 1;
+    }), !0);
+  }
+  /** Solta um campo antes/depois de outro chip - trazendo-o para a aba antes, se preciso. */
+  _dropOnField(t, e, i, s) {
+    const a = this._tab(e);
+    if (!a)
+      return !1;
+    const o = t.tab === a.id && this._field(a, t.field);
+    if ((!o || !o.visible) && !this._showField(t.tab, t.field, a.id))
+      return !1;
+    const n = this._visible(a), l = n.findIndex((_) => _.field === String(t.field));
+    let c = n.findIndex((_) => _.field === String(i));
+    if (l === -1 || c === -1 || l === c)
+      return !0;
+    const h = n.splice(l, 1)[0];
+    l < c && (c -= 1);
+    const f = Math.max(0, Math.min(s ? c : c + 1, n.length));
+    return n.splice(f, 0, h), n.forEach((_, m) => {
+      _.order = m + 1;
+    }), !0;
+  }
+  /** Seletor "Aba" das propriedades ('shared'): muda de aba mantendo a visibilidade. */
+  _moveFieldToTab(t, e, i) {
+    const s = this._tab(t), a = this._tab(i), o = this._field(s, e);
+    return this._mode !== "shared" || !o || !a || s === a || !a.hasFields ? !1 : (s.fields.splice(s.fields.indexOf(o), 1), o.order = this._visible(a).reduce((n, l) => Math.max(n, l.order || 0), 0) + 1, a.fields.push(o), this._renumber(s), this._renumber(a), this._selected = null, !0);
+  }
+  _updateField(t, e, i) {
+    const s = this._field(this._tab(t), e);
+    return s && Object.assign(s, i), !!s;
+  }
+  /* -------------------------------------------------- operacoes de aba */
+  _selectTab(t) {
+    return !this._tab(t) || t === this._activeTabId ? !1 : (this._activeTabId = String(t), this._selected = null, this._iconPickerOpen = !1, !0);
+  }
+  _navigateTab(t) {
+    const e = this._tabs[this._activeIndex() + t];
+    return this._activeIndex() !== -1 && !!e && this._selectTab(e.id);
+  }
+  _moveTab(t) {
+    const e = this._activeIndex(), i = e + t;
+    return e === -1 || i < 0 || i >= this._tabs.length ? !1 : ([this._tabs[e], this._tabs[i]] = [this._tabs[i], this._tabs[e]], !0);
+  }
+  _reorderTab(t, e, i) {
+    const s = this._tabs.findIndex((n) => n.id === t);
+    let a = this._tabs.findIndex((n) => n.id === e);
+    if (s === -1 || a === -1 || s === a)
+      return !1;
+    const o = this._tabs.splice(s, 1)[0];
+    return s < a && (a -= 1), this._tabs.splice(Math.max(0, Math.min(i ? a : a + 1, this._tabs.length)), 0, o), !0;
+  }
+  /**
+   * Exclui a aba ativa. Em 'shared' os campos dela voltam para "Campos
+   * disponiveis" (ocultos na primeira aba restante); em 'perTab' vao junto.
+   */
+  _removeActiveTab() {
+    const t = this._activeTab();
+    if (!t)
+      return !1;
+    if (!t.removable)
+      return this._error = this._texts.tabLocked.replace("{title}", t.title || t.id), !0;
+    if (this._tabs.length <= 1)
+      return this._error = this._texts.minOneTab, !0;
+    const e = this._tabs.filter((i) => i !== t);
+    if (this._mode === "shared" && t.fields.length) {
+      const i = e.find((s) => s.hasFields) || e[0];
+      t.fields.forEach((s) => {
+        s.visible = !1, i.fields.push(s);
+      }), t.fields = [];
+    }
+    return Object.keys(this._picked).forEach((i) => {
+      i.indexOf(t.id + "\0") === 0 && delete this._picked[i];
+    }), this._tabs = e, this._activeTabId = e[0].id, this._selected = null, this._error = "", !0;
+  }
+  /**
+   * "Excluir aba" pede confirmacao antes. Aba travada ou ultima aba nao
+   * chegam a perguntar: o erro aparece direto.
+   */
+  _askRemoveActiveTab() {
+    const t = this._activeTab();
+    return t ? !t.removable || this._tabs.length <= 1 ? this._removeActiveTab() : (this._dialog = { mode: "remove", step: "confirm", tabId: t.id, title: t.title, error: "" }, this._renderDialog(), !1) : !1;
+  }
+  _addLocalTab(t, e) {
+    const i = this._normalizeTab({ id: this._newTabId(), title: t, fields: [] });
+    return i.isNew = !0, e && (i.icon = e), this._tabs.push(i), this._activeTabId = i.id, this._selected = null, i;
+  }
+  /* ------------------------------------------------------------- shell */
+  _buildShell() {
+    const t = this._texts, e = document.createElement("div");
+    e.className = p, e.setAttribute("role", "dialog"), e.setAttribute("aria-modal", "true"), e.setAttribute("data-scope", this._mode);
+    const i = this.options.subtitle ? '<span class="' + p + '-subtitle">' + u(this.options.subtitle) + "</span>" : "";
+    e.innerHTML = '<div class="' + p + '-page"><header class="' + p + '-header"><div class="' + p + '-header-left">' + this._iconButton("close", "chevron-left", t.back, p + "-back") + '<div class="' + p + '-titles"><h2>' + u(this.options.title || t.title) + "</h2>" + i + '</div></div><div class="' + p + '-header-actions"><button type="button" class="' + p + '-btn" data-action="cancel">' + u(t.cancel) + '</button><button type="button" class="' + p + "-btn " + p + '-btn--primary" data-action="save">' + u(t.save) + '</button></div></header><div class="' + p + '-body"><aside class="' + p + '-sidebar dk-scrollbar" data-drop="sidebar"><div class="' + p + '-sidebar-head"><h3>' + u(t.availableTitle) + "</h3>" + this._iconButton("show-picked", "chevrons-right", t.showPicked, p + "-icon-btn") + '</div><label class="' + p + '-search">' + g("search") + '<input type="text" data-role="search" placeholder="' + d(t.searchPlaceholder) + '" aria-label="' + d(t.searchPlaceholder) + '"></label><div class="' + p + '-sidebar-list" data-region="available"></div></aside><main class="' + p + '-main"><div class="' + p + '-tabs-row">' + this._iconButton("prev-tab", "chevron-left", t.prevTab, p + "-icon-btn") + '<div class="' + p + '-tabs" role="tablist" data-region="tabs"></div>' + this._iconButton("next-tab", "chevron-right", t.nextTab, p + "-icon-btn") + '<div class="' + p + '-tabs-actions" data-region="tab-actions"></div></div><div class="' + p + '-canvas dk-scrollbar" data-drop="canvas" data-region="canvas"></div></main></div><div class="' + p + '-panel" data-region="panel" hidden></div><div class="' + p + '-error" data-region="error" role="alert"></div></div><div class="' + p + '-dialog-backdrop" data-region="dialog" hidden></div>', document.body.appendChild(e), this._root = e, this._wire(e);
+  }
+  _iconButton(t, e, i, s, a) {
+    return '<button type="button" class="' + s + '" data-action="' + t + '"' + (a || "") + ' data-dk-tooltip="' + d(i) + '" aria-label="' + d(i) + '">' + g(e) + "</button>";
+  }
+  _region(t) {
+    return this._root ? this._root.querySelector('[data-region="' + t + '"]') : null;
+  }
+  /* ------------------------------------------------------------ render */
+  _render() {
+    this._root && (this._renderHeader(), this._renderTabs(), this._renderCanvas(), this._renderAvailable(), this._renderPanel(), this._renderError(), this._renderDialog());
+  }
+  _renderHeader() {
+    const t = this._root.querySelector('[data-action="save"]');
+    t.disabled = this._saving || this._loading || !!this._loadError, t.textContent = this._saving ? this._texts.saving : this._texts.save;
+  }
+  _renderError() {
+    const t = this._region("error");
+    t.textContent = this._error || "", t.hidden = !this._error;
+  }
+  _renderTabs() {
+    const t = this._texts, e = this.options.allowReorderTabs !== !1;
+    this._region("tabs").innerHTML = this._tabs.map((h) => {
+      const f = h.id === this._activeTabId, _ = [p + "-tab"];
+      return f && _.push(p + "-tab--active"), h.removable || _.push(p + "-tab--locked"), h.visible || _.push(p + "-tab--hidden"), '<button type="button" class="' + _.join(" ") + '" role="tab" aria-selected="' + f + '" data-action="select-tab" data-drop="tab" data-tab="' + d(h.id) + '"' + (e ? ' draggable="true" data-drag="tab"' : "") + ">" + (h.icon ? g(h.icon) : "") + '<span class="' + p + '-tab-title">' + u(h.title) + "</span>" + (h.visible ? "" : '<span class="' + p + '-tab-suffix">' + u(t.hiddenTabSuffix) + "</span>") + "</button>";
+    }).join("");
+    const i = this._activeIndex(), s = this._tabs.length, a = this._root.querySelector('[data-action="prev-tab"]'), o = this._root.querySelector('[data-action="next-tab"]');
+    a.disabled = i <= 0, o.disabled = i === -1 || i >= s - 1;
+    const n = this._activeTab();
+    let l = "";
+    if (e && (l += this._iconButton(
+      "move-tab-left",
+      "arrow-left",
+      t.moveTabLeft,
+      p + "-icon-btn",
+      i <= 0 ? " disabled" : ""
+    ), l += this._iconButton(
+      "move-tab-right",
+      "arrow-right",
+      t.moveTabRight,
+      p + "-icon-btn",
+      i === -1 || i >= s - 1 ? " disabled" : ""
+    )), this._canAddTab() && !this._loading && !this._loadError && (l += this._iconButton("add-tab", "plus", t.addTab, p + "-icon-btn")), this.options.allowRemoveTab !== !1 && n) {
+      const h = !n.removable;
+      l += this._iconButton(
+        "remove-tab",
+        "trash-2",
+        h ? t.lockedTab : t.removeTab,
+        p + "-icon-btn",
+        h || s <= 1 ? ' aria-disabled="true"' : ""
+      );
+    }
+    this._region("tab-actions").innerHTML = l;
+    const c = this._region("tabs").querySelector("." + p + "-tab--active");
+    c && typeof c.scrollIntoView == "function" && c.scrollIntoView({ inline: "nearest", block: "nearest" });
+  }
+  _renderCanvas() {
+    const t = this._region("canvas"), e = this._texts;
+    if (this._loading) {
+      t.innerHTML = '<div class="' + p + '-state">' + u(e.loading) + "</div>";
+      return;
+    }
+    if (this._loadError) {
+      t.innerHTML = '<div class="' + p + "-state " + p + '-state--error">' + u(this._loadError) + "</div>";
+      return;
+    }
+    const i = this._activeTab();
+    if (!i) {
+      t.innerHTML = '<div class="' + p + '-state">' + u(e.noTabs) + "</div>";
+      return;
+    }
+    let s = this._tabBarHtml(i);
+    if (!i.hasFields) {
+      t.innerHTML = s + '<p class="' + p + '-empty">' + u(e.noFieldsTab) + "</p>";
+      return;
+    }
+    const a = [], o = {};
+    this._visible(i).forEach((n) => {
+      const l = n.group || "";
+      o[l] || (o[l] = { title: n.group, fields: [] }, a.push(o[l])), o[l].fields.push(n);
+    }), a.length ? s += '<div class="' + p + '-groups">' + a.map((n) => '<section class="' + p + '-group">' + (n.title ? '<div class="' + p + '-group-title">' + u(n.title) + "</div>" : "") + '<div class="' + p + '-group-fields">' + n.fields.map((l) => this._chipHtml(i, l)).join("") + "</div></section>").join("") + "</div>" : s += '<p class="' + p + '-empty">' + u(e.emptyCanvas) + "</p>", t.innerHTML = s;
+  }
+  _tabBarHtml(t) {
+    const e = this._tabProperties();
+    if (!e.length)
+      return "";
+    const i = e.filter((l) => typeof l == "string"), s = e.filter((l) => typeof l == "object"), a = this._texts, o = [];
+    i.indexOf("visible") !== -1 && o.push('<button type="button" class="' + p + '-btn" data-action="toggle-tab-visible">' + u(t.visible ? a.hideTab : a.showTab) + "</button>");
+    const n = i.indexOf("icon") !== -1;
+    return n && o.push('<button type="button" class="' + p + '-btn" data-action="toggle-icon-picker" aria-expanded="' + this._iconPickerOpen + '">' + u(this._iconPickerOpen ? a.closeIcons : a.changeIcon) + "</button>"), '<div class="' + p + '-tab-bar"><div class="' + p + '-tab-bar-info">' + (n ? '<span class="' + p + '-tab-bar-icon">' + g(t.icon || this._tabIcons()[0]) + "</span>" : "") + '<div class="' + p + '-tab-bar-texts"><strong>' + u(t.title) + "</strong><span>" + u(t.visible ? a.tabVisible : a.tabHidden) + '</span></div></div><div class="' + p + '-tab-bar-actions">' + o.join("") + "</div>" + (s.length ? '<div class="' + p + '-tab-bar-props">' + s.map((l) => this._controlHtml(l, t[l.key], "data-tab-prop")).join("") + "</div>" : "") + "</div>" + (n && this._iconPickerOpen ? '<div class="' + p + '-icon-gallery">' + this._galleryHtml(t.icon, "set-tab-icon") + "</div>" : "");
+  }
+  _galleryHtml(t, e) {
+    const i = this._tabIcons(), s = t || i[0];
+    return i.map((a) => '<button type="button" class="' + p + "-icon-option" + (a === s ? " " + p + "-icon-option--selected" : "") + '" data-action="' + e + '" data-icon="' + d(a) + '" aria-pressed="' + (a === s) + '" data-dk-tooltip="' + d(a) + '" aria-label="' + d(a) + '">' + g(a) + "</button>").join("");
+  }
+  _chipClass(t) {
+    return t.readOnly ? p + "-chip--readonly" : t.required ? p + "-chip--required" : p + "-chip--normal";
+  }
+  _chipHtml(t, e) {
+    const i = this._texts, s = !!this._selected && this._selected.tab === t.id && this._selected.field === e.field, a = 'data-tab="' + d(t.id) + '" data-field="' + d(e.field) + '"';
+    return '<div class="' + p + "-chip-wrap" + (s ? " " + p + "-chip-wrap--selected" : "") + '" ' + a + ' data-drop="field" data-drag="field" draggable="true"><button type="button" class="' + p + "-chip " + this._chipClass(e) + '" data-action="select-field" aria-pressed="' + s + '" data-dk-tooltip="' + d(i.fieldSelect) + '"><span class="' + p + '-chip-label">' + u(e.label || e.field) + "</span>" + (this._mode === "shared" ? '<span class="' + p + '-chip-meta">' + u(t.title) + "</span>" : "") + '</button><div class="' + p + '-chip-actions">' + this._iconButton("field-before", "chevron-left", i.fieldMoveBefore, "") + this._iconButton("field-after", "chevron-right", i.fieldMoveAfter, "") + this._iconButton("field-hide", "eye-off", i.fieldHide, "") + "</div></div>";
+  }
+  _renderAvailable() {
+    const t = this._region("available"), e = this._texts, i = this._activeTab(), s = this._loading || this._loadError ? [] : this._available();
+    if (s.length)
+      t.innerHTML = s.map(({ tab: o, field: n }) => {
+        const l = !!this._picked[this._pickKey(o.id, n.field)];
+        return '<button type="button" class="' + p + "-chip " + this._chipClass(n) + (l ? " " + p + "-chip--picked" : "") + '" data-action="pick-field" data-tab="' + d(o.id) + '" data-field="' + d(n.field) + '" data-drag="field" draggable="true" aria-pressed="' + l + '"><span class="' + p + '-chip-label">' + u(n.label || n.field) + "</span>" + (this._mode === "shared" ? '<span class="' + p + '-chip-meta">' + u(o.title) + "</span>" : "") + "</button>";
+      }).join("");
+    else {
+      const o = this._mode === "perTab" && i && !i.hasFields ? e.noFieldsTab : e.emptyAvailable;
+      t.innerHTML = '<p class="' + p + '-empty">' + u(o) + "</p>";
+    }
+    const a = this._root.querySelector('[data-action="show-picked"]');
+    a.disabled = !Object.keys(this._picked).some((o) => this._picked[o]) || !i || !i.hasFields;
+  }
+  _selectedField() {
+    if (!this._selected || this._selected.tab !== this._activeTabId)
+      return null;
+    const t = this._field(this._activeTab(), this._selected.field);
+    return t && t.visible ? t : null;
+  }
+  _renderPanel() {
+    const t = this._region("panel"), e = this._selectedField();
+    if (!e) {
+      t.hidden = !0, t.innerHTML = "";
+      return;
+    }
+    const i = this._texts, s = this._properties().map((a) => this._propertyHtml(a, e)).filter(Boolean);
+    t.hidden = !1, t.innerHTML = "" + this._iconButton("close-panel", "x", i.closePanel, p + "-panel-close") + '<div class="' + p + '-panel-title">' + u(e.label || e.field) + " <code>" + u(e.field) + '</code></div><div class="' + p + '-panel-rows">' + s.join("") + "</div>";
+  }
+  _row(t, e, i) {
+    return '<label class="' + p + '-prop"' + (i || "") + '><span class="' + p + '-prop-label">' + u(t) + "</span>" + e + "</label>";
+  }
+  _check(t, e, i) {
+    return '<label class="' + p + "-prop " + p + '-prop--check"><input type="checkbox" class="dk-checkbox" data-prop="' + d(t) + '"' + (i ? " checked" : "") + "><span>" + u(e) + "</span></label>";
+  }
+  _propertyHtml(t, e) {
+    const i = this._texts, s = (a, o, n) => '<input type="text" class="dk-form-input" data-prop="' + d(a) + '" value="' + d(o ?? "") + '"' + (n ? ' placeholder="' + d(n) + '"' : "") + ">";
+    switch (t.key) {
+      case "label":
+        return this._row(t.label || i.propLabel, s("label", e.label));
+      case "group":
+        return this._row(t.label || i.propGroup, s("group", e.group, t.placeholder || i.propGroupPlaceholder));
+      case "tab": {
+        if (this._tabs.filter((o) => o.hasFields).length < 2)
+          return "";
+        const a = this._tabs.filter((o) => o.hasFields).map((o) => '<option value="' + d(o.id) + '"' + (o.id === this._activeTabId ? " selected" : "") + ">" + u(o.title) + "</option>").join("");
+        return this._row(t.label || i.propTab, '<select class="dk-form-input" data-prop="tab">' + a + "</select>");
+      }
+      case "required":
+        return this._check("required", t.label || i.propRequired, e.required);
+      case "readOnly":
+        return this._check("readOnly", t.label || i.propReadOnly, e.readOnly);
+      case "defaultValue": {
+        const a = e.defaultValue != null;
+        return this._row(i.propDefaultMode, '<select class="dk-form-input" data-prop="defaultValueMode"><option value="none"' + (a ? "" : " selected") + ">" + u(i.propDefaultNone) + '</option><option value="fixed"' + (a ? " selected" : "") + ">" + u(i.propDefaultFixed) + "</option></select>") + this._row(
+          t.label || i.propDefaultValue,
+          s("defaultValue", e.defaultValue),
+          ' data-role="default-value-row"' + (a ? "" : " hidden")
+        );
+      }
+      default:
+        return this._customPropertyHtml(t, e);
+    }
+  }
+  _customPropertyHtml(t, e) {
+    return this._controlHtml(t, e[t.key], "data-prop");
+  }
+  /**
+   * Controle de uma propriedade customizada (do campo: `data-prop`; da aba:
+   * `data-tab-prop`).
+   * @param {FieldLayoutPropertyDef} def
+   * @param {*} valor
+   * @param {'data-prop'|'data-tab-prop'} attr
+   */
+  _controlHtml(t, e, i) {
+    const s = t.label || t.key, a = i + '="' + d(t.key) + '"', o = t.placeholder ? ' placeholder="' + d(t.placeholder) + '"' : "", n = e ?? "";
+    if (t.type === "checkbox")
+      return '<label class="' + p + "-prop " + p + '-prop--check"><input type="checkbox" class="dk-checkbox" ' + a + (e ? " checked" : "") + "><span>" + u(s) + "</span></label>";
+    if (t.type === "select") {
+      const c = (t.options || []).map((h) => '<option value="' + d(h.value) + '"' + (String(h.value) === String(n) ? " selected" : "") + ">" + u(h.label != null ? h.label : h.value) + "</option>").join("");
+      return this._row(s, '<select class="dk-form-input" ' + a + ">" + c + "</select>");
+    }
+    if (t.type === "textarea")
+      return this._row(s, '<textarea class="dk-form-input ' + p + '-prop-textarea" rows="3" ' + a + o + ">" + u(n) + "</textarea>");
+    const l = t.type === "number" ? "number" : "text";
+    return this._row(s, '<input type="' + l + '" class="dk-form-input" ' + a + ' value="' + d(n) + '"' + o + ">");
+  }
+  /* ------------------------------------------------------------ dialogo */
+  _renderDialog() {
+    const t = this._region("dialog"), e = this._dialog;
+    if (!e) {
+      t.hidden = !0, t.innerHTML = "";
+      return;
+    }
+    const i = this._texts;
+    let s = "";
+    if (e.step === "title")
+      s = this._row(i.tabTitle, '<input type="text" class="dk-form-input" data-role="dialog-title" maxlength="60" value="' + d(e.title) + '">'), e.mode !== "rename" && this._tabIcons().length && (s += '<div class="' + p + '-prop"><span class="' + p + '-prop-label">' + u(i.tabIcon) + '</span><div class="' + p + '-icon-gallery">' + this._galleryHtml(e.icon, "dialog-pick-icon") + "</div></div>");
+    else if (e.step === "source")
+      s = this._row(i.sourceLabel, '<input type="text" class="dk-form-input" data-role="dialog-source-search" placeholder="' + d(i.sourceSearchPlaceholder) + '" value="' + d(e.term) + '">') + '<div class="' + p + '-source-list dk-scrollbar" data-region="dialog-sources">' + this._sourcesHtml() + "</div>" + (this.options.allowCreateWithoutSource ? '<button type="button" class="' + p + '-link" data-action="dialog-skip-source"' + (e.busy ? " disabled" : "") + ">" + u(i.createWithoutSource) + "</button>" : "");
+    else if (e.step === "confirm")
+      s = '<p class="' + p + '-dialog-message">' + u(i.removeTabConfirm.replace("{title}", e.title || e.tabId)) + '</p><p class="' + p + '-dialog-detail">' + u(this._mode === "shared" ? i.removeTabConfirmShared : i.removeTabConfirmPerTab) + "</p>";
+    else if (e.step === "keyField") {
+      const o = e.fields.map((n) => '<option value="' + d(n.field) + '"' + (n.field === e.keyField ? " selected" : "") + ">" + u(n.field) + (n.label ? " — " + u(n.label) : "") + "</option>").join("");
+      s = this._row(i.keyFieldLabel, '<select class="dk-form-input" data-role="dialog-key-field">' + o + "</select>");
+    }
+    t.hidden = !1, t.innerHTML = '<div class="' + p + '-dialog" role="dialog" aria-modal="true" data-step="' + e.step + '">' + s + (e.error ? '<div class="' + p + '-dialog-error" role="alert">' + u(e.error) + "</div>" : "") + '<div class="' + p + '-dialog-actions"><button type="button" class="' + p + '-btn" data-action="dialog-cancel">' + u(i.cancel) + '</button><button type="button" class="' + p + "-btn " + p + "-btn--primary" + (e.step === "confirm" ? " " + p + '-btn--danger" data-role="dialog-confirm"' : '"') + ' data-action="dialog-next"' + (e.busy ? " disabled" : "") + ">" + u(this._dialogNextLabel()) + "</button></div></div>";
+    const a = t.querySelector('[data-role^="dialog-"]');
+    a && typeof a.focus == "function" && (a.focus(), e.step === "title" && typeof a.select == "function" && a.select());
+  }
+  _sourcesHtml() {
+    const t = this._dialog;
+    return t.sources.length ? t.sources.map((e, i) => {
+      const s = !!t.source && t.source.id === e.id;
+      return '<button type="button" class="' + p + "-source" + (s ? " " + p + "-source--selected" : "") + '" data-action="dialog-pick-source" data-index="' + i + '" aria-pressed="' + s + '"><span class="' + p + '-source-label">' + u(e.label || e.id) + "</span>" + (e.description ? '<span class="' + p + '-source-desc">' + u(e.description) + "</span>" : "") + "</button>";
+    }).join("") : '<p class="' + p + '-empty">' + u(this._texts.sourceEmpty) + "</p>";
+  }
+  _dialogNextLabel() {
+    const t = this._dialog, e = this._texts;
+    return t.mode === "rename" ? e.rename : t.mode === "remove" ? e.removeTabConfirmOk : t.mode === "local" ? e.create : t.step === "title" ? typeof this.options.searchSources == "function" ? e.next : e.create : t.step === "source" && typeof this.options.listSourceFields == "function" ? e.next : e.create;
+  }
+  _openRename(t) {
+    const e = this._tab(t);
+    !e || this.options.allowRenameTab === !1 || (this._dialog = { mode: "rename", step: "title", tabId: e.id, title: e.title, error: "" }, this._renderDialog());
+  }
+  _openCreate() {
+    this._canAddTab() && (this._dialog = {
+      mode: typeof this.options.onCreateTab == "function" ? "create" : "local",
+      step: "title",
+      title: "",
+      icon: this._tabIcons()[0] || null,
+      term: "",
+      sources: [],
+      source: null,
+      fields: [],
+      keyField: null,
+      busy: !1,
+      error: ""
+    }, this._renderDialog());
+  }
+  _closeDialog() {
+    this._dialog = null, this._renderDialog();
+  }
+  /** Chama uma funcao do host que responde por callback OU Promise; so a 1a resposta vale. */
+  _ask(t, e, i) {
+    let s = !1;
+    const a = (n) => {
+      s || (s = !0, i(n));
+    }, o = t(e, a);
+    o && typeof o.then == "function" && o.then(a, () => a([]));
+  }
+  _searchSources(t) {
+    const e = this._dialog;
+    if (!e || typeof this.options.searchSources != "function")
+      return;
+    e.term = t;
+    const i = e.searchSeq = (e.searchSeq || 0) + 1;
+    this._ask(this.options.searchSources, t, (s) => {
+      if (this._dialog !== e || e.searchSeq !== i)
+        return;
+      e.sources = (s || []).map((o) => Object.assign({}, o, { id: String(o.id) })), e.source && !e.sources.some((o) => o.id === e.source.id) && (e.source = null);
+      const a = this._region("dialog-sources");
+      a && (a.innerHTML = this._sourcesHtml());
+    });
+  }
+  _dialogNext() {
+    const t = this._dialog;
+    if (!t || t.busy)
+      return;
+    const e = this._texts;
+    if (t.step === "confirm") {
+      this._dialog = null, this._tab(t.tabId) && (this._activeTabId = t.tabId, this._removeActiveTab()), this._render();
+      return;
+    }
+    if (t.step === "title") {
+      const i = this._root.querySelector('[data-role="dialog-title"]'), s = (i ? i.value : t.title).trim();
+      if (!s)
+        return;
+      if (t.title = s, t.mode === "rename") {
+        const a = this._tab(t.tabId);
+        a && (a.title = s), this._dialog = null, this._render();
+        return;
+      }
+      if (t.mode === "local") {
+        this._addLocalTab(s, t.icon), this._dialog = null, this._error = "", this._render();
+        return;
+      }
+      if (typeof this.options.searchSources == "function") {
+        t.step = "source", this._renderDialog(), this._searchSources("");
+        return;
+      }
+      this._finishCreate();
+      return;
+    }
+    if (t.step === "source") {
+      if (!t.source) {
+        t.error = e.sourceRequired, this._renderDialog();
+        return;
+      }
+      if (t.error = "", typeof this.options.listSourceFields == "function") {
+        t.busy = !0, this._renderDialog(), this._ask(this.options.listSourceFields, t.source, (i) => {
+          if (this._dialog !== t)
+            return;
+          t.busy = !1, t.fields = (i || []).map((a) => ({ field: String(a.field), label: a.label }));
+          const s = t.fields.find((a) => a.field === this.options.defaultKeyField);
+          t.keyField = s ? s.field : t.fields[0] ? t.fields[0].field : null, t.step = "keyField", this._renderDialog();
+        });
+        return;
+      }
+      this._finishCreate();
+      return;
+    }
+    if (t.step === "keyField") {
+      const i = this._root.querySelector('[data-role="dialog-key-field"]');
+      t.keyField = i && i.value ? i.value : t.keyField, this._finishCreate();
+    }
+  }
+  _finishCreate() {
+    const t = this._dialog;
+    if (!t || typeof this.options.onCreateTab != "function")
+      return;
+    t.busy = !0, t.error = "", this._renderDialog();
+    const e = { title: t.title, icon: t.icon || null, source: t.source || null, keyField: t.keyField || null };
+    this.options.onCreateTab(e, (i) => {
+      if (!(this._dialog !== t || !this._root))
+        if (this._dialog = null, i && typeof i == "object") {
+          const s = this._normalizeTab(i);
+          this._tabs.push(s), this._activeTabId = s.id, this._selected = null, this._render();
+        } else
+          this._render(), this._load();
+    }, (i) => {
+      this._dialog !== t || !this._root || (t.busy = !1, t.error = i || this._texts.createFailed, this._renderDialog(), typeof this.options.onError == "function" && this.options.onError(t.error));
+    });
+  }
+  /* ------------------------------------------------------------- salvar */
+  _save() {
+    if (this._saving || this._loading || this._loadError || typeof this.options.save != "function")
+      return;
+    this._saving = !0, this._error = "", this._renderHeader(), this._renderError();
+    let t = !1;
+    const e = () => {
+      t || (t = !0, this._saving = !1, this._root && this.close());
+    }, i = (a) => {
+      t || (t = !0, this._saving = !1, this._root && (this._error = a || this._texts.saveFailed, this._renderHeader(), this._renderError(), typeof this.options.onError == "function" && this.options.onError(this._error)));
+    }, s = this.options.save(this.getLayout(), e, i);
+    s && typeof s.then == "function" && s.then(() => e(), (a) => i(Ut(a)));
+  }
+  /* ------------------------------------------------------------ eventos */
+  _wire(t) {
+    t.addEventListener("click", (e) => this._onClick(e)), t.addEventListener("dblclick", (e) => this._onDblClick(e)), t.addEventListener("input", (e) => this._onInput(e)), t.addEventListener("change", (e) => this._onChange(e)), t.addEventListener("keydown", (e) => this._onKeyDown(e)), this._wireDragDrop(t);
+  }
+  _onClick(t) {
+    const e = this._region("dialog");
+    if (t.target === e) {
+      this._closeDialog();
+      return;
+    }
+    const i = t.target.closest("[data-action]");
+    if (!i || !this._root.contains(i) || i.disabled)
+      return;
+    const s = i.getAttribute("data-action"), a = i.closest("[data-field]"), o = a ? a.getAttribute("data-tab") : null, n = a ? a.getAttribute("data-field") : null;
+    let l = !1;
+    switch (s) {
+      case "close":
+      case "cancel":
+        this.close();
+        return;
+      case "save":
+        this._save();
+        return;
+      case "select-tab":
+        l = this._selectTab(i.getAttribute("data-tab"));
+        break;
+      case "prev-tab":
+        l = this._navigateTab(-1);
+        break;
+      case "next-tab":
+        l = this._navigateTab(1);
+        break;
+      case "move-tab-left":
+        l = this._moveTab(-1);
+        break;
+      case "move-tab-right":
+        l = this._moveTab(1);
+        break;
+      case "add-tab":
+        this._openCreate();
+        return;
+      case "remove-tab":
+        l = this._askRemoveActiveTab();
+        break;
+      case "pick-field": {
+        const c = this._pickKey(o, n);
+        this._picked[c] = !this._picked[c], this._picked[c] || delete this._picked[c], this._renderAvailable();
+        return;
+      }
+      case "show-picked": {
+        const c = this._activeTab();
+        Object.keys(this._picked).forEach((h) => {
+          const [f, _] = h.split("\0");
+          c && this._showField(f, _, c.id) && (l = !0);
+        }), this._picked = {}, l = !0;
+        break;
+      }
+      case "select-field": {
+        const c = this._selected && this._selected.tab === o && this._selected.field === n;
+        this._selected = c ? null : { tab: o, field: n }, l = !0;
+        break;
+      }
+      case "field-before":
+        l = this._moveField(o, n, -1);
+        break;
+      case "field-after":
+        l = this._moveField(o, n, 1);
+        break;
+      case "field-hide":
+        l = this._hideField(o, n);
+        break;
+      case "close-panel":
+        this._selected = null, l = !0;
+        break;
+      case "toggle-tab-visible": {
+        const c = this._activeTab();
+        c && (c.visible = !c.visible, l = !0);
+        break;
+      }
+      case "toggle-icon-picker":
+        this._iconPickerOpen = !this._iconPickerOpen, l = !0;
+        break;
+      case "set-tab-icon": {
+        const c = this._activeTab();
+        c && (c.icon = i.getAttribute("data-icon"), this._iconPickerOpen = !1, l = !0);
+        break;
+      }
+      case "dialog-cancel":
+        this._closeDialog();
+        return;
+      case "dialog-next":
+        this._dialogNext();
+        return;
+      case "dialog-pick-icon":
+        this._dialog && (this._dialog.icon = i.getAttribute("data-icon"), this._region("dialog").querySelectorAll('[data-action="dialog-pick-icon"]').forEach((c) => {
+          const h = c === i;
+          c.classList.toggle(p + "-icon-option--selected", h), c.setAttribute("aria-pressed", String(h));
+        }));
+        return;
+      case "dialog-pick-source":
+        if (this._dialog) {
+          this._dialog.source = this._dialog.sources[Number(i.getAttribute("data-index"))] || null, this._dialog.error = "";
+          const c = this._region("dialog-sources");
+          c && (c.innerHTML = this._sourcesHtml());
+        }
+        return;
+      case "dialog-skip-source":
+        this._dialog && (this._dialog.source = null, this._dialog.keyField = null, this._finishCreate());
+        return;
+      default:
+        return;
+    }
+    l && this._render();
+  }
+  _onDblClick(t) {
+    const e = t.target.closest("." + p + "-tab");
+    if (e) {
+      this._openRename(e.getAttribute("data-tab"));
+      return;
+    }
+    const i = t.target.closest('[data-action="pick-field"]'), s = this._activeTab();
+    i && s && this._showField(i.getAttribute("data-tab"), i.getAttribute("data-field"), s.id) && this._render();
+  }
+  _onInput(t) {
+    const e = t.target, i = e.getAttribute("data-role");
+    if (i === "search") {
+      this._search = e.value, this._renderAvailable();
+      return;
+    }
+    if (i === "dialog-title" && this._dialog) {
+      this._dialog.title = e.value;
+      return;
+    }
+    if (i === "dialog-source-search") {
+      this._searchSources(e.value);
+      return;
+    }
+    const s = e.getAttribute("data-tab-prop");
+    if (s) {
+      const n = this._activeTab();
+      n && e.type !== "checkbox" && e.tagName !== "SELECT" && (n[s] = X(e));
+      return;
+    }
+    const a = e.getAttribute("data-prop"), o = this._selectedField();
+    !a || !o || !ai(e) || (o[a] = a === "group" ? e.value.trim() || null : X(e));
+  }
+  _onChange(t) {
+    const e = t.target, i = e.getAttribute("data-tab-prop");
+    if (i) {
+      const n = this._activeTab();
+      n && (n[i] = e.type === "checkbox" ? e.checked : X(e));
+      return;
+    }
+    const s = e.getAttribute("data-prop"), a = this._selectedField();
+    if (!s || !a)
+      return;
+    const o = this._activeTabId;
+    if (s === "tab") {
+      this._moveFieldToTab(o, a.field, e.value) && this._render();
+      return;
+    }
+    if (s === "defaultValueMode") {
+      const n = e.value === "fixed";
+      a.defaultValue = n ? a.defaultValue != null ? a.defaultValue : "" : null;
+      const l = this._region("panel").querySelector('[data-role="default-value-row"]');
+      if (l) {
+        l.hidden = !n;
+        const c = l.querySelector("input");
+        c && !n && (c.value = "");
+      }
+      return;
+    }
+    e.type === "checkbox" ? a[s] = e.checked : s === "group" ? a.group = e.value.trim() || null : a[s] = X(e), this._renderCanvas(), this._renderAvailable();
+  }
+  _onKeyDown(t) {
+    this._dialog && (t.key === "Escape" ? (t.preventDefault(), t.stopPropagation(), this._closeDialog()) : t.key === "Enter" && t.target.closest('[data-region="dialog"]') && t.target.tagName !== "BUTTON" && (t.preventDefault(), this._dialogNext()));
+  }
+  /* -------------------------------------------------------- drag & drop */
+  _readDrag(t) {
+    try {
+      const e = t.dataTransfer && t.dataTransfer.getData("text/plain"), i = e ? JSON.parse(e) : null;
+      if (i && (i.kind === "field" || i.kind === "tab"))
+        return i;
+    } catch {
+    }
+    return this._drag;
+  }
+  _clearDropMarks() {
+    if (!this._root)
+      return;
+    const t = [p + "-drop-before", p + "-drop-after", p + "-drop-over"];
+    this._root.querySelectorAll("." + t.join(", .")).forEach((e) => e.classList.remove(...t));
+  }
+  _before(t, e) {
+    const i = t.getBoundingClientRect();
+    return e.clientX < i.left + i.width / 2;
+  }
+  /**
+   * Para onde o arrasto atual iria se soltasse aqui - ou null (sem
+   * preventDefault, o navegador mostra "proibido").
+   */
+  _dropTarget(t, e) {
+    if (!e || !t.target || typeof t.target.closest != "function")
+      return null;
+    const i = t.target;
+    if (e.kind === "tab") {
+      const c = i.closest('[data-drop="tab"]');
+      return !c || this.options.allowReorderTabs === !1 || c.getAttribute("data-tab") === e.tab ? null : { type: "tab", el: c, tab: c.getAttribute("data-tab"), before: this._before(c, t) };
+    }
+    const s = this._field(this._tab(e.tab), e.field);
+    if (!s)
+      return null;
+    const a = i.closest('[data-drop="field"]');
+    if (a)
+      return a.getAttribute("data-tab") === e.tab && a.getAttribute("data-field") === e.field || this._mode === "perTab" && a.getAttribute("data-tab") !== e.tab ? null : {
+        type: "field",
+        el: a,
+        tab: a.getAttribute("data-tab"),
+        field: a.getAttribute("data-field"),
+        before: this._before(a, t)
+      };
+    const o = i.closest('[data-drop="tab"]'), n = i.closest('[data-drop="canvas"]');
+    if (o || n) {
+      const c = o ? this._tab(o.getAttribute("data-tab")) : this._activeTab();
+      return !c || !c.hasFields || this._mode === "perTab" && c.id !== e.tab || c.id === e.tab && s.visible ? null : { type: "into", el: o || n, tab: c.id };
+    }
+    const l = i.closest('[data-drop="sidebar"]');
+    return l && s.visible ? { type: "hide", el: l } : null;
+  }
+  _wireDragDrop(t) {
+    t.addEventListener("dragstart", (e) => {
+      const i = e.target && e.target.closest && e.target.closest("[data-drag]");
+      if (!i)
+        return;
+      const s = i.getAttribute("data-drag") === "tab" ? { kind: "tab", tab: i.getAttribute("data-tab") } : { kind: "field", tab: i.getAttribute("data-tab"), field: i.getAttribute("data-field") };
+      this._drag = s, e.dataTransfer && (e.dataTransfer.setData("text/plain", JSON.stringify(s)), e.dataTransfer.effectAllowed = "move"), i.classList.add(p + "-dragging");
+    }), t.addEventListener("dragend", (e) => {
+      const i = e.target && e.target.closest && e.target.closest("[data-drag]");
+      i && i.classList.remove(p + "-dragging"), this._clearDropMarks(), this._drag = null;
+    }), t.addEventListener("dragover", (e) => {
+      const i = this._dropTarget(e, this._drag || this._readDrag(e));
+      if (this._clearDropMarks(), !i)
+        return;
+      e.preventDefault(), e.dataTransfer && (e.dataTransfer.dropEffect = "move");
+      const s = i.before === !0 ? p + "-drop-before" : i.before === !1 ? p + "-drop-after" : p + "-drop-over";
+      i.el.classList.add(s);
+    }), t.addEventListener("dragleave", (e) => {
+      e.target && e.target.classList && e.target.classList.remove(p + "-drop-before", p + "-drop-after", p + "-drop-over");
+    }), t.addEventListener("drop", (e) => {
+      const i = this._readDrag(e), s = this._dropTarget(e, i);
+      if (this._clearDropMarks(), this._drag = null, !s)
+        return;
+      e.preventDefault();
+      let a = !1;
+      s.type === "tab" ? a = this._reorderTab(i.tab, s.tab, s.before) : s.type === "field" ? a = this._dropOnField(i, s.tab, s.field, s.before) : s.type === "into" ? a = this._showField(i.tab, i.field, s.tab) : s.type === "hide" && (a = this._hideField(i.tab, i.field)), a && this._render();
+    });
+  }
+}
+const oi = "Nenhuma ação cadastrada";
+function ni(r, t) {
+  const e = r || [];
+  return e.length ? e.map(
+    (i) => '<button type="button" class="dk-toolbar-menu-item" role="menuitem" data-menu-item="' + d(i.id) + '">' + u(i.label) + "</button>"
+  ).join("") : '<div class="dk-toolbar-menu-empty">' + u(t || oi) + "</div>";
+}
+function ue(r) {
+  const t = r || {};
+  return t.open ? '<div class="dk-toolbar-menu" role="menu">' + ni(t.items, t.emptyText) + "</div>" : "";
+}
+function pe(r, t) {
+  const e = r.target.closest("[data-menu-item]");
+  if (!e)
+    return null;
+  const i = e.getAttribute("data-menu-item");
+  return (t || []).find((s) => String(s.id) === i) || null;
+}
+function ri(r) {
+  if (r == null || r === "" || r === !1 || r === 0)
+    return "";
+  const t = typeof r == "number" && r > 99 ? "99+" : String(r);
+  return '<span class="dk-toolbar-btn-badge">' + u(t) + "</span>";
+}
+function Ct(r) {
+  const t = r.variant ? " dk-toolbar-btn--" + d(r.variant) : "", e = r.title || "", i = ri(r.badge);
+  return '<button type="button" class="dk-toolbar-btn' + t + (i ? " dk-toolbar-btn--has-badge" : "") + '" data-action="' + d(r.action) + '" ' + (r.attrs || "") + 'data-dk-tooltip="' + d(e) + '" aria-label="' + d(e) + '"' + (r.disabled ? " disabled" : "") + ">" + g(r.icon) + i + "</button>";
+}
+const li = [
+  { action: "add", icon: "plus", variant: "primary-dark" },
+  { action: "print", icon: "printer" },
+  { action: "delete", icon: "trash-2", variant: "danger" },
+  { action: "duplicate", icon: "copy" },
+  { action: "refresh", icon: "refresh-cw" },
+  { action: "config", icon: "settings" }
+], ci = {
+  add: "Adicionar",
+  print: "Imprimir",
+  delete: "Excluir",
+  duplicate: "Duplicar",
+  refresh: "Atualizar",
+  config: "Configuração da Tela",
+  menu: "Ações",
+  menuEmpty: "Nenhuma ação cadastrada",
+  save: "Salvar",
+  clearSearch: "Limpar pesquisa",
+  searchPlaceholder: "Pesquisar..."
+}, di = 200;
+class us {
+  /** @param {GridToolbarOptions=} options */
+  constructor(t) {
+    this.options = t || {}, this._container = null, this._debounce = null, this._onClick = null, this._onInput = null, this._onKeydown = null;
+  }
+  /** @param {HTMLElement} containerEl */
+  mount(t) {
+    t && (this._container !== t && (this.destroy(), this._container = t, this._wireEvents(t)), t.innerHTML = this._renderHTML());
+  }
+  _temAcao(t) {
+    return typeof this.options[t] == "function";
+  }
+  _labels() {
+    return Object.assign({}, ci, this.options.labels);
+  }
+  _renderHTML() {
+    const t = this.options, e = this._labels(), i = t.title || "", s = t.subtitle || "";
+    return '<div class="dk-grid-toolbar"><div class="dk-grid-toolbar-left"><div class="dk-grid-toolbar-titles">' + (i ? '<h1 class="dk-grid-toolbar-title">' + u(i) + "</h1>" : "") + (s ? '<p class="dk-grid-toolbar-subtitle">' + u(s) + "</p>" : "") + '</div></div><div class="dk-grid-toolbar-right">' + this._renderSearch(e) + li.filter((a) => this._temAcao(a.action)).map((a) => this._renderBotao(a.action, a.icon, e[a.action], a.variant)).join("") + this._renderExtras() + this._renderMenu(e) + (this._temAcao("save") ? '<button type="button" class="dk-toolbar-btn-text" data-action="save">' + u(e.save) + "</button>" : "") + "</div></div>";
+  }
+  _renderBotao(t, e, i, s, a) {
+    return '<button type="button" class="dk-toolbar-btn' + (s ? " dk-toolbar-btn--" + s : "") + '" data-action="' + t + '" ' + (a || "") + 'data-dk-tooltip="' + d(i) + '" aria-label="' + d(i) + '">' + g(e) + "</button>";
+  }
+  _renderExtras() {
+    return (this.options.extraButtons || []).map((e, i) => Ct({
+      action: "extra",
+      icon: e.icon,
+      title: e.title || "",
+      variant: e.variant,
+      disabled: e.disabled,
+      badge: e.badge,
+      attrs: 'data-index="' + i + '" '
+    })).join("");
+  }
+  _renderSearch(t) {
+    const e = this.options.search;
+    if (!e)
+      return "";
+    const i = e.value != null ? String(e.value) : "", s = e.placeholder || t.searchPlaceholder;
+    return '<div class="dk-grid-toolbar-search"><span class="dk-grid-toolbar-search-icon" aria-hidden="true">' + g("search") + '</span><input type="search" class="dk-grid-toolbar-search-input" data-role="search" placeholder="' + d(s) + '" value="' + d(i) + '" autocomplete="off"><button type="button" class="dk-grid-toolbar-search-clear" data-action="clearSearch" data-dk-tooltip="' + d(t.clearSearch) + '" aria-label="' + d(t.clearSearch) + '">' + g("x") + "</button></div>";
+  }
+  _renderMenu(t) {
+    return this._temAcao("toggleMenu") ? '<div class="dk-toolbar-menu-wrap"><button type="button" class="dk-toolbar-btn" data-action="toggleMenu" data-dk-tooltip="' + d(t.menu) + '" aria-label="' + d(t.menu) + '" aria-haspopup="menu" aria-expanded="' + (this.options.menuOpen ? "true" : "false") + '">' + g("more-vertical") + "</button>" + ue({ items: this.options.menuItems, open: this.options.menuOpen, emptyText: t.menuEmpty }) + "</div>" : "";
+  }
+  /**
+   * Delegacao no container, que sobrevive ao innerHTML dos filhos ser
+   * refeito a cada mount(). Ligado uma vez por container.
+   */
+  _wireEvents(t) {
+    this._onClick = (e) => {
+      const i = pe(e, this.options.menuItems);
+      if (i) {
+        e.stopPropagation(), typeof this.options.onMenuItemClick == "function" && this.options.onMenuItemClick(i);
+        return;
+      }
+      const s = e.target.closest("button[data-action]");
+      if (!s || s.disabled)
+        return;
+      e.stopPropagation();
+      const a = s.getAttribute("data-action");
+      if (a === "clearSearch") {
+        this._clearSearch();
+        return;
+      }
+      if (a === "extra") {
+        const o = (this.options.extraButtons || [])[Number(s.getAttribute("data-index"))];
+        o && typeof o.onClick == "function" && o.onClick();
+        return;
+      }
+      typeof this.options[a] == "function" && this.options[a]();
+    }, this._onInput = (e) => {
+      const i = e.target.closest('[data-role="search"]'), s = this.options.search;
+      if (!i || !s || typeof s.onChange != "function")
+        return;
+      const a = i.value;
+      clearTimeout(this._debounce), this._debounce = setTimeout(
+        () => s.onChange(a),
+        s.debounceMs != null ? s.debounceMs : di
+      );
+    }, this._onKeydown = (e) => {
+      e.key === "Escape" && e.target.closest('[data-role="search"]') && this._clearSearch();
+    }, t.addEventListener("click", this._onClick), t.addEventListener("input", this._onInput), t.addEventListener("keydown", this._onKeydown);
+  }
+  _clearSearch() {
+    const t = this.options.search;
+    if (!t)
+      return;
+    clearTimeout(this._debounce), this._debounce = null;
+    const e = this._container && this._container.querySelector('[data-role="search"]');
+    e && (e.value = "", e.focus()), typeof t.onClear == "function" ? t.onClear() : typeof t.onChange == "function" && t.onChange("");
+  }
+  /** Solta os listeners e cancela o debounce pendente. */
+  destroy() {
+    clearTimeout(this._debounce), this._debounce = null, this._container && (this._container.removeEventListener("click", this._onClick), this._container.removeEventListener("input", this._onInput), this._container.removeEventListener("keydown", this._onKeydown)), this._container = null, this._onClick = null, this._onInput = null, this._onKeydown = null;
+  }
+}
+const hi = {
+  toGrid: "Ver como grade",
+  toForm: "Editar em formulário",
+  add: "Adicionar",
+  first: "Primeiro",
+  previous: "Anterior",
+  next: "Próximo",
+  last: "Último",
+  delete: "Excluir",
+  duplicate: "Duplicar",
+  save: "Salvar",
+  refresh: "Atualizar",
+  config: "Configurar abas",
+  menu: "Ações",
+  menuEmpty: "Nenhuma ação cadastrada"
+};
+function Dt(r) {
+  return Object.assign({}, hi, r && r.labels);
+}
+function T(r, t, e, i) {
+  const s = i || {};
+  return Ct({ action: r, icon: t, title: e, variant: s.variant, disabled: s.disabled });
+}
+function S(r, t, e) {
+  const i = r && r.icons;
+  return i && i[t] || e;
+}
+function ui(r) {
+  return (r && r.extraButtons || []).map((e, i) => Ct({
+    action: "extra",
+    icon: e.icon,
+    title: e.title || "",
+    variant: e.variant,
+    disabled: e.disabled,
+    badge: e.badge,
+    attrs: 'data-index="' + i + '" '
+  })).join("");
+}
+function pi(r) {
+  const t = r || {}, e = Dt(t), i = !!t.hasForm, s = !!t.formMode, a = !!t.hasRecord, o = !t.hideAdd, n = !t.hideDelete, l = t.total || 0, c = t.currentIndex || 0, h = Math.max(0, l - 1);
+  let f = "";
+  if (!t.readOnly) {
+    if (i && (f += T(
+      "toggleMode",
+      s ? S(t, "toGrid", "clipboard-list") : S(t, "toForm", "clipboard-list"),
+      s ? e.toGrid : e.toForm
+    )), o && (f += T("add", S(t, "add", "plus"), e.add, { variant: "primary" })), i) {
+      const _ = !(s && c > 0);
+      f += T("first", S(t, "first", "skip-back"), e.first, { disabled: _ }), f += T("previous", S(t, "previous", "chevron-left"), e.previous, { disabled: _ }), f += T("next", S(t, "next", "chevron-right"), e.next, {
+        disabled: !(s && c < l)
+      }), f += T("last", S(t, "last", "skip-forward"), e.last, {
+        disabled: !(s && l > 0 && c !== h)
+      });
+    }
+    n && (f += T("delete", S(t, "delete", "trash-2"), e.delete, {
+      disabled: !a,
+      variant: "danger"
+    })), i && o && (f += T("duplicate", S(t, "duplicate", "copy"), e.duplicate, {
+      disabled: !(s && a)
+    })), i && (f += T("save", S(t, "save", "check"), e.save, { disabled: !s }));
+  }
+  return f += T("refresh", S(t, "refresh", "refresh-cw"), e.refresh), f += ui(t), f;
+}
+function fi(r) {
+  const t = r || {}, e = Dt(t);
+  return '<div class="dk-toolbar-menu-wrap"><button type="button" class="dk-toolbar-btn" data-action="toggleMenu" data-dk-tooltip="' + d(e.menu) + '" aria-label="' + d(e.menu) + '" aria-haspopup="menu" aria-expanded="' + (t.menuOpen ? "true" : "false") + '">' + g(S(t, "menu", "more-vertical")) + "</button>" + ue({ items: t.menuItems, open: !!t.menuOpen, emptyText: e.menuEmpty }) + "</div>";
+}
+function _i(r) {
+  const t = r || {}, e = Dt(t);
+  let i = "";
+  return t.hideConfig !== !0 && (i += T("config", S(t, "config", "settings"), e.config)), t.hasForm && (i += fi(t)), i;
+}
+class ps {
+  /** @param {FormToolbarOptions=} options */
+  constructor(t) {
+    this.options = t || {}, this._container = null, this._onClick = null;
+  }
+  /** @param {HTMLElement} containerEl */
+  mount(t) {
+    t && (this._container !== t && (this.destroy(), this._container = t, this._wireEvents(t)), t.innerHTML = '<div class="dk-form-toolbar"><div class="dk-form-toolbar-left">' + pi(this.options) + '</div><div class="dk-form-toolbar-right">' + _i(this.options) + "</div></div>");
+  }
+  _wireEvents(t) {
+    this._onClick = (e) => {
+      const i = pe(e, this.options.menuItems);
+      if (i) {
+        e.stopPropagation(), typeof this.options.onMenuItemClick == "function" && this.options.onMenuItemClick(i);
+        return;
+      }
+      const s = e.target.closest("button[data-action]");
+      if (!s || s.disabled)
+        return;
+      const a = s.getAttribute("data-action");
+      if (a === "extra") {
+        const n = (this.options.extraButtons || [])[Number(s.getAttribute("data-index"))];
+        n && typeof n.onClick == "function" && n.onClick();
+        return;
+      }
+      const o = this.options.actions || {};
+      typeof o[a] == "function" && o[a]();
+    }, t.addEventListener("click", this._onClick);
+  }
+  /** Solta o listener do container. */
+  destroy() {
+    this._container && this._onClick && this._container.removeEventListener("click", this._onClick), this._container = null, this._onClick = null;
+  }
+}
+const gi = "dk-field-", fe = {
+  empty: "Nenhum campo configurado nesta aba.",
+  search: "Pesquisar",
+  searchUnavailable: "Pesquisa por código não disponível neste campo",
+  codePlaceholder: "Cód.",
+  descriptionPlaceholder: "(sem descrição)",
+  selectPlaceholder: "Selecione...",
+  openCalendar: "Abrir calendário",
+  datePlaceholder: "dd/mm/aaaa",
+  datetimePlaceholder: "dd/mm/aaaa hh:mm",
+  timePlaceholder: "hh:mm"
+};
+function mi(r) {
+  const t = String(r ?? "");
+  return t ? t + "Description" : null;
+}
+const bi = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 }, vi = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/, ki = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/, yi = /^([A-Za-z]{3})[a-z]*\.? (\d{1,2}), (\d{4}),? (\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?$/;
+function mt(r, t, e) {
+  const i = new Date(r, t - 1, e);
+  return i.getFullYear() === r && i.getMonth() === t - 1 && i.getDate() === e;
+}
+function _e(r) {
+  if (r instanceof Date || typeof r == "number") {
+    const i = r instanceof Date ? r : new Date(r);
+    return isNaN(i.getTime()) ? null : { y: i.getFullYear(), m: i.getMonth() + 1, d: i.getDate(), h: i.getHours(), mi: i.getMinutes() };
+  }
+  const t = String(r).trim();
+  let e;
+  if (e = vi.exec(t)) {
+    const i = { y: +e[3], m: +e[2], d: +e[1], h: +(e[4] || 0), mi: +(e[5] || 0) };
+    return mt(i.y, i.m, i.d) && i.h < 24 && i.mi < 60 ? i : null;
+  }
+  if (e = ki.exec(t)) {
+    const i = { y: +e[1], m: +e[2], d: +e[3], h: +(e[4] || 0), mi: +(e[5] || 0) };
+    if (!mt(i.y, i.m, i.d) || i.h > 23 || i.mi > 59)
+      return null;
+    if (e[7]) {
+      let s = 0;
+      if (e[7] !== "Z") {
+        const o = e[7][0] === "-" ? -1 : 1, n = e[7].slice(1).replace(":", "");
+        s = o * (+n.slice(0, 2) * 60 + +n.slice(2, 4));
+      }
+      const a = Date.UTC(i.y, i.m - 1, i.d, i.h, i.mi, +(e[6] || 0)) - s * 6e4;
+      return _e(new Date(a));
+    }
+    return i;
+  }
+  if (e = yi.exec(t)) {
+    const i = bi[e[1].toLowerCase()];
+    let s = +e[4];
+    if (e[7]) {
+      const o = e[7].toLowerCase() === "pm";
+      s = s % 12 + (o ? 12 : 0);
+    }
+    const a = { y: +e[3], m: i, d: +e[2], h: s, mi: +e[5] };
+    return i && mt(a.y, a.m, a.d) && a.h < 24 && a.mi < 60 ? a : null;
+  }
+  return null;
+}
+function xi(r, t) {
+  if (r == null || r === "")
+    return "";
+  const e = _e(r);
+  if (!e)
+    return String(r);
+  const i = (a) => String(a).padStart(2, "0"), s = i(e.d) + "/" + i(e.m) + "/" + e.y;
+  return t ? s + " " + i(e.h) + ":" + i(e.mi) : s;
+}
+function Ei(r, t) {
+  const e = t.descriptionField;
+  return typeof e == "function" ? e(r) : e && typeof e == "object" ? e[r] || null : mi(r);
+}
+function ge(r) {
+  return Object.assign({}, fe, r && r.texts || {});
+}
+function Si(r, t) {
+  const e = t && t.booleanValues || {};
+  return {
+    trueValue: r.trueValue !== void 0 ? r.trueValue : e.trueValue !== void 0 ? e.trueValue : !0,
+    falseValue: r.falseValue !== void 0 ? r.falseValue : e.falseValue !== void 0 ? e.falseValue : !1
+  };
+}
+function Wt(r) {
+  if (r.type === "checkbox") {
+    const t = r.checked ? "data-true-value" : "data-false-value";
+    try {
+      return JSON.parse(r.getAttribute(t));
+    } catch {
+      return r.checked;
+    }
+  }
+  return r.value;
+}
+function wi(r, t, e) {
+  const i = e || {}, s = ge(i), a = r.field, o = d(a), n = r.label || a, l = !!r.readOnly, c = String(r.type || "text").toLowerCase(), h = (t || {})[a];
+  let f;
+  if (c === "lookup") {
+    const _ = Ei(a, i), m = _ ? (t || {})[_] : null, b = !!(i.lookupFields && i.lookupFields.indexOf(a) !== -1), k = b && !l;
+    f = '<div class="dk-dynamic-fields-lookup' + (l ? " dk-dynamic-fields-lookup--readonly" : "") + '"><div class="dk-dynamic-fields-lookup-code"><button type="button" class="dk-dynamic-fields-lookup-btn" data-lookup="' + o + '"' + (k ? "" : " disabled") + ' aria-label="' + d(s.search) + '" data-dk-tooltip="' + d(b ? s.search : s.searchUnavailable) + '">' + g("search") + '</button><input type="text" class="dk-form-input" placeholder="' + d(s.codePlaceholder) + '" data-field="' + o + '" value="' + d(h) + '"' + (l ? " readonly" : "") + '></div><input type="text" class="dk-form-input dk-dynamic-fields-lookup-description" readonly placeholder="' + d(s.descriptionPlaceholder) + '" value="' + d(m) + '"' + (_ ? ' data-field="' + d(_) + '"' : "") + ' tabindex="-1"></div>';
+  } else if (c === "list") {
+    const _ = '<option value="">' + u(s.selectPlaceholder) + "</option>" + (r.options || []).map((m) => {
+      const b = m.value, k = m.label, y = h != null && String(b) === String(h), j = k ?? b;
+      return '<option value="' + d(b) + '"' + (y ? " selected" : "") + ">" + u(j) + "</option>";
+    }).join("");
+    f = '<select class="dk-form-input" data-field="' + o + '"' + (l ? " disabled" : "") + ">" + _ + "</select>";
+  } else if (c === "date" || c === "datetime" || c === "time") {
+    const _ = c === "datetime", m = c === "time" ? s.timePlaceholder : _ ? s.datetimePlaceholder : s.datePlaceholder, b = c === "time" ? h : xi(h, _), k = (i.idPrefix || gi) + a;
+    f = '<div class="dk-input-cal-wrap' + (l ? " dk-dynamic-fields-readonly" : "") + '" data-date-input="' + d(k) + '" data-date-type="' + c + '"><input type="text" id="' + d(k) + '" placeholder="' + d(m) + '" data-field="' + o + '" value="' + d(b) + '"' + (l ? " disabled" : "") + '><button type="button" class="dk-btn-cal" tabindex="-1"' + (l ? " disabled" : "") + ' aria-label="' + d(s.openCalendar) + '">' + g(c === "time" ? "clock" : "calendar") + "</button></div>";
+  } else if (c === "integer" || c === "decimal") {
+    const _ = i.placeholders && i.placeholders[a] || "";
+    f = '<input type="number" class="dk-form-input"' + (c === "decimal" ? ' step="0.01"' : "") + ' placeholder="' + d(_) + '" data-field="' + o + '" value="' + d(h) + '"' + (l ? " readonly" : "") + ">";
+  } else if (c === "boolean") {
+    const { trueValue: _, falseValue: m } = Si(r, i), b = h != null && String(h) === String(_);
+    f = '<label class="dk-dynamic-fields-checkbox' + (l ? " dk-dynamic-fields-readonly" : "") + '"><input type="checkbox" data-field="' + o + '" data-true-value="' + d(JSON.stringify(_)) + '" data-false-value="' + d(JSON.stringify(m)) + '" aria-label="' + d(n) + '"' + (b ? " checked" : "") + (l ? " disabled" : "") + "></label>";
+  } else if (c === "textarea")
+    f = '<textarea class="dk-form-input dk-dynamic-fields-textarea" data-field="' + o + '"' + (l ? " readonly" : "") + ">" + u(h ?? "") + "</textarea>";
+  else {
+    const _ = i.placeholders && i.placeholders[a] || "";
+    f = '<input type="text" class="dk-form-input" data-field="' + o + '" placeholder="' + d(_) + '" value="' + d(h) + '"' + (l ? " readonly" : "") + ">";
+  }
+  return '<div class="dk-dynamic-fields-field" data-field-name="' + o + '"><label class="dk-form-label">' + u(n) + (r.required ? ' <span class="dk-dynamic-fields-required">*</span>' : "") + "</label>" + f + "</div>";
+}
+function Ti(r, t, e) {
+  const i = e || {};
+  return !r || !r.length ? '<p class="dk-dynamic-fields-empty">' + u(i.emptyText || ge(i).empty) + "</p>" : r.map(
+    (s) => '<div class="dk-dynamic-fields-group">' + (s.title ? '<div class="dk-dynamic-fields-group-title">' + u(s.title) + "</div>" : "") + '<div class="dk-dynamic-fields-group-fields">' + (s.fields || []).map((a) => wi(a, t || {}, i)).join("") + "</div></div>"
+  ).join("");
+}
+class rt {
+  /** @param {DynamicFieldsOptions=} options */
+  constructor(t) {
+    this.options = t || {}, this._container = null, this._datePicker = null, this._onChange = null, this._onClick = null;
+  }
+  /** @param {HTMLElement} containerEl */
+  mount(t) {
+    t && (this._container !== t && (this._soltarListeners(), this._container = t, this._wireEvents(t)), t.innerHTML = Ti(
+      this.options.groups,
+      this.options.data,
+      this.options
+    ), ct(t), this._wireDatePickers(t));
+  }
+  /**
+   * Delegacao no container, ligada uma vez. A origem percorria
+   * cada campo e cada lupa dando addEventListener em cada, a cada render.
+   */
+  _wireEvents(t) {
+    this._onChange = (e) => {
+      const i = e.target.closest("[data-field]");
+      if (!i || i.readOnly || i.disabled)
+        return;
+      const s = i.getAttribute("data-field"), a = Wt(i);
+      this.options.data && (this.options.data[s] = a), typeof this.options.onFieldChange == "function" && this.options.onFieldChange(s, a);
+    }, this._onClick = (e) => {
+      const i = e.target.closest("[data-lookup]");
+      !i || i.disabled || typeof this.options.onLookupOpen == "function" && this.options.onLookupOpen(i.getAttribute("data-lookup"));
+    }, t.addEventListener("change", this._onChange), t.addEventListener("click", this._onClick);
+  }
+  /**
+   * Liga o calendario nos campos de data. Na origem o HTML saia com o
+   * markup do picker mas quem precisava lembrar de instanciar o
+   * DatePicker era a tela.
+   */
+  _wireDatePickers(t) {
+    const e = t.querySelectorAll("[data-date-input]");
+    e.length && (this._datePicker || (this._datePicker = new q()), e.forEach((i) => {
+      i.querySelector("input[disabled]") || this._datePicker.attachTo(
+        i.getAttribute("data-date-input"),
+        i.getAttribute("data-date-type") || "date"
+      );
+    }));
+  }
+  /**
+   * Valores atuais lidos do DOM - inclusive digitacao ainda nao commitada
+   * por `change`.
+   * @returns {Object}
+   */
+  getValues() {
+    const t = {};
+    return this._container && this._container.querySelectorAll("[data-field]").forEach((e) => {
+      t[e.getAttribute("data-field")] = Wt(e);
+    }), t;
+  }
+  _soltarListeners() {
+    this._container && (this._container.removeEventListener("change", this._onChange), this._container.removeEventListener("click", this._onClick)), this._onChange = null, this._onClick = null;
+  }
+  /** Solta listeners e o date picker. */
+  destroy() {
+    this._soltarListeners(), this._datePicker && (this._datePicker.destroy(), this._datePicker = null), this._container = null;
+  }
+}
+rt.DEFAULT_TEXTS = fe;
+function fs(r, t, e) {
+  const i = e || {}, s = new rt({
+    data: t,
+    onFieldChange: i.onFieldChange,
+    onLookupOpen: i.onLookupOpen
+  });
+  return s._container = r, s._wireEvents(r), ct(r), s._wireDatePickers(r), s;
+}
+const v = "dk-dynamic-panel", me = {
+  loading: "Carregando layout...",
+  loadError: "Não foi possível carregar o layout.",
+  retry: "Tentar novamente",
+  noTabs: "Nenhuma aba configurada.",
+  untitledTab: "Dados"
+}, Li = ["lookupFields", "descriptionField", "placeholders", "idPrefix", "emptyText", "texts"];
+function Yt(r) {
+  if (r === !0 || r === 1)
+    return !0;
+  if (typeof r == "string") {
+    const t = r.trim().toLowerCase();
+    return t === "true" || t === "s" || t === "y" || t === "1";
+  }
+  return !1;
+}
+function Xt(r) {
+  return !(r.visible === !1 || r.visible === "false" || r.visible === "N" || r.visible === 0);
+}
+function $t(r) {
+  return r.map((t, e) => ({ item: t, i: e, o: Number.isFinite(Number(t.order)) && t.order !== null && t.order !== "" ? Number(t.order) : 1 / 0 })).sort((t, e) => t.o - e.o || t.i - e.i).map((t) => t.item);
+}
+function Jt(r) {
+  const t = Array.isArray(r) ? r : r && r.tabs || [], e = {};
+  return { tabs: $t(t.filter((s) => s && Xt(s))).map((s, a) => {
+    const o = $t((s.fields || []).filter((n) => n && n.field != null && Xt(n))).map((n) => {
+      const l = Object.assign({}, n, {
+        label: n.label || String(n.field),
+        group: n.group == null || n.group === "" ? null : String(n.group),
+        required: Yt(n.required),
+        readOnly: Yt(n.readOnly),
+        visible: !0
+      });
+      return e[l.field] = l, l;
+    });
+    return Object.assign({}, s, {
+      id: s.id == null ? String(a) : String(s.id),
+      visible: !0,
+      fields: o
+    });
+  }), fields: e };
+}
+function bt(r) {
+  const t = [], e = /* @__PURE__ */ new Map();
+  return (r || []).forEach((i) => {
+    const s = i.group == null ? "" : String(i.group);
+    if (!e.has(s)) {
+      const a = { title: s || null, fields: [] };
+      e.set(s, a), t.push(a);
+    }
+    e.get(s).fields.push(i);
+  }), t;
+}
+class Ai {
+  /** @param {DynamicPanelOptions=} options */
+  constructor(t) {
+    this.options = t || {}, this._container = null, this._onClick = null, this._onKeydown = null, this._loaded = null, this._status = "idle", this._error = null, this._loadToken = 0, this._activeTab = null, this._lastActiveTabOption = void 0, this._collapsed = /* @__PURE__ */ new Set(), this._children = [], this._ownData = {}, this._destroyed = !1;
+  }
+  /** @param {HTMLElement} containerEl */
+  mount(t) {
+    if (t) {
+      if (this._destroyed = !1, this._container !== t && (this._unbind(), this._container = t, this._bind(t)), this.options.activeTab !== this._lastActiveTabOption && (this._lastActiveTabOption = this.options.activeTab, this.options.activeTab != null && (this._activeTab = String(this.options.activeTab))), !this.options.layout && typeof this.options.load == "function" && !this._loaded && this._status !== "loading" && this._status !== "error") {
+        this._startLoad();
+        return;
+      }
+      this._render();
+    }
+  }
+  /**
+   * Recarrega: chama `load()` de novo (se houver) ou renormaliza `layout`.
+   * @returns {Promise<void>}
+   */
+  reload() {
+    return typeof this.options.load == "function" && !this.options.layout ? this._startLoad() : (this._render(), Promise.resolve());
+  }
+  _startLoad() {
+    const t = ++this._loadToken;
+    this._status = "loading", this._error = null, this._render();
+    let e;
+    try {
+      e = Promise.resolve(this.options.load());
+    } catch (i) {
+      e = Promise.reject(i);
+    }
+    return e.then((i) => {
+      t !== this._loadToken || this._destroyed || (this._loaded = Jt(i), this._status = "ready", this._render(), typeof this.options.onLoad == "function" && this.options.onLoad(this._loaded));
+    }, (i) => {
+      t !== this._loadToken || this._destroyed || (this._status = "error", this._error = i, this._render(), typeof this.options.onLoadError == "function" && this.options.onLoadError(i));
+    });
+  }
+  /** Layout normalizado em uso (de `options.layout` ou do ultimo `load()`). */
+  _layout() {
+    return this.options.layout ? Jt(this.options.layout) : this._loaded || { tabs: [], fields: {} };
+  }
+  /** Abas exibidas, ja filtradas/ordenadas por `visibleTabs`. */
+  _shownTabs(t) {
+    const e = t.tabs, i = this.options.visibleTabs;
+    return Array.isArray(i) ? i.map((s) => e.find((a) => a.id === String(s))).filter(Boolean) : e;
+  }
+  _data() {
+    return this.options.data || this._ownData;
+  }
+  _texts() {
+    return Object.assign({}, me, this.options.texts || {});
+  }
+  _mode() {
+    return this.options.mode === "sections" ? "sections" : "tabs";
+  }
+  _collapsible() {
+    return this.options.collapsible !== !1;
+  }
+  /** `defaultValue` do layout entra em `data` so onde o campo ainda nao tem valor. */
+  _applyDefaults(t) {
+    const e = this._data();
+    Object.keys(t).forEach((i) => {
+      const s = t[i].defaultValue;
+      s != null && e[i] === void 0 && (e[i] = s);
+    });
+  }
+  _render() {
+    if (!this._container)
+      return;
+    this._destroyChildren(), this._tabs = [];
+    const t = this._texts(), e = this._container, i = !this.options.layout;
+    if (i && this._status === "loading") {
+      e.innerHTML = '<div class="' + v + '"><div class="' + v + '-state" role="status"><span class="' + v + '-spinner" aria-hidden="true"></span>' + u(t.loading) + "</div></div>";
+      return;
+    }
+    if (i && this._status === "error") {
+      e.innerHTML = '<div class="' + v + '"><div class="' + v + "-state " + v + '-state--error" role="alert">' + g("alert-circle", { classe: v + "-state-icon" }) + "<span>" + u(t.loadError) + '</span><button type="button" class="' + v + '-retry" data-action="retry">' + g("refresh-cw") + u(t.retry) + "</button></div></div>";
+      return;
+    }
+    const s = this._layout();
+    this._applyDefaults(s.fields);
+    const a = this._shownTabs(s);
+    this._tabs = a, this._mode() === "sections" ? this._renderSections(e, a, t) : this._renderTabs(e, a, t);
+  }
+  _tabTitle(t, e) {
+    return t.title || e.untitledTab;
+  }
+  _renderTabs(t, e, i) {
+    if (!e.length) {
+      t.innerHTML = '<div class="' + v + " " + v + '--tabs"><p class="' + v + '-empty">' + u(i.noTabs) + "</p></div>";
+      return;
+    }
+    if (!e.some((c) => c.id === this._activeTab)) {
+      const c = this.options.activeTab != null && e.some((h) => h.id === String(this.options.activeTab)) ? String(this.options.activeTab) : e[0].id;
+      this._activeTab = c;
+    }
+    const s = e.find((c) => c.id === this._activeTab), a = '<div class="' + v + '-tabs" role="tablist">' + e.map((c) => {
+      const h = c.id === this._activeTab;
+      return '<button type="button" role="tab" class="' + v + "-tab" + (h ? " " + v + "-tab--active" : "") + '" data-tab="' + d(c.id) + '" aria-selected="' + h + '" tabindex="' + (h ? "0" : "-1") + '">' + (c.icon ? g(c.icon, { classe: v + "-tab-icon" }) : "") + "<span>" + u(this._tabTitle(c, i)) + "</span></button>";
+    }).join("") + "</div>", o = bt(s.fields);
+    let n;
+    const l = [];
+    !this._collapsible() || !o.length ? (n = '<div class="' + v + '-fields" data-unit="0"></div>', l.push(o)) : n = o.map((c, h) => (l.push([{ title: null, fields: c.fields }]), c.title ? this._sectionHtml(s.id + "::" + c.title, c.title, null, h) : '<div class="' + v + "-fields " + v + '-fields--loose" data-unit="' + h + '"></div>')).join(""), t.innerHTML = '<div class="' + v + " " + v + '--tabs">' + a + '<div class="' + v + '-body" role="tabpanel">' + n + "</div></div>", this._mountUnits(t, l);
+  }
+  /**
+   * Regra unica dos dois modos: sem nenhuma aba exibida -> `texts.noTabs`;
+   * aba/bloco sem campos -> `emptyText` (ou `texts.empty` do DynamicFields).
+   */
+  _emptyFieldsText(t) {
+    return this.options.emptyText || t.empty || rt.DEFAULT_TEXTS.empty;
+  }
+  _renderSections(t, e, i) {
+    if (!e.length) {
+      t.innerHTML = '<div class="' + v + " " + v + '--sections"><p class="' + v + '-empty">' + u(i.noTabs) + "</p></div>";
+      return;
+    }
+    const s = e.filter((n) => n.fields.length);
+    if (!s.length) {
+      t.innerHTML = '<div class="' + v + " " + v + '--sections"><p class="' + v + '-empty">' + u(this._emptyFieldsText(i)) + "</p></div>";
+      return;
+    }
+    const a = [], o = s.map((n, l) => (a.push(bt(n.fields)), this._sectionHtml(n.id, this._tabTitle(n, i), n.icon, l))).join("");
+    t.innerHTML = '<div class="' + v + " " + v + '--sections">' + o + "</div>", this._mountUnits(t, a);
+  }
+  _sectionHtml(t, e, i, s) {
+    const a = this._collapsible(), o = a && this._collapsed.has(t), n = d(t), l = (i ? g(i, { classe: v + "-section-icon" }) : "") + '<span class="' + v + '-section-title">' + u(e) + "</span>", c = a ? '<button type="button" class="' + v + '-section-header" data-action="toggle-section" data-section="' + n + '" aria-expanded="' + !o + '">' + l + g("chevron-down", { classe: v + "-section-chevron" }) + "</button>" : '<div class="' + v + '-section-header">' + l + "</div>";
+    return '<section class="' + v + "-section" + (o ? " " + v + "-section--collapsed" : "") + '" data-section="' + n + '">' + c + '<div class="' + v + "-section-body " + v + '-fields" data-unit="' + s + '"' + (o ? " hidden" : "") + "></div></section>";
+  }
+  _mountUnits(t, e) {
+    const i = this.options;
+    t.querySelectorAll("[data-unit]").forEach((s) => {
+      const o = {
+        groups: e[Number(s.getAttribute("data-unit"))] || [],
+        data: this._data(),
+        onFieldChange: (l, c) => {
+          typeof this.options.onFieldChange == "function" && this.options.onFieldChange(l, c);
+        },
+        onLookupOpen: (l) => {
+          typeof this.options.onLookupOpen == "function" && this.options.onLookupOpen(l);
+        }
+      };
+      Li.forEach((l) => {
+        i[l] !== void 0 && (o[l] = i[l]);
+      });
+      const n = new rt(o);
+      n.mount(s), this._children.push(n);
+    });
+  }
+  _bind(t) {
+    this._onClick = (e) => {
+      const i = e.target.closest("[data-tab]");
+      if (i && t.contains(i)) {
+        this.setActiveTab(i.getAttribute("data-tab"));
+        return;
+      }
+      const s = e.target.closest("[data-action]");
+      if (!s || !t.contains(s))
+        return;
+      const a = s.getAttribute("data-action");
+      a === "toggle-section" ? this.toggleSection(s.getAttribute("data-section")) : a === "retry" && this.reload();
+    }, this._onKeydown = (e) => {
+      const i = e.target.closest("[data-tab]");
+      if (!i || e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End")
+        return;
+      const s = (this._tabs || []).map((l) => l.id), a = s.indexOf(i.getAttribute("data-tab"));
+      if (a < 0 || !s.length)
+        return;
+      let o;
+      e.key === "Home" ? o = 0 : e.key === "End" ? o = s.length - 1 : o = (a + (e.key === "ArrowRight" ? 1 : -1) + s.length) % s.length, e.preventDefault(), this.setActiveTab(s[o]);
+      const n = t.querySelector('[data-tab="' + Ci(s[o]) + '"]');
+      n && n.focus();
+    }, t.addEventListener("click", this._onClick), t.addEventListener("keydown", this._onKeydown);
+  }
+  _unbind() {
+    this._container && (this._container.removeEventListener("click", this._onClick), this._container.removeEventListener("keydown", this._onKeydown)), this._onClick = null, this._onKeydown = null;
+  }
+  _destroyChildren() {
+    this._children.forEach((t) => t.destroy()), this._children = [];
+  }
+  /**
+   * Troca a aba ativa (modo 'tabs'). Id inexistente e ignorado.
+   * @param {string} id
+   * @returns {boolean} se trocou
+   */
+  setActiveTab(t) {
+    const e = t == null ? null : String(t), s = (this._tabs || []).find((a) => a.id === e);
+    return !s || e === this._activeTab ? !1 : (this._activeTab = e, this._render(), typeof this.options.onTabChange == "function" && this.options.onTabChange(e, s), !0);
+  }
+  /** @returns {string|null} aba ativa (modo 'tabs') */
+  getActiveTab() {
+    return this._activeTab;
+  }
+  /** Abas exibidas no ultimo render, normalizadas. */
+  getTabs() {
+    return (this._tabs || []).slice();
+  }
+  /**
+   * Aba normalizada do layout (inclusive fora de `visibleTabs`) ou null.
+   * @param {string} id
+   */
+  getTab(t) {
+    return this._layout().tabs.find((e) => e.id === String(t)) || null;
+  }
+  /**
+   * Campos da aba agrupados por `group` (vazio se a aba nao existe).
+   * @param {string} id
+   */
+  getGroups(t) {
+    const e = this.getTab(t);
+    return bt(e ? e.fields : []);
+  }
+  /**
+   * Recolhe/expande uma secao sem redesenhar (mantem o que foi digitado).
+   * Chave: no modo 'sections', o id da aba; no modo 'tabs', `<aba>::<grupo>`.
+   * @param {string} key
+   * @param {boolean=} collapsed forca o estado; omitido alterna
+   */
+  toggleSection(t, e) {
+    const i = e === void 0 ? !this._collapsed.has(t) : !!e;
+    i ? this._collapsed.add(t) : this._collapsed.delete(t), this._container && this._container.querySelectorAll("." + v + "-section[data-section]").forEach((s) => {
+      if (s.getAttribute("data-section") !== t)
+        return;
+      s.classList.toggle(v + "-section--collapsed", i);
+      const a = s.querySelector("." + v + "-section-body");
+      a && (a.hidden = i);
+      const o = s.querySelector('[data-action="toggle-section"]');
+      o && o.setAttribute("aria-expanded", String(!i));
+    });
+  }
+  /**
+   * Valores de TODOS os campos das abas exibidas: o que esta em `data`,
+   * sobrescrito pelo que esta no DOM agora (inclusive digitacao ainda nao
+   * commitada por `change`) dos blocos desenhados.
+   * @returns {Object}
+   */
+  getValues() {
+    const t = this._data(), e = {};
+    return (this._tabs || []).forEach((i) => i.fields.forEach((s) => {
+      const a = t[s.field];
+      e[s.field] = a ?? "";
+    })), this._children.forEach((i) => Object.assign(e, i.getValues())), e;
+  }
+  /** Solta listeners, os DynamicFields internos e descarta carga pendente. */
+  destroy() {
+    this._destroyed = !0, this._loadToken++, this._destroyChildren(), this._unbind(), this._tabs = [], this._container && (this._container.innerHTML = ""), this._container = null;
+  }
+}
+function Ci(r) {
+  return String(r).replace(/["\\]/g, "\\$&");
+}
+Ai.DEFAULT_TEXTS = me;
+const Di = ["danger", "warning", "info", "success", "neutral"];
+class _s {
+  /** @param {TreeOptions=} options */
+  constructor(t) {
+    this.options = t || {}, this._container = null, this._arvore = [], this._contexto = {}, this._expandidos = {}, this._expandidosFonte = void 0, this._focoId = null, this._listeners = [];
+  }
+  /** @param {HTMLElement} containerEl */
+  mount(t) {
+    t && (this._container !== t && (this._soltarListeners(), this._container = t, this._wireDelegacao(t)), t.setAttribute("role", "tree"), this.render(this._arvore, this._contexto));
+  }
+  /**
+   * @param {TreeNode[]} roots raizes, com `children` ja montado
+   * @param {TreeContext=} context
+   */
+  render(t, e) {
+    this._arvore = t || [], this._contexto = e || {}, this._contexto.expanded !== this._expandidosFonte && (this._expandidosFonte = this._contexto.expanded, this._expandidos = Object.assign({}, this._contexto.expanded || {}));
+    const i = this._container;
+    if (!i)
+      return;
+    const s = typeof document < "u" && i.contains(document.activeElement);
+    if (!this._arvore.length) {
+      i.innerHTML = '<div class="dk-tree-empty">' + u(this.options.emptyText || "Nenhum nó cadastrado.") + "</div>";
+      return;
+    }
+    const a = this._arvore.map((o) => this._htmlNo(o, 0)).join("");
+    if (this._contexto.filterActive && !a.trim()) {
+      i.innerHTML = '<div class="dk-tree-empty">' + u(this.options.emptyFilterText || "Nenhum item encontrado para a pesquisa.") + "</div>";
+      return;
+    }
+    i.innerHTML = a, this._ajustarFoco(s);
+  }
+  /**
+   * Foco itinerante: exatamente uma linha com tabindex=0 - a que tinha o
+   * foco, senao a selecionada, senao a primeira.
+   */
+  _ajustarFoco(t) {
+    const e = this._linhasVisiveis();
+    if (!e.length)
+      return;
+    const i = (a) => a == null ? null : e.find((o) => o.getAttribute("data-node-id") === String(a)) || null, s = i(this._focoId) || i(this._contexto.selectedId) || e[0];
+    this._focoId = s.getAttribute("data-node-id"), s.setAttribute("tabindex", "0"), t && s.focus();
+  }
+  /** @returns {HTMLElement[]} linhas desenhadas, na ordem visual */
+  _linhasVisiveis() {
+    return this._container ? Array.from(this._container.querySelectorAll(".dk-tree-row[data-node-id]")) : [];
+  }
+  _focar(t) {
+    t && (this._linhasVisiveis().forEach((e) => e.setAttribute("tabindex", "-1")), t.setAttribute("tabindex", "0"), this._focoId = t.getAttribute("data-node-id"), t.focus());
+  }
+  /* ---------------------------------------------------------------- render */
+  _htmlNo(t, e) {
+    const i = this._contexto;
+    if (i.visible && !i.visible[t.id])
+      return "";
+    let s = !!(t.children && t.children.length);
+    s && i.visible && (s = t.children.some((y) => !!i.visible[y.id]));
+    const a = i.filterActive ? !0 : this._expandidos[t.id] !== !1, o = i.selectedId != null && String(i.selectedId) === String(t.id), n = i.draggable !== !1, l = !t.leaf, c = d(t.id), h = this.getLabel(t), f = this.options.statusClass || {}, _ = t.status != null ? f[t.status] : null, m = [
+      "dk-tree-row",
+      l ? "dk-tree-row--group" : "dk-tree-row--leaf",
+      o ? "dk-tree-row--selected" : "",
+      _ ? "dk-tree-row--" + _ : ""
+    ].filter(Boolean).join(" "), b = s ? '<button type="button" class="dk-tree-chevron' + (a ? " dk-tree-chevron--open" : "") + '" data-toggle="' + c + '" data-dk-tooltip="' + (a ? "Recolher" : "Expandir") + '" aria-label="' + (a ? "Recolher" : "Expandir") + '" aria-expanded="' + a + '">' + g("chevron-right") + "</button>" : "";
+    let k = '<div class="dk-tree-node"' + (n ? ' draggable="true" data-drag-id="' + c + '"' : "") + ">";
+    return k += '<div class="' + m + '" data-node-id="' + c + '" style="--dk-tree-indent:' + e * 28 + 'px" role="treeitem" tabindex="-1" aria-level="' + (e + 1) + '" aria-selected="' + o + '"' + (s ? ' aria-expanded="' + a + '"' : "") + '><span class="dk-tree-chevron-area">' + b + "</span>" + this._htmlIcone(t) + '<span class="dk-tree-labels">' + (t.code != null && t.code !== "" ? '<span class="dk-tree-code">' + u(t.code) + "</span>" : "") + '<span class="dk-tree-label" data-dk-tooltip="' + d(h) + '">' + u(h) + "</span></span>" + this._htmlBadge(t) + "</div>", s && a && (k += '<div class="dk-tree-children" role="group">' + t.children.map((y) => this._htmlNo(y, e + 1)).join("") + "</div>"), k + "</div>";
+  }
+  _htmlIcone(t) {
+    const e = this.options.getIcon;
+    let i = typeof e == "function" ? e(t) : "";
+    return !i && t.icon && (i = g(t.icon, { className: "dk-tree-icon" })), i || '<span class="dk-tree-icon dk-tree-icon--placeholder" aria-hidden="true"></span>';
+  }
+  _htmlBadge(t) {
+    const e = t.badge;
+    return !e || e.text == null || e.text === "" ? "" : '<span class="dk-tree-badge dk-tree-badge--' + (Di.indexOf(e.variant) >= 0 ? e.variant : "neutral") + '"' + (e.tooltip ? ' data-dk-tooltip="' + d(e.tooltip) + '"' : "") + ">" + u(e.text) + "</span>";
+  }
+  /**
+   * Rotulo exibido. O `id` nunca aparece na UI.
+   *
+   * @param {TreeNode} n
+   * @returns {string}
+   */
+  getLabel(t) {
+    return t && t.label != null && t.label !== "" ? String(t.label) : this.options.untitledText || "(sem descrição)";
+  }
+  /* --------------------------------------------------------------- eventos */
+  _on(t, e, i) {
+    t.addEventListener(e, i), this._listeners.push({ el: t, tipo: e, fn: i });
+  }
+  /**
+   * Um listener por tipo no container, que sobrevive ao innerHTML ser
+   * refeito. Substitui os seis handlers inline por no da origem.
+   */
+  _wireDelegacao(t) {
+    this._on(t, "click", (e) => {
+      const i = e.target.closest("[data-toggle]");
+      if (i) {
+        e.stopPropagation(), this._alternarExpansao(i.getAttribute("data-toggle"));
+        return;
+      }
+      const s = e.target.closest("[data-node-id]");
+      s && (this._focoId = s.getAttribute("data-node-id"), this._selecionar(s.getAttribute("data-node-id")));
+    }), this._on(t, "keydown", (e) => this._teclado(e)), this._on(t, "dragstart", (e) => {
+      const i = e.target.closest("[data-drag-id]");
+      i && (e.stopPropagation(), e.dataTransfer.setData("text/plain", i.getAttribute("data-drag-id")), e.dataTransfer.effectAllowed = "move", i.classList.add("dk-tree-node--dragging"));
+    }), this._on(t, "dragend", (e) => {
+      const i = e.target.closest("[data-drag-id]");
+      i && i.classList.remove("dk-tree-node--dragging"), this.clearDragOver();
+    }), this._on(t, "dragover", (e) => {
+      const i = e.target.closest("[data-drag-id]");
+      if (!i) {
+        this._contexto.draggable !== !1 && this._arvore.length && (e.preventDefault(), e.dataTransfer && (e.dataTransfer.dropEffect = "move"), this.clearDragOver(), t.classList.add("dk-tree--drop-root"));
+        return;
+      }
+      if (!this._aceitaDropEm(i)) {
+        e.stopPropagation(), this.clearDragOver();
+        return;
+      }
+      e.preventDefault(), e.stopPropagation(), e.dataTransfer.dropEffect = "move", this.clearDragOver(), i.classList.add("dk-tree-node--drop-target");
+    }), this._on(t, "dragleave", (e) => {
+      const i = e.target.closest("[data-drag-id]");
+      i && i.classList.remove("dk-tree-node--drop-target");
+    }), this._on(t, "drop", (e) => {
+      const i = e.target.closest("[data-drag-id]");
+      if (!i && (this._contexto.draggable === !1 || !this._arvore.length))
+        return;
+      if (i && !this._aceitaDropEm(i)) {
+        e.stopPropagation(), this.clearDragOver();
+        return;
+      }
+      e.preventDefault(), e.stopPropagation(), this.clearDragOver();
+      const s = e.dataTransfer.getData("text/plain"), a = i ? i.getAttribute("data-drag-id") : null;
+      !s || String(s) === String(a) || typeof this.options.onNodeMove == "function" && this.options.onNodeMove({ sourceId: s, targetId: a });
+    });
+  }
+  /** `dropOnLeaf: false` recusa folha como destino. */
+  _aceitaDropEm(t) {
+    if (this.options.dropOnLeaf !== !1)
+      return !0;
+    const e = this.findNode(t.getAttribute("data-drag-id"));
+    return !(e && e.leaf);
+  }
+  /**
+   * Posicao e altura de cada linha DESENHADA (nos recolhidos ou filtrados
+   * ficam de fora), para alinhar outro componente as linhas da arvore (ex.:
+   * as barras de um PlanningTimeline ao lado). `top` e relativo ao topo do
+   * conteudo do container (ja somado o scrollTop), em px.
+   *
+   * O atributo `data-node-id` na `.dk-tree-row` e contrato estavel da lib:
+   * quem precisar medir por fora pode usar
+   * `container.querySelector('.dk-tree-row[data-node-id="7"]')`.
+   *
+   * @returns {Object<string, {top: number, height: number}>} id (texto) -> metricas
+   */
+  getRowMetrics() {
+    const t = {};
+    if (!this._container)
+      return t;
+    const e = this._container.getBoundingClientRect(), i = this._container.scrollTop || 0;
+    return this._linhasVisiveis().forEach((s) => {
+      const a = s.getBoundingClientRect();
+      t[s.getAttribute("data-node-id")] = {
+        top: a.top - e.top + i,
+        height: a.height
+      };
+    }), t;
+  }
+  /** Remove o realce de alvo de qualquer nó. */
+  clearDragOver() {
+    this._container && (this._container.querySelectorAll(".dk-tree-node--drop-target").forEach((t) => t.classList.remove("dk-tree-node--drop-target")), this._container.classList.remove("dk-tree--drop-root"));
+  }
+  /* --------------------------------------------------------------- teclado */
+  _teclado(t) {
+    const e = t.target.closest(".dk-tree-row[data-node-id]");
+    if (!e || t.target.closest("[data-toggle]") && (t.key === "Enter" || t.key === " "))
+      return;
+    const i = e.getAttribute("data-node-id"), s = this._linhasVisiveis(), a = s.indexOf(e), o = e.querySelector("[data-toggle]"), n = e.getAttribute("aria-expanded") === "true";
+    let l = !0;
+    switch (t.key) {
+      case "ArrowDown":
+        this._focar(s[a + 1]);
+        break;
+      case "ArrowUp":
+        this._focar(s[a - 1]);
+        break;
+      case "Home":
+        this._focar(s[0]);
+        break;
+      case "End":
+        this._focar(s[s.length - 1]);
+        break;
+      case "ArrowRight":
+        o && !n ? (this._focoId = i, this._alternarExpansao(i), this._focar(this._linhaPorId(i))) : o && n && this._focar(s[a + 1]);
+        break;
+      case "ArrowLeft":
+        if (o && n && !this._contexto.filterActive)
+          this._focoId = i, this._alternarExpansao(i), this._focar(this._linhaPorId(i));
+        else {
+          const c = e.parentElement && e.parentElement.parentElement, h = c && c.classList.contains("dk-tree-children") ? c.parentElement : null;
+          this._focar(h ? h.querySelector(":scope > .dk-tree-row") : null);
+        }
+        break;
+      case "Enter":
+      case " ":
+        this._focoId = i, this._selecionar(i);
+        break;
+      default:
+        l = !1;
+    }
+    l && t.preventDefault();
+  }
+  _linhaPorId(t) {
+    return this._linhasVisiveis().find((e) => e.getAttribute("data-node-id") === String(t)) || null;
+  }
+  _selecionar(t) {
+    typeof this.options.onNodeSelect == "function" && this.options.onNodeSelect(t, this.findNode(t));
+  }
+  _alternarExpansao(t) {
+    const e = this._expandidos[t] === !1;
+    this._expandidos = Object.assign({}, this._expandidos, { [t]: e }), typeof this.options.onNodeToggle == "function" && this.options.onNodeToggle(t, e), this.render(this._arvore, this._contexto);
+  }
+  /**
+   * Busca em largura na arvore montada. Compara o id por texto.
+   * @param {string|number} id
+   * @returns {TreeNode|null}
+   */
+  findNode(t) {
+    let e = this._arvore.slice();
+    for (; e.length; ) {
+      const i = e.shift();
+      if (String(i.id) === String(t))
+        return i;
+      e = e.concat(i.children || []);
+    }
+    return null;
+  }
+  _soltarListeners() {
+    this._listeners.forEach(({ el: t, tipo: e, fn: i }) => t.removeEventListener(e, i)), this._listeners = [];
+  }
+  destroy() {
+    this._soltarListeners(), this._container = null;
+  }
+}
+function be(r) {
+  r.sort((t, e) => (t.order || 0) - (e.order || 0)), r.forEach((t) => {
+    t.children.length && be(t.children);
+  });
+}
+const Mi = ["code", "label"];
+class Pi {
+  /**
+   * Lista flat -> raizes com `children` preenchido e irmaos ordenados por
+   * `order`. Um no cujo `parentId` nao exista na lista vira raiz.
+   *
+   * @param {Array<Object>} nodes
+   * @returns {Array<Object>} raizes
+   */
+  buildTree(t) {
+    const e = {};
+    t.forEach((s) => {
+      s.children = [], e[s.id] = s;
+    });
+    const i = [];
+    return t.forEach((s) => {
+      !A(s.parentId) && e[s.parentId] ? e[s.parentId].children.push(s) : i.push(s);
+    }), be(i), i;
+  }
+  /**
+   * Recalcula `depth` (profundidade, base 1) e `order` (posicao entre
+   * irmaos, base 1) a partir da estrutura em memoria - quem manda nesses
+   * campos e a arvore, nao o usuario digitando numero.
+   *
+   * @param {Array<Object>} roots
+   */
+  recalculateDepthAndOrder(t) {
+    (function e(i, s) {
+      i.forEach((a, o) => {
+        a.depth = s, a.order = o + 1, a.children && a.children.length && e(a.children, s + 1);
+      });
+    })(t, 1);
+  }
+  /**
+   * Compara por texto: o `Tree` devolve o id lido do DOM (sempre string),
+   * enquanto o host costuma guardar o numero que veio do banco. Com `===`,
+   * `3` e `'3'` seriam nos diferentes e o arrasto falharia em silencio.
+   *
+   * @param {Array<Object>} nodes lista flat
+   * @param {*} id
+   * @returns {Object|null}
+   */
+  findFlatNode(t, e) {
+    if (A(e))
+      return null;
+    for (let i = 0; i < t.length; i++)
+      if ($(t[i].id, e))
+        return t[i];
+    return null;
+  }
+  /**
+   * Busca textual na arvore. Devolve `{id: true}` com os nos que casam
+   * MAIS todos os ancestrais deles (senao o match ficaria escondido dentro
+   * de um pai colapsado), ou `null` quando o termo esta vazio - `null`
+   * significa "mostrar tudo", e nao "nada encontrado".
+   *
+   * @param {Array<Object>} nodes lista flat
+   * @param {string} term
+   * @param {{fields?: string[]}=} opts campos pesquisados (default: code, label)
+   * @returns {Object<string, boolean>|null}
+   */
+  collectVisibleByFilter(t, e, i) {
+    const s = (e || "").trim().toLowerCase();
+    if (!s)
+      return null;
+    const a = i && i.fields || Mi, o = {}, n = {};
+    t.forEach((c) => {
+      o[c.id] = A(c.parentId) ? null : c.parentId, a.some((f) => {
+        const _ = c[f];
+        return _ != null && String(_).toLowerCase().indexOf(s) >= 0;
+      }) && (n[c.id] = !0);
+    });
+    const l = {};
+    return Object.keys(n).forEach((c) => {
+      let h = c;
+      for (; !A(h) && !l[h]; )
+        l[h] = !0, h = o[h];
+    }), l;
+  }
+  /**
+   * @param {Object} node
+   * @param {Object} candidate
+   * @returns {boolean} se `candidate` esta abaixo de `node` (via `children`)
+   */
+  isDescendant(t, e) {
+    let i = (t.children || []).slice();
+    for (; i.length; ) {
+      const s = i.shift();
+      if ($(s.id, e.id))
+        return !0;
+      i = i.concat(s.children || []);
+    }
+    return !1;
+  }
+  /**
+   * Move um no para dentro de outro (ou para a raiz, com `targetId`
+   * null). So muda `parentId` - quem chama reconstroi e renderiza depois.
+   *
+   * Devolve `{ok, message?}` em vez de lancar, para o helper nao precisar
+   * saber como o host mostra erro ao usuario.
+   *
+   * @param {Array<Object>} nodes lista flat
+   * @param {*} sourceId
+   * @param {*} targetId null = soltar na raiz
+   * @returns {{ok: boolean, message?: string}}
+   */
+  moveNode(t, e, i) {
+    if (A(e) || $(e, i))
+      return { ok: !1 };
+    const s = this.findFlatNode(t, e);
+    if (!s)
+      return { ok: !1 };
+    const a = A(i) ? null : this.findFlatNode(t, i);
+    return a && (this.isDescendant(s, a) || this._ehAncestralPorPai(t, s, a)) ? { ok: !1, message: "Não é possível mover um nó para dentro dele mesmo." } : (s.parentId = a ? a.id : null, { ok: !0 });
+  }
+  /**
+   * `isDescendant` depende de `children`, que so existe depois de
+   * `buildTree`. Numa lista flat crua, subir pela cadeia de `parentId` a
+   * partir do alvo e o que impede criar um ciclo.
+   *
+   * @param {Array<Object>} nodes
+   * @param {Object} ancestral
+   * @param {Object} no
+   * @returns {boolean}
+   */
+  _ehAncestralPorPai(t, e, i) {
+    const s = {};
+    let a = i;
+    for (; a && !A(a.parentId) && !s[String(a.id)]; ) {
+      if (s[String(a.id)] = !0, $(a.parentId, e.id))
+        return !0;
+      a = this.findFlatNode(t, a.parentId);
+    }
+    return !1;
+  }
+}
+function A(r) {
+  return r == null || r === "";
+}
+function $(r, t) {
+  return !A(r) && !A(t) && String(r) === String(t);
+}
+class gs {
+  /** @param {TreeDragDropOptions} options */
+  constructor(t) {
+    const e = t || {};
+    this.options = e, this.structure = e.structure || new Pi();
+  }
+  /**
+   * Move `sourceId` para dentro de `targetId`.
+   *
+   * @param {string|number} sourceId
+   * @param {string|number|null} targetId null solta na raiz
+   * @returns {{ok: boolean, reason?: 'structure'|'target', messages?: string[]}}
+   */
+  moveNode(t, e) {
+    const i = typeof this.options.getNodes == "function" ? this.options.getNodes() : [], s = this.structure.findFlatNode(i, t), a = s ? s.parentId : null, o = this.structure.moveNode(i, t, e == null || e === "" ? null : e);
+    if (o.message && typeof this.options.onError == "function" && this.options.onError(o.message), !o.ok)
+      return { ok: !1, reason: "structure", messages: o.message ? [o.message] : [] };
+    if (typeof this.options.validateTarget == "function" && s) {
+      const n = this.options.validateTarget(s, i) || {};
+      if (!n.ok)
+        return s.parentId = a, typeof this.options.onInvalidTarget == "function" && this.options.onInvalidTarget(n.messages || []), { ok: !1, reason: "target", messages: n.messages || [] };
+    }
+    return typeof this.options.onNodeMove == "function" && this.options.onNodeMove(), { ok: !0 };
+  }
+  /**
+   * Conveniência: liga este controller a uma instância de Tree.
+   *
+   * @param {Object} tree instância de Tree
+   * @returns {TreeDragDrop} ele mesmo, para encadear
+   */
+  connect(t) {
+    return t && t.options && (t.options.onNodeMove = ({ sourceId: e, targetId: i }) => this.moveNode(e, i)), this;
+  }
+}
+const Oi = 45, Ii = 44, Fi = "minmax(84px, 1fr)";
+function wt(r) {
+  const t = String(r).slice(0, 10).split("-").map(Number);
+  return Date.UTC(t[0], t[1] - 1, t[2]);
+}
+function Tt(r, t) {
+  return Math.round((wt(t) - wt(r)) / 864e5);
+}
+function Ri(r, t) {
+  return new Date(wt(r) + t * 864e5).toISOString().slice(0, 10);
+}
+class ms {
+  /** @param {PlanningTimelineOptions=} options */
+  constructor(t) {
+    this.options = t || {}, this._container = null, this._linhas = [], this._colunas = [], this._barras = [], this._contexto = {}, this._slots = {}, this._listeners = [];
+  }
+  /** @param {HTMLElement} containerEl */
+  mount(t) {
+    t && (this._container !== t && (this._soltarListeners(), this._container = t, this._wireDelegacao(t)), this.render(this._linhas, this._colunas, this._barras, this._contexto));
+  }
+  /**
+   * @param {TimelineRow[]} rows na MESMA ordem da árvore ao lado
+   * @param {TimelineColumn[]} columns
+   * @param {TimelineBar[]} bars
+   * @param {{selectedId?: string|number}=} context
+   */
+  render(t, e, i, s) {
+    this._linhas = t || [], this._colunas = e || [], this._barras = i || [], this._contexto = s || {};
+    const a = this._container;
+    if (!a)
+      return;
+    if (!this._colunas.length) {
+      a.innerHTML = "";
+      return;
+    }
+    const { colStart: o, colSlots: n } = this._calcularSlots(), l = {};
+    this._barras.forEach((_) => {
+      (l[_.rowId] = l[_.rowId] || []).push(_);
+    });
+    const c = this._colunas.map((_, m) => new Array(n[m]).fill(Fi).join(" ")).join(" "), h = [Oi + "px"].concat(this._linhas.map((_) => (_.heightPx || Ii) + "px")).join(" ");
+    let f = this._colunas.map((_, m) => this._htmlCabecalho(_, m, o, n)).join("");
+    this._linhas.forEach((_, m) => {
+      const b = m + 2;
+      f += this._colunas.map((k, y) => this._htmlCelula(_, k, y, b, o, n)).join(""), f += (l[_.id] || []).map((k) => this._htmlBarra(k, b, o, n)).join("");
+    }), a.innerHTML = '<div class="dk-planning-timeline-grid" style="grid-template-columns:' + c + ";grid-template-rows:" + h + '">' + f + "</div>";
+  }
+  /**
+   * Quantas trilhas cada dia precisa e onde cada uma começa.
+   * @returns {{colStart: number[], colSlots: number[]}}
+   */
+  _calcularSlots() {
+    const t = this._colunas.map(() => 1);
+    this._slots = {};
+    const e = {};
+    this._barras.forEach((a) => {
+      if (a.start !== a.end)
+        return;
+      const o = this._colunas.findIndex((l) => l.date === a.start);
+      if (o === -1)
+        return;
+      const n = a.rowId + "|" + o;
+      (e[n] = e[n] || []).push(a);
+    }), Object.keys(e).forEach((a) => {
+      const o = e[a];
+      if (o.length < 2)
+        return;
+      const n = Number(a.split("|")[1]);
+      t[n] = Math.max(t[n], o.length), o.sort((l, c) => String(l.id) < String(c.id) ? -1 : String(l.id) > String(c.id) ? 1 : 0), o.forEach((l, c) => {
+        this._slots[l.id] = { slot: c, total: o.length };
+      });
+    });
+    const i = [];
+    let s = 0;
+    return this._colunas.forEach((a, o) => {
+      i[o] = s, s += t[o];
+    }), { colStart: i, colSlots: t };
+  }
+  _htmlCabecalho(t, e, i, s) {
+    return '<div class="' + ("dk-planning-timeline-header-col" + (t.weekend ? " dk-planning-timeline-weekend" : "") + (t.today ? " dk-planning-timeline-today" : "")) + '" style="grid-row:1;grid-column:' + (i[e] + 1) + " / " + (i[e] + 1 + s[e]) + '"><span class="dk-planning-timeline-header-day">' + u(t.topLabel || "") + '</span><span class="dk-planning-timeline-header-date">' + u(t.dayLabel || "") + "</span></div>";
+  }
+  _htmlCelula(t, e, i, s, a, o) {
+    return '<div class="' + ("dk-planning-timeline-cell" + (e.weekend ? " dk-planning-timeline-weekend" : "") + (e.today ? " dk-planning-timeline-today" : "") + (t.highlighted ? " dk-planning-timeline-cell--highlighted" : "")) + '" style="grid-row:' + s + ";grid-column:" + (a[i] + 1) + " / " + (a[i] + 1 + o[i]) + '" data-row-id="' + d(t.id) + '" data-date="' + d(e.date) + '"></div>';
+  }
+  _htmlBarra(t, e, i, s) {
+    const a = this._colunas;
+    let o = -1, n = -1;
+    if (a.forEach((j, Ot) => {
+      o === -1 && Tt(t.start, j.date) >= 0 && (o = Ot), Tt(j.date, t.end) >= 0 && (n = Ot);
+    }), o === -1 || n === -1 || n < o)
+      return "";
+    let l = i[o] + 1, c = i[n] + 1 + s[n];
+    const h = this._slots[t.id];
+    h && h.total >= 2 && (l = i[o] + 1 + h.slot, c = l + 1);
+    const f = this._contexto.selectedId != null && String(this._contexto.selectedId) === String(t.id), _ = t.draggable !== !1, m = t.label == null ? "" : String(t.label), b = t.variant === "outline" || t.variant === "muted" ? t.variant : "solid";
+    let k = "grid-row:" + e + ";grid-column:" + l + " / " + c + ";--dk-planning-timeline-bar-color:" + d(t.color || "#64748b");
+    return b !== "outline" && t.color && (k += ";background:" + d(t.color)), '<div class="' + ("dk-planning-timeline-bar" + (b !== "solid" ? " dk-planning-timeline-bar--" + b : "") + (f ? " dk-planning-timeline-bar--selected" : "")) + '" style="' + k + '" data-bar-id="' + d(t.id) + '" data-dk-tooltip="' + d(m) + '"' + (_ ? ' draggable="true"' : "") + '><span class="dk-planning-timeline-bar-label">' + u(m) + "</span>" + (t.count ? '<span class="dk-planning-timeline-bar-count">' + u(t.count) + "</span>" : "") + (t.warning ? '<span class="dk-planning-timeline-bar-warning" data-dk-tooltip="' + d(this.options.warningTooltip || "Pendência") + '">' + g("alert-triangle") + "</span>" : "") + "</div>";
+  }
+  /* --------------------------------------------------------------- eventos */
+  _on(t, e, i) {
+    t.addEventListener(e, i), this._listeners.push({ el: t, tipo: e, fn: i });
+  }
+  _wireDelegacao(t) {
+    this._on(t, "click", (e) => {
+      const i = e.target.closest("[data-bar-id]");
+      if (i) {
+        e.stopPropagation(), typeof this.options.onBarSelect == "function" && this.options.onBarSelect(i.getAttribute("data-bar-id"));
+        return;
+      }
+      const s = e.target.closest("[data-row-id]");
+      s && typeof this.options.onCellClick == "function" && this.options.onCellClick(
+        s.getAttribute("data-row-id"),
+        s.getAttribute("data-date")
+      );
+    }), this._on(t, "dragstart", (e) => {
+      const i = e.target.closest("[data-bar-id]");
+      i && (e.stopPropagation(), e.dataTransfer.setData("text/plain", i.getAttribute("data-bar-id")), e.dataTransfer.effectAllowed = "move", i.classList.add("dk-planning-timeline-bar--dragging"));
+    }), this._on(t, "dragend", (e) => {
+      const i = e.target.closest("[data-bar-id]");
+      i && i.classList.remove("dk-planning-timeline-bar--dragging"), this.clearDragOver();
+    }), this._on(t, "dragover", (e) => {
+      const i = e.target.closest("[data-row-id]");
+      i && (e.preventDefault(), e.stopPropagation(), e.dataTransfer.dropEffect = "move", this.clearDragOver(), i.classList.add("dk-planning-timeline-cell--drop-target"));
+    }), this._on(t, "dragleave", (e) => {
+      const i = e.target.closest("[data-row-id]");
+      i && i.classList.remove("dk-planning-timeline-cell--drop-target");
+    }), this._on(t, "drop", (e) => {
+      const i = e.target.closest("[data-row-id]");
+      if (!i)
+        return;
+      e.preventDefault(), e.stopPropagation(), this.clearDragOver();
+      const s = e.dataTransfer.getData("text/plain");
+      !s || typeof this.options.onBarMove != "function" || this.options.onBarMove({
+        barId: s,
+        rowId: i.getAttribute("data-row-id"),
+        date: i.getAttribute("data-date")
+      });
+    });
+  }
+  clearDragOver() {
+    this._container && this._container.querySelectorAll(".dk-planning-timeline-cell--drop-target").forEach((t) => t.classList.remove("dk-planning-timeline-cell--drop-target"));
+  }
+  _soltarListeners() {
+    this._listeners.forEach(({ el: t, tipo: e, fn: i }) => t.removeEventListener(e, i)), this._listeners = [];
+  }
+  destroy() {
+    this._soltarListeners(), this._container = null;
+  }
+}
+class bs {
+  /** @param {PlanningTimelineDragDropOptions} options */
+  constructor(t) {
+    this.options = t || {};
+  }
+  /**
+   * @param {string|number} barId
+   * @param {string|number} rowId nova linha
+   * @param {string} start novo inicio 'YYYY-MM-DD'
+   * @returns {{ok: boolean, reason?: 'no-bar'|'no-change', start?: string, end?: string}}
+   */
+  moveBar(t, e, i) {
+    if (!t || !i)
+      return { ok: !1, reason: "no-bar" };
+    const a = (typeof this.options.getBars == "function" ? this.options.getBars() : []).find((l) => String(l.id) === String(t));
+    if (!a)
+      return { ok: !1, reason: "no-bar" };
+    if (a.start === i && String(a.rowId) === String(e))
+      return { ok: !1, reason: "no-change" };
+    const o = Tt(a.start, a.end), n = Ri(i, o);
+    return typeof this.options.onBarMove == "function" && this.options.onBarMove({ barId: t, rowId: e, start: i, end: n, bar: a }), { ok: !0, start: i, end: n };
+  }
+  /**
+   * Conveniência: liga este controller a uma instância de PlanningTimeline.
+   * @param {Object} timeline
+   * @returns {PlanningTimelineDragDrop}
+   */
+  connect(t) {
+    return t && t.options && (t.options.onBarMove = ({ barId: e, rowId: i, date: s }) => this.moveBar(e, i, s)), this;
+  }
+}
+const Hi = "minmax(200px, 240px)", Ni = "minmax(190px, 230px)", qi = "minmax(120px, 1fr)", Bi = ["danger", "warning", "neutral"];
+class vs {
+  /** @param {ResourceScheduleOptions=} options */
+  constructor(t) {
+    this.options = t || {}, this._container = null, this._linhas = [], this._colunas = [], this._cartoes = [], this._contexto = {}, this._listeners = [];
+  }
+  /** @param {HTMLElement} containerEl */
+  mount(t) {
+    t && (this._container !== t && (this._soltarListeners(), this._container = t, this._wireDelegacao(t)), this.render(this._linhas, this._colunas, this._cartoes, this._contexto));
+  }
+  /**
+   * @param {ScheduleRow[]} rows
+   * @param {ScheduleColumn[]} columns
+   * @param {ScheduleCard[]} cards
+   * @param {{capacityByCell?: Object<string, string>, selectedId?: string|number}=} context
+   */
+  render(t, e, i, s) {
+    this._linhas = t || [], this._colunas = e || [], this._cartoes = i || [], this._contexto = s || {};
+    const a = this._container;
+    if (!a)
+      return;
+    if (!this._colunas.length) {
+      a.innerHTML = "";
+      return;
+    }
+    const o = {};
+    this._cartoes.forEach((h) => {
+      const f = h.rowId + "::" + h.columnKey;
+      (o[f] = o[f] || []).push(h);
+    });
+    const n = Hi + " " + this._colunas.map((h) => h.backlog ? Ni : qi).join(" "), l = '<div class="dk-resource-schedule-header" style="grid-template-columns:' + n + '"><div class="dk-resource-schedule-header-col dk-resource-schedule-label-col"></div>' + this._colunas.map((h) => '<div class="' + ("dk-resource-schedule-header-col" + (h.backlog ? " dk-resource-schedule-backlog" : "") + (h.weekend ? " dk-resource-schedule-weekend" : "") + (h.today ? " dk-resource-schedule-today" : "")) + '"><span class="dk-resource-schedule-header-day">' + u(h.topLabel || "") + '</span><span class="dk-resource-schedule-header-date">' + u(h.dayLabel || "") + "</span></div>").join("") + "</div>", c = this._linhas.map((h) => this._htmlLinha(h, o, n)).join("");
+    a.innerHTML = l + '<div class="dk-resource-schedule-body">' + c + "</div>";
+  }
+  _htmlLinha(t, e, i) {
+    const s = d(t.id);
+    let a = '<div class="dk-resource-schedule-row' + (t.dropDisabled ? " dk-resource-schedule-row--drop-disabled" : "") + '" style="grid-template-columns:' + i + '" data-row-id="' + s + '">';
+    return a += '<div class="dk-resource-schedule-label-col"><div class="dk-resource-schedule-label-title">' + u(t.title || "") + "</div>" + (t.subtitle ? '<div class="dk-resource-schedule-label-subtitle">' + u(t.subtitle) + "</div>" : "") + ((t.badges || []).length ? '<div class="dk-resource-schedule-label-badges">' + t.badges.map((o) => '<span class="dk-resource-schedule-badge">' + u(o) + "</span>").join("") + "</div>" : "") + "</div>", a += this._colunas.map((o) => {
+      const n = t.id + "::" + o.key, l = e[n] || [], c = !o.backlog && this._contexto.capacityByCell ? this._contexto.capacityByCell[n] : null;
+      return '<div class="' + ("dk-resource-schedule-cell" + (o.backlog ? " dk-resource-schedule-backlog" : "") + (o.weekend ? " dk-resource-schedule-weekend" : "")) + '"' + (t.dropDisabled ? "" : ' data-cell-row="' + d(t.id) + '" data-cell-column="' + d(o.key) + '"') + ">" + (c ? '<span class="dk-resource-schedule-capacity">' + u(c) + "</span>" : "") + l.map((f) => this._htmlCartao(f)).join("") + "</div>";
+    }).join(""), a + "</div>";
+  }
+  _htmlCartao(t) {
+    const e = this._contexto.selectedId != null && String(this._contexto.selectedId) === String(t.id), i = t.draggable !== !1, s = (t.badges || []).map((a) => {
+      const o = Bi.indexOf(a.variant) >= 0 ? a.variant : "neutral";
+      return '<span class="dk-resource-schedule-badge' + (o !== "neutral" ? " dk-resource-schedule-badge--" + o : "") + '">' + u(a.text) + "</span>";
+    }).join("");
+    return '<div class="dk-resource-schedule-card' + (e ? " dk-resource-schedule-card--selected" : "") + '" data-card-id="' + d(t.id) + '"' + (i ? ' draggable="true"' : "") + '><div class="dk-resource-schedule-card-top">' + (t.tag ? '<span class="dk-resource-schedule-card-tag" style="background:' + d(t.tagColor || "#94a3b8") + '">' + u(t.tag) + "</span>" : "") + '<span class="dk-resource-schedule-card-title">' + u(t.title || "") + "</span></div>" + (t.subtitle ? '<div class="dk-resource-schedule-card-subtitle">' + u(t.subtitle) + "</div>" : "") + (s ? '<div class="dk-resource-schedule-card-badges">' + s + "</div>" : "") + (t.overdue ? '<div class="dk-resource-schedule-card-overdue">' + g("alert-circle") + "<span>" + u(t.overdueText || "Atrasada") + "</span></div>" : "") + (t.statusText ? '<div class="dk-resource-schedule-card-status"><span class="dk-resource-schedule-status-dot" style="background:' + d(t.statusColor || "#94a3b8") + '"></span>' + u(t.statusText) + "</div>" : "") + "</div>";
+  }
+  /* --------------------------------------------------------------- eventos */
+  _on(t, e, i) {
+    t.addEventListener(e, i), this._listeners.push({ el: t, tipo: e, fn: i });
+  }
+  _wireDelegacao(t) {
+    this._on(t, "click", (e) => {
+      const i = e.target.closest("[data-card-id]");
+      if (i) {
+        e.stopPropagation(), typeof this.options.onCardSelect == "function" && this.options.onCardSelect(i.getAttribute("data-card-id"));
+        return;
+      }
+      const s = e.target.closest("[data-cell-row]");
+      s && typeof this.options.onCellClick == "function" && this.options.onCellClick(
+        s.getAttribute("data-cell-row"),
+        s.getAttribute("data-cell-column")
+      );
+    }), this._on(t, "dragstart", (e) => {
+      const i = e.target.closest("[data-card-id]");
+      i && (e.stopPropagation(), e.dataTransfer.setData("text/plain", i.getAttribute("data-card-id")), e.dataTransfer.effectAllowed = "move", i.classList.add("dk-resource-schedule-card--dragging"));
+    }), this._on(t, "dragend", (e) => {
+      const i = e.target.closest("[data-card-id]");
+      i && i.classList.remove("dk-resource-schedule-card--dragging"), this.clearDragOver();
+    }), this._on(t, "dragover", (e) => {
+      const i = e.target.closest("[data-cell-row]");
+      i && (e.preventDefault(), e.stopPropagation(), e.dataTransfer.dropEffect = "move", this.clearDragOver(), i.classList.add("dk-resource-schedule-cell--drop-target"));
+    }), this._on(t, "dragleave", (e) => {
+      const i = e.target.closest("[data-cell-row]");
+      i && i.classList.remove("dk-resource-schedule-cell--drop-target");
+    }), this._on(t, "drop", (e) => {
+      const i = e.target.closest("[data-cell-row]");
+      if (!i)
+        return;
+      e.preventDefault(), e.stopPropagation(), this.clearDragOver();
+      const s = e.dataTransfer.getData("text/plain");
+      !s || typeof this.options.onCardMove != "function" || this.options.onCardMove({
+        cardId: s,
+        rowId: i.getAttribute("data-cell-row"),
+        columnKey: i.getAttribute("data-cell-column")
+      });
+    });
+  }
+  clearDragOver() {
+    this._container && this._container.querySelectorAll(".dk-resource-schedule-cell--drop-target").forEach((t) => t.classList.remove("dk-resource-schedule-cell--drop-target"));
+  }
+  _soltarListeners() {
+    this._listeners.forEach(({ el: t, tipo: e, fn: i }) => t.removeEventListener(e, i)), this._listeners = [];
+  }
+  destroy() {
+    this._soltarListeners(), this._container = null;
+  }
+}
+class ks {
+  /** @param {ResourceScheduleDragDropOptions=} options */
+  constructor(t) {
+    this.options = t || {};
+  }
+  /**
+   * @param {string|number} cardId
+   * @param {string|number} rowId nova linha
+   * @param {string} columnKey nova coluna
+   * @returns {{ok: boolean, reason?: 'no-card'|'no-change'}}
+   */
+  moveCard(t, e, i) {
+    if (!t || e == null || i == null)
+      return { ok: !1, reason: "no-card" };
+    let s = null;
+    if (typeof this.options.getCards == "function") {
+      if (s = (this.options.getCards() || []).find((o) => String(o.id) === String(t)) || null, !s)
+        return { ok: !1, reason: "no-card" };
+      if (String(s.rowId) === String(e) && String(s.columnKey) === String(i))
+        return { ok: !1, reason: "no-change" };
+    }
+    return typeof this.options.onCardMove == "function" && this.options.onCardMove({ cardId: t, rowId: e, columnKey: i, card: s }), { ok: !0 };
+  }
+  /**
+   * Conveniência: liga este controller a uma instância de ResourceSchedule.
+   * @param {Object} agenda
+   * @returns {ResourceScheduleDragDrop}
+   */
+  connect(t) {
+    return t && t.options && (t.options.onCardMove = ({ cardId: e, rowId: i, columnKey: s }) => this.moveCard(e, i, s)), this;
+  }
+}
+const Vi = ["success", "danger", "warning", "info", "neutral"], zi = {
+  emptyColumn: "Arraste um cartão para cá",
+  emptyBacklog: "Nenhum cartão pendente",
+  emptyChips: "Arraste recursos para cá",
+  emptyResources: "Nenhum recurso disponível.",
+  highlight: "Destacar",
+  highlighted: "Destacado",
+  removeChip: "Remover"
+}, ji = '<svg class="dk-icon dk-day-board-star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>', Ki = '<svg class="dk-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg>', Zt = () => g("star", { className: "dk-day-board-star" }) || ji, Ui = () => g("grip-vertical") || Ki, J = "dk-day-board-column--drop-target", Z = "dk-day-board-card--drop-target";
+class ys {
+  /** @param {DayBoardOptions=} options */
+  constructor(t) {
+    this.options = t || {}, this._container = null, this._paletteEl = null, this._listeners = [], this._paletteListeners = [], this._dragging = null;
+  }
+  /**
+   * Liga a delegação em `containerEl` (uma vez por container) e desenha.
+   * Chamar de novo redesenha com as `options` atuais.
+   * @param {HTMLElement} containerEl
+   */
+  mount(t) {
+    t && (this._container !== t && (this._soltar(this._listeners), this._listeners = [], this._container = t, this._wireBoard(t)), this._render());
+  }
+  /**
+   * Desenha a paleta de recursos num container separado (em vez de dentro
+   * do quadro). Idempotente como `mount`.
+   * @param {HTMLElement} paletteEl
+   */
+  mountPalette(t) {
+    t && (this._paletteEl !== t && (this._soltar(this._paletteListeners), this._paletteListeners = [], this._paletteEl = t, this._wirePalette(t, this._paletteListeners)), this._render());
+  }
+  /** Remove o realce de coluna/cartão-alvo. */
+  clearDragOver() {
+    [this._container, this._paletteEl].forEach((t) => {
+      t && t.querySelectorAll("." + J + ", ." + Z).forEach((e) => {
+        e.classList.remove(J, Z);
+      });
+    });
+  }
+  /** Solta os listeners (não limpa o HTML). */
+  destroy() {
+    this._soltar(this._listeners), this._soltar(this._paletteListeners), this._listeners = [], this._paletteListeners = [], this._container = null, this._paletteEl = null, this._dragging = null;
+  }
+  /* ---------------------------------------------------------------- render */
+  _texts() {
+    return Object.assign({}, zi, this.options.texts || {});
+  }
+  _render() {
+    const t = this.options, e = this._texts(), i = Array.isArray(t.resources);
+    if (this._paletteEl && (this._paletteEl.innerHTML = i ? this._htmlPalette(t.resources, e) : ""), !this._container)
+      return;
+    const s = {};
+    (t.cards || []).forEach((n) => {
+      const l = String(n.columnKey);
+      (s[l] = s[l] || []).push(n);
+    });
+    const a = (t.columns || []).map((n) => this._htmlColumn(n, s[String(n.key)] || [], e)).join(""), o = i && !this._paletteEl ? '<aside class="dk-day-board-sidebar dk-scrollbar">' + this._htmlPalette(t.resources, e) + "</aside>" : "";
+    this._container.innerHTML = '<div class="dk-day-board">' + o + '<div class="dk-day-board-columns dk-scrollbar">' + a + "</div></div>";
+  }
+  _htmlColumn(t, e, i) {
+    const s = "dk-day-board-column" + (t.backlog ? " dk-day-board-column--backlog" : "") + (t.weekend ? " dk-day-board-column--weekend" : "") + (t.today ? " dk-day-board-column--today" : ""), a = t.emptyText != null ? t.emptyText : t.backlog ? i.emptyBacklog : i.emptyColumn;
+    return '<section class="' + s + '" data-column-key="' + d(t.key) + '"><header class="dk-day-board-column-header"><span class="dk-day-board-column-top">' + u(t.topLabel || "") + '</span><span class="dk-day-board-column-day">' + u(t.dayLabel || "") + "</span>" + (t.footer ? '<span class="dk-day-board-column-footer">' + u(t.footer) + "</span>" : "") + '</header><div class="dk-day-board-column-body dk-scrollbar">' + (e.length ? e.map((o) => this._htmlCard(o, i)).join("") : '<div class="dk-day-board-empty">' + u(a) + "</div>") + "</div></section>";
+  }
+  _htmlBadge(t) {
+    const e = typeof t == "string" ? { text: t } : t || {};
+    return '<span class="dk-day-board-badge dk-day-board-badge--' + (Vi.indexOf(e.variant) >= 0 ? e.variant : "neutral") + '">' + u(e.text) + "</span>";
+  }
+  _htmlChip(t, e) {
+    const i = typeof this.options.onChipHighlight == "function", s = typeof this.options.onChipRemove == "function" && t.removable !== !1, a = "dk-day-board-chip" + (t.highlighted ? " dk-day-board-chip--highlighted" : "") + (t.warning ? " dk-day-board-chip--warning" : "");
+    let o = "";
+    if (i) {
+      const n = t.highlighted ? e.highlighted : e.highlight;
+      o = '<button type="button" class="dk-day-board-chip-btn" data-action="chip-highlight" data-chip-id="' + d(t.id) + '" data-dk-tooltip="' + d(n) + '" aria-label="' + d(n) + '" aria-pressed="' + (t.highlighted ? "true" : "false") + '">' + Zt() + "</button>";
+    } else t.highlighted && (o = '<span class="dk-day-board-chip-icon">' + Zt() + "</span>");
+    return '<span class="' + a + '" data-chip-id="' + d(t.id) + '"' + (t.warning ? ' data-dk-tooltip="' + d(t.warning) + '"' : "") + ">" + o + '<span class="dk-day-board-chip-text">' + u(t.text) + "</span>" + (s ? '<button type="button" class="dk-day-board-chip-btn" data-action="chip-remove" data-chip-id="' + d(t.id) + '" data-dk-tooltip="' + d(e.removeChip) + '" aria-label="' + d(e.removeChip) + '">' + g("x") + "</button>" : "") + "</span>";
+  }
+  _htmlCard(t, e) {
+    const i = this.options.selectedId, s = i != null && String(i) === String(t.id), a = t.draggable !== !1, o = t.acceptsResources !== !1, n = (t.badges || []).map((h) => this._htmlBadge(h)).join(""), l = (t.chips || []).map((h) => this._htmlChip(h, e)).join(""), c = t.chipsEmptyText != null ? t.chipsEmptyText : e.emptyChips;
+    return '<div class="dk-day-board-card' + (s ? " dk-day-board-card--selected" : "") + '" data-card-id="' + d(t.id) + '"' + (a ? ' draggable="true"' : "") + (o ? ' data-accepts-resources="true"' : "") + '><div class="dk-day-board-card-top">' + (t.tag ? '<span class="dk-day-board-card-tag" style="background:' + d(t.tagColor || "var(--dk-text-faint)") + '">' + u(t.tag) + "</span>" : "") + '<span class="dk-day-board-card-title">' + u(t.title || "") + "</span></div>" + (t.subtitle ? '<div class="dk-day-board-card-subtitle">' + u(t.subtitle) + "</div>" : "") + (n ? '<div class="dk-day-board-card-badges">' + n + "</div>" : "") + '<div class="dk-day-board-card-chips">' + (l || '<span class="dk-day-board-chips-empty">' + u(c) + "</span>") + "</div>" + (t.statusText ? '<div class="dk-day-board-card-status"><span class="dk-day-board-status-dot" style="background:' + d(t.statusColor || "var(--dk-text-faint)") + '"></span>' + u(t.statusText) + "</div>" : "") + "</div>";
+  }
+  _htmlPalette(t, e) {
+    return t.length ? '<div class="dk-day-board-palette">' + t.map((i) => {
+      const s = i.draggable !== !1;
+      return '<div class="dk-day-board-palette-item' + (s ? "" : " dk-day-board-palette-item--disabled") + '" data-resource-id="' + d(i.id) + '"' + (s ? ' draggable="true"' : "") + '><span class="dk-day-board-palette-grip">' + Ui() + '</span><div class="dk-day-board-palette-texts"><span class="dk-day-board-palette-title">' + u(i.title || "") + "</span>" + (i.subtitle ? '<span class="dk-day-board-palette-subtitle">' + u(i.subtitle) + "</span>" : "") + ((i.badges || []).length ? '<span class="dk-day-board-palette-badges">' + i.badges.map((a) => this._htmlBadge(a)).join("") + "</span>" : "") + "</div>" + (i.info ? '<span class="dk-day-board-palette-info">' + u(i.info) + "</span>" : "") + "</div>";
+    }).join("") + "</div>" : '<div class="dk-day-board-palette"><div class="dk-day-board-empty">' + u(e.emptyResources) + "</div></div>";
+  }
+  /* --------------------------------------------------------------- eventos */
+  _on(t, e, i, s) {
+    e.addEventListener(i, s), t.push({ el: e, tipo: i, fn: s });
+  }
+  _soltar(t) {
+    t.forEach(({ el: e, tipo: i, fn: s }) => e.removeEventListener(i, s));
+  }
+  _iniciarArraste(t, e, i) {
+    this._dragging = i, t.dataTransfer && (t.dataTransfer.setData("text/plain", i.type + ":" + i.id), t.dataTransfer.effectAllowed = i.type === "resource" ? "copy" : "move"), e.classList.add(i.type === "resource" ? "dk-day-board-palette-item--dragging" : "dk-day-board-card--dragging"), t.stopPropagation();
+  }
+  _fimArraste(t) {
+    const e = t.target && t.target.closest ? t.target.closest("[data-card-id], [data-resource-id]") : null;
+    e && e.classList.remove("dk-day-board-card--dragging", "dk-day-board-palette-item--dragging"), this._dragging = null, this.clearDragOver();
+  }
+  _marcar(t, e) {
+    t.classList.contains(e) || (this.clearDragOver(), t.classList.add(e));
+  }
+  /** Alvo válido do arraste em curso, ou null. */
+  _alvo(t) {
+    const e = this._dragging;
+    if (!e || !t.target || !t.target.closest)
+      return null;
+    if (e.type === "card") {
+      const s = t.target.closest("[data-column-key]");
+      return s && this._container && this._container.contains(s) ? { el: s, classe: J } : null;
+    }
+    const i = t.target.closest("[data-card-id]");
+    return i && i.hasAttribute("data-accepts-resources") ? { el: i, classe: Z } : null;
+  }
+  /** dragstart/dragend: valem para a paleta (embutida ou separada) e para os cartões. */
+  _wirePalette(t, e) {
+    this._on(e, t, "dragstart", (i) => {
+      const s = i.target.closest ? i.target.closest("[data-resource-id], [data-card-id]") : null;
+      if (!s || s.getAttribute("draggable") !== "true")
+        return;
+      if (s.hasAttribute("data-resource-id")) {
+        this._iniciarArraste(i, s, { type: "resource", id: s.getAttribute("data-resource-id") });
+        return;
+      }
+      const a = s.closest("[data-column-key]");
+      this._iniciarArraste(i, s, {
+        type: "card",
+        id: s.getAttribute("data-card-id"),
+        fromColumnKey: a ? a.getAttribute("data-column-key") : null
+      });
+    }), this._on(e, t, "dragend", (i) => this._fimArraste(i));
+  }
+  _wireBoard(t) {
+    const e = this._listeners;
+    this._on(e, t, "click", (i) => {
+      const s = i.target.closest("[data-action]"), a = i.target.closest("[data-card-id]");
+      if (s && a) {
+        i.stopPropagation();
+        const o = { cardId: a.getAttribute("data-card-id"), chipId: s.getAttribute("data-chip-id") }, n = s.getAttribute("data-action");
+        n === "chip-remove" && typeof this.options.onChipRemove == "function" ? this.options.onChipRemove(o) : n === "chip-highlight" && typeof this.options.onChipHighlight == "function" && (o.highlighted = s.getAttribute("aria-pressed") === "true", this.options.onChipHighlight(o));
+        return;
+      }
+      a && typeof this.options.onCardSelect == "function" && this.options.onCardSelect(a.getAttribute("data-card-id"));
+    }), this._wirePalette(t, e), this._on(e, t, "dragover", (i) => {
+      const s = this._alvo(i);
+      s && (i.preventDefault(), i.stopPropagation(), i.dataTransfer && (i.dataTransfer.dropEffect = this._dragging.type === "resource" ? "copy" : "move"), this._marcar(s.el, s.classe));
+    }), this._on(e, t, "dragleave", (i) => {
+      const s = i.target.closest ? i.target.closest("[data-column-key], [data-card-id]") : null;
+      s && !s.contains(i.relatedTarget) && s.classList.remove(J, Z);
+    }), this._on(e, t, "drop", (i) => {
+      const s = this._alvo(i);
+      if (!s)
+        return;
+      i.preventDefault(), i.stopPropagation();
+      const a = this._dragging;
+      this._dragging = null, this.clearDragOver(), a.type === "card" ? typeof this.options.onCardMove == "function" && this.options.onCardMove({
+        cardId: a.id,
+        columnKey: s.el.getAttribute("data-column-key"),
+        fromColumnKey: a.fromColumnKey == null ? null : a.fromColumnKey
+      }) : typeof this.options.onResourceDrop == "function" && this.options.onResourceDrop({ resourceId: a.id, cardId: s.el.getAttribute("data-card-id") });
+    });
+  }
+}
+const Q = (r) => r == null || r === "";
+class xs {
+  /** @param {DayBoardDragDropOptions=} options */
+  constructor(t) {
+    this.options = t || {};
+  }
+  _acharCartao(t) {
+    return typeof this.options.getCards != "function" ? { cartao: null, conhecido: !1 } : { cartao: (this.options.getCards() || []).find((i) => String(i.id) === String(t)) || null, conhecido: !0 };
+  }
+  /**
+   * @param {string|number} cardId
+   * @param {string} columnKey coluna de destino
+   * @returns {{ok: boolean, reason?: 'no-card'|'no-change'}}
+   */
+  moveCard(t, e) {
+    if (Q(t) || Q(e))
+      return { ok: !1, reason: "no-card" };
+    const { cartao: i, conhecido: s } = this._acharCartao(t);
+    return s && !i ? { ok: !1, reason: "no-card" } : i && String(i.columnKey) === String(e) ? { ok: !1, reason: "no-change" } : (typeof this.options.onCardMove == "function" && this.options.onCardMove({
+      cardId: String(t),
+      columnKey: String(e),
+      fromColumnKey: i ? String(i.columnKey) : null,
+      card: i
+    }), { ok: !0 });
+  }
+  /**
+   * @param {string|number} resourceId
+   * @param {string|number} cardId cartão de destino
+   * @returns {{ok: boolean, reason?: 'no-resource'|'no-card'|'not-accepted'|'duplicate'}}
+   */
+  dropResource(t, e) {
+    if (Q(t))
+      return { ok: !1, reason: "no-resource" };
+    if (Q(e))
+      return { ok: !1, reason: "no-card" };
+    const { cartao: i, conhecido: s } = this._acharCartao(e);
+    return s && !i ? { ok: !1, reason: "no-card" } : i && i.acceptsResources === !1 ? { ok: !1, reason: "not-accepted" } : i && (i.chips || []).some((a) => String(a.id) === String(t)) ? { ok: !1, reason: "duplicate" } : (typeof this.options.onResourceDrop == "function" && this.options.onResourceDrop({ resourceId: String(t), cardId: String(e), card: i }), { ok: !0 });
+  }
+  /**
+   * Conveniência: assume o `onCardMove` e o `onResourceDrop` de um DayBoard.
+   * @param {Object} quadro
+   * @returns {DayBoardDragDrop}
+   */
+  connect(t) {
+    return t && t.options && (t.options.onCardMove = ({ cardId: e, columnKey: i }) => this.moveCard(e, i), t.options.onResourceDrop = ({ resourceId: e, cardId: i }) => this.dropResource(e, i)), this;
+  }
+}
+const Gi = "dk-tree-resizer.width", ve = 420, Wi = 260, Yi = 720;
+function Qt(r) {
+  return !r || !x() ? null : typeof r != "string" ? r : /^[#.\[]/.test(r) ? document.querySelector(r) : document.getElementById(r);
+}
+class Xi {
+  /**
+   * @param {Object} opts
+   * @param {HTMLElement|string} opts.panel painel redimensionado
+   * @param {HTMLElement|string} opts.handle elemento arrastavel
+   * @param {string=} opts.storageKey chave do localStorage; telas
+   *   diferentes devem usar chaves diferentes para nao compartilhar largura
+   * @param {(px: number) => void=} opts.onChange
+   * @param {number=} opts.defaultWidth
+   * @param {number=} opts.minWidth
+   * @param {number=} opts.maxWidth
+   */
+  constructor(t) {
+    const e = t || {};
+    this.panel = e.panel, this.handle = e.handle, this.onChange = e.onChange || null, this.storageKey = e.storageKey || Gi, this.defaultWidth = e.defaultWidth || ve, this.minWidth = e.minWidth || Wi, this.maxWidth = e.maxWidth || Yi, this._painelEl = null, this._trilhoEl = null, this._arrastando = !1, this._inicioX = 0, this._inicioW = 0, this._onDown = this._onDown.bind(this), this._onMove = this._onMove.bind(this), this._onUp = this._onUp.bind(this), this._onReset = this._onReset.bind(this);
+  }
+  _limitar(t) {
+    const e = Math.floor(window.innerWidth * 0.65), i = Math.min(this.maxWidth, e > this.minWidth ? e : this.maxWidth);
+    return Math.max(this.minWidth, Math.min(i, Math.round(t)));
+  }
+  _lerSalva() {
+    try {
+      const t = parseInt(localStorage.getItem(this.storageKey), 10);
+      if (isFinite(t))
+        return this._limitar(t);
+    } catch {
+    }
+    return this.defaultWidth;
+  }
+  _persistir(t) {
+    try {
+      localStorage.setItem(this.storageKey, String(t));
+    } catch {
+    }
+  }
+  _aplicar(t) {
+    const e = this._limitar(t);
+    return this._painelEl.style.width = e + "px", this._painelEl.style.minWidth = e + "px", this._painelEl.style.maxWidth = e + "px", this.onChange && this.onChange(e), e;
+  }
+  /**
+   * Le a largura salva, aplica no painel e liga a alca.
+   * @returns {number} largura aplicada (ou a salva, se os elementos nao existirem)
+   */
+  init() {
+    if (this._painelEl = Qt(this.panel), this._trilhoEl = Qt(this.handle), !this._painelEl || !this._trilhoEl)
+      return this._lerSalva();
+    const t = this._aplicar(this._lerSalva());
+    return this._trilhoEl.addEventListener("mousedown", this._onDown), this._trilhoEl.addEventListener("dblclick", this._onReset), t;
+  }
+  /** Solta todos os listeners (inclusive os de document, se arrastando). */
+  destroy() {
+    this._trilhoEl && (this._trilhoEl.removeEventListener("mousedown", this._onDown), this._trilhoEl.removeEventListener("dblclick", this._onReset)), document.removeEventListener("mousemove", this._onMove), document.removeEventListener("mouseup", this._onUp), document.body.classList.remove("dk-resizing"), this._arrastando = !1, this._painelEl = null, this._trilhoEl = null;
+  }
+  _onDown(t) {
+    t.button !== 0 || !this._painelEl || (t.preventDefault(), this._arrastando = !0, this._inicioX = t.clientX, this._inicioW = this._painelEl.getBoundingClientRect().width, document.body.classList.add("dk-resizing"), document.addEventListener("mousemove", this._onMove), document.addEventListener("mouseup", this._onUp));
+  }
+  _onMove(t) {
+    !this._arrastando || !this._painelEl || this._aplicar(this._inicioW + (t.clientX - this._inicioX));
+  }
+  _onUp() {
+    this._arrastando && (this._arrastando = !1, document.body.classList.remove("dk-resizing"), document.removeEventListener("mousemove", this._onMove), document.removeEventListener("mouseup", this._onUp), this._painelEl && this._persistir(this._limitar(this._painelEl.getBoundingClientRect().width)));
+  }
+  /** Duplo clique na alca restaura a largura padrao. */
+  _onReset(t) {
+    t.preventDefault(), this._painelEl && this._persistir(this._aplicar(this.defaultWidth));
+  }
+}
+Xi.DEFAULT_WIDTH = ve;
+const $i = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i, lt = (r, t, e) => Math.max(t, Math.min(e, r));
+function I(r) {
+  return typeof r == "string" && $i.test(r.trim());
+}
+function te(r) {
+  if (!I(r))
+    return null;
+  let t = r.trim().slice(1).toLowerCase();
+  return t.length === 3 && (t = t.split("").map((e) => e + e).join("")), "#" + t;
+}
+function ke(r) {
+  let t = String(r || "").trim().replace("#", "");
+  t.length === 3 && (t = t.split("").map((o) => o + o).join(""));
+  const e = parseInt(t.substring(0, 2), 16) || 0, i = parseInt(t.substring(2, 4), 16) || 0, s = parseInt(t.substring(4, 6), 16) || 0, a = t.length >= 8 ? (parseInt(t.substring(6, 8), 16) || 0) / 255 : 1;
+  return { r: e, g: i, b: s, a };
+}
+function ye({ r, g: t, b: e, a: i = 1 }) {
+  const s = (o) => lt(Math.round(o), 0, 255).toString(16).padStart(2, "0");
+  let a = "#" + s(r) + s(t) + s(e);
+  return i < 0.999 && (a += s(lt(i, 0, 1) * 255)), a;
+}
+function xe({ r, g: t, b: e }) {
+  r /= 255, t /= 255, e /= 255;
+  const i = Math.max(r, t, e), s = Math.min(r, t, e), a = i - s;
+  let o = 0;
+  a !== 0 && (i === r ? o = (t - e) / a % 6 : i === t ? o = (e - r) / a + 2 : o = (r - t) / a + 4, o *= 60, o < 0 && (o += 360));
+  const n = i === 0 ? 0 : a / i;
+  return { h: o, s: n * 100, v: i * 100 };
+}
+function Ee({ h: r, s: t, v: e }) {
+  r = (r % 360 + 360) % 360, t = lt(t, 0, 100) / 100, e = lt(e, 0, 100) / 100;
+  const i = e * t, s = i * (1 - Math.abs(r / 60 % 2 - 1)), a = e - i;
+  let o, n, l;
+  return r < 60 ? [o, n, l] = [i, s, 0] : r < 120 ? [o, n, l] = [s, i, 0] : r < 180 ? [o, n, l] = [0, i, s] : r < 240 ? [o, n, l] = [0, s, i] : r < 300 ? [o, n, l] = [s, 0, i] : [o, n, l] = [i, 0, s], { r: (o + a) * 255, g: (n + a) * 255, b: (l + a) * 255 };
+}
+function Es(r) {
+  const t = ke(r);
+  return { ...xe(t), a: t.a };
+}
+function ee({ h: r, s: t, v: e, a: i = 1 }) {
+  return ye({ ...Ee({ h: r, s: t, v: e }), a: i });
+}
+const Ji = Object.freeze([
+  "#0174c7",
+  "#ff9d00",
+  "#8b5cf6",
+  "#a855f7",
+  "#db0f2e",
+  "#02aa10",
+  "#fbbf24",
+  "#ec4899",
+  "#f97316",
+  "#3b82f6",
+  "#14b8a6",
+  "#84cc16",
+  "#06b6d4",
+  "#10b981",
+  "#ef4444",
+  "#c026d3"
+]), Mt = "dk-color-picker-recent", Se = 16;
+function Pt() {
+  try {
+    return typeof localStorage < "u" ? localStorage : null;
+  } catch {
+    return null;
+  }
+}
+function we(r) {
+  const t = r || {}, e = (t.palette || Ji).filter(I), i = t.maxRecent || Se, s = Pt();
+  try {
+    const a = s ? s.getItem(t.storageKey || Mt) : null, o = a ? JSON.parse(a) : null;
+    if (Array.isArray(o)) {
+      const n = o.filter(I);
+      if (n.length > 0)
+        return n.slice(0, i);
+    }
+  } catch {
+  }
+  return e.slice(0, i);
+}
+function Zi(r, t) {
+  const e = t || {}, i = we(e);
+  if (!I(r))
+    return i;
+  const s = te(r), a = [r.trim()].concat(i.filter((n) => te(n) !== s)).slice(0, e.maxRecent || Se), o = Pt();
+  try {
+    o && o.setItem(e.storageKey || Mt, JSON.stringify(a));
+  } catch {
+  }
+  return a;
+}
+function Ss(r) {
+  const t = Pt();
+  try {
+    t && t.removeItem(r && r.storageKey || Mt);
+  } catch {
+  }
+}
+const vt = 260, F = 8, kt = 8, Qi = 340, yt = "#3b82f6", ts = {
+  title: "Seletor de cor",
+  saturation: "Saturação e brilho",
+  hue: "Matiz",
+  opacity: "Opacidade",
+  hex: "Hex",
+  eyedropper: "Conta-gotas",
+  recent: "Últimas cores"
+};
+let R = null;
+const M = (r, t, e) => Math.max(t, Math.min(e, r));
+class ws {
+  constructor() {
+    this.options = {}, this._el = null, this._hsv = { h: 0, s: 0, v: 0 }, this._alpha = 1, this._value = yt, this._initial = yt, this._recentOpen = !0, this._drag = null, this._onDocPointerDown = null, this._onKeyDown = null, this._onScrollResize = null;
+  }
+  /** @param {ColorPickerOptions} options */
+  open(t) {
+    if (!x())
+      return;
+    this._teardown(!1), R && R !== this && R.close(), this.options = t || {}, this._texts = Object.assign({}, ts, this.options.texts || {});
+    const e = I(this.options.value) ? this.options.value.trim() : yt;
+    this._setFromHex(e), this._value = this._computeHex(), this._initial = this._value, this._recentOpen = !0, this._createEl(), this._sync(), this._renderRecent(), this._position(), this._wireGlobals(), R = this;
+  }
+  /** Fecha e avisa `onClose(hex)` com a cor final. */
+  close() {
+    this._teardown(!0);
+  }
+  /**
+   * @param {boolean} notify dispara `onClose` (so no fechamento de verdade:
+   *   nao na reabertura da mesma instancia nem no destroy)
+   */
+  _teardown(t) {
+    if (!this._el)
+      return;
+    this._stopDrag(), document.removeEventListener("pointerdown", this._onDocPointerDown, !0), document.removeEventListener("keydown", this._onKeyDown), window.removeEventListener("scroll", this._onScrollResize, !0), window.removeEventListener("resize", this._onScrollResize), this._onDocPointerDown = this._onKeyDown = this._onScrollResize = null, this._el.parentElement && this._el.parentElement.removeChild(this._el), this._el = null, R === this && (R = null);
+    const e = this._value;
+    e !== this._initial && this.options.showRecent !== !1 && Zi(e, this._paletteOpts()), t && typeof this.options.onClose == "function" && this.options.onClose(e);
+  }
+  /** @returns {boolean} */
+  isOpen() {
+    return !!this._el;
+  }
+  /** Cor atual (a ultima emitida), mesmo depois de fechar. */
+  getValue() {
+    return this._value;
+  }
+  /** Fecha sem disparar `onClose` (desmontagem nao e escolha do usuario). */
+  destroy() {
+    this._teardown(!1), this.options = {};
+  }
+  /* ------------------------------------------------------------- estado */
+  _alphaEnabled() {
+    return this.options.alpha !== !1;
+  }
+  _paletteOpts() {
+    return {
+      storageKey: this.options.storageKey,
+      palette: this.options.palette,
+      maxRecent: this.options.maxRecent
+    };
+  }
+  _setFromHex(t) {
+    const e = ke(t);
+    this._hsv = xe(e), this._alpha = this._alphaEnabled() ? e.a : 1;
+  }
+  _computeHex() {
+    return ee({ ...this._hsv, a: this._alphaEnabled() ? this._alpha : 1 });
+  }
+  /** Recalcula o hex, atualiza a UI e avisa o host se a cor mudou. */
+  _commit(t) {
+    const e = this._computeHex();
+    this._sync(t), e !== this._value && (this._value = e, typeof this.options.onChange == "function" && this.options.onChange(e));
+  }
+  /* --------------------------------------------------------------- DOM */
+  _createEl() {
+    const t = this._texts, e = this._alphaEnabled(), i = typeof window.EyeDropper == "function", s = document.createElement("div");
+    s.className = "dk-color-picker", s.setAttribute("role", "dialog"), s.setAttribute("aria-label", t.title), s.innerHTML = '<div class="dk-color-picker-sv" data-action="sv" role="slider" tabindex="0" aria-label="' + d(t.saturation) + '"><div class="dk-color-picker-sv-thumb"></div></div><div class="dk-color-picker-row">' + (i ? '<button type="button" class="dk-color-picker-eyedropper" data-action="eyedropper" title="' + d(t.eyedropper) + '" aria-label="' + d(t.eyedropper) + '">' + g("pipette") + "</button>" : "") + '<div class="dk-color-picker-slider dk-color-picker-hue" data-action="hue" role="slider" tabindex="0" aria-label="' + d(t.hue) + '" aria-valuemin="0" aria-valuemax="360"><div class="dk-color-picker-thumb"></div></div></div>' + (e ? '<div class="dk-color-picker-slider dk-color-picker-alpha" data-action="alpha" role="slider" tabindex="0" aria-label="' + d(t.opacity) + '" aria-valuemin="0" aria-valuemax="100"><div class="dk-color-picker-alpha-fill"></div><div class="dk-color-picker-thumb"></div></div>' : "") + '<div class="dk-color-picker-fields"><span class="dk-color-picker-field-label">' + u(t.hex) + '</span><input type="text" class="dk-color-picker-input dk-color-picker-hex" data-field="hex" maxlength="' + (e ? 9 : 7) + '" spellcheck="false" autocomplete="off" aria-label="' + d(t.hex) + '">' + (e ? '<input type="text" class="dk-color-picker-input dk-color-picker-opacity" data-field="opacity" maxlength="4" spellcheck="false" autocomplete="off" aria-label="' + d(t.opacity) + '">' : "") + "</div>" + (this.options.showRecent !== !1 ? '<button type="button" class="dk-color-picker-recent-toggle" data-action="toggle-recent" aria-expanded="true"><span>' + u(t.recent) + "</span>" + g("chevron-down", { classe: "dk-color-picker-chevron" }) + '</button><div class="dk-color-picker-swatches" data-role="recent"></div>' : ""), document.body.appendChild(s), this._el = s, this._wireLocal();
+  }
+  _q(t) {
+    return this._el ? this._el.querySelector(t) : null;
+  }
+  /** Leva o estado (hsv + alfa) para a UI. */
+  _sync({ hex: t = !0, opacity: e = !0 } = {}) {
+    if (!this._el)
+      return;
+    const { h: i, s, v: a } = this._hsv, o = Ee(this._hsv), n = ye({ ...o, a: 1 }), l = ee({ h: i, s: 100, v: 100 }), c = Math.round(o.r) + "," + Math.round(o.g) + "," + Math.round(o.b), h = this._q('[data-action="sv"]');
+    h.style.backgroundColor = l, h.setAttribute("aria-valuetext", Math.round(s) + "% / " + Math.round(a) + "%");
+    const f = h.firstChild;
+    f.style.left = s + "%", f.style.top = 100 - a + "%", f.style.backgroundColor = n;
+    const _ = this._q('[data-action="hue"]');
+    _.setAttribute("aria-valuenow", String(Math.round(i))), _.lastChild.style.left = i / 360 * 100 + "%", _.lastChild.style.backgroundColor = l;
+    const m = this._q('[data-action="alpha"]');
+    m && (m.setAttribute("aria-valuenow", String(Math.round(this._alpha * 100))), m.firstChild.style.background = "linear-gradient(to right, rgba(" + c + ",0), " + n + ")", m.lastChild.style.left = this._alpha * 100 + "%", m.lastChild.style.backgroundColor = "rgba(" + c + "," + this._alpha + ")"), t && (this._q('[data-field="hex"]').value = this._computeHex());
+    const b = this._q('[data-field="opacity"]');
+    b && e && (b.value = Math.round(this._alpha * 100) + "%");
+  }
+  _renderRecent() {
+    const t = this._q('[data-role="recent"]');
+    t && (t.innerHTML = we(this._paletteOpts()).map((e) => '<button type="button" class="dk-color-picker-swatch" data-color="' + d(e) + '" title="' + d(e) + '" aria-label="' + d(e) + '"><span style="background-color:' + d(e) + '"></span></button>').join(""));
+  }
+  /* ------------------------------------------------------------ eventos */
+  _wireLocal() {
+    const t = this._el;
+    t.addEventListener("pointerdown", (e) => {
+      const i = e.target.closest('[data-action="sv"],[data-action="hue"],[data-action="alpha"]');
+      !i || !t.contains(i) || (e.preventDefault(), typeof i.focus == "function" && i.focus(), this._startDrag(i, e));
+    }), t.addEventListener("click", (e) => {
+      const i = e.target.closest("button");
+      !i || !t.contains(i) || (i.dataset.color ? (this._setFromHex(i.dataset.color), this._commit()) : i.dataset.action === "toggle-recent" ? (this._recentOpen = !this._recentOpen, i.setAttribute("aria-expanded", String(this._recentOpen)), i.classList.toggle("dk-color-picker-recent-toggle--closed", !this._recentOpen), this._q('[data-role="recent"]').classList.toggle("dk-hidden", !this._recentOpen)) : i.dataset.action === "eyedropper" && this._pickFromScreen());
+    }), t.addEventListener("keydown", (e) => this._onSliderKey(e)), t.addEventListener("change", (e) => {
+      const i = e.target.dataset && e.target.dataset.field;
+      i === "hex" ? this._applyHexInput(e.target) : i === "opacity" && this._applyOpacityInput(e.target);
+    });
+  }
+  _applyHexInput(t) {
+    let e = t.value.trim();
+    if (e && e[0] !== "#" && (e = "#" + e), !I(e)) {
+      t.value = this._computeHex();
+      return;
+    }
+    this._setFromHex(e), this._commit();
+  }
+  _applyOpacityInput(t) {
+    const e = parseInt(t.value.replace("%", "").trim(), 10);
+    if (isNaN(e)) {
+      t.value = Math.round(this._alpha * 100) + "%";
+      return;
+    }
+    this._alpha = M(e, 0, 100) / 100, this._commit();
+  }
+  async _pickFromScreen() {
+    try {
+      const t = await new window.EyeDropper().open();
+      this._el && t && I(t.sRGBHex) && (this._setFromHex(t.sRGBHex), this._alpha = 1, this._commit());
+    } catch {
+    }
+  }
+  _onSliderKey(t) {
+    const e = t.target.dataset && t.target.dataset.action;
+    if (e !== "sv" && e !== "hue" && e !== "alpha")
+      return;
+    const i = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[t.key];
+    if (!i)
+      return;
+    t.preventDefault();
+    const s = t.shiftKey;
+    if (e === "sv") {
+      const a = s ? 10 : 1;
+      this._hsv.s = M(this._hsv.s + i[0] * a, 0, 100), this._hsv.v = M(this._hsv.v + i[1] * a, 0, 100);
+    } else if (e === "hue") {
+      const a = (i[0] || i[1]) * (s ? 10 : 1);
+      this._hsv.h = M(this._hsv.h + a, 0, 360);
+    } else {
+      const a = (i[0] || i[1]) * (s ? 0.1 : 0.01);
+      this._alpha = Math.round(M(this._alpha + a, 0, 1) * 100) / 100;
+    }
+    this._commit();
+  }
+  _startDrag(t, e) {
+    this._stopDrag();
+    const i = t.dataset.action, s = (o) => {
+      const n = t.getBoundingClientRect(), l = n.width ? M((o.clientX - n.left) / n.width, 0, 1) : 0, c = n.height ? M((o.clientY - n.top) / n.height, 0, 1) : 0;
+      i === "sv" ? (this._hsv.s = l * 100, this._hsv.v = (1 - c) * 100) : i === "hue" ? this._hsv.h = l * 360 : this._alpha = Math.round(l * 100) / 100, this._commit();
+    }, a = () => this._stopDrag();
+    this._drag = { move: s, up: a }, document.addEventListener("pointermove", s), document.addEventListener("pointerup", a), document.addEventListener("pointercancel", a), s(e);
+  }
+  _stopDrag() {
+    this._drag && (document.removeEventListener("pointermove", this._drag.move), document.removeEventListener("pointerup", this._drag.up), document.removeEventListener("pointercancel", this._drag.up), this._drag = null);
+  }
+  _wireGlobals() {
+    this._onDocPointerDown = (t) => {
+      const e = this.options.anchorEl, i = this._el && this._el.contains(t.target), s = e && e.contains(t.target);
+      !i && !s && this.close();
+    }, this._onKeyDown = (t) => {
+      t.key === "Escape" && this.close();
+    }, this._onScrollResize = () => this._position(), document.addEventListener("pointerdown", this._onDocPointerDown, !0), document.addEventListener("keydown", this._onKeyDown), window.addEventListener("scroll", this._onScrollResize, !0), window.addEventListener("resize", this._onScrollResize);
+  }
+  /** Abaixo da ancora, alinhado pela esquerda; sobe se nao couber. */
+  _position() {
+    if (!this._el || !this.options.anchorEl)
+      return;
+    const t = this.options.anchorEl.getBoundingClientRect(), e = window.innerWidth, i = window.innerHeight, s = this._el.offsetHeight || Qi;
+    let a = t.left;
+    a + vt > e - F && (a = e - vt - F), a = Math.max(F, a);
+    let o = t.bottom + kt;
+    o + s > i - F && t.top - kt - s >= F && (o = t.top - kt - s), o = Math.max(F, o), this._el.style.width = vt + "px", this._el.style.left = a + "px", this._el.style.top = o + "px";
+  }
+}
+const Ts = "0.1.0";
+export {
+  Ie as BADGE_VARIANTS,
+  ws as ColorPicker,
+  Ke as ColumnFilter,
+  os as ConfirmDialog,
+  ct as CustomSelect,
+  Ji as DEFAULT_COLOR_PALETTE,
+  Mt as DEFAULT_RECENT_STORAGE_KEY,
+  Qe as DataGrid,
+  q as DatePicker,
+  ys as DayBoard,
+  xs as DayBoardDragDrop,
+  rt as DynamicFields,
+  Ai as DynamicPanel,
+  si as FIELD_LAYOUT_PROPERTIES,
+  Ge as FILE_TYPE_ICONS,
+  _t as FILTER_CONDITIONS,
+  hs as FieldLayoutEditor,
+  de as FileGallery,
+  $e as FilterPanel,
+  ps as FormToolbar,
+  ds as GridColumnConfig,
+  us as GridToolbar,
+  st as ICONS,
+  Ue as IMAGE_TYPES,
+  rs as InfoCard,
+  it as LazySections,
+  cs as MultiSelect,
+  ns as Pagination,
+  ms as PlanningTimeline,
+  bs as PlanningTimelineDragDrop,
+  vs as ResourceSchedule,
+  ks as ResourceScheduleDragDrop,
+  ze as SearchModal,
+  ss as Toast,
+  as as Tooltip,
+  _s as Tree,
+  gs as TreeDragDrop,
+  Xi as TreeResizer,
+  Pi as TreeStructure,
+  Ts as VERSION,
+  Ri as addDays,
+  Zi as addRecentColor,
+  Ss as clearRecentColors,
+  D as closeAllSelects,
+  mi as defaultDescriptionField,
+  Tt as diffDays,
+  d as escapeAttr,
+  u as escapeHtml,
+  xi as formatDisplayDate,
+  we as getRecentColors,
+  bt as groupFields,
+  Es as hexToHsv,
+  ke as hexToRgba,
+  ee as hsvToHex,
+  Ee as hsvToRgb,
+  g as iconSvg,
+  I as isValidHex,
+  te as normalizeHex,
+  Jt as normalizeLayout,
+  es as registerIcon,
+  ls as renderBadge,
+  wi as renderDynamicField,
+  Ti as renderDynamicFields,
+  pi as renderFormToolbarLeft,
+  fi as renderFormToolbarMenu,
+  _i as renderFormToolbarRight,
+  is as renderIcons,
+  xe as rgbToHsv,
+  ye as rgbaToHex,
+  Ae as toastDismiss,
+  B as toastShow,
+  fs as wireDynamicFields
+};
+//# sourceMappingURL=dev-kit-ui.js.map
