@@ -41,13 +41,13 @@ describe('FormToolbar', () => {
         expect(acoesVisiveis()).toEqual([
             'toggleMode', 'add', 'first', 'previous', 'next', 'last',
             'delete', 'duplicate', 'save', 'refresh',
-            'config', 'toggleMenu'
+            'toggleMenu', 'config'
         ]);
     });
 
     it('readOnly deixa só Atualizar (e a engrenagem)', () => {
         montar({...BASE, readOnly: true});
-        expect(acoesVisiveis()).toEqual(['refresh', 'config', 'toggleMenu']);
+        expect(acoesVisiveis()).toEqual(['refresh', 'toggleMenu', 'config']);
     });
 
     it('readOnly não tem ações de edição; engrenagem e menu seguem as próprias opções', () => {
@@ -204,6 +204,64 @@ describe('FormToolbar', () => {
 
             expect(host.querySelector('.dk-toolbar-menu')).toBeTruthy();
             expect(host.textContent).toContain('Encerrar OS');
+        });
+
+        it('menu "Botões adicionais" (raio) depois da engrenagem, com os itens próprios', () => {
+            const onButtonsItemClick = vi.fn();
+            const onMenuItemClick = vi.fn();
+            montar({...BASE, menuOpen: true, menuItems: [{id: 1, label: 'Ação'}],
+                buttonsMenuOpen: true, buttonsItems: [{id: 1, label: 'Botão da tabela'}], onButtonsItemClick, onMenuItemClick});
+            const acoes = [...host.querySelectorAll('.dk-form-toolbar-right [data-action]')].map((b) => b.getAttribute('data-action'));
+            expect(acoes.slice(-3)).toEqual(['toggleMenu', 'config', 'toggleButtonsMenu']);
+            host.querySelector('[data-buttons-item="1"]').click();
+            expect(onButtonsItemClick).toHaveBeenCalledWith(expect.objectContaining({label: 'Botão da tabela'}));
+            expect(onMenuItemClick).not.toHaveBeenCalled();
+        });
+
+        it('sem buttonsItems não há raio; lista vazia mostra o aviso', () => {
+            montar({...BASE});
+            expect(host.querySelector('[data-action="toggleButtonsMenu"]')).toBe(null);
+            montar({...BASE, buttonsItems: [], buttonsMenuOpen: true});
+            expect(host.textContent).toContain('Nenhum botão cadastrado para esta tabela');
+        });
+
+        it('clique fora fecha o menu aberto (chama a ação de alternar)', () => {
+            const toggleMenu = vi.fn();
+            const toggleButtonsMenu = vi.fn();
+            montar({...BASE, menuOpen: true, menuItems: [{id: 1, label: 'X'}], buttonsItems: [], buttonsMenuOpen: true,
+                actions: {toggleMenu, toggleButtonsMenu}});
+            host.querySelector('.dk-toolbar-menu-item').click();
+            expect(toggleMenu).not.toHaveBeenCalled();
+            document.body.click();
+            expect(toggleMenu).toHaveBeenCalledTimes(1);
+            expect(toggleButtonsMenu).toHaveBeenCalledTimes(1);
+            document.body.click();
+            expect(toggleMenu).toHaveBeenCalledTimes(1);
+        });
+
+        it('botão do menu tem a seta para baixo', () => {
+            montar({...BASE, menuOpen: false, menuItems: [{id: 1, label: 'X'}]});
+            const btn = host.querySelector('[data-action="toggleMenu"]');
+            expect(btn.classList.contains('dk-toolbar-btn--menu')).toBe(true);
+            expect(btn.querySelector('.dk-toolbar-menu-caret svg')).not.toBe(null);
+        });
+
+        it('item do menu com ícone, desabilitado e tooltip não dispara o clique', () => {
+            const onMenuItemClick = vi.fn();
+            montar({...BASE, menuOpen: true, onMenuItemClick, menuItems: [
+                {id: 1, label: 'Programar', icon: 'calendar'},
+                {id: 2, label: 'Cancelar', disabled: true, title: 'Só em OS aberta'}
+            ]});
+            const itens = [...host.querySelectorAll('.dk-toolbar-menu-item')];
+            expect(itens[0].classList.contains('dk-toolbar-menu-item--icon')).toBe(true);
+            expect(itens[0].querySelector('svg')).not.toBe(null);
+            expect(itens[1].disabled).toBe(true);
+            expect(itens[1].getAttribute('data-dk-tooltip')).toBe('Só em OS aberta');
+            itens[1].removeAttribute('disabled');
+            itens[1].click();
+            expect(onMenuItemClick).not.toHaveBeenCalled();
+            itens[0].click();
+            expect(onMenuItemClick).toHaveBeenCalledWith(expect.objectContaining({id: 1}));
         });
 
         it('sem botões cadastrados mostra o estado vazio', () => {
@@ -396,6 +454,27 @@ describe('extraButtons: position e active', () => {
         expect(acoes[1]).toBe('toggleMode');
         expect(acoes[acoes.length - 1]).toBe('extra1');
         expect(acoes[acoes.length - 2]).toBe('refresh');
+    });
+
+    it("position 'right' vai para a direita, antes da engrenagem, e não aparece à esquerda", () => {
+        const host = document.createElement('div');
+        const aprovar = vi.fn();
+        const t = new FormToolbar({
+            hasForm: true,
+            extraButtons: [
+                {icon: 'zap', title: 'Fim', onClick() {}},
+                {icon: 'check-circle', title: 'Aprovar', position: 'right', variant: 'primary', onClick: aprovar}
+            ]
+        });
+        t.mount(host);
+        const dir = host.querySelector('.dk-form-toolbar-right');
+        const acoes = [...dir.querySelectorAll('[data-action]')].map((b) => b.getAttribute('data-action'));
+        expect(acoes.slice(0, 3)).toEqual(['extra', 'toggleMenu', 'config']);
+        expect(dir.querySelector('[data-action="extra"]').getAttribute('data-index')).toBe('1');
+        expect(host.querySelectorAll('[data-action="extra"]').length).toBe(2);
+        dir.querySelector('[data-action="extra"]').click();
+        expect(aprovar).toHaveBeenCalledTimes(1);
+        t.destroy();
     });
 
     it('active liga a classe e aria-pressed; ausente não põe aria-pressed', () => {

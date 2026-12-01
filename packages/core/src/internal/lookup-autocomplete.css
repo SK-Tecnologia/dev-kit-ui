@@ -1,0 +1,56 @@
+/**
+ * lookup-autocomplete.css
+ * ----------------------------------------------------------------------------
+ * Descricao editavel dos campos `lookup` com autocomplete (DynamicFields e
+ * FilterPanel): input que ocupa o resto da linha + botao "x" de limpar, que
+ * so aparece com texto no campo.
+ */
+
+.dk-lookup-desc {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.dk-lookup-desc > .dk-form-input {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    padding-right: 30px;
+    background: var(--dk-surface);
+    cursor: text;
+}
+
+.dk-lookup-clear {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--dk-text-faint);
+    cursor: pointer;
+}
+
+.dk-lookup-clear:hover {
+    background: var(--dk-border-soft);
+    color: var(--dk-text);
+}
+
+.dk-lookup-clear .dk-icon {
+    width: 14px;
+    height: 14px;
+}
+
+/* Sem texto, nada para limpar. */
+.dk-lookup-desc > .dk-form-input:placeholder-shown + .dk-lookup-clear {
+    display: none;
+}

@@ -66,6 +66,8 @@ import {escapeHtml, escapeAttr} from '../../internal/dom.js';
 import {iconSvg} from '../../icons/index.js';
 import {CustomSelect} from '../custom-select/custom-select.js';
 import {DatePicker} from '../date-picker/date-picker.js';
+import {LookupAutocomplete} from '../../internal/lookup-autocomplete.js';
+import {searchCardsOf} from '../../internal/record.js';
 
 let proximoId = 1;
 
@@ -81,6 +83,8 @@ const DEFAULT_TEXTS = {
     searchTitle: 'Pesquisa',
     codePlaceholder: 'Cód.',
     descriptionPlaceholder: '(todos)',
+    typeToSearch: 'Digite para pesquisar...',
+    clear: 'Limpar',
     datePlaceholder: 'dd/mm/aaaa',
     openCalendar: 'Abrir calendário'
 };
@@ -93,6 +97,8 @@ const DEFAULT_TEXTS = {
  * @property {string=} periodEnd rotulo do lado final de um 'period'
  * @property {string=} search tooltip/aria-label da lupa
  * @property {string=} searchTitle titulo do modal ("Pesquisa: <label>")
+ * @property {string=} typeToSearch placeholder da descricao com autocomplete
+ * @property {string=} clear aria-label do botao de limpar do lookup
  * @property {string=} codePlaceholder
  * @property {string=} descriptionPlaceholder
  * @property {string=} datePlaceholder
@@ -113,8 +119,15 @@ const DEFAULT_TEXTS = {
  * @property {'text'|'number'|'list'|'date'|'period'|'lookup'=} type default 'text'
  * @property {Array<{value: *, label?: string}>=} options para type 'list'
  * @property {boolean=} required só marca o rótulo com *; não valida
- * @property {(term: string) => *=} search obrigatório no type 'lookup';
- *   devolve (ou resolve para) `FilterPanelLookupItem[]` ou `{items: FilterPanelLookupItem[]}`
+ * @property {(term: string, ctx?: {limit?: number, isCurrent?: () => boolean}) => *=} search
+ *   obrigatório no type 'lookup'; devolve (ou resolve para)
+ *   `FilterPanelLookupItem[]` ou `{items: FilterPanelLookupItem[]}`. Também
+ *   alimenta o autocomplete da descrição.
+ * @property {boolean=} autocomplete false: descrição só leitura, sem sugestões
+ * @property {Object[]=} searchFields campos da pesquisa em cartões (ver SearchModal `fields`)
+ * @property {() => *=} loadSearchFields alternativa a `searchFields`
+ * @property {string=} searchStoreKey chave da escolha de campos (default `'search:<field>'`)
+ * @property {number=} maxSearchFields default 8
  */
 
 /**
@@ -126,6 +139,11 @@ const DEFAULT_TEXTS = {
  * @property {{open: Function, renderData: Function}=} searchModal instância de
  *   SearchModal compartilhada com o resto da tela; obrigatória se houver
  *   campo type 'lookup'
+ * @property {boolean=} autocomplete false desliga o autocomplete dos lookups
+ *   (default true)
+ * @property {{get: Function, set: Function}=} searchStore onde a pesquisa em
+ *   cartões guarda os campos escolhidos (default localStorage)
+ * @property {Object=} suggestOptions repasse ao LookupSuggest
  * @property {number=} defaultOpenSection índice da seção aberta (default 0)
  * @property {FilterPanelTexts=} texts
  */
@@ -142,6 +160,7 @@ export class FilterPanel {
         this._datePicker = null;
         this._debouncePesquisa = null;
         this._onClick = null;
+        this._lookup = null;
     }
 
     /** Textos efetivos: default + `options.texts`. */
@@ -201,7 +220,8 @@ export class FilterPanel {
         }
         const valores = {};
         this._containerEl.querySelectorAll('[data-field]').forEach((el) => {
-            valores[el.getAttribute('data-field')] = el.value;
+            // Descricao com autocomplete: vale a gravada, nao o texto em digitacao.
+            valores[el.getAttribute('data-field')] = el.hasAttribute('data-lookup-suggest') ? el.defaultValue : el.value;
         });
         this._valores = valores;
     }
@@ -217,6 +237,30 @@ export class FilterPanel {
         // Os dois sao idempotentes e precisam rodar depois do innerHTML.
         CustomSelect(this._containerEl);
         this._wireDatePickers(this._containerEl);
+        this._wireLookups(this._containerEl);
+    }
+
+    /** Autocomplete dos lookups (ver internal/lookup-autocomplete.js). */
+    _wireLookups(containerEl) {
+        if (!this._lookup && !containerEl.querySelector('[data-lookup-suggest]')) {
+            return;
+        }
+        if (!this._lookup) {
+            this._lookup = new LookupAutocomplete({
+                getSearch: (field) => {
+                    const campo = this._campoPorCodigo(field);
+                    return campo && typeof campo.search === 'function'
+                        ? (term, ctx) => campo.search(term, ctx) : null;
+                },
+                onPick: (field, item) => {
+                    this._valores[field] = item ? item.code : '';
+                    this._valores[field + 'Description'] = item ? item.description : '';
+                },
+                onOpenLookup: (field, term) => this._abrirPesquisa(field, term),
+                suggestOptions: () => this.options.suggestOptions
+            });
+        }
+        this._lookup.refresh(containerEl);
     }
 
     _renderHTML() {
@@ -315,21 +359,34 @@ export class FilterPanel {
 
         if (tipo === 'lookup') {
             const desc = this._valores[campo.field + 'Description'];
+            const sugere = typeof campo.search === 'function' && this.options.autocomplete !== false
+                && campo.autocomplete !== false;
+            const descricao = sugere
+                ? '<div class="dk-lookup-desc">'
+                    + '<input type="text" class="dk-form-input dk-filter-panel-lookup-description" '
+                        + 'placeholder="' + escapeAttr(t.typeToSearch) + '" '
+                        + 'data-field="' + cod + 'Description" data-lookup-suggest="' + cod + '" '
+                        + 'value="' + escapeAttr(desc) + '">'
+                    + '<button type="button" class="dk-lookup-clear" data-lookup-clear="' + cod + '" '
+                        + 'tabindex="-1" aria-label="' + escapeAttr(t.clear) + '">' + iconSvg('x') + '</button>'
+                + '</div>'
+                // data-field no input de descricao: e o que faz a descricao
+                // sobreviver a um re-render interno (bug da origem).
+                : '<input type="text" class="dk-form-input dk-filter-panel-lookup-description" readonly '
+                    + 'placeholder="' + escapeAttr(t.descriptionPlaceholder) + '" '
+                    + 'data-field="' + cod + 'Description" '
+                    + 'value="' + escapeAttr(desc) + '" tabindex="-1">';
             return label +
-                '<div class="dk-filter-panel-lookup">' +
+                '<div class="dk-filter-panel-lookup"' + (sugere ? ' data-lookup-wrap="' + cod + '"' : '') + '>' +
                     '<div class="dk-filter-panel-lookup-code">' +
                         '<button type="button" class="dk-filter-panel-lookup-btn" '
                             + 'data-lookup="' + cod + '" data-dk-tooltip="' + escapeAttr(t.search) + '" '
                             + 'aria-label="' + escapeAttr(t.search) + '">' + iconSvg('search') + '</button>' +
                         '<input type="text" class="dk-form-input" placeholder="' + escapeAttr(t.codePlaceholder) + '" '
-                            + 'data-field="' + cod + '" value="' + escapeAttr(valor) + '">' +
+                            + 'data-field="' + cod + '" value="' + escapeAttr(valor) + '"'
+                            + (sugere ? ' data-lookup-code="' + cod + '"' : '') + '>' +
                     '</div>' +
-                    // data-field no input de descricao: e o que faz a descricao
-                    // sobreviver a um re-render interno (bug da origem).
-                    '<input type="text" class="dk-form-input dk-filter-panel-lookup-description" readonly '
-                        + 'placeholder="' + escapeAttr(t.descriptionPlaceholder) + '" '
-                        + 'data-field="' + cod + 'Description" '
-                        + 'value="' + escapeAttr(desc) + '" tabindex="-1">' +
+                    descricao +
                 '</div>';
         }
 
@@ -420,7 +477,7 @@ export class FilterPanel {
      * Abre o modal compartilhado (`options.searchModal`) chamando
      * `field.search(term)`.
      */
-    _abrirPesquisa(field) {
+    _abrirPesquisa(field, term) {
         const campo = this._campoPorCodigo(field);
         const modal = this.options.searchModal;
         if (!campo || typeof campo.search !== 'function' || !modal) {
@@ -432,7 +489,8 @@ export class FilterPanel {
             return lista.map((p) => ({
                 code: p.code != null ? p.code : '',
                 description: p.description || '',
-                hiddenId: p.hiddenId
+                hiddenId: p.hiddenId,
+                values: p.values
             }));
         };
 
@@ -452,10 +510,31 @@ export class FilterPanel {
         };
 
         const t = this.texts;
-        return Promise.resolve(campo.search('')).then((resultado) => {
+        const inicial = term == null ? '' : String(term);
+        const titulo = campo.label ? t.searchTitle + ': ' + campo.label : t.searchTitle;
+        const cards = searchCardsOf(campo, campo);
+        if (cards) {
+            // Cartoes: o modal faz a primeira busca (com os campos escolhidos).
+            modal.open({
+                title: titulo,
+                term: inicial,
+                context: field,
+                fields: cards.fields,
+                loadFields: cards.loadFields,
+                maxDisplayFields: cards.maxDisplayFields,
+                storeKey: cards.storeKey,
+                store: this.options.searchStore,
+                searchOnOpen: true,
+                onSearch: (termo, busca) => Promise.resolve(campo.search(termo, {fields: busca.fields})).then(mapear),
+                onSelect
+            });
+            return Promise.resolve();
+        }
+        return Promise.resolve(campo.search(inicial)).then((resultado) => {
             modal.open({
                 title: campo.label ? t.searchTitle + ': ' + campo.label : t.searchTitle,
                 items: mapear(resultado),
+                term: inicial,
                 context: field,
                 onSearch: aoPesquisar,
                 onSelect
@@ -475,6 +554,10 @@ export class FilterPanel {
         clearTimeout(this._debouncePesquisa);
         this._debouncePesquisa = null;
         this._soltarListeners();
+        if (this._lookup) {
+            this._lookup.destroy();
+            this._lookup = null;
+        }
         if (this._datePicker) {
             this._datePicker.destroy();
             this._datePicker = null;

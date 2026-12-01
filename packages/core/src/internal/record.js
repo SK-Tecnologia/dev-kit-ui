@@ -100,13 +100,41 @@ export function errorMessage(erro, padrao) {
     return (erro && erro.message) || padrao;
 }
 
-function itensDe(resposta) {
+/** Resposta de `search` (`Item[]` ou `{items}`) -> `[{code, description, hiddenId, values?}]`. */
+export function itensDe(resposta) {
     const lista = Array.isArray(resposta) ? resposta : (resposta && Array.isArray(resposta.items) ? resposta.items : []);
-    return lista.filter(Boolean).map((it) => ({
-        code: it.code != null ? it.code : it.value,
-        description: it.description != null ? it.description : (it.label != null ? it.label : ''),
-        hiddenId: it.hiddenId
-    }));
+    return lista.filter(Boolean).map((it) => {
+        const item = {
+            code: it.code != null ? it.code : it.value,
+            description: it.description != null ? it.description : (it.label != null ? it.label : ''),
+            hiddenId: it.hiddenId
+        };
+        if (it.values && typeof it.values === 'object') {
+            item.values = it.values;
+        }
+        return item;
+    });
+}
+
+/**
+ * Campos da pesquisa em cartoes de um lookup: `searchFields`/`loadSearchFields`
+ * do proprio campo ou da definicao (`lookups[field]`). Sem nenhum dos dois, a
+ * pesquisa continua em tabela.
+ * @returns {{fields?: Object[], loadFields?: Function, storeKey: string, maxDisplayFields?: number}|null}
+ */
+export function searchCardsOf(field, def) {
+    const pega = (k) => (def && def[k] !== undefined ? def[k] : (field ? field[k] : undefined));
+    const fields = pega('searchFields');
+    const load = pega('loadSearchFields');
+    if (!Array.isArray(fields) && typeof load !== 'function') {
+        return null;
+    }
+    return {
+        fields: Array.isArray(fields) ? fields : undefined,
+        loadFields: Array.isArray(fields) ? undefined : load,
+        storeKey: pega('searchStoreKey') || ('search:' + field.field),
+        maxDisplayFields: pega('maxSearchFields')
+    };
 }
 
 /**
@@ -115,48 +143,110 @@ function itensDe(resposta) {
  * abrir, e a digitacao busca com debounce. Na escolha grava codigo e
  * descricao em `data` e chama `onDone`.
  *
+ * Com `searchFields`/`loadSearchFields` (no campo ou em `def`), a pesquisa
+ * abre em CARTOES: busca no botao/Enter, `ctx.fields` com os campos exibidos
+ * (o servidor devolve `values` so deles), engrenagem para escolher ate 8 e a
+ * escolha salva em `extra.store` sob `searchStoreKey` (default
+ * `'search:<campo>'`).
+ *
  * @param {{open: Function, renderData: Function, isOpen: Function}} searchModal
  * @param {Object} field campo do layout
- * @param {{search: Function, title?: string, descriptionField?: string, debounceMs?: number}} def
+ * @param {{search: Function, title?: string, descriptionField?: string, debounceMs?: number,
+ *   searchFields?: Object[], loadSearchFields?: Function, searchStoreKey?: string, maxSearchFields?: number}} def
  * @param {Object} data
  * @param {Object} ctx repassado ao search
  * @param {() => void} onDone
  * @param {(msg: string) => void} onError
+ * @param {(string|{term?: string, store?: Object})=} extra termo inicial (codigo
+ *   digitado que nao achou registro unico) e store da escolha de campos
  */
-export function openLookup(searchModal, field, def, data, ctx, onDone, onError) {
+export function openLookup(searchModal, field, def, data, ctx, onDone, onError, extra) {
+    const x = typeof extra === 'string' ? {term: extra} : (extra || {});
     const descField = descriptionFieldOf(field, {[field.field]: def});
+    const inicial = x.term == null ? '' : String(x.term);
+    const titulo = def.title || ('Pesquisa: ' + (field.label || field.field));
+    const onSelect = (item) => {
+        data[field.field] = item.code == null ? '' : item.code;
+        data[descField] = item.description == null ? '' : item.description;
+        onDone(item);
+    };
+    const chamar = (termo, contexto) => {
+        try {
+            return Promise.resolve(def.search(termo, contexto));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    };
+
+    const cards = searchCardsOf(field, def);
+    if (cards) {
+        // O modal faz a primeira busca sozinho (searchOnOpen), depois de ler os
+        // campos e a escolha salva - assim ja pede os campos certos.
+        searchModal.open({
+            title: titulo,
+            context: field.field,
+            term: inicial,
+            fields: cards.fields,
+            loadFields: cards.loadFields,
+            maxDisplayFields: cards.maxDisplayFields,
+            storeKey: cards.storeKey,
+            store: x.store,
+            searchOnOpen: true,
+            onSearch: (termo, busca) => chamar(termo, {...ctx, fields: busca.fields})
+                .then((r) => itensDe(r), (e) => {
+                    onError(errorMessage(e, 'Falha na pesquisa.'));
+                    return undefined;
+                }),
+            onSelect
+        });
+        return;
+    }
+
     const espera = def.debounceMs != null ? def.debounceMs : 300;
     let timer = null;
-    const buscar = (termo, isCurrent) => {
-        let p;
-        try {
-            p = Promise.resolve(def.search(termo, ctx));
-        } catch (e) {
-            p = Promise.reject(e);
+    const buscar = (termo, isCurrent) => chamar(termo, ctx).then((r) => {
+        if (isCurrent() && searchModal.isOpen()) {
+            searchModal.renderData(itensDe(r));
         }
-        return p.then((r) => {
-            if (isCurrent() && searchModal.isOpen()) {
-                searchModal.renderData(itensDe(r));
-            }
-        }, (e) => onError(errorMessage(e, 'Falha na pesquisa.')));
-    };
+    }, (e) => onError(errorMessage(e, 'Falha na pesquisa.')));
     let abertura = 0;
     searchModal.open({
-        title: def.title || ('Pesquisa: ' + (field.label || field.field)),
+        title: titulo,
         context: field.field,
+        term: inicial,
         onSearch: (termo, busca) => {
             clearTimeout(timer);
             timer = setTimeout(() => buscar(termo, busca.isCurrent), espera);
         },
-        onSelect: (item) => {
-            data[field.field] = item.code == null ? '' : item.code;
-            data[descField] = item.description == null ? '' : item.description;
-            onDone(item);
-        },
+        onSelect,
         onClose: () => clearTimeout(timer)
     });
     const minha = ++abertura;
-    buscar('', () => minha === abertura);
+    buscar(inicial, () => minha === abertura);
+}
+
+/**
+ * `lookupSearch` do DynamicFields/DynamicPanel para o autocomplete: a `search`
+ * de cada campo (do proprio campo ou de `lookups[field]`) chamada com o
+ * contexto do dono + `{limit, isCurrent}`. Campo sem busca, somente leitura
+ * ou com `autocomplete: false` -> null.
+ *
+ * @param {Object[]} campos
+ * @param {Object=} lookups
+ * @param {(field: string) => Object} ctxDe contexto do dono (o mesmo da lupa)
+ * @returns {(field: string) => Function|null}
+ */
+export function lookupSearchOf(campos, lookups, ctxDe) {
+    return (field) => {
+        const campo = (campos || []).find((f) => f.field === field);
+        const def = campo && typeof campo.search === 'function' ? campo : (lookups || {})[field];
+        if (!campo || !def || typeof def.search !== 'function' || campo.readOnly
+                || campo.autocomplete === false || def.autocomplete === false) {
+            return null;
+        }
+        return (term, s) => def.search(term, {...(ctxDe ? ctxDe(field) : {}), limit: s && s.limit,
+            isCurrent: s && s.isCurrent});
+    };
 }
 
 /** Atalho: resolve uma chamada do host (valor ou Promise ou excecao) como Promise. */

@@ -10,6 +10,7 @@ Export ESM relacionado: `FIELD_LAYOUT_PROPERTIES` (`['label', 'group', 'tab', 'r
 - Deixar o usuário configurar quais campos aparecem numa tela, em que aba, em que ordem, com que agrupamento e flags (obrigatório, protegido, valor padrão).
 - `fieldScope: 'shared'`: um registro com várias abas que dividem o mesmo conjunto de campos (campo pode mudar de aba).
 - `fieldScope: 'perTab'`: cada aba tem os próprios campos (ex.: cada aba lê de uma origem diferente).
+- `fieldScope: 'mixed'`: os dois juntos num editor só. Abas com `sharedFields: true` (ex.: seções do formulário) trocam campos entre si como em `shared`; as demais (ex.: abas de vínculo) têm os próprios campos, como em `perTab`. É o que o [CrudScreen](crud-screen.md) abre quando o cadastro tem formulário e abas configuráveis.
 - **Não use** para exibir o formulário: o layout salvo é desenhado pelo [DynamicPanel](dynamic-panel.md).
 - **Não use** para colunas de grade: use o GridColumnConfig.
 
@@ -68,13 +69,13 @@ function BotaoConfigurar({lerLayout, salvarLayout}) {
 
 | Opção | Tipo | Padrão | Descrição |
 | --- | --- | --- | --- |
-| `fieldScope` | `'shared' \| 'perTab'` | `'shared'` | Ver "Quando usar". |
+| `fieldScope` | `'shared' \| 'perTab' \| 'mixed'` | `'shared'` | Ver "Quando usar". |
 | `title` | `string` | `texts.title` ('Configuração da Tela') | Título do cabeçalho. |
 | `subtitle` | `string` | — | Subtítulo. |
 | `load` | `(done) => void \| Promise<tabs>` | — | **Obrigatório.** Responda por `done(tabs)` (array ou `{tabs}`) / `done(null, mensagemDeErro)` **ou** devolvendo uma Promise (resolve com as abas; rejeita = erro, com a `message` do erro ou `texts.loadFailed`). Promise que resolve `undefined` é tratada como "vou responder por `done`". Só a primeira resposta vale. Sem `load`, o editor mostra `texts.noLoad`. |
 | `save` | `(layout, ok, fail) => void \| Promise` | — | Recebe `getLayout()`. `ok()` (ou Promise resolvida) fecha o editor; `fail(msg?)` (ou Promise rejeitada, com a `message` do erro) mostra o erro e mantém aberto. Só a primeira resposta vale. |
 | `properties` | `Array<string \| PropertyDef>` | `FIELD_LAYOUT_PROPERTIES` | Propriedades exibidas no painel do campo, nesta ordem. Nativas: `label`, `group`, `tab` (só `shared`), `required`, `readOnly`, `defaultValue`. Qualquer outra chave vira propriedade customizada. |
-| `tabProperties` | `Array<'visible' \| 'icon' \| PropertyDef>` | `['visible', 'icon']` em `perTab`; `[]` em `shared` | Barra de propriedades da aba ativa. `'icon'` só aparece com `tabIcons`. Objetos `PropertyDef` viram controles editáveis gravados **na aba** (`tab[key]`), ex.: `{key: 'readOnly', label: 'Somente leitura', type: 'checkbox'}`, `{key: 'origin', label: 'Origem', type: 'select', options: [...]}`. |
+| `tabProperties` | `Array<'visible' \| 'icon' \| PropertyDef>` | `['visible', 'icon']` em `perTab`/`mixed`; `[]` em `shared` | Barra de propriedades da aba ativa. `'icon'` só aparece com `tabIcons`. Objetos `PropertyDef` viram controles editáveis gravados **na aba** (`tab[key]`), ex.: `{key: 'readOnly', label: 'Somente leitura', type: 'checkbox'}`, `{key: 'origin', label: 'Origem', type: 'select', options: [...]}`. |
 | `tabIcons` | `string[]` | `[]` | Nomes do registry (`iconSvg`) oferecidos na galeria; nomes inexistentes são ignorados. |
 | `allowAddTab` | `boolean` | `true` | Botão "+". Mesmo `true`, em `perTab` sem `onCreateTab` o "+" não aparece. |
 | `allowRemoveTab` | `boolean` | `true` | Botão excluir aba. |
@@ -99,6 +100,7 @@ function BotaoConfigurar({lerLayout, salvarLayout}) {
 | `visible` | `boolean` | `true` | Aba exibida na tela final. |
 | `removable` | `boolean` | `true` | `false` = só renomear, nunca excluir. |
 | `hasFields` | `boolean` | `true` | `false` = aba sem editor de campos (não recebe campos). |
+| `sharedFields` | `boolean` | — | Só em `mixed`: `true` = a aba divide os campos com as outras `sharedFields` (mover entre elas, propriedade `tab`, "Campos disponíveis" juntos). A última delas não pode ser excluída. |
 | `icon` | `string` | — | Nome do registry. |
 | `isNew` | `boolean` | — | Só na saída: aba criada localmente nesta sessão. |
 | `order` | `number` | — | Só na saída: posição da aba (base 1). |
@@ -150,7 +152,7 @@ Outras chaves do campo (inclusive propriedades customizadas) são preservadas.
 `useFieldLayoutEditor()` devolve `{open(opts), close(), isOpen(), getLayout(), instance()}` estável. A instância é criada no primeiro uso e destruída no unmount do componente (o que fecha o editor e chama `onClose`).
 
 ## CSS
-- Overlay `.dk-field-layout-editor` (`role="dialog"`, `data-scope="shared|perTab"`, `z-index: var(--dk-z-modal)`), `.dk-field-layout-editor-page`, `-header`, `-titles`, `-subtitle`, `-btn` (+ `--primary`, `--danger`), `-icon-btn`.
+- Overlay `.dk-field-layout-editor` (`role="dialog"`, `data-scope="shared|perTab|mixed"`, `z-index: var(--dk-z-modal)`), `.dk-field-layout-editor-page`, `-header`, `-titles`, `-subtitle`, `-btn` (+ `--primary`, `--danger`), `-icon-btn`.
 - Lateral `.dk-field-layout-editor-sidebar`, `-search`, `-sidebar-list`; abas `-tabs`, `-tab` (+ `--active`, `--locked`, `--hidden`), `-tab-suffix`, `-tab-bar`, `-icon-gallery`, `-icon-option` (+ `--selected`).
 - Canvas `-canvas`, `-groups`, `-group-title`, chips `-chip-wrap` (+ `--selected`), `-chip` (+ `--normal`, `--required`, `--readonly`, `--picked`), `-chip-actions`; painel `-panel`, `-prop` (+ `--check`); diálogo `-dialog-backdrop`, `-dialog`, `-dialog-message`, `-dialog-detail`, `-source` (+ `--selected`); arrasto `-dragging`, `-drop-before`/`-drop-after`/`-drop-over`; erro `-error`.
 - Variáveis próprias (cor dos chips): `--dk-field-layout-editor-chip` (padrão `--dk-brand-gray`), `--dk-field-layout-editor-chip-required` (`--dk-danger-hover`), `--dk-field-layout-editor-chip-readonly` (`--dk-warning`), `--dk-field-layout-editor-chip-text` (`--dk-surface`).
@@ -164,7 +166,7 @@ Outras chaves do campo (inclusive propriedades customizadas) são preservadas.
 ## Armadilhas
 - `load`/`save` aceitam callback **ou** Promise, mas uma `load` async que não devolve as abas (resolve `undefined`) e nunca chama `done` deixa o editor carregando.
 - Excluir aba pede confirmação num diálogo interno (textos `removeTabConfirm*`); só exclui no botão de confirmar. Em `shared` os campos dela voltam ocultos para a primeira aba restante com campos; em `perTab` somem junto. Aba `removable: false` ou a última aba mostram mensagem de erro direto, sem perguntar.
-- Em `perTab` não existe mover campo entre abas (arrastar para outra aba é recusado; a propriedade `tab` não aparece).
+- Em `perTab` não existe mover campo entre abas (arrastar para outra aba é recusado; a propriedade `tab` não aparece). Em `mixed` o mesmo vale entre uma aba `sharedFields` e uma que não é.
 - A propriedade `tab` só aparece com 2+ abas com `hasFields`.
 - Texto das propriedades é gravado a cada tecla no objeto do campo; os chips só atualizam no `change` (blur).
 - "Valor fixo" com o campo vazio sai como `defaultValue: null`.

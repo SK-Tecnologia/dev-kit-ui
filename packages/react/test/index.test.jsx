@@ -11,13 +11,13 @@ const COMPONENTES = [
     'MultiSelect', 'LazySections', 'ColorInput', 'DynamicPanel', 'Badge', 'DayBoard', 'LinkedTabs', 'CrudScreen'
 ];
 const HOOKS = [
-    'useToast', 'useTooltip', 'useConfirm', 'useTreeResizer', 'useSearchModal', 'useColumnFilter',
+    'useToast', 'useTooltip', 'useConfirm', 'useTreeResizer', 'useSearchModal', 'useLookupSuggest', 'useColumnFilter',
     'useGridColumnConfig', 'useTreeDragDrop', 'usePlanningTimelineDragDrop', 'useResourceScheduleDragDrop',
     'useFieldLayoutEditor', 'useColorPicker', 'useComponent', 'useDayBoardDragDrop'
 ];
 const REEXPORTS_DO_CORE = [
     'Toast', 'Tooltip', 'ConfirmDialog', 'CustomSelect',
-    'DatePicker', 'TreeStructure', 'TreeResizer', 'SearchModal', 'ColumnFilter', 'GridColumnConfig',
+    'DatePicker', 'TreeStructure', 'TreeResizer', 'SearchModal', 'LookupSuggest', 'ColumnFilter', 'GridColumnConfig',
     'TreeDragDrop', 'PlanningTimelineDragDrop', 'ResourceScheduleDragDrop', 'DayBoardDragDrop',
     'FieldLayoutEditor', 'ColorPicker',
     'iconSvg', 'registerIcon', 'renderBadge',

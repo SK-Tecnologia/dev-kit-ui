@@ -5,6 +5,7 @@ import {
     ConfirmDialog,
     TreeResizer,
     SearchModal,
+    LookupSuggest,
     ColumnFilter,
     GridColumnConfig,
     FieldLayoutEditor,
@@ -149,6 +150,9 @@ export function useTreeResizer({panelRef, handleRef, storageKey, onChange, defau
  *   close: () => void,
  *   isOpen: () => boolean,
  *   renderData: (items: import('@sk-tecnologia/dev-kit-ui').SearchModalItem[]) => void,
+ *   getDisplayFields: () => string[],
+ *   setDisplayFields: (fields: string[]) => Promise<void>,
+ *   openFieldConfig: () => void,
  *   instance: () => SearchModal
  * }}
  */
@@ -159,6 +163,9 @@ export function useSearchModal() {
         close: () => obter().close(),
         isOpen: () => obter().isOpen(),
         renderData: (items) => obter().renderData(items),
+        getDisplayFields: () => obter().getDisplayFields(),
+        setDisplayFields: (fields) => obter().setDisplayFields(fields),
+        openFieldConfig: () => obter().openFieldConfig(),
         instance: obter
     }), [obter]);
 }
@@ -249,6 +256,51 @@ export function useFieldLayoutEditor() {
         getLayout: () => obter().getLayout(),
         instance: obter
     }), [obter]);
+}
+
+/**
+ * Autocomplete de campo de pesquisa ligado a um `<input>`: a lista abre logo
+ * abaixo do campo, com a largura dele, enquanto o usuário digita.
+ *
+ *   const descRef = useRef(null);
+ *   useLookupSuggest(descRef, {
+ *       search: (term, {limit}) => api.buscarEmpresas(term, limit),
+ *       onSelect: (item) => setEmpresa(item)
+ *   });
+ *   return <input ref={descRef} className="dk-form-input"/>;
+ *
+ * `search`, `onSelect` e `onError` podem ser arrow inline: o controller é
+ * criado uma vez e sempre chama a versão mais nova. Solto no unmount.
+ *
+ * @param {import('react').RefObject<HTMLInputElement>} inputRef
+ * @param {import('@sk-tecnologia/dev-kit-ui').LookupSuggestOptions} options
+ * @returns {LookupSuggest}
+ */
+export function useLookupSuggest(inputRef, options) {
+    const optsRef = useRef(options || {});
+    optsRef.current = options || {};
+    const ref = useRef(null);
+    if (!ref.current) {
+        ref.current = new LookupSuggest({});
+    }
+    const chamar = (nome) => (...args) => {
+        const fn = optsRef.current[nome];
+        return typeof fn === 'function' ? fn(...args) : undefined;
+    };
+    ref.current.options = {
+        ...LookupSuggest.DEFAULTS,
+        ...optsRef.current,
+        search: chamar('search'),
+        onSelect: chamar('onSelect'),
+        onError: chamar('onError')
+    };
+
+    // Sem deps: o input do ref pode ser trocado entre renders; connect() é idempotente.
+    useEffect(() => {
+        ref.current.connect(inputRef && inputRef.current);
+    });
+    useEffect(() => () => ref.current.destroy(), []);
+    return ref.current;
 }
 
 /**

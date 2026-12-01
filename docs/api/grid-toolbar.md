@@ -65,7 +65,7 @@ function Cabecalho() {
 | `title` | `string` | — | Título (`<h1>`, escapado). Omitido se vazio. |
 | `subtitle` | `string` | — | Subtítulo (escapado). Omitido se vazio. |
 | `search` | `GridToolbarSearch` | — | Liga o campo de pesquisa. Sem isto, não há campo. |
-| `add` | `() => void` | — | Botão "Adicionar" (`plus`, variante `primary-dark`). |
+| `add` | `() => void` | — | Botão "Adicionar" (`plus`, variante `primary`, o verde da marca — o mesmo do FormToolbar). |
 | `print` | `() => void` | — | Botão "Imprimir" (`printer`). |
 | `delete` | `() => void` | — | Botão "Excluir" (`trash-2`, variante `danger`). |
 | `duplicate` | `() => void` | — | Botão "Duplicar" (`copy`). |
@@ -76,6 +76,8 @@ function Cabecalho() {
 | `menuOpen` | `boolean` | `false` | Menu "Ações" aberto. |
 | `menuItems` | `Array<{id, label}>` | `[]` | Itens do menu; vazio mostra `labels.menuEmpty`. |
 | `onMenuItemClick` | `(item) => void` | — | Clique num item do menu. |
+| `buttonsItems` / `buttonsMenuOpen` / `toggleButtonsMenu` / `onButtonsItemClick` | `Array` / `boolean` / `() => void` / `(item) => void` | — | Menu "Botões adicionais" (raio, `zap`) depois do menu de ações: botões adicionais da tabela. Com o array (mesmo vazio) o botão aparece. |
+| `tableButtons` | `GridToolbarTableButtons` | — | O mesmo menu "Botões adicionais" **gerido pela barra** (contrato do `tableButtons` do CrudScreen/LinkedTabs): carrega os itens na primeira abertura, guarda aberto/fechado e fecha ao clicar fora. Ignorado quando `buttonsItems` é passado. Para telas sem CrudScreen (ex.: árvore + formulário). |
 | `save` | `() => void` | — | Botão de texto "Salvar", último da barra. |
 | `labels` | `GridToolbarLabels` | ver abaixo | Textos/tooltips sobrescrevíveis. |
 
@@ -90,6 +92,26 @@ Ordem fixa dos botões: `add`, `print`, `delete`, `duplicate`, `refresh`, `confi
 | `debounceMs` | `number` | `200` | Atraso entre digitar e chamar `onChange`. |
 | `onChange` | `(term: string) => void` | — | Termo digitado (com debounce). |
 | `onClear` | `() => void` | — | Botão X ou Escape no campo. Sem isto, limpar chama `onChange('')`. |
+
+**`GridToolbarTableButtons`**
+
+| Campo | Tipo | Descrição |
+| --- | --- | --- |
+| `load` | `(ctx: {rows}) => items \| Promise<items>` | Itens `{id, label, icon?, disabled?, title?}`; chamado na primeira abertura (de novo só depois de `reloadTableButtons()`). |
+| `onClick` | `(item, ctx: {rows}) => void` | Clique num item habilitado (o menu fecha antes). |
+| `getRows` | `() => Object[]` | Registros que o botão recebe (ex.: o item selecionado). Sem ele, `ctx.rows` é `[]`. |
+| `onError` | `(message) => void` | Falha do `load`. |
+
+```js
+new GridToolbar({
+    title: 'Árvore de Ativos',
+    tableButtons: {
+        load: () => api.listarBotoes('MMS_TRDADA'),
+        onClick: (botao, {rows}) => api.executar(botao.id, rows),
+        getRows: () => (selecionado ? [{CODMAP: selecionado.codMap}] : [])
+    }
+}).mount(el);
+```
 
 **`GridToolbarExtraButton`**
 
@@ -110,6 +132,7 @@ Ordem fixa dos botões: `add`, `print`, `delete`, `duplicate`, `refresh`, `confi
 | `new GridToolbar(options?)` | `GridToolbar` | Guarda `options` por referência em `.options`. |
 | `mount(el)` | `void` | Desenha via `innerHTML`. Liga os listeners por delegação uma vez por container; trocar de container solta o anterior. |
 | `destroy()` | `void` | Solta os listeners e cancela o debounce pendente. Não limpa o HTML. |
+| `reloadTableButtons()` | `void` | Descarta os itens carregados pelo `tableButtons`: a próxima abertura chama `load` de novo. |
 
 ## Eventos (callbacks)
 | Callback | Argumentos | Quando dispara |

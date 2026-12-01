@@ -3,6 +3,8 @@ import {
     mergeSchemaLayout,
     normalizeSchema,
     toLayoutOverrides,
+    mergeLinkedTabs,
+    toLinkedTabsEditorTabs,
     validateRequired,
     createLocalStore,
     isTruthyFlag
@@ -130,5 +132,47 @@ describe('field-schema', () => {
             localStorage.setItem('dk-x:k', '{');
             expect(await createLocalStore('x').get('k')).toBeNull();
         });
+    });
+
+    it('aba salva sem título/ícone herda os do esquema', () => {
+        const layout = mergeSchemaLayout(
+            {tabs: [{id: 'main', title: 'Dados da OS', icon: 'file-text'}], fields: [{field: 'A', tab: 'main'}]},
+            {tabs: [{id: 'main', fields: [{field: 'A'}]}]});
+        expect(layout.tabs[0].title).toBe('Dados da OS');
+        expect(layout.tabs[0].icon).toBe('file-text');
+        const renomeada = mergeSchemaLayout(
+            {tabs: [{id: 'main', title: 'Dados', icon: 'file-text'}], fields: [{field: 'A', tab: 'main'}]},
+            {tabs: [{id: 'main', title: 'Meu título', fields: [{field: 'A'}]}]});
+        expect(renomeada.tabs[0].title).toBe('Meu título');
+    });
+});
+
+describe('mergeLinkedTabs / toLinkedTabsEditorTabs', () => {
+    const TABS = [
+        {id: 'A', title: 'Alfa', load: () => [], fields: [{field: 'X', label: 'X'}, {field: 'Y', label: 'Y'}]},
+        {id: 'B', title: 'Bravo', visible: false},
+        {id: 'C', title: 'Charlie', render: () => {}}
+    ];
+
+    it('aplica título, ordem, visível e campos salvos e mantém as funções', () => {
+        const r = mergeLinkedTabs(TABS, {tabs: [
+            {id: 'C', order: 1, title: 'Galeria'},
+            {id: 'A', order: 2, fields: [{field: 'Y', label: 'Ípsilon', order: 1}, {field: 'X', visible: false}]}
+        ]});
+        expect(r.map((t) => t.id)).toEqual(['C', 'A']);
+        expect(r[0].title).toBe('Galeria');
+        expect(typeof r[1].load).toBe('function');
+        expect(r[1].fields.filter((f) => f.visible).map((f) => f.label)).toEqual(['Ípsilon']);
+    });
+
+    it('includeHidden mantém as ocultas e o formato do editor tira funções', () => {
+        const r = mergeLinkedTabs(TABS, null, {includeHidden: true});
+        expect(r.map((t) => t.id)).toEqual(['A', 'B', 'C']);
+        const ed = toLinkedTabsEditorTabs(r);
+        expect(ed[0].hasFields).toBe(true);
+        expect(ed[2].hasFields).toBe(false);
+        expect(ed[1].visible).toBe(false);
+        expect('load' in ed[0]).toBe(false);
+        expect(JSON.parse(JSON.stringify(ed))).toEqual(ed);
     });
 });

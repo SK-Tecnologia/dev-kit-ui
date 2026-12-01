@@ -5,7 +5,7 @@ import * as A from '../src/index.js';
 const API = [
     'mapDateType', 'fromDateType', 'FIELD_TYPES', 'mapFieldType', 'toDynamicField', 'toFieldGroups', 'fromTelaLayout',
     'descriptionFieldFor',
-    'toSearchItems', 'fromSearchItem', 'fromSearchItems', 'toSearchModalOptions', 'toListOptions', 'fromListOptions',
+    'toSearchItems', 'toSearchFields', 'createLookupSource', 'fromSearchItem', 'fromSearchItems', 'toSearchModalOptions', 'toListOptions', 'fromListOptions',
     'mapToListOptions', 'toMenuItems', 'TOOLBAR_ACTIONS', 'toFormToolbarActions', 'toFormToolbarState', 'toPaginationOptions',
     'rowKey', 'toGridColumns', 'fromGridColumns', 'toGridOptions', 'toColumnConfig', 'fromColumnConfig',
     'mapFilterType', 'toFilterSections', 'fromFilterValues', 'toFilterValues', 'toFilterPanelOptions',

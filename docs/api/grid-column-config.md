@@ -75,6 +75,9 @@ Passadas a `open(options)`.
 | `load` | `(done: (data: GridColumnConfigData \| null, error?: string) => void) => void` | — | **Obrigatório.** Fornece as colunas. Pode ser assíncrono; até `done` ser chamado o modal mostra "Carregando...". `done(null, 'mensagem')` mostra o erro. Sem `load`, o modal mostra "Nenhuma função de carregamento configurada." |
 | `save` | `(data, onSuccess, onError) => void` | — | Chamado em "Salvar". Chame `onSuccess()` para fechar ou `onError(msg?)` para reabilitar o botão. Sem `save`, "Salvar" não faz nada. |
 | `onError` | `(message: string) => void` | — | Como o host mostra a falha de salvar (toast etc.). Recebe a mensagem de `onError` do `save` ou `'Falha ao salvar.'`. |
+| `maxVisible` | `number` | — | Limite de selecionadas. Cheio, os botões de mover para "selecionadas" ficam desabilitados, o arrasto é ignorado e a dica `texts.limit` fica em destaque. |
+| `showSharing` | `boolean` | `true` | `false` esconde o checkbox de compartilhamento. |
+| `texts` | `Object` | `GridColumnConfig.DEFAULT_TEXTS` | `section`, `available`, `selected`, `emptyAvailable`, `emptySelected`, `share`, `limit` (`{max}` vira o número). Usado pela SearchModal como seletor de campos. |
 | `allowSharing` | `boolean` | `false` | Habilita o checkbox "Mostrar apenas as colunas selecionadas para os demais usuários". Desabilitado por padrão (com tooltip explicando). |
 | `onClose` | `() => void` | — | Ver Eventos. |
 

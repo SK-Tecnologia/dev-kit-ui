@@ -82,9 +82,12 @@ function Faixa({registros}) {
 | `hideSave` | `boolean` | `false` | Esconde Salvar mesmo com `hasForm` (desde 0.2.0). |
 | `hideMenu` | `boolean` | `false` | Esconde o menu "Ações" mesmo com `hasForm` (desde 0.2.0). |
 | `menuOpen` | `boolean` | `false` | Menu "Ações" aberto. |
-| `menuItems` | `Array<{id, label}>` | `[]` | Itens do menu; vazio mostra `labels.menuEmpty`. |
+| `buttonsItems` / `buttonsMenuOpen` | `Array<{id, label, icon?, disabled?, title?}>` / `boolean` | — | Menu "Botões adicionais" (raio, `zap`), depois da engrenagem: botões adicionais da tabela. Com o array (mesmo vazio) o botão aparece; vazio mostra `labels.buttonsEmpty`. Clique: `onButtonsItemClick(item)`; abrir/fechar: `actions.toggleButtonsMenu`. Ordem da direita: extras `right`, menu "Ações", engrenagem, raio. |
+| `menuItems` | `Array<{id, label, icon?, disabled?, title?}>` | `[]` | Itens do menu; vazio mostra `labels.menuEmpty`. `icon` (nome no registro) vai antes do texto; `disabled` mostra o item apagado e sem clique; `title` vira tooltip (ex.: motivo do bloqueio). |
 | `actions` | `FormToolbarActions` | `{}` | Mapa ação → callback (abaixo). |
 | `onMenuItemClick` | `(item) => void` | — | Clique num item do menu. |
+
+Com um menu aberto (`menuOpen` ou `buttonsMenuOpen`), um clique fora dele fecha: a barra chama `actions.toggleMenu` / `actions.toggleButtonsMenu` (o mesmo vale para o GridToolbar).
 | `labels` | `FormToolbarLabels` | ver abaixo | Textos/tooltips. |
 | `extraButtons` | `FormToolbarExtraButton[]` | `[]` | Botões-ícone próprios da tela, desenhados **depois de Atualizar** (lado esquerdo). Mesmo formato do GridToolbar. Não são afetados por `readOnly`: o host decide quais passar. |
 | `icons` | `FormToolbarIcons` | — | Troca ícones. `toGrid`/`toForm` = ícone do `toggleMode` por estado (em formulário / em grade); demais chaves pelo nome da ação (`add`, `first`, `previous`, `next`, `last`, `delete`, `duplicate`, `save`, `refresh`, `config`, `menu`). Nome inexistente no registro = botão sem ícone. |
@@ -153,7 +156,7 @@ As funções puras só geram HTML: quem as usa liga os próprios listeners (dele
 ## CSS
 - Raiz: `.dk-form-toolbar`; partes `.dk-form-toolbar-left`, `.dk-form-toolbar-right`.
 - Contador dos extras: `.dk-toolbar-btn-badge` (fundo `--dk-danger`), no botão com `.dk-toolbar-btn--has-badge`.
-- Compartilhadas com o GridToolbar (`internal/menu.css`): `.dk-toolbar-btn` (+ `--primary`, `--danger`), `.dk-toolbar-menu-wrap`, `.dk-toolbar-menu`, `.dk-toolbar-menu-item`, `.dk-toolbar-menu-empty`.
+- Compartilhadas com o GridToolbar (`internal/menu.css`): `.dk-toolbar-btn` (+ `--primary`, `--danger`, `--menu` no botão do menu, que traz a seta `.dk-toolbar-menu-caret`), `.dk-toolbar-menu-wrap`, `.dk-toolbar-menu` (mín. 280px, rola por dentro em listas longas), `.dk-toolbar-menu-item` (+ `--icon`; desabilitado em `--dk-text-disabled`), `.dk-toolbar-menu-empty`.
 - Atributos: `data-action` nos botões, `data-menu-item` nos itens.
 - Tokens que mais afetam: `--dk-brand`, `--dk-brand-dark`, `--dk-surface`, `--dk-border`, `--dk-font-sans`, `--dk-z-dropdown`.
 
@@ -163,7 +166,7 @@ As funções puras só geram HTML: quem as usa liga os próprios listeners (dele
 
 ## Armadilhas
 
-- **`extraButtons[].position`** (desde 0.1.3): `'start'` põe o botão no início da faixa, antes do alternar (é o lugar do botão de filtros); o padrão `'end'` fica depois de Atualizar. **`active: true`** marca o botão como ligado (`.dk-toolbar-btn--active`, verde claro + `aria-pressed`). O `data-index` é sempre o índice no array inteiro.
+- **`extraButtons[].position`** (desde 0.1.3): `'start'` põe o botão no início da faixa, antes do alternar (é o lugar do botão de filtros); o padrão `'end'` fica depois de Atualizar; `'right'` (desde 0.2.1) põe o botão no grupo da direita, antes da engrenagem — lugar das ações do registro aberto (aprovar, recusar, cancelar). **`active: true`** marca o botão como ligado (`.dk-toolbar-btn--active`, verde claro + `aria-pressed`). O `data-index` é sempre o índice no array inteiro.
 - **Ao contrário do GridToolbar, os botões aparecem mesmo sem callback.** A visibilidade vem do estado (`hasForm`, `hideAdd`...), não de `actions`; botão sem ação em `actions` simplesmente não faz nada.
 - `readOnly` não esconde tudo, por contrato: Atualizar continua, e engrenagem e menu "Ações" dependem só das próprias opções. Para esconder a engrenagem use `hideConfig: true`; se algum item do menu edita dados, tire-o de `menuItems` quando `readOnly`.
 - `next` fica habilitado no último registro real (`currentIndex === total - 1`), levando ao "registro novo em branco" (`currentIndex === total`). Trate esse índice na tela.

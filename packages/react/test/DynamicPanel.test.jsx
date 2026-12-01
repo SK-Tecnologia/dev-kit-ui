@@ -41,7 +41,7 @@ describe('DynamicPanel', () => {
         const onLookupOpen = vi.fn();
         render(<DynamicPanel layout={LAYOUT} lookupFields={['equip']} onLookupOpen={onLookupOpen} />);
         fireEvent.click(document.querySelector('[data-lookup="equip"]'));
-        expect(onLookupOpen).toHaveBeenCalledWith('equip');
+        expect(onLookupOpen).toHaveBeenCalledWith('equip', {});
     });
 
     test("mode 'sections' mostra as abas juntas", () => {

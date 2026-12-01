@@ -74,6 +74,9 @@ function Filtros({recarregar}) {
 | `onApply` | `(values) => void` | — | Ver Eventos. |
 | `footerButtons` | `{label, icon?, onClick?}[]` | `[]` | Botões fixos no rodapé; `icon` é nome do registry (`iconSvg`). |
 | `searchModal` | `{open, renderData}` | — | Instância (tipicamente `SearchModal`) compartilhada; **obrigatória** para campos `lookup` funcionarem. |
+| `autocomplete` | `boolean` | `true` | `false` desliga o autocomplete de todos os lookups. |
+| `searchStore` | `{get, set}` | localStorage | Onde a lupa em cartões guarda os campos escolhidos. |
+| `suggestOptions` | `Object` | — | Repasse ao [LookupSuggest](lookup-suggest.md) (`minChars`, `debounceMs`, `limit`...). |
 | `defaultOpenSection` | `number` | `0` | Índice da seção aberta. Lido **só no construtor**. |
 | `texts` | `FilterPanelTexts` | `FilterPanel.DEFAULT_TEXTS` | Textos exibidos (mesclados). |
 
@@ -88,9 +91,11 @@ Seção: `title` (`string`) e `fields` (`FilterPanelField[]`).
 | `type` | `'text' \| 'number' \| 'list' \| 'date' \| 'period' \| 'lookup'` | `'text'` | `period` gera **dois** campos: `<field>Start` e `<field>End`. `lookup` gera `<field>` (código) e `<field>Description`. |
 | `options` | `{value, label?}[]` | `[]` | Para `list`. A primeira opção é sempre "Todos" (`value=""`). `label` ausente mostra o `value`. |
 | `required` | `boolean` | `false` | Só marca o rótulo com `*`; **não valida**. |
-| `search` | `(term) => Item[] \| {items: Item[]} \| Promise` | — | Obrigatório em `lookup`. `Item = {code, description, hiddenId?}`. |
+| `search` | `(term, ctx?) => Item[] \| {items: Item[]} \| Promise` | — | Obrigatório em `lookup`. `Item = {code, description, hiddenId?}`. Também alimenta o autocomplete da descrição (aí `ctx = {limit, isCurrent}`). |
+| `autocomplete` | `boolean` | `true` | `false` mantém a descrição só leitura (sem sugestões). |
+| `searchFields` / `loadSearchFields` / `searchStoreKey` / `maxSearchFields` | | — | Lupa em cartões ([SearchModal](search-modal.md)): campos da tabela vinculada, chave da escolha (padrão `'search:<field>'`) e limite (8). A `search` recebe `{fields}` como 2º argumento. |
 
-`FilterPanelTexts` (padrões): `apply` 'Aplicar', `all` 'Todos', `periodStart` 'Dt. Inicial', `periodEnd` 'Dt. Final', `search` 'Pesquisar', `searchTitle` 'Pesquisa' (título do modal vira "Pesquisa: <label>"), `codePlaceholder` 'Cód.', `descriptionPlaceholder` '(todos)', `datePlaceholder` 'dd/mm/aaaa', `openCalendar` 'Abrir calendário'.
+`FilterPanelTexts` (padrões): `apply` 'Aplicar', `all` 'Todos', `periodStart` 'Dt. Inicial', `periodEnd` 'Dt. Final', `search` 'Pesquisar', `searchTitle` 'Pesquisa' (título do modal vira "Pesquisa: <label>"), `codePlaceholder` 'Cód.', `descriptionPlaceholder` '(todos)', `typeToSearch` 'Digite para pesquisar...', `clear` 'Limpar', `datePlaceholder` 'dd/mm/aaaa', `openCalendar` 'Abrir calendário'.
 
 ## Métodos
 | Método | Retorno | Descrição |
@@ -106,7 +111,7 @@ Seção: `title` (`string`) e `fields` (`FilterPanelField[]`).
 | --- | --- | --- |
 | `onApply` | `values: Object<string, string>` | Só no clique em "Aplicar" (digitar não dispara). |
 | `footerButtons[i].onClick` | — | Clique no botão de rodapé. |
-| `field.search` | `term: string` | Ao abrir a lupa (`''`) e a cada busca no modal (debounce de 300ms). |
+| `field.search` | `term: string, ctx?` | Ao abrir a lupa (`''`, ou o código digitado sem registro), a cada busca no modal (debounce de 300ms), a cada termo do autocomplete (com `ctx`) e ao resolver um código digitado. |
 
 ## React
 - Props = opções; `sections`, `footerButtons`, `searchModal`, `texts` redesenham quando mudam (o digitado é preservado); `onApply` é estável.
@@ -130,5 +135,6 @@ Seção: `title` (`string`) e `fields` (`FilterPanelField[]`).
 - Chaves derivadas: `period` → `<field>Start`/`<field>End`; `lookup` → `<field>Description` (é o que o `onSelect` do modal grava).
 - O código do lookup é editável à mão; digitar um código não busca nem atualiza a descrição.
 - Lookup sem `searchModal` ou sem `field.search` não faz nada ao clicar na lupa (sem erro).
+- Lookup com `search` tem **autocomplete** ([LookupSuggest](lookup-suggest.md)): a descrição é editável, sugere enquanto digita e o botão × limpa. O texto digitado não é valor: `getValues()` devolve a descrição escolhida, e sair com texto solto restaura a escolhida. Código digitado sem registro único é limpo e a lupa abre filtrada por ele.
 - Toda ação interna redesenha o painel por `innerHTML` (abrir/fechar seção, `clear()`, escolher no lookup, re-mount). Os campos de data são religados ao DatePicker a cada redesenho (idempotente por elemento), mas o foco e a digitação em curso num input recriado se perdem.
 - No React, passar `sections` como literal inline remonta o painel a cada render do pai (redesenho completo a cada render); memorize.

@@ -66,6 +66,11 @@
     color: var(--dk-text-faint);
 }
 
+.dk-linked-tabs-tab-icon .dk-icon {
+    width: 18px;
+    height: 18px;
+}
+
 .dk-linked-tabs-tab--active .dk-linked-tabs-tab-icon {
     color: var(--dk-brand);
 }
@@ -133,6 +138,12 @@
     border-bottom: 0;
 }
 
+/* A faixa de acoes da aba ja tem a linha de baixo: o cabecalho da grade logo
+   abaixo nao desenha a dele no topo (senao ficam duas linhas). */
+.dk-linked-tabs-body .dk-data-grid-th {
+    box-shadow: none;
+}
+
 .dk-linked-tabs-body > .dk-linked-tabs-state {
     margin: 14px;
 }
@@ -148,7 +159,7 @@
 .dk-linked-tabs-card {
     background: var(--dk-surface);
     border: 1px solid var(--dk-border-soft);
-    border-radius: var(--dk-radius-lg);
+    border-radius: var(--dk-radius-card);
     box-shadow: var(--dk-shadow-soft);
     overflow: hidden;
 }
@@ -157,8 +168,8 @@
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 12px 16px;
+    gap: 12px;
+    padding: 18px 28px;
     background: transparent;
     border: 0;
     border-bottom: 1px solid var(--dk-border-soft);
@@ -186,6 +197,11 @@
     color: var(--dk-brand);
 }
 
+.dk-linked-tabs-card-icon .dk-icon {
+    width: 22px;
+    height: 22px;
+}
+
 .dk-linked-tabs-card-titles {
     flex: 1;
     min-width: 0;
@@ -193,17 +209,23 @@
     flex-direction: column;
 }
 
+/* Mesmo cabecalho das secoes do formulario (DynamicPanel) e dos cartoes da
+   Arvore de Ativos: icone ao lado do titulo, subtitulo embaixo. */
 .dk-linked-tabs-card-title {
     display: inline-flex;
     align-items: center;
+    gap: 8px;
     font-family: var(--dk-font-display);
-    font-weight: 600;
-    font-size: 0.9375rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    color: var(--dk-brand-dark);
 }
 
 .dk-linked-tabs-card-subtitle {
+    margin-top: 4px;
     font-size: 0.75rem;
-    color: var(--dk-text-muted);
+    color: var(--dk-text-faint);
 }
 
 .dk-linked-tabs-card-chevron {
@@ -214,6 +236,20 @@
 
 .dk-linked-tabs-card--collapsed .dk-linked-tabs-card-chevron {
     transform: rotate(-90deg);
+}
+
+/* --- moldura (`card` no modo tabs) ------------------------------------ */
+
+/* A barra de abas vira o corpo do cartao: sem a borda/sombra propria. */
+.dk-linked-tabs-frame .dk-linked-tabs--tabs,
+.dk-linked-tabs-frame .dk-linked-tabs--empty {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.dk-linked-tabs-frame-body[hidden] {
+    display: none;
 }
 
 /* --- estados ----------------------------------------------------------- */

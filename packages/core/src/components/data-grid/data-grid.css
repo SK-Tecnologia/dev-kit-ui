@@ -43,6 +43,9 @@ body.dk-data-grid-resizing {
     vertical-align: middle;
     background: var(--dk-bg);
     border-bottom: 1px solid var(--dk-border);
+    /* Linha no topo do cabecalho: sombra interna, porque a borda de uma th
+       sticky com border-collapse some ao rolar. */
+    box-shadow: inset 0 1px 0 var(--dk-border);
     font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -250,15 +253,27 @@ body.dk-data-grid-resizing .dk-data-grid-resize::after {
     transition: background-color 0.1s ease;
 }
 
+/* Zebrado leve: so as linhas de dados (a filler e o "vazio" nao entram). */
+.dk-data-grid-tr:nth-child(even) {
+    background: var(--dk-row-stripe);
+}
+
 .dk-data-grid-tr:hover {
-    background: var(--dk-bg);
+    background: var(--dk-row-hover);
 }
 
-.dk-data-grid-tr--selected {
-    background: var(--dk-brand-light);
+/* Marcada no checkbox (multiSelect): fundo verde suave + barra na esquerda. */
+.dk-data-grid-tr.dk-data-grid-tr--checked {
+    background: var(--dk-row-checked);
 }
 
-.dk-data-grid-tr--selected:hover {
+.dk-data-grid-tr--checked > td:first-child {
+    box-shadow: inset 3px 0 0 0 var(--dk-brand);
+}
+
+/* Linha ativa (clique) vence zebra, hover e marcacao. */
+.dk-data-grid-tr.dk-data-grid-tr--selected,
+.dk-data-grid-tr.dk-data-grid-tr--selected:hover {
     background: var(--dk-brand-light);
 }
 
@@ -376,6 +391,13 @@ body.dk-data-grid-resizing .dk-data-grid-resize::after {
     z-index: 1;
 }
 
+/* Com totais a tabela ocupa a altura do container (quando ele tem altura
+   definida) e a linha filler absorve a sobra (mesmo mecanismo do modo
+   simples, mais abaixo): o rodape fica sempre na base da area. */
+.dk-data-grid--totals {
+    height: 100%;
+}
+
 .dk-data-grid-td--total {
     padding: 9px 10px;
     border-top: 2px solid var(--dk-border);
@@ -414,7 +436,11 @@ body.dk-data-grid-resizing .dk-data-grid-resize::after {
 .dk-data-grid--plain thead,
 .dk-data-grid--plain tfoot,
 .dk-data-grid--plain .dk-data-grid-tr,
-.dk-data-grid--plain .dk-data-grid-empty {
+.dk-data-grid--plain .dk-data-grid-empty,
+.dk-data-grid--totals thead,
+.dk-data-grid--totals tfoot,
+.dk-data-grid--totals .dk-data-grid-tr,
+.dk-data-grid--totals .dk-data-grid-empty {
     height: 0;
 }
 

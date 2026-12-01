@@ -2,7 +2,7 @@ import {forwardRef} from 'react';
 import {FilterPanel as FilterPanelCore} from '@sk-tecnologia/dev-kit-ui';
 import {useWrapper} from './internal/useWrapper.js';
 
-const DADOS = ['sections', 'footerButtons', 'searchModal', 'texts'];
+const DADOS = ['sections', 'footerButtons', 'searchModal', 'texts', 'autocomplete', 'suggestOptions', 'searchStore'];
 const CALLBACKS = ['onApply'];
 
 /**

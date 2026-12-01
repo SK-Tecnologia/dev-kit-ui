@@ -288,7 +288,8 @@ export class FieldLayoutEditor {
         this._teardown();
         this._resetState();
         this.options = options || {};
-        this._mode = this.options.fieldScope === 'perTab' ? 'perTab' : 'shared';
+        this._mode = this.options.fieldScope === 'perTab' || this.options.fieldScope === 'mixed'
+            ? this.options.fieldScope : 'shared';
         this._texts = Object.assign({}, DEFAULT_TEXTS, this.options.texts || {});
         this._buildShell();
         this._load();
@@ -454,12 +455,37 @@ export class FieldLayoutEditor {
         return tabId + '\u0000' + field;
     }
 
-    /** Ocultos exibidos no painel lateral: de todas as abas ('shared') ou so da ativa ('perTab'). */
+    /**
+     * A aba divide os campos com as outras? 'shared': todas; 'perTab': nenhuma;
+     * 'mixed': so as abas com `sharedFields: true` (ex.: secoes do formulario),
+     * as demais tem os proprios campos (ex.: abas de vinculo).
+     */
+    _shared(tab) {
+        if (!tab) {
+            return false;
+        }
+        return this._mode === 'shared' || (this._mode === 'mixed' && tab.sharedFields === true);
+    }
+
+    /** Campo pode ir da aba `a` para a aba `b`? (mesma aba, ou as duas compartilham campos) */
+    _canTransfer(a, b) {
+        return !!a && !!b && (a === b || (this._shared(a) && this._shared(b)));
+    }
+
+    /** Abas que trocam campos com `tab` (ela inclusa), so as que tem campos. */
+    _scopeTabs(tab) {
+        if (!tab || !tab.hasFields) {
+            return [];
+        }
+        return this._shared(tab) ? this._tabs.filter((t) => t.hasFields && this._shared(t)) : [tab];
+    }
+
+    /** Ocultos exibidos no painel lateral: das abas que compartilham campos com a ativa ('shared'), ou so da ativa ('perTab'). */
     _available() {
         const termo = normalizarBusca(this._search);
         const abas = this._mode === 'shared'
             ? this._tabs.filter((t) => t.hasFields)
-            : [this._activeTab()].filter((t) => t && t.hasFields);
+            : this._scopeTabs(this._activeTab());
         const itens = [];
         abas.forEach((tab) => {
             tab.fields.forEach((f) => {
@@ -476,11 +502,11 @@ export class FieldLayoutEditor {
         return lista
             .map((p) => (typeof p === 'string' ? {key: p} : p))
             .filter((p) => p && p.key)
-            .filter((p) => p.key !== 'tab' || this._mode === 'shared');
+            .filter((p) => p.key !== 'tab' || this._shared(this._activeTab()));
     }
 
     _tabProperties() {
-        const padrao = this._mode === 'perTab' ? ['visible', 'icon'] : [];
+        const padrao = this._mode === 'shared' ? [] : ['visible', 'icon'];
         const lista = Array.isArray(this.options.tabProperties) ? this.options.tabProperties : padrao;
         return lista.filter((p) => p === 'visible' || (p === 'icon' && this._tabIcons().length)
             || (p && typeof p === 'object' && p.key));
@@ -513,7 +539,7 @@ export class FieldLayoutEditor {
         }
         delete this._picked[this._pickKey(origem.id, campo.field)];
         if (origem !== destino) {
-            if (this._mode !== 'shared') {
+            if (!this._canTransfer(origem, destino)) {
                 return false;
             }
             origem.fields.splice(origem.fields.indexOf(campo), 1);
@@ -596,7 +622,7 @@ export class FieldLayoutEditor {
         const origem = this._tab(tabId);
         const destino = this._tab(targetTabId);
         const campo = this._field(origem, key);
-        if (this._mode !== 'shared' || !campo || !destino || origem === destino || !destino.hasFields) {
+        if (!campo || !destino || origem === destino || !destino.hasFields || !this._canTransfer(origem, destino)) {
             return false;
         }
         origem.fields.splice(origem.fields.indexOf(campo), 1);
@@ -675,8 +701,15 @@ export class FieldLayoutEditor {
             return true;
         }
         const restantes = this._tabs.filter((t) => t !== tab);
-        if (this._mode === 'shared' && tab.fields.length) {
-            const destino = restantes.find((t) => t.hasFields) || restantes[0];
+        if (this._shared(tab) && tab.fields.length) {
+            const destino = this._mode === 'shared'
+                ? restantes.find((t) => t.hasFields) || restantes[0]
+                : restantes.find((t) => t.hasFields && this._shared(t));
+            if (!destino) {
+                // 'mixed': a ultima aba que compartilha campos nao some (os campos iriam junto).
+                this._error = this._texts.minOneTab;
+                return true;
+            }
             tab.fields.forEach((f) => {
                 f.visible = false;
                 destino.fields.push(f);
@@ -994,7 +1027,7 @@ export class FieldLayoutEditor {
                 '<button type="button" class="' + P + '-chip ' + this._chipClass(f) + '" data-action="select-field" '
                     + 'aria-pressed="' + sel + '" data-dk-tooltip="' + escapeAttr(t.fieldSelect) + '">' +
                     '<span class="' + P + '-chip-label">' + escapeHtml(f.label || f.field) + '</span>' +
-                    (this._mode === 'shared'
+                    (this._shared(tab) && this._mode === 'shared'
                         ? '<span class="' + P + '-chip-meta">' + escapeHtml(tab.title) + '</span>'
                         : '') +
                 '</button>' +
@@ -1012,7 +1045,7 @@ export class FieldLayoutEditor {
         const ativa = this._activeTab();
         const itens = this._loading || this._loadError ? [] : this._available();
         if (!itens.length) {
-            const msg = this._mode === 'perTab' && ativa && !ativa.hasFields ? t.noFieldsTab : t.emptyAvailable;
+            const msg = this._mode !== 'shared' && ativa && !ativa.hasFields ? t.noFieldsTab : t.emptyAvailable;
             el.innerHTML = '<p class="' + P + '-empty">' + escapeHtml(msg) + '</p>';
         } else {
             el.innerHTML = itens.map(({tab, field: f}) => {
@@ -1022,7 +1055,7 @@ export class FieldLayoutEditor {
                     + 'data-tab="' + escapeAttr(tab.id) + '" data-field="' + escapeAttr(f.field) + '" '
                     + 'data-drag="field" draggable="true" aria-pressed="' + marcado + '">'
                     + '<span class="' + P + '-chip-label">' + escapeHtml(f.label || f.field) + '</span>'
-                    + (this._mode === 'shared'
+                    + (this._shared(tab) && this._scopeTabs(tab).length > 1
                         ? '<span class="' + P + '-chip-meta">' + escapeHtml(tab.title) + '</span>'
                         : '')
                     + '</button>';
@@ -1081,10 +1114,11 @@ export class FieldLayoutEditor {
         case 'group':
             return this._row(prop.label || t.propGroup, input('group', campo.group, prop.placeholder || t.propGroupPlaceholder));
         case 'tab': {
-            if (this._tabs.filter((x) => x.hasFields).length < 2) {
+            const destinos = this._scopeTabs(this._activeTab());
+            if (destinos.length < 2) {
                 return '';
             }
-            const opcoes = this._tabs.filter((x) => x.hasFields).map((x) => '<option value="' + escapeAttr(x.id) + '"'
+            const opcoes = destinos.map((x) => '<option value="' + escapeAttr(x.id) + '"'
                 + (x.id === this._activeTabId ? ' selected' : '') + '>' + escapeHtml(x.title) + '</option>').join('');
             return this._row(prop.label || t.propTab, '<select class="dk-form-input" data-prop="tab">' + opcoes + '</select>');
         }
@@ -1173,7 +1207,7 @@ export class FieldLayoutEditor {
             corpo = '<p class="' + P + '-dialog-message">'
                 + escapeHtml(t.removeTabConfirm.replace('{title}', d.title || d.tabId)) + '</p>'
                 + '<p class="' + P + '-dialog-detail">'
-                + escapeHtml(this._mode === 'shared' ? t.removeTabConfirmShared : t.removeTabConfirmPerTab) + '</p>';
+                + escapeHtml(this._shared(this._tab(d.tabId)) ? t.removeTabConfirmShared : t.removeTabConfirmPerTab) + '</p>';
         } else if (d.step === 'keyField') {
             const opcoes = d.fields.map((f) => '<option value="' + escapeAttr(f.field) + '"'
                 + (f.field === d.keyField ? ' selected' : '') + '>' + escapeHtml(f.field)
@@ -1794,7 +1828,7 @@ export class FieldLayoutEditor {
             if (chip.getAttribute('data-tab') === payload.tab && chip.getAttribute('data-field') === payload.field) {
                 return null;
             }
-            if (this._mode === 'perTab' && chip.getAttribute('data-tab') !== payload.tab) {
+            if (!this._canTransfer(this._tab(payload.tab), this._tab(chip.getAttribute('data-tab')))) {
                 return null;
             }
             return {
@@ -1806,7 +1840,7 @@ export class FieldLayoutEditor {
         const canvas = alvo.closest('[data-drop="canvas"]');
         if (tabEl || canvas) {
             const tab = tabEl ? this._tab(tabEl.getAttribute('data-tab')) : this._activeTab();
-            if (!tab || !tab.hasFields || (this._mode === 'perTab' && tab.id !== payload.tab)) {
+            if (!tab || !tab.hasFields || !this._canTransfer(this._tab(payload.tab), tab)) {
                 return null;
             }
             if (tab.id === payload.tab && origem.visible) {

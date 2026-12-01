@@ -4,9 +4,21 @@ import {useWrapper} from './internal/useWrapper.js';
 
 const DADOS = [
     'groups', 'data', 'lookupFields', 'descriptionField', 'placeholders', 'idPrefix', 'emptyText', 'texts',
-    'booleanValues'
+    'booleanValues', 'autocomplete', 'resolveCode', 'suggestOptions'
 ];
-const CALLBACKS = ['onFieldChange', 'onLookupOpen'];
+const CALLBACKS = ['onFieldChange', 'onLookupOpen', 'onLookupError', 'lookupSearch'];
+
+/**
+ * `lookupSearch` vira callback estável: na forma objeto `{[field]: fn}`, é
+ * convertida numa função que lê o objeto do último render.
+ */
+function comLookupSearch(props) {
+    const ls = props.lookupSearch;
+    if (ls && typeof ls === 'object') {
+        return {...props, lookupSearch: (field) => ls[field] || null};
+    }
+    return props;
+}
 
 /**
  * Grupos de campos montados a partir de configuração: texto, lookup com
@@ -26,7 +38,7 @@ const CALLBACKS = ['onFieldChange', 'onLookupOpen'];
 export const DynamicFields = forwardRef(function DynamicFields(props, ref) {
     const containerRef = useWrapper({
         criar: () => new DynamicFieldsCore({}),
-        props,
+        props: comLookupSearch(props),
         dados: DADOS,
         callbacks: CALLBACKS,
         ref,

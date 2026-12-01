@@ -18,10 +18,17 @@
 
 .dk-toolbar-menu {
     position: absolute;
-    top: 48px;
+    top: calc(100% + 6px);
     right: 0;
     z-index: var(--dk-z-dropdown);
-    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 280px;
+    /* Listas longas (ex.: as 17 acoes da OS) nao saem da tela: rolam por dentro. */
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 6px;
     border: 1px solid var(--dk-border-soft);
     border-radius: var(--dk-radius);
@@ -38,7 +45,7 @@
     background: none;
     text-align: left;
     font-family: inherit;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     color: var(--dk-text-muted);
     cursor: pointer;
@@ -47,6 +54,49 @@
 .dk-toolbar-menu-item:hover {
     background: var(--dk-brand-light);
     color: var(--dk-brand);
+}
+
+.dk-toolbar-menu-item--icon {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dk-toolbar-menu-item--icon svg,
+.dk-toolbar-menu-item-icon {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+}
+
+.dk-toolbar-menu-item:disabled,
+.dk-toolbar-menu-item:disabled:hover {
+    cursor: not-allowed;
+    background: none;
+    color: var(--dk-text-disabled);
+}
+
+.dk-toolbar-menu-item:disabled svg {
+    opacity: 0.5;
+}
+
+/* Botao que abre o menu de acoes: icone + seta para baixo, mais largo que os
+   demais (o raio, sem seta, continua do tamanho padrao). */
+.dk-toolbar-btn--menu {
+    width: auto;
+    min-width: 52px;
+    padding: 0 10px;
+    gap: 8px;
+}
+
+.dk-toolbar-menu-caret {
+    display: inline-flex;
+    color: var(--dk-brand-dark);
+}
+
+.dk-toolbar-btn .dk-toolbar-menu-caret svg {
+    width: 14px;
+    height: 14px;
 }
 
 .dk-toolbar-menu-empty {

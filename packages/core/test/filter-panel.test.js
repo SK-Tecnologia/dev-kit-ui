@@ -156,7 +156,17 @@ describe('FilterPanel', () => {
             expect(host.querySelector('[data-lookup="tecnico"]')).toBeTruthy();
             expect(campo('tecnico')).toBeTruthy();
             expect(campo('tecnicoDescription')).toBeTruthy();
+            // com search, a descrição é editável (autocomplete)
+            expect(campo('tecnicoDescription').readOnly).toBe(false);
+            expect(campo('tecnicoDescription').hasAttribute('data-lookup-suggest')).toBe(true);
+        });
+
+        it('autocomplete: false mantém a descrição só leitura', () => {
+            montar({autocomplete: false, sections: [{title: 's', fields: [
+                {field: 'tecnico', label: 'Técnico', type: 'lookup', search: () => Promise.resolve([])}
+            ]}]});
             expect(campo('tecnicoDescription').readOnly).toBe(true);
+            expect(host.querySelector('[data-lookup-clear]')).toBeNull();
         });
     });
 

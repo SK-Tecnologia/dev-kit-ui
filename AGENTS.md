@@ -57,7 +57,7 @@ Backend Sankhya: os adaptadores do formato do ERP ficam em `@sk-tecnologia/dev-k
 | --- | --- | --- |
 | Desenha num container | `const c = new X(options); c.mount(el); ...; c.destroy()` | DataGrid, Tree, FilterPanel, Pagination, LinkedTabs, CrudScreen |
 | Modal/popover no `body` | `const m = new X(); m.open(options); m.close(); m.isOpen(); m.destroy()` | SearchModal, ColumnFilter, GridColumnConfig, FieldLayoutEditor, ColorPicker |
-| Controller sem UI | `new X(options)` + métodos + `connect(componente)` | TreeDragDrop, PlanningTimelineDragDrop |
+| Controller sem UI | `new X(options)` + métodos + `connect(componente)` | TreeDragDrop, PlanningTimelineDragDrop, LookupSuggest (`connect(input)`) |
 | Objeto global | métodos estáticos | `Toast.success(title, msg)`, `Tooltip.init()` |
 
 - **Sem binding reativo.** Para refletir dados novos: altere `c.options` e chame `c.mount(el)` de novo. `mount` é idempotente (não duplica listener).
@@ -69,13 +69,14 @@ Backend Sankhya: os adaptadores do formato do ERP ficam em `@sk-tecnologia/dev-k
 
 - Props = opções do core, com os mesmos nomes. Callbacks podem ser arrow inline: o wrapper as estabiliza e só redesenha quando uma prop de **dados** muda.
 - O `ref` de um componente expõe `instance` (a instância do core) e os métodos úteis (`getValues`, `reload`…).
-- Modais e controllers viram hooks: `useSearchModal()`, `useConfirm()`, `useTreeDragDrop(opts)`.
+- Modais e controllers viram hooks: `useSearchModal()`, `useConfirm()`, `useTreeDragDrop(opts)`, `useLookupSuggest(inputRef, opts)`.
 
 ## Armadilhas comuns
 
 - `DynamicFields`/`DynamicPanel` **mutam** o objeto `data` no lugar; trocar a referência redesenha, mutar não.
 - `FilterPanel` é não controlado (como `<form>`): leia com `getValues()` ou no `onApply`.
 - `GridToolbar` só desenha o botão cuja callback foi passada (`add`, `save`, `delete`...).
+- Lookup com `search` já tem autocomplete na descrição e resolução do código; com `searchFields`/`loadSearchFields` a lupa abre em cartões. Não monte pesquisa à mão (no Sankhya: `createLookupSource`).
 - Ícones são SVG inline do registro (`iconSvg('check')`); não há fonte de ícones. Nome inexistente devolve `''`.
 - Cores vêm de tokens `--dk-*` (`packages/core/src/styles/tokens.css`). Para tematizar, redefina os tokens; não sobrescreva cor literal.
 

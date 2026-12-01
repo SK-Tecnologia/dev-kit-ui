@@ -8,10 +8,10 @@ import {pick} from './internal.js';
 
 /**
  * Corpo do ServiceProxy `{itens:[...]}` ou array de `{cod,desc,id_oculto}` /
- * `{codigo,descricao}` -> `[{code, description, hiddenId}]` (SearchModal.items,
+ * `{codigo,descricao}` (+ `valores`) -> `[{code, description, hiddenId, values}]` (SearchModal.items,
  * `search` de FilterPanel/lookups, onSearch). Ja-traduzidos passam.
  * @param {Object[]|{itens?: Object[], items?: Object[]}|null} corpoOuLista
- * @returns {{code, description, hiddenId?}[]}
+ * @returns {{code, description, hiddenId?, values?}[]}
  */
 export function toSearchItems(corpoOuLista) {
     const lista = Array.isArray(corpoOuLista)
@@ -22,6 +22,11 @@ export function toSearchItems(corpoOuLista) {
         const oculto = pick(i, 'hiddenId', 'id_oculto', 'idOculto');
         if (oculto != null) {
             item.hiddenId = oculto;
+        }
+        // Campos extras do registro (pesquisa em cartoes da SearchModal).
+        const valores = pick(i, 'values', 'valores');
+        if (valores && typeof valores === 'object') {
+            item.values = valores;
         }
         return item;
     });

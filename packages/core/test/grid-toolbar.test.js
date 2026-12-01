@@ -98,7 +98,7 @@ describe('GridToolbar', () => {
     it('os botões de destaque e perigo recebem o modificador', () => {
         montar({add: () => {}, delete: () => {}});
 
-        expect(botao('add').className).toContain('dk-toolbar-btn--primary-dark');
+        expect(botao('add').className).toContain('dk-toolbar-btn--primary');
         expect(botao('delete').className).toContain('dk-toolbar-btn--danger');
     });
 
@@ -379,5 +379,72 @@ describe('GridToolbar', () => {
         expect(onChange).not.toHaveBeenCalled();
         expect(add).not.toHaveBeenCalled();
         expect(() => t.destroy()).not.toThrow();
+    });
+});
+
+describe('GridToolbar - menu "Botões adicionais"', () => {
+    it('raio com os botões da tabela e clique próprio', () => {
+        const el = document.createElement('div');
+        document.body.appendChild(el);
+        const onButtonsItemClick = vi.fn();
+        const t = new GridToolbar({toggleButtonsMenu: () => {}, buttonsItems: [{id: 'B', label: 'Botão'}],
+            buttonsMenuOpen: true, onButtonsItemClick});
+        t.mount(el);
+        expect(el.querySelector('[data-action="toggleButtonsMenu"]')).not.toBe(null);
+        el.querySelector('[data-buttons-item="B"]').click();
+        expect(onButtonsItemClick).toHaveBeenCalledWith(expect.objectContaining({id: 'B'}));
+        t.options = {};
+        t.mount(el);
+        expect(el.querySelector('[data-action="toggleButtonsMenu"]')).toBe(null);
+    });
+
+    describe('tableButtons (menu de botões adicionais gerido pela barra)', () => {
+        it('carrega os itens na primeira abertura e executa com as linhas de getRows', async () => {
+            vi.useRealTimers();
+            const load = vi.fn(() => Promise.resolve([{id: 'B1', label: 'Recalcular'}, {id: 'B2', label: 'Lançar', disabled: true}]));
+            const onClick = vi.fn();
+            montar({tableButtons: {load, onClick, getRows: () => [{CODMAP: 'A1'}, null]}});
+
+            expect(botao('toggleButtonsMenu')).not.toBe(null);
+            botao('toggleButtonsMenu').click();
+            await new Promise((r) => setTimeout(r, 0));
+            expect(load).toHaveBeenCalledTimes(1);
+            expect(host.textContent).toContain('Recalcular');
+
+            host.querySelector('[data-buttons-item="B2"]').click();
+            expect(onClick).not.toHaveBeenCalled();
+
+            host.querySelector('[data-buttons-item="B1"]').click();
+            expect(onClick).toHaveBeenCalledWith(expect.objectContaining({id: 'B1'}), {rows: [{CODMAP: 'A1'}]});
+            expect(host.querySelector('.dk-toolbar-menu--open, [data-buttons-item]')).toBe(null);
+
+            botao('toggleButtonsMenu').click();
+            await new Promise((r) => setTimeout(r, 0));
+            expect(load).toHaveBeenCalledTimes(1);
+        });
+
+        it('fecha ao clicar fora e recarrega com reloadTableButtons', async () => {
+            vi.useRealTimers();
+            const load = vi.fn(() => []);
+            const t = montar({tableButtons: {load, onClick: vi.fn()}});
+            botao('toggleButtonsMenu').click();
+            await new Promise((r) => setTimeout(r, 0));
+            expect(host.textContent).toContain('Nenhum botão cadastrado para esta tabela');
+
+            document.body.click();
+            expect(host.textContent).not.toContain('Nenhum botão cadastrado para esta tabela');
+
+            t.reloadTableButtons();
+            botao('toggleButtonsMenu').click();
+            await new Promise((r) => setTimeout(r, 0));
+            expect(load).toHaveBeenCalledTimes(2);
+        });
+
+        it('buttonsItems do host tem precedência sobre tableButtons', () => {
+            const load = vi.fn();
+            montar({buttonsItems: [{id: 'X', label: 'Do host'}], buttonsMenuOpen: true, tableButtons: {load, onClick: vi.fn()}});
+            expect(host.textContent).toContain('Do host');
+            expect(load).not.toHaveBeenCalled();
+        });
     });
 });

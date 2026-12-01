@@ -120,7 +120,17 @@ export function mergeSchemaLayout(schema, saved, opts) {
 
     let abas;
     if (temSalvo) {
-        abas = ordenar(abasSalvas.filter((t) => t && t.id != null)).map((t) => ({...t, id: String(t.id), fields: []}));
+        // Titulo/icone/etc. do esquema valem como padrao: o salvo so sobrescreve o que trouxer.
+        const esquemaPorId = new Map(abasEsquema.map((t) => [String(t.id), t]));
+        abas = ordenar(abasSalvas.filter((t) => t && t.id != null)).map((t) => {
+            const definidos = {};
+            Object.keys(t).forEach((k) => {
+                if (t[k] !== undefined && t[k] !== null && t[k] !== '') {
+                    definidos[k] = t[k];
+                }
+            });
+            return {...(esquemaPorId.get(String(t.id)) || {}), ...definidos, id: String(t.id), fields: []};
+        });
         abasEsquema.forEach((t) => {
             if (!abas.some((a) => a.id === t.id)) {
                 abas.push({...t, fields: []});
@@ -233,6 +243,80 @@ export function toLayoutOverrides(layout, opts) {
             return saida;
         })
     };
+}
+
+/**
+ * Aplica a configuracao salva das abas de vinculo (store 'linkedTabs',
+ * `{tabs}` de toLayoutOverrides) sobre as abas da tela: titulo, icone, ordem,
+ * visivel e - nas abas com `fields` - ordem/rotulo/visivel/grupo de cada
+ * campo. Aba sem configuracao salva vai para o fim, na ordem original.
+ * E' o que o CrudScreen faz em `getLinkedTabs`; exposto para telas que usam
+ * LinkedTabs direto.
+ *
+ * @param {Object[]} tabs abas da tela (LinkedTab; funcoes preservadas)
+ * @param {{tabs: Object[]}|Object[]|null=} saved
+ * @param {{includeHidden?: boolean}=} opts `includeHidden` mantem as ocultas (para o editor)
+ * @returns {Object[]} copias ordenadas
+ */
+export function mergeLinkedTabs(tabs, saved, opts) {
+    const o = opts || {};
+    const salvo = Array.isArray(saved) ? saved : (saved && Array.isArray(saved.tabs) ? saved.tabs : []);
+    const porId = new Map(salvo.map((t) => [String(t.id), t]));
+    const fim = salvo.length;
+    const abas = (tabs || []).map((t, i) => {
+        const s = porId.get(String(t.id));
+        const aba = {...t};
+        if (s) {
+            ['title', 'icon', 'order'].forEach((k) => {
+                if (s[k] != null && s[k] !== '') {
+                    aba[k] = s[k];
+                }
+            });
+            aba.visible = s.visible !== false && visivel(t.visible);
+        } else if (aba.order == null) {
+            aba.order = fim + i + 1;
+        }
+        if (Array.isArray(t.fields) && t.fields.length && typeof t.render !== 'function') {
+            const merged = mergeSchemaLayout({fields: t.fields}, s && s.fields ? [{id: 'x', fields: s.fields}] : null);
+            aba.fields = merged.tabs[0].fields;
+        }
+        return aba;
+    });
+    const ordenadas = abas.map((t, i) => ({t, i})).sort((x, y) => {
+        const ox = x.t.order == null ? Infinity : Number(x.t.order);
+        const oy = y.t.order == null ? Infinity : Number(y.t.order);
+        return ox !== oy ? ox - oy : x.i - y.i;
+    }).map((x) => x.t);
+    return o.includeHidden ? ordenadas : ordenadas.filter((t) => visivel(t.visible));
+}
+
+/**
+ * Abas de vinculo (saida de mergeLinkedTabs com `includeHidden`) no formato
+ * do FieldLayoutEditor: sem funcoes, `hasFields` nas abas com campos.
+ *
+ * @param {Object[]} tabs
+ * @returns {Object[]}
+ */
+export function toLinkedTabsEditorTabs(tabs) {
+    const semFuncoes = (obj, extra) => {
+        const c = {};
+        Object.keys(obj).forEach((k) => {
+            if (typeof obj[k] !== 'function' && (!extra || extra.indexOf(k) === -1)) {
+                c[k] = obj[k];
+            }
+        });
+        return c;
+    };
+    return (tabs || []).map((t) => ({
+        ...semFuncoes(t, ['fields', 'columns']),
+        id: String(t.id),
+        title: t.title,
+        icon: t.icon,
+        visible: visivel(t.visible),
+        removable: t.removable === true,
+        hasFields: typeof t.render !== 'function' && Array.isArray(t.fields) && t.fields.length > 0,
+        fields: (t.fields || []).map((f) => semFuncoes(f))
+    }));
 }
 
 /**

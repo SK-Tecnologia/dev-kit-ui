@@ -51,8 +51,10 @@ const HOOKS = [
     {nome: 'useTreeResizer(opts)',
         desc: 'Recebe <code>panelRef</code>/<code>handleRef</code> + ' + cods('storageKey', 'defaultWidth', 'minWidth', 'maxWidth', 'onChange')
             + '; <code>init()</code> na montagem, <code>destroy()</code> no unmount. Ver <a href="#/tree-resizer">TreeResizer</a>.'},
-    {nome: 'useSearchModal()', retorno: '{open, close, isOpen, renderData, instance}',
-        desc: 'O <a href="#/search-modal">SearchModal</a>; o DOM do modal só nasce no primeiro <code>open()</code> e sai no unmount.'},
+    {nome: 'useSearchModal()', retorno: '{open, close, isOpen, renderData, getDisplayFields, setDisplayFields, openFieldConfig, instance}',
+        desc: 'O <a href="#/search-modal">SearchModal</a> (tabela ou cartões); o DOM do modal só nasce no primeiro <code>open()</code> e sai no unmount.'},
+    {nome: 'useLookupSuggest(inputRef, opts)', retorno: 'LookupSuggest',
+        desc: 'Autocomplete ligado ao <code>&lt;input&gt;</code> do ref (<a href="#/lookup-suggest">LookupSuggest</a>); <code>search</code>/<code>onSelect</code>/<code>onError</code> podem ser inline; solto no unmount.'},
     {nome: 'useColumnFilter()', retorno: '{open, close, isOpen, instance}',
         desc: 'O popover de <a href="#/column-filter">ColumnFilter</a>, fechado automaticamente no unmount.'},
     {nome: 'useGridColumnConfig()', retorno: '{open, close, isOpen, instance}',

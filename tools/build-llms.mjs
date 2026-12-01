@@ -71,8 +71,8 @@ for (const destino of ['.', 'packages/core']) {
 const SKILL_REFS = resolve(raiz, 'claude-plugin/skills/dev-kit-ui-telas/references');
 fs.mkdirSync(resolve(SKILL_REFS, 'api'), {recursive: true});
 fs.writeFileSync(resolve(SKILL_REFS, 'GUIA-TELAS.md'), ler('docs/GUIA-TELAS.md'));
-['crud-screen', 'linked-tabs', 'field-schema', 'sankhya-adapters', 'dynamic-panel', 'dynamic-fields',
-    'field-layout-editor', 'grid-column-config', 'data-grid', 'filter-panel', 'form-toolbar']
+['crud-screen', 'linked-tabs', 'field-schema', 'sankhya-adapters', 'dynamic-panel', 'dynamic-fields', 'grid-toolbar',
+    'field-layout-editor', 'grid-column-config', 'data-grid', 'filter-panel', 'form-toolbar', 'search-modal', 'lookup-suggest']
     .forEach((nome) => fs.writeFileSync(resolve(SKILL_REFS, 'api', nome + '.md'), ler('docs/api/' + nome + '.md')));
 
 console.log('llms.txt e llms-full.txt gerados (' + apis.length + ' referencias, '

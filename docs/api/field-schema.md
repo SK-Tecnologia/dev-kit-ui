@@ -4,7 +4,7 @@
 
 **Pacote:** `@sk-tecnologia/dev-kit-ui` · **React:** reexportadas pelo pacote React · **Global (addon/CDN):** `window.DevKitUI.schema.*` (não ficam soltas em `window`)
 
-Exports: `mergeSchemaLayout`, `normalizeSchema`, `toLayoutOverrides`, `validateRequired`, `createLocalStore`, `isTruthyFlag`, `LAYOUT_FIELD_PROPERTIES`.
+Exports: `mergeSchemaLayout`, `normalizeSchema`, `toLayoutOverrides`, `validateRequired`, `createLocalStore`, `isTruthyFlag`, `LAYOUT_FIELD_PROPERTIES`, `mergeLinkedTabs`, `toLinkedTabsEditorTabs` (global: `DevKitUI.schema.*`).
 
 ## Quando usar
 - Montar um [DynamicPanel](dynamic-panel.md) com campos que vêm do dicionário de dados e um layout que o usuário edita no [FieldLayoutEditor](field-layout-editor.md).
@@ -42,6 +42,8 @@ No script clássico: `DevKitUI.schema.mergeSchemaLayout(...)`.
 | `normalizeSchema(schema)` | `{fields, tabs}` | Aceita `fields[]` ou `{fields, tabs}`; descarta campo sem `field` e repetido (vale o primeiro); ids viram texto. |
 | `toLayoutOverrides(layout, opts?)` | `{tabs}` | Reduz ao que vale persistir: aba `{id, title, icon, order, visible}` e campo `{field, label, order, visible, group, required, readOnly, defaultValue}`. `opts.keepTabKeys` / `keepFieldKeys` mantêm chaves extras. |
 | `validateRequired(fields, data)` | `{field, label}[]` | Obrigatórios vazios (`null`, `undefined`, texto em branco), ignorando ocultos e somente leitura. |
+| `mergeLinkedTabs(tabs, saved, opts?)` | `LinkedTab[]` | Aplica a preferência `'linkedTabs'` (`{tabs}` de `toLayoutOverrides`) às abas de vínculo: título, ícone, ordem, visível e, nas abas com `fields`, ordem/rótulo/visível/grupo dos campos (campo fora do salvo fica oculto). Funções (`load`, `save`...) preservadas; aba sem configuração vai para o fim. `opts.includeHidden` mantém as ocultas (para o editor). É o `getLinkedTabs` do CrudScreen, para telas que usam LinkedTabs direto. |
+| `toLinkedTabsEditorTabs(tabs)` | `Object[]` | Abas (saída de `mergeLinkedTabs` com `includeHidden`) no formato do FieldLayoutEditor: sem funções, `hasFields` nas abas com campos. Para montar a "Configuração do cadastro" (`fieldScope: 'mixed'`) fora do CrudScreen. |
 | `createLocalStore(namespace)` | `{get, set, remove}` | localStorage em `dk-<namespace>:<chave>`, JSON, métodos async. Falha de storage nunca lança (`get` → `null`). |
 | `isTruthyFlag(value)` | `boolean` | `true`, `'S'`, `'Y'`, `1`, `'1'`, `'true'`. |
 | `LAYOUT_FIELD_PROPERTIES` | `string[]` | `['label', 'order', 'visible', 'group', 'defaultValue']`: o que o layout sobrescreve. |

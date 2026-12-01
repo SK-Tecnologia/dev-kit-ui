@@ -93,6 +93,21 @@
     overflow: auto;
 }
 
+/* Modo listagem: cabecalho, faixa de acoes e paginacao ficam fixos e so a
+   grade rola (vertical e horizontal), com o cabecalho da grade grudado no
+   topo. O card e a lista ocupam a sobra da altura em vez de crescer com as
+   linhas - antes quem rolava era a .dk-crud-screen-main inteira. O min-height
+   garante uma area util quando o host e baixo (ai a main volta a rolar). */
+.dk-crud-screen[data-mode="list"] .dk-crud-screen-card {
+    flex: 1 1 0;
+    min-height: 260px;
+}
+
+.dk-crud-screen[data-mode="list"] .dk-crud-screen-list {
+    flex: 1 1 0;
+    min-height: 160px;
+}
+
 .dk-crud-screen-list[hidden],
 .dk-crud-screen-form[hidden],
 .dk-crud-screen-pagination[hidden],
@@ -134,6 +149,12 @@
 .dk-crud-screen-list {
     margin: 0 -12px -12px;
     border-radius: 0 0 var(--dk-radius-lg) var(--dk-radius-lg);
+}
+
+/* Listagem principal: linhas um pouco mais altas que o padrao da grade. */
+.dk-crud-screen-list .dk-data-grid-td {
+    padding-top: 10px;
+    padding-bottom: 10px;
 }
 
 .dk-crud-screen-list .dk-data-grid thead tr > th:first-child {

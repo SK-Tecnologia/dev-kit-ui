@@ -228,6 +228,14 @@ describe('DataGrid', () => {
             expect(onSelectionChange).toHaveBeenCalledWith(['99']);
         });
 
+        it('marca a linha com dk-data-grid-tr--checked quando o checkbox está marcado', () => {
+            montar({multiSelect: true, selectedRowKeys: [2]});
+
+            const marcadas = [...host.querySelectorAll('.dk-data-grid-tr--checked')]
+                .map((tr) => tr.getAttribute('data-row'));
+            expect(marcadas).toEqual(['2']);
+        });
+
         it('o checkbox do cabeçalho fica indeterminado em seleção parcial', () => {
             montar({multiSelect: true, selectedRowKeys: ['1']});
 
@@ -1023,5 +1031,13 @@ describe('seleção sem redesenhar (regressão do duplo clique)', () => {
         expect(onRowSelect).toHaveBeenNthCalledWith(2, null);
         expect(onRowOpen).toHaveBeenCalledWith(LINHAS[2]);
         expect(trs()[2]).toBe(tr);
+    });
+
+    it('com totais, a linha de preenchimento mantém o rodapé na base', () => {
+        const g = new DataGrid({columns: [{field: 'v', label: 'V'}], rows: [{id: 1, v: 2}], totals: {v: 'T'}});
+        g.mount(host);
+        expect(host.querySelector('table').classList.contains('dk-data-grid--totals')).toBe(true);
+        expect(host.querySelector('tbody tr:last-child').classList.contains('dk-data-grid-tr-filler')).toBe(true);
+        expect(host.querySelector('tfoot').textContent).toContain('T');
     });
 });

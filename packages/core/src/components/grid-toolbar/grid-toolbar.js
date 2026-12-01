@@ -55,7 +55,8 @@
 import './grid-toolbar.css';
 import {escapeHtml, escapeAttr} from '../../internal/dom.js';
 import {iconSvg} from '../../icons/index.js';
-import {renderMenu, menuItemFromEvent, renderToolbarButton} from '../../internal/menu.js';
+import {renderMenu, renderMenuButton, menuItemFromEvent, renderToolbarButton} from '../../internal/menu.js';
+import {sincronizarCliqueFora} from '../form-toolbar/form-toolbar.js';
 
 /**
  * Ordem e aparencia do cluster de botoes-iconSvg. A ordem veio da tela de
@@ -63,7 +64,7 @@ import {renderMenu, menuItemFromEvent, renderToolbarButton} from '../../internal
  * `extraButtons` entram depois de `config`.
  */
 const BOTOES = [
-    {action: 'add', icon: 'plus', variant: 'primary-dark'},
+    {action: 'add', icon: 'plus', variant: 'primary'},
     {action: 'print', icon: 'printer'},
     {action: 'delete', icon: 'trash-2', variant: 'danger'},
     {action: 'duplicate', icon: 'copy'},
@@ -81,6 +82,8 @@ const LABELS_PADRAO = {
     config: 'Configuração da Tela',
     menu: 'Ações',
     menuEmpty: 'Nenhuma ação cadastrada',
+    buttons: 'Botões adicionais',
+    buttonsEmpty: 'Nenhum botão cadastrado para esta tabela',
     save: 'Salvar',
     clearSearch: 'Limpar pesquisa',
     searchPlaceholder: 'Pesquisar...'
@@ -109,6 +112,17 @@ const DEBOUNCE_PADRAO_MS = 200;
  */
 
 /**
+ * @typedef {Object} GridToolbarTableButtons
+ * @property {(ctx: {rows: Object[]}) => (Object[]|Promise<Object[]>)} load itens do menu
+ *   ({id, label, icon?, disabled?, title?}); chamado na primeira abertura (de novo so
+ *   depois de `reloadTableButtons()`)
+ * @property {(item: Object, ctx: {rows: Object[]}) => void} onClick clique num item habilitado
+ * @property {() => Object[]=} getRows registros que o botao recebe (ex.: o item
+ *   selecionado). Sem isto, `ctx.rows` e vazio.
+ * @property {(message: string) => void=} onError falha do `load`
+ */
+
+/**
  * @typedef {Object} GridToolbarLabels
  * @property {string=} add
  * @property {string=} print
@@ -131,6 +145,16 @@ const DEBOUNCE_PADRAO_MS = 200;
  * @property {boolean=} menuOpen
  * @property {Array<{id: string|number, label: string}>=} menuItems
  * @property {(item: {id: string|number, label: string}) => void=} onMenuItemClick
+ * @property {Array<{id: string|number, label: string}>=} buttonsItems menu
+ *   "Botões adicionais" (raio), depois do menu de acoes: botoes adicionais da
+ *   tabela. Com o array (mesmo vazio) o botao aparece.
+ * @property {boolean=} buttonsMenuOpen
+ * @property {() => void=} toggleButtonsMenu abre/fecha o menu "Botões adicionais"
+ * @property {(item: {id: string|number, label: string}) => void=} onButtonsItemClick
+ * @property {GridToolbarTableButtons=} tableButtons menu "Botões adicionais"
+ *   gerido pela barra (mesmo contrato do CrudScreen/LinkedTabs): carrega os
+ *   itens na primeira abertura, guarda aberto/fechado e fecha ao clicar fora.
+ *   Ignorado quando `buttonsItems` e passado.
  * @property {() => void=} add
  * @property {() => void=} save
  * @property {() => void=} delete
@@ -154,6 +178,65 @@ export class GridToolbar {
         this._onClick = null;
         this._onInput = null;
         this._onKeydown = null;
+        /** Menu "Botões adicionais" gerido pela barra (`tableButtons`). */
+        this._tbOpen = false;
+        this._tbItems = null;
+    }
+
+    /** `tableButtons` em uso (sem `buttonsItems` do host). */
+    _tbGerido() {
+        const tb = this.options.tableButtons;
+        return !!(tb && !Array.isArray(this.options.buttonsItems));
+    }
+
+    _tbCtx() {
+        const tb = this.options.tableButtons || {};
+        const linhas = typeof tb.getRows === 'function' ? tb.getRows() : [];
+        return {rows: Array.isArray(linhas) ? linhas.filter(Boolean) : []};
+    }
+
+    /** Itens e estado do menu "Botões adicionais" (do host ou da propria barra). */
+    _menuBotoes() {
+        if (this._tbGerido()) {
+            return {items: this._tbItems || [], open: this._tbOpen};
+        }
+        return Array.isArray(this.options.buttonsItems)
+            ? {items: this.options.buttonsItems, open: !!this.options.buttonsMenuOpen}
+            : null;
+    }
+
+    /** Abre/fecha o menu gerido; carrega os itens (`tableButtons.load`) na primeira abertura. */
+    _alternarBotoes() {
+        const tb = this.options.tableButtons;
+        this._tbOpen = !this._tbOpen;
+        if (this._tbOpen && this._tbItems == null && tb && typeof tb.load === 'function') {
+            this._tbItems = [];
+            Promise.resolve()
+                .then(() => tb.load(this._tbCtx()))
+                .then((itens) => { this._tbItems = Array.isArray(itens) ? itens : []; }, (e) => {
+                    this._tbItems = null;
+                    if (typeof tb.onError === 'function') {
+                        tb.onError((e && e.message) || String(e));
+                    }
+                })
+                .then(() => this._redesenhar());
+        }
+        this._redesenhar();
+    }
+
+    _redesenhar() {
+        if (this._container) {
+            this.mount(this._container);
+        }
+    }
+
+    /** Descarta os itens carregados do `tableButtons`: a proxima abertura chama `load` de novo. */
+    reloadTableButtons() {
+        this._tbItems = null;
+        if (this._tbOpen) {
+            this._tbOpen = false;
+            this._alternarBotoes();
+        }
     }
 
     /** @param {HTMLElement} containerEl */
@@ -167,6 +250,12 @@ export class GridToolbar {
             this._wireEvents(containerEl);
         }
         containerEl.innerHTML = this._renderHTML();
+        if (this._tbGerido()) {
+            sincronizarCliqueFora(this, containerEl, {menuOpen: this.options.menuOpen, buttonsMenuOpen: this._tbOpen},
+                {toggleMenu: this.options.toggleMenu, toggleButtonsMenu: () => this._alternarBotoes()});
+        } else {
+            sincronizarCliqueFora(this, containerEl, this.options, this.options);
+        }
     }
 
     _temAcao(nome) {
@@ -198,6 +287,7 @@ export class GridToolbar {
                         .join('') +
                     this._renderExtras() +
                     this._renderMenu(labels) +
+                    this._renderButtonsMenu(labels) +
                     (this._temAcao('save')
                         ? '<button type="button" class="dk-toolbar-btn-text" data-action="save">'
                             + escapeHtml(labels.save) + '</button>'
@@ -246,17 +336,27 @@ export class GridToolbar {
             '</div>';
     }
 
+    _renderButtonsMenu(labels) {
+        const menu = this._menuBotoes();
+        if (!menu) {
+            return '';
+        }
+        return '' +
+            '<div class="dk-toolbar-menu-wrap">' +
+                renderMenuButton({open: menu.open, label: labels.buttons, icon: 'zap',
+                    action: 'toggleButtonsMenu', caret: false}) +
+                renderMenu({items: menu.items, open: menu.open,
+                    emptyText: labels.buttonsEmpty, attr: 'data-buttons-item'}) +
+            '</div>';
+    }
+
     _renderMenu(labels) {
         if (!this._temAcao('toggleMenu')) {
             return '';
         }
         return '' +
             '<div class="dk-toolbar-menu-wrap">' +
-                '<button type="button" class="dk-toolbar-btn" data-action="toggleMenu" '
-                    + 'data-dk-tooltip="' + escapeAttr(labels.menu) + '" aria-label="' + escapeAttr(labels.menu) + '" '
-                    + 'aria-haspopup="menu" '
-                    + 'aria-expanded="' + (this.options.menuOpen ? 'true' : 'false') + '">'
-                    + iconSvg('more-vertical') + '</button>' +
+                renderMenuButton({open: !!this.options.menuOpen, label: labels.menu}) +
                 renderMenu({items: this.options.menuItems, open: this.options.menuOpen, emptyText: labels.menuEmpty}) +
             '</div>';
     }
@@ -267,6 +367,24 @@ export class GridToolbar {
      */
     _wireEvents(containerEl) {
         this._onClick = (ev) => {
+            const menuBotoes = this._menuBotoes();
+            const botao = menuItemFromEvent(ev, menuBotoes ? menuBotoes.items : null, 'data-buttons-item');
+            if (botao) {
+                ev.stopPropagation();
+                if (this._tbGerido()) {
+                    this._tbOpen = false;
+                    this._redesenhar();
+                    const tb = this.options.tableButtons;
+                    if (typeof tb.onClick === 'function') {
+                        tb.onClick(botao, this._tbCtx());
+                    }
+                    return;
+                }
+                if (typeof this.options.onButtonsItemClick === 'function') {
+                    this.options.onButtonsItemClick(botao);
+                }
+                return;
+            }
             const itemMenu = menuItemFromEvent(ev, this.options.menuItems);
             if (itemMenu) {
                 ev.stopPropagation();
@@ -285,6 +403,10 @@ export class GridToolbar {
             const action = btn.getAttribute('data-action');
             if (action === 'clearSearch') {
                 this._clearSearch();
+                return;
+            }
+            if (action === 'toggleButtonsMenu' && this._tbGerido()) {
+                this._alternarBotoes();
                 return;
             }
             if (action === 'extra') {
@@ -346,6 +468,7 @@ export class GridToolbar {
 
     /** Solta os listeners e cancela o debounce pendente. */
     destroy() {
+        sincronizarCliqueFora(this, this._container, {}, {});
         clearTimeout(this._debounce);
         this._debounce = null;
         if (this._container) {

@@ -83,7 +83,7 @@ function Pedidos({rows}) {
 | `multiSelect` | `boolean` | `false` | Coluna de checkbox com "Selecionar todas". |
 | `selectedRowKeys` | `(string\|number)[]` | `[]` | Chaves marcadas no modo `multiSelect`. Comparadas como texto. |
 | `selectedRowKey` | `string\|number\|null` | `null` | Linha destacada (seleção simples). Comparada como texto. |
-| `totals` | `Object<string, *> \| (rows) => Object<string, *>` | — | Gera um `<tfoot>` com um valor por `field`. A função recebe as linhas **exibidas** (filtradas e ordenadas). Valores são escapados como texto. |
+| `totals` | `Object<string, *> \| (rows) => Object<string, *>` | — | Gera um `<tfoot>` com um valor por `field`. A função recebe as linhas **exibidas** (filtradas e ordenadas). Valores são escapados como texto. O rodapé fica sempre na base da área (container com altura definida): a tabela ocupa 100% da altura e uma linha vazia (`.dk-data-grid-tr-filler`) absorve a sobra. |
 | `getRowKey` | `(row) => string\|number` | `row.id` | Chave de cada linha. |
 | `rowActions` | `(row) => DataGridRowAction[]` | — | Botões de ícone no fim de cada linha (tabela abaixo). |
 | `onFilter`, `onSort`, `onConfigure`, `onCellEdit`, `onRowSelect`, `onRowOpen`, `onSelectionChange`, `onColumnReorder` | função | — | Ver [Eventos](#eventos-callbacks). |

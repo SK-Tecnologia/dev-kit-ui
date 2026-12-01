@@ -5,8 +5,16 @@ import {
 
 /* Banco em memória da demonstração -------------------------------------- */
 const CLIENTES = [
-    {code: 10, description: 'Usina Boa Vista'}, {code: 11, description: 'Laticínios Serra'},
-    {code: 12, description: 'Metalúrgica Andrade'}, {code: 13, description: 'Fazenda Santa Rita'}
+    {code: 10, description: 'Usina Boa Vista', values: {RAZAO: 'USINA BOA VISTA S/A', CGC: '12345678000190', CIDADE: 'Uberaba', UF: 'MG', ATIVO: 'S', LIMITE: 50000}},
+    {code: 11, description: 'Laticínios Serra', values: {RAZAO: 'LATICINIOS SERRA LTDA', CGC: '23456789000101', CIDADE: 'Patos de Minas', UF: 'MG', ATIVO: 'S', LIMITE: 12000}},
+    {code: 12, description: 'Metalúrgica Andrade', values: {RAZAO: 'METALURGICA ANDRADE EIRELI', CGC: '34567890000112', CIDADE: 'Contagem', UF: 'MG', ATIVO: 'N', LIMITE: 0}},
+    {code: 13, description: 'Fazenda Santa Rita', values: {RAZAO: 'ANTONIO RITA', CGC: '45678901234', CIDADE: 'Rio Verde', UF: 'GO', ATIVO: 'S', LIMITE: 8000.5}}
+];
+// Campos da "tabela vinculada" do cliente (no Sankhya viriam do dicionário pelo backend).
+const CAMPOS_CLIENTE = [
+    {field: 'RAZAO', label: 'Razão social'}, {field: 'CGC', label: 'CNPJ/CPF'},
+    {field: 'CIDADE', label: 'Cidade'}, {field: 'UF', label: 'UF'},
+    {field: 'ATIVO', label: 'Ativo', type: 'boolean'}, {field: 'LIMITE', label: 'Limite de crédito', type: 'decimal'}
 ];
 let seq = 6;
 const pedidos = [
@@ -89,7 +97,13 @@ export default {
                 rows.forEach((r) => pedidos.splice(pedidos.findIndex((x) => x.id === r.id), 1));
                 return atraso(null);
             },
-            lookups: {cliente: {search: (term) => atraso(CLIENTES.filter((c) => c.description.toLowerCase().includes(term.toLowerCase())), 150)}},
+            // `searchFields`: a lupa abre em cartões (engrenagem escolhe até 8 campos, salvos no store da tela).
+            lookups: {cliente: {
+                search: (term) => atraso(CLIENTES.filter((c) => String(c.code) === term
+                    || c.description.toLowerCase().includes(term.toLowerCase())), 150),
+                searchFields: CAMPOS_CLIENTE,
+                searchStoreKey: 'pesquisa:CLIENTE'
+            }},
             recordTitle: (r, {isNew}) => (isNew ? 'Novo pedido' : 'Pedido ' + r.id + ' · ' + (r.clienteNome || '')),
             linkedTabs: {
                 display: 'tabs',

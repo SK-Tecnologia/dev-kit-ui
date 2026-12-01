@@ -296,7 +296,7 @@ describe('DynamicFields', () => {
 
             host.querySelector('[data-lookup="CODMAP"]').click();
 
-            expect(onLookupOpen).toHaveBeenCalledWith('CODMAP');
+            expect(onLookupOpen).toHaveBeenCalledWith('CODMAP', {});
         });
 
         it('lupa desabilitada não dispara', () => {

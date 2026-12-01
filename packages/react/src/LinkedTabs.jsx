@@ -7,7 +7,7 @@ import {useWrapper} from './internal/useWrapper.js';
 // recarrega nada (o estado é preservado por `id`). Para buscar de novo, use
 // `ref.current.reload()`; para trocar de registro pai, mude `context`.
 const DADOS = [
-    'tabs', 'display', 'activeTab', 'lookups', 'readOnly', 'getRowKey', 'gridOptions', 'plainGrid', 'fieldLayout',
+    'tabs', 'display', 'activeTab', 'lookups', 'autocomplete', 'searchStore', 'readOnly', 'getRowKey', 'gridOptions', 'plainGrid', 'fieldLayout',
     'booleanValues', 'fieldTexts', 'texts', 'searchModal', 'confirmDialog', 'errorTitle', 'successTitle'
 ];
 const CALLBACKS = ['onConfigure', 'onTabChange', 'onToggle', 'onCountChange', 'onRowSelect', 'onRowOpen', 'onError', 'onSuccess'];

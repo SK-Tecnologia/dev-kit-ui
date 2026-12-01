@@ -260,18 +260,27 @@ describe('CrudScreen', () => {
             expect([...document.querySelectorAll('.dk-field-layout-editor-tab')].map((t) => t.textContent.trim())).toEqual(['Itens']);
         });
 
-        it('com formulário e abas, a engrenagem abre um menu com as duas configurações', async () => {
-            const tela = montar({linkedTabs: {tabs: [{id: 'itens', title: 'Itens', fields: [{field: 'x'}], load: () => []}]}});
+        it('com formulário e abas, a engrenagem abre um editor só com as seções e as abas', async () => {
+            const store = memStore();
+            const tela = montar({store, linkedTabs: {tabs: [{id: 'itens', title: 'Itens', fields: [{field: 'x', label: 'X'}], load: () => []}]}});
             await flush();
             await tela.openRecord(LINHAS[0]);
             await flush();
             btn('config').click();
-            const itens = [...host.querySelectorAll('.dk-crud-screen-config-menu [data-config]')];
-            expect(itens.map((i) => i.textContent)).toEqual(['Configurar formulário', 'Configurar abas']);
-            itens[1].click();
             await flush();
             expect(host.querySelector('.dk-crud-screen-config-menu')).toBeNull();
-            expect(document.querySelector('.dk-field-layout-editor')).not.toBeNull();
+            const editor = document.querySelector('.dk-field-layout-editor');
+            expect(editor.getAttribute('data-scope')).toBe('mixed');
+            expect([...document.querySelectorAll('.dk-field-layout-editor-tab')].map((t) => t.textContent.trim()))
+                .toEqual(['Dados', 'Itens']);
+            document.querySelector('.dk-field-layout-editor [data-action="save"]').click();
+            await flush();
+            expect(store.set).toHaveBeenCalledWith('form', expect.objectContaining({tabs: [expect.objectContaining({id: expect.any(String)})]}));
+            expect(store.set).toHaveBeenCalledWith('linkedTabs', {tabs: [expect.objectContaining({id: 'itens', title: 'Itens'})]});
+            const form = store.dados.form.tabs[0];
+            expect(form._dkPart).toBeUndefined();
+            expect(form.sharedFields).toBeUndefined();
+            expect(document.querySelector('.dk-field-layout-editor')).toBeNull();
         });
 
         it("configureIn: 'tabs' devolve a engrenagem para dentro das abas", async () => {
@@ -378,6 +387,43 @@ describe('CrudScreen', () => {
             await tela.store.set('grid', {columns: []});
             expect(localStorage.getItem('dk-pedidos:grid')).toBe('{"columns":[]}');
         });
+    });
+
+    it('multiSelect: o checkbox da linha fica marcado ao clicar', async () => {
+        montar({multiSelect: true});
+        await flush();
+        const caixas = () => [...host.querySelectorAll('[data-slot="list"] .dk-data-grid-td--select input')];
+        caixas()[0].click();
+        expect(caixas().map((c) => c.checked)).toEqual([true, false]);
+        caixas()[1].click();
+        expect(caixas().map((c) => c.checked)).toEqual([true, true]);
+        caixas()[0].click();
+        expect(caixas().map((c) => c.checked)).toEqual([false, true]);
+        expect(btn('delete').disabled).toBe(false);
+    });
+
+    it('pagination: false tira a paginação e carrega numa vez só', async () => {
+        const tela = montar({pagination: false});
+        await flush();
+        expect(host.querySelector('[data-slot="pagination"]').innerHTML).toBe('');
+        expect(tela.options.loadList).toHaveBeenCalledWith(expect.objectContaining({pageSize: 1000}));
+    });
+
+    it('tableButtons: raio carrega os botões uma vez e passa as linhas selecionadas', async () => {
+        const load = vi.fn(() => Promise.resolve([{id: 'B1', label: 'Recalcular'}]));
+        const onClick = vi.fn();
+        montar({multiSelect: true, tableButtons: {load, onClick}});
+        await flush();
+        host.querySelectorAll('[data-slot="list"] .dk-data-grid-td--select input')[1].click();
+        btn('toggleButtonsMenu').click();
+        await flush();
+        btn('toggleButtonsMenu').click();
+        btn('toggleButtonsMenu').click();
+        await flush();
+        expect(load).toHaveBeenCalledTimes(1);
+        host.querySelector('[data-buttons-item="B1"]').click();
+        expect(onClick).toHaveBeenCalledWith(expect.objectContaining({id: 'B1'}),
+            expect.objectContaining({rows: [expect.objectContaining({id: 2})]}));
     });
 
     it('destroy limpa o container', async () => {

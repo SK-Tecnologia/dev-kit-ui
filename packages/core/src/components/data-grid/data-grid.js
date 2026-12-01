@@ -456,9 +456,11 @@ export class DataGrid {
             ? ' style="table-layout:fixed;width:100%;min-width:' + larguraTotal + 'px"'
             : '';
 
+        const comTotais = !!this.options.totals;
         const classes = 'dk-data-grid'
             + (simples ? ' dk-data-grid--plain' : '')
-            + (redimensionavel ? ' dk-data-grid--resizable' : '');
+            + (redimensionavel ? ' dk-data-grid--resizable' : '')
+            + (comTotais ? ' dk-data-grid--totals' : '');
 
         return '' +
             '<table class="' + classes + '"' + estiloTabela + '>' +
@@ -556,7 +558,8 @@ export class DataGrid {
         // verdade - com poucos registros, uma linha ocupava a altura inteira
         // do host. As linhas de dados ganham height:0 pelo CSS; esta e a unica
         // sem esse opt-out, entao e ela quem recebe 100% da sobra.
-        const filler = this.options.plain
+        // Com totais tambem: o rodape fica na base da area, nao logo depois da ultima linha.
+        const filler = this.options.plain || this.options.totals
             ? '<tr class="dk-data-grid-tr-filler" aria-hidden="true"><td colspan="' + colspan + '"></td></tr>'
             : '';
 
@@ -565,20 +568,23 @@ export class DataGrid {
                 + escapeHtml(this.options.emptyText || 'Nenhum registro') + '</td></tr>' + filler;
         }
 
+        const marcadas = this._chavesSelecionadas();
         return linhas.map((linha) => {
             const chave = this._chaveLinha(linha);
             const chaveAttr = escapeAttr(chave);
             const selecionada = this.options.selectedRowKey != null
                 && String(this.options.selectedRowKey) === String(chave);
+            const marcada = temSelecao && marcadas.indexOf(String(chave)) !== -1;
 
-            return '<tr class="dk-data-grid-tr' + (selecionada ? ' dk-data-grid-tr--selected' : '') + '" '
+            return '<tr class="dk-data-grid-tr' + (selecionada ? ' dk-data-grid-tr--selected' : '')
+                + (marcada ? ' dk-data-grid-tr--checked' : '') + '" '
                 + 'aria-selected="' + (selecionada ? 'true' : 'false') + '" '
                 + 'data-row="' + chaveAttr + '">'
                 + (temSelecao
                     ? '<td class="dk-data-grid-td dk-data-grid-td--select">'
                         + '<input type="checkbox" class="dk-checkbox" data-select="row" '
                         + 'data-key="' + chaveAttr + '" aria-label="Selecionar linha"'
-                        + (this._chavesSelecionadas().indexOf(String(chave)) !== -1 ? ' checked' : '')
+                        + (marcada ? ' checked' : '')
                         + '></td>'
                     : '')
                 + colunas.map((coluna) => this._renderTd(coluna, linha, chaveAttr)).join('')

@@ -77,14 +77,21 @@ export default {
             groups: GRUPOS,
             data,
             lookupFields: ['equipment'],
+            // autocomplete na descrição: a mesma busca que a lupa usaria
+            lookupSearch: {equipment: (term) => {
+                log.log('lookupSearch.equipment("' + term + '")');
+                const t = term.toLowerCase();
+                return EQUIPAMENTOS.filter((e) => String(e.code) === t || e.description.toLowerCase().includes(t));
+            }},
             placeholders: {number: 'Gerado automaticamente ao salvar'},
             onFieldChange: (field, value) =>
                 log.log('onFieldChange("' + field + '", ' + JSON.stringify(value) + ')'),
-            onLookupOpen: (field) => {
-                log.log('onLookupOpen("' + field + '")');
+            onLookupOpen: (field, extra) => {
+                log.log('onLookupOpen("' + field + '", ' + JSON.stringify(extra) + ')');
                 modal.open({
                     title: 'Pesquisa: Equipamento',
                     items: EQUIPAMENTOS,
+                    term: extra && extra.term,
                     onSelect: ({code, description}) => {
                         data[field] = String(code);
                         data[field + 'Description'] = description;
@@ -280,7 +287,9 @@ new DynamicFields({
                     {nome: 'texts', tipo: 'Object', padrao: '—', desc: 'Textos exibidos: <code>empty</code>, <code>search</code>, <code>searchUnavailable</code>, <code>codePlaceholder</code>, <code>descriptionPlaceholder</code>, <code>selectPlaceholder</code>, <code>openCalendar</code>, <code>datePlaceholder</code>, <code>datetimePlaceholder</code>, <code>timePlaceholder</code>.'},
                     {nome: 'booleanValues', tipo: '{trueValue?, falseValue?}', padrao: '{true, false}', desc: "Padrão dos campos <code>'boolean'</code> sem valores próprios — ex.: <code>{trueValue: 'S', falseValue: 'N'}</code>."},
                     {nome: 'onFieldChange', tipo: '(field, value) =&gt; void', padrao: '—', desc: 'No <code>change</code>. Campo somente-leitura não dispara.'},
-                    {nome: 'onLookupOpen', tipo: '(field) =&gt; void', padrao: '—', desc: 'Só em lupa habilitada.'}
+                    {nome: 'lookupSearch', tipo: '{[field]: fn} | (field) =&gt; fn', padrao: '—', desc: 'Busca do <strong>autocomplete</strong>: descrição editável com sugestões, botão limpar e código digitado resolvido (ver <a href="#/lookup-suggest">LookupSuggest</a>).'},
+                    {nome: 'autocomplete / resolveCode', tipo: 'boolean', padrao: 'true', desc: 'Desligam o autocomplete / a resolução do código digitado.'},
+                    {nome: 'onLookupOpen', tipo: '(field, {term?}) =&gt; void', padrao: '—', desc: 'Lupa habilitada, ou código digitado sem registro único (<code>term</code>).'}
                 ]),
                 sub('campo'),
                 tabelaApi([

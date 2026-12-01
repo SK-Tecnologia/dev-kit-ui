@@ -123,7 +123,9 @@ Não é componente: cada função recebe o dado de origem e, quando faz sentido,
 ### Pesquisa, listas, grade, filtros, toolbar
 | Função | Descrição |
 | --- | --- |
-| `toSearchItems(corpoOuLista)` / `fromSearchItem(s)` | `{itens}` / `{cod, desc, id_oculto}` / `{codigo, descricao}` ↔ `{code, description, hiddenId}`. |
+| `toSearchItems(corpoOuLista)` / `fromSearchItem(s)` | `{itens}` / `{cod, desc, id_oculto}` / `{codigo, descricao}` ↔ `{code, description, hiddenId}`. `valores` (campos extras do registro) vira `values` (pesquisa em cartões). |
+| `toSearchFields(corpoOuLista)` | Resposta de `camposPesquisa` (`{tabelaAlvo, campos: [{nome, descricao, tipo, opcoes?, apresentacao?}]}`) → `SearchModalField[]` (`{field, label, type, options?, visible?}`). Campo com opções vira `list`; `apresentacao` vira `visible` (só os de apresentação entram no padrão inicial). |
+| `createLookupSource({call, table, field, targetTable?, cards?, title?, methods?})` | Definição pronta para `lookups[field]`: `search` (lupa e autocomplete; manda `campos`/`limite`), `loadSearchFields` (cartões; uma chamada, em cache) e `searchStoreKey` (`'pesquisa:<targetTable>'` ou `'pesquisa:<table>.<field>'`). Ver "Pesquisa com campos da tabela vinculada". |
 | `toSearchModalOptions(o)` | `{itens, onSelect(cod, desc, idOculto, ctx), onSearch}` → `SearchModal.open`. |
 | `toListOptions` / `fromListOptions` / `mapToListOptions` | `{valor, descricao}` ↔ `{value, label}`; `{valor: descricao}` → opções. |
 | `toMenuItems(botoes)` | `[{id, descricao}]` → `menuItems` (preserva o original). |
@@ -170,6 +172,33 @@ Não se aplica (sem UI).
 - `_source` guarda o objeto cru; é ele que `fromLayoutTabs` usa para não perder `tipoExibicao`, `origem`, `tabela`, `largura`. Não remova `_source` (nem passe `keepSource: false`) se for gravar de volta.
 - Ids de aba saem como **texto** (`String(codigo)`).
 - `createLocalStoreWithLegacy` nunca apaga a chave antiga; a nova vence assim que existir.
+
+## Pesquisa com campos da tabela vinculada (`createLookupSource`)
+
+```js
+var campos = DevKitUISankhya.createServiceCaller(ServiceProxy, 'meu-addon@CamposDinamicosControllerSP');
+var prefs = DevKitUISankhya.createServiceCaller(ServiceProxy, 'meu-addon@PreferenciaTelaControllerSP');
+
+new CrudScreen({
+    // ...
+    lookups: {
+        CODEMP: DevKitUISankhya.createLookupSource({call: campos, table: 'TGFCAB', field: 'CODEMP', targetTable: 'TSIEMP'})
+    },
+    // escolha dos campos da pesquisa igual em todas as telas (por tabela vinculada)
+    searchStore: DevKitUISankhya.createServerStore({call: prefs, screen: 'DK_PESQUISA'})
+});
+```
+
+O campo ganha autocomplete na descrição, a lupa abre em cartões com até 8 campos da tabela vinculada e a engrenagem grava a escolha. Contrato do backend (`call.request`):
+
+| Método | Request | Response |
+| --- | --- | --- |
+| `pesquisar` | `{tabela, campo, termo, campos?, limite?}` | `{itens: [{codigo, descricao, idOculto?, valores?: {CAMPO: valor}}]}` — `valores` só dos `campos` pedidos. |
+| `camposPesquisa` | `{tabela, campo}` | `{tabelaAlvo, campos: [{nome, descricao, tipo, opcoes?: [{valor, descricao}], apresentacao?: 'S'\|'N'}]}` |
+
+A tabela vinculada é resolvida no servidor pela ligação do dicionário (TDDLGC → chave primária da tabela alvo). O servidor valida `campos` contra o TDDCAM da tabela alvo antes de montar o SELECT.
+
+**Antes de o addon ter `camposPesquisa`**, use `cards: false`: sem ele, a lupa abre em cartões sem campos (a falha de `camposPesquisa` vira lista vazia, com erro no console).
 
 ## Preferências no servidor (`createServerStore`)
 

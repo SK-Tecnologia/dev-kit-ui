@@ -696,6 +696,60 @@ describe('FieldLayoutEditor - salvar', () => {
     });
 });
 
+describe('FieldLayoutEditor - fieldScope mixed', () => {
+    function mixedTabs() {
+        const form = sharedTabs().slice(0, 2).map((t) => ({...t, sharedFields: true}));
+        return form.concat(perTabTabs().slice(0, 2));
+    }
+    function abrirMixed(extra) {
+        return abrir({fieldScope: 'mixed', load: (done) => done(mixedTabs()), ...extra});
+    }
+
+    it('seções (sharedFields) dividem os ocultos; abas de vínculo só os próprios', () => {
+        abrirMixed();
+        expect(root().getAttribute('data-scope')).toBe('mixed');
+        expect(abas()).toEqual(['Identificação', 'Dados técnicos', 'Peças', 'Checklists']);
+        expect(disponiveis()).toEqual(['NOTE', 'VOLT']);
+        aba('parts').click();
+        expect(disponiveis()).toEqual(['COST']);
+    });
+
+    it('campo troca de seção, mas não vai para uma aba de vínculo (nem vem dela)', () => {
+        const editor = abrirMixed();
+        let r = arrastar(chip('NAME'), aba('tech'));
+        expect(r.drop.defaultPrevented).toBe(true);
+        r = arrastar(chip('CODE'), aba('parts'));
+        expect(r.drop.defaultPrevented).toBe(false);
+        aba('parts').click();
+        r = arrastar(chip('PART'), aba('main'));
+        expect(r.drop.defaultPrevented).toBe(false);
+        const salvo = salvar(editor);
+        expect(salvo[0].fields.map((f) => f.field)).toEqual(['CODE', 'NOTE']);
+        expect(salvo[1].fields.map((f) => f.field)).toContain('NAME');
+        expect(salvo[2].fields.map((f) => f.field)).toEqual(['PART', 'QTY', 'COST']);
+        expect(salvo[0].sharedFields).toBe(true);
+    });
+
+    it('"Aba" nas propriedades só lista as seções, e só aparece para campo de seção', () => {
+        abrirMixed();
+        chip('NAME').querySelector('[data-action="select-field"]').click();
+        expect([...prop('tab').options].map((o) => o.value)).toEqual(['main', 'tech']);
+        aba('parts').click();
+        chip('PART').querySelector('[data-action="select-field"]').click();
+        expect(prop('tab')).toBe(null);
+    });
+
+    it('a última seção não pode ser excluída (os campos iriam junto)', () => {
+        const editor = abrir({fieldScope: 'mixed', load: (done) => done([{...sharedTabs()[1], sharedFields: true}].concat(perTabTabs().slice(0, 1)))});
+        acao('remove-tab').click();
+        if (dialogo() && dialogo().querySelector('[data-action="dialog-next"]')) {
+            acao('dialog-next').click();
+        }
+        expect(abas()).toEqual(['Dados técnicos', 'Peças']);
+        expect(salvar(editor)[0].fields.map((f) => f.field)).toEqual(['POWER', 'VOLT']);
+    });
+});
+
 describe('FieldLayoutEditor - fieldScope perTab', () => {
     function abrirPerTab(extra) {
         return abrir({fieldScope: 'perTab', load: (done) => done(perTabTabs()), ...extra});

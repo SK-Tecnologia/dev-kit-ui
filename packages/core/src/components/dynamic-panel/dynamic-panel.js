@@ -58,6 +58,8 @@ import './dynamic-panel.css';
 import {escapeHtml, escapeAttr} from '../../internal/dom.js';
 import {iconSvg} from '../../icons/index.js';
 import {DynamicFields} from '../dynamic-fields/dynamic-fields.js';
+import {SearchModal} from '../search-modal/search-modal.js';
+import {descriptionFieldOf, openLookup, lookupSearchOf} from '../../internal/record.js';
 
 const P = 'dk-dynamic-panel';
 
@@ -71,7 +73,8 @@ const DEFAULT_TEXTS = {
 };
 
 /** Opcoes repassadas tal e qual a cada DynamicFields interno. */
-const FIELD_OPTIONS = ['lookupFields', 'descriptionField', 'placeholders', 'idPrefix', 'emptyText', 'texts'];
+const FIELD_OPTIONS = ['lookupFields', 'descriptionField', 'placeholders', 'idPrefix', 'emptyText', 'texts',
+    'autocomplete', 'resolveCode', 'suggestOptions'];
 
 /**
  * @typedef {import('../dynamic-fields/dynamic-fields.js').DynamicField & {
@@ -111,7 +114,18 @@ const FIELD_OPTIONS = ['lookupFields', 'descriptionField', 'placeholders', 'idPr
  *   untitledTab) e do DynamicFields
  * @property {(id: string, tab: Object) => void=} onTabChange
  * @property {(field: string, value: *) => void=} onFieldChange
- * @property {(field: string) => void=} onLookupOpen
+ * @property {Object<string, Function>|((field: string) => Function|null)=} lookupSearch
+ *   busca do autocomplete por campo (ver DynamicFields); campos com `search`
+ *   ja ganham a deles
+ * @property {boolean=} autocomplete false desliga o autocomplete (repasse)
+ * @property {boolean=} resolveCode repasse ao DynamicFields
+ * @property {Object=} suggestOptions repasse ao DynamicFields
+ * @property {(field: string, extra: {term?: string}) => void=} onLookupOpen sem isto, campo `lookup` com
+ *   `search` abre a pesquisa sozinho (SearchModal)
+ * @property {Object=} searchModal instancia de SearchModal (criada sob demanda)
+ * @property {{get: Function, set: Function}=} searchStore onde a pesquisa em
+ *   cartoes guarda os campos escolhidos (default localStorage)
+ * @property {(message: string) => void=} onLookupError falha da `search` de um campo
  * @property {(layout: {tabs: Object[], fields: Object}) => void=} onLoad depois de aplicar um layout carregado por `load`
  * @property {(error: *) => void=} onLoadError
  */
@@ -229,6 +243,44 @@ export class DynamicPanel {
         this._children = [];
         this._ownData = {};
         this._destroyed = false;
+        this._searchModal = null;
+    }
+
+    /** Campos `lookup` com `search` proprio (pesquisa aberta pelo painel). */
+    _camposComPesquisa() {
+        const campos = this._layout().fields || {};
+        return Object.keys(campos).map((k) => campos[k])
+            .filter((f) => String(f.type || '').toLowerCase() === 'lookup' && typeof f.search === 'function');
+    }
+
+    _modal() {
+        if (this.options.searchModal) {
+            return this.options.searchModal;
+        }
+        if (!this._searchModal) {
+            this._searchModal = new SearchModal();
+        }
+        return this._searchModal;
+    }
+
+    /** Lupa de campo com `search`: abre o SearchModal, grava codigo + descricao em `data` e redesenha. */
+    _abrirPesquisa(field, term) {
+        const campo = this._camposComPesquisa().find((f) => f.field === field);
+        if (!campo) {
+            return false;
+        }
+        const data = this._data();
+        openLookup(this._modal(), campo, campo, data, {field, data}, () => {
+            if (typeof this.options.onFieldChange === 'function') {
+                this.options.onFieldChange(field, data[field]);
+            }
+            this._render();
+        }, (m) => {
+            if (typeof this.options.onLookupError === 'function') {
+                this.options.onLookupError(m);
+            }
+        }, {term, store: this.options.searchStore});
+        return true;
     }
 
     /** @param {HTMLElement} containerEl */
@@ -456,18 +508,23 @@ export class DynamicPanel {
         const unidades = [];
         const html = comCampos.map((tab, i) => {
             unidades.push(groupFields(tab.fields));
-            return this._sectionHtml(tab.id, this._tabTitle(tab, t), tab.icon, i);
+            return this._sectionHtml(tab.id, this._tabTitle(tab, t), tab.icon, i, tab.subtitle);
         }).join('');
         el.innerHTML = '<div class="' + P + ' ' + P + '--sections">' + html + '</div>';
         this._mountUnits(el, unidades);
     }
 
-    _sectionHtml(key, title, icon, unit) {
+    _sectionHtml(key, title, icon, unit, subtitle) {
         const recolhivel = this._collapsible();
         const recolhida = recolhivel && this._collapsed.has(key);
         const k = escapeAttr(key);
-        const titulo = (icon ? iconSvg(icon, {classe: P + '-section-icon'}) : '')
-            + '<span class="' + P + '-section-title">' + escapeHtml(title) + '</span>';
+        // Mesmo cabecalho dos cartoes de aba (LinkedTabs): icone ao lado do titulo, subtitulo embaixo.
+        const titulo = '<span class="' + P + '-section-titles">'
+            + '<span class="' + P + '-section-title">'
+            + (icon ? iconSvg(icon, {classe: P + '-section-icon'}) : '')
+            + '<span class="' + P + '-section-title-text">' + escapeHtml(title) + '</span></span>'
+            + (subtitle ? '<span class="' + P + '-section-subtitle">' + escapeHtml(subtitle) + '</span>' : '')
+            + '</span>';
         const cabecalho = recolhivel
             ? '<button type="button" class="' + P + '-section-header" data-action="toggle-section" data-section="' + k + '"'
                 + ' aria-expanded="' + !recolhida + '">' + titulo
@@ -481,6 +538,13 @@ export class DynamicPanel {
 
     _mountUnits(el, unidades) {
         const o = this.options;
+        const comPesquisa = this._camposComPesquisa();
+        const lupas = comPesquisa.map((f) => f.field);
+        const descricoes = {};
+        comPesquisa.forEach((f) => {
+            descricoes[f.field] = descriptionFieldOf(f);
+        });
+        const proprios = lookupSearchOf(comPesquisa, null, (field) => ({field, data: this._data()}));
         el.querySelectorAll('[data-unit]').forEach((host) => {
             const grupos = unidades[Number(host.getAttribute('data-unit'))] || [];
             const opts = {
@@ -491,10 +555,26 @@ export class DynamicPanel {
                         this.options.onFieldChange(field, value);
                     }
                 },
-                onLookupOpen: (field) => {
+                onLookupOpen: (field, extra) => {
                     if (typeof this.options.onLookupOpen === 'function') {
-                        this.options.onLookupOpen(field);
+                        this.options.onLookupOpen(field, extra || {});
+                    } else {
+                        this._abrirPesquisa(field, extra && extra.term);
                     }
+                },
+                onLookupError: (m) => {
+                    if (typeof this.options.onLookupError === 'function') {
+                        this.options.onLookupError(m);
+                    }
+                },
+                // Autocomplete: `lookupSearch` do dono vence; senao a `search` do proprio campo.
+                lookupSearch: (field) => {
+                    const deFora = o.lookupSearch;
+                    const fn = typeof deFora === 'function' ? deFora(field) : (deFora && deFora[field]);
+                    if (typeof fn === 'function') {
+                        return fn;
+                    }
+                    return proprios(field);
                 }
             };
             FIELD_OPTIONS.forEach((k) => {
@@ -502,6 +582,15 @@ export class DynamicPanel {
                     opts[k] = o[k];
                 }
             });
+            if (lupas.length) {
+                // Campos com `search` ganham a lupa e a descricao (field.descriptionField ou <campo>Description).
+                opts.lookupFields = Array.from(new Set((opts.lookupFields || []).concat(lupas)));
+                if (opts.descriptionField == null) {
+                    opts.descriptionField = descricoes;
+                } else if (typeof opts.descriptionField === 'object') {
+                    opts.descriptionField = {...descricoes, ...opts.descriptionField};
+                }
+            }
             const filho = new DynamicFields(opts);
             filho.mount(host);
             this._children.push(filho);

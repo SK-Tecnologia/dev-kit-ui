@@ -7,7 +7,7 @@ import {useWrapper} from './internal/useWrapper.js';
 const DADOS = [
     'title', 'subtitle', 'storageKey', 'store', 'getRowKey', 'keyFields', 'columns', 'rows', 'pageSize',
     'pageSizes', 'filters', 'filterTexts', 'initialFilters', 'filtersOpen', 'multiSelect', 'gridOptions',
-    'emptyText', 'schema', 'layout', 'formMode', 'collapsible', 'formTexts', 'formEditor', 'lookups',
+    'emptyText', 'schema', 'layout', 'formMode', 'collapsible', 'formTexts', 'formEditor', 'lookups', 'autocomplete', 'searchStore',
     'linkedTabs', 'configureGrid', 'configureForm', 'allowGridSharing', 'allowAdd', 'menuItems',
     'extraButtons', 'toolbarIcons', 'toolbarLabels', 'showSavedMessage', 'searchModal', 'confirmDialog', 'texts'
 ];

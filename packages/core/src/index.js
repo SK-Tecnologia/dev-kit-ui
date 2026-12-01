@@ -24,6 +24,7 @@ export {CustomSelect, closeAll as closeAllSelects} from './components/custom-sel
 export {MultiSelect} from './components/multi-select/multi-select.js';
 export {DatePicker} from './components/date-picker/date-picker.js';
 export {SearchModal} from './components/search-modal/search-modal.js';
+export {LookupSuggest, highlightTerm} from './components/lookup-suggest/lookup-suggest.js';
 export {ColumnFilter, FILTER_CONDITIONS} from './components/column-filter/column-filter.js';
 export {FileGallery, FILE_TYPE_ICONS, IMAGE_TYPES} from './components/file-gallery/file-gallery.js';
 export {FilterPanel} from './components/filter-panel/filter-panel.js';
@@ -54,7 +55,9 @@ export {
     validateRequired,
     createLocalStore,
     isTruthyFlag,
-    LAYOUT_FIELD_PROPERTIES
+    LAYOUT_FIELD_PROPERTIES,
+    mergeLinkedTabs,
+    toLinkedTabsEditorTabs
 } from './components/field-schema/field-schema.js';
 export {LinkedTabs} from './components/linked-tabs/linked-tabs.js';
 export {CrudScreen} from './components/crud-screen/crud-screen.js';
@@ -91,4 +94,4 @@ export {iconSvg, ICONS, registerIcon, renderIcons} from './icons/index.js';
 export {escapeHtml, escapeAttr} from './internal/dom.js';
 
 /** Versao da biblioteca, util para log/diagnostico no console do addon. */
-export const VERSION = '0.2.0';
+export const VERSION = '0.3.0';

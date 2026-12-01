@@ -37,12 +37,13 @@ Leia primeiro AGENTS.md (como usar e como contribuir) e docs/CONVENCOES.md (regr
 - [InfoCard](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/info-card.md): Card genérico "ícone + título + corpo", com área de ações no cabeçalho; o corpo é HTML pronto do host.
 - [LazySections](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/lazy-sections.md): Lista de cards recolhíveis, cada um com uma [DataGrid](data-grid.md) somente leitura cujos dados são carregados sob demanda no primeiro expandir (com estados carregando/erro/tentar novamente e descarte de respostas atrasadas).
 - [LinkedTabs](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/linked-tabs.md): Abas de vínculo de um registro (itens, apontamentos, documentos...): carga sob demanda, contador no título e, quando a aba tem `save`, CRUD completo com grade ↔ formulário, incluir, duplicar, excluir, salvar e navegar.
+- [LookupSuggest](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/lookup-suggest.md): Autocomplete de campo de pesquisa: enquanto o usuário digita, abre logo abaixo do input uma lista do mesmo tamanho, com o termo destacado; Enter/Tab/clique escolhem.
 - [MultiSelect](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/multi-select.md): Dropdown de seleção múltipla: gatilho com resumo (ou chips) e lista com checkbox por item, "Selecionar todos" e busca opcional.
 - [Pagination](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/pagination.md): Paginador "‹ anterior · X–Y de Z · próximo ›" com seletor de registros por página; só avisa a intenção via `onPageChange`.
 - [PlanningTimeline](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/planning-timeline.md): Grid "linhas × colunas de data" com barras arrastáveis (a metade direita de uma tela de planejamento/Gantt), num único CSS Grid; acompanha o controller `PlanningTimelineDragDrop` (move a barra preservando a duração) e os utilitários de data `diffDays`/`addDays`.
 - [ResourceSchedule](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/resource-schedule.md): Grid "recursos × colunas" com N cartões empilháveis por célula, coluna-balde de pendentes (backlog), capacidade por célula e arrastar-e-soltar; acompanha o controller `ResourceScheduleDragDrop`.
 - [Adaptadores Sankhya](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/sankhya-adapters.md): Funções puras que traduzem o formato da plataforma Sankhya (dicionário de dados, motor de telas `MTL_TELA*`, `ServiceProxy` e respostas dos controllers dos addons) para as opções dos componentes do core — [CrudScreen](crud-screen.md), [LinkedTabs](linked-tabs.md), [DynamicPanel](dynamic-panel.md), [FieldLayoutEditor](field-layout-editor.md), [DataGrid](data-grid.md), [FilterPanel](filter-panel.md), [SearchModal](search-modal.md) — e de volta.
-- [SearchModal](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/search-modal.md): Modal de pesquisa "lupa": campo de busca + lista código/descrição; o clique numa linha devolve o item a quem abriu.
+- [SearchModal](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/search-modal.md): Modal de pesquisa "lupa": campo de busca + lista código/descrição, ou cartões com até 8 campos do registro (escolhidos numa engrenagem); o clique devolve o item a quem abriu.
 - [Toast](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/toast.md): Aviso flutuante no rodapé esquerdo da tela (ícone + título + mensagem + X), que fecha sozinho.
 - [Tooltip](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/tooltip.md): Balão de dica customizado que substitui o `title` nativo, ligado por delegação a qualquer elemento com `data-dk-tooltip`.
 - [TreeResizer](https://github.com/SK-Tecnologia/dev-kit-ui/blob/main/docs/api/tree-resizer.md): Redimensiona um painel lateral arrastando uma alça vertical, com limites mínimo/máximo, largura persistida em `localStorage` e duplo clique para voltar ao padrão.
@@ -138,10 +139,10 @@ git commit -am "Release 0.3.0" && git tag v0.3.0 && git push origin main v0.3.0
 | --- | --- |
 | Feedback | `Toast` · `Tooltip` · `ConfirmDialog` |
 | Layout | `InfoCard` · `Pagination` |
-| Formulário | `CustomSelect` · `MultiSelect` · `DatePicker` · `ColorPicker` (+ funções de cor: `isValidHex`, `hexToRgba`, `hexToHsv`… e `getRecentColors`/`addRecentColor`) |
+| Formulário | `CustomSelect` · `MultiSelect` · `DatePicker` · `LookupSuggest` (autocomplete) · `ColorPicker` (+ funções de cor: `isValidHex`, `hexToRgba`, `hexToHsv`… e `getRecentColors`/`addRecentColor`) |
 | Listagem | `DataGrid` · `ColumnFilter` · `FilterPanel` · `GridColumnConfig` · `FileGallery` · `LazySections` |
 | Toolbars | `GridToolbar` · `FormToolbar` |
-| Modais | `SearchModal` |
+| Modais | `SearchModal` (tabela ou cartões com campos escolhidos na engrenagem) |
 | Formulário dinâmico | `DynamicFields` · `DynamicPanel` · `FieldLayoutEditor` (+ carregamento dinâmico: `mergeSchemaLayout`, `toLayoutOverrides`, `createLocalStore`) |
 | Telas prontas (0.2.0) | `CrudScreen` (listagem + cadastro + configurações) · `LinkedTabs` (abas de vínculo com CRUD) |
 | Árvore | `Tree` · `TreeStructure` · `TreeResizer` · `TreeDragDrop` |
@@ -225,7 +226,7 @@ function Listagem() {
 ```
 
 Componentes: `CrudScreen` · `LinkedTabs` · `Pagination` · `InfoCard` · `Select` · `MultiSelect` · `DateInput` · `ColorInput` · `DataGrid` · `LazySections` · `FileGallery` · `FilterPanel` · `GridToolbar` · `FormToolbar` · `DynamicFields` · `DynamicPanel` · `Tree` · `PlanningTimeline` · `ResourceSchedule`.
-Hooks: `useToast` · `useTooltip` · `useConfirm` · `useTreeResizer` · `useSearchModal` · `useColumnFilter` · `useGridColumnConfig` · `useFieldLayoutEditor` · `useColorPicker` · `useTreeDragDrop` · `usePlanningTimelineDragDrop` · `useResourceScheduleDragDrop` (e o primitivo `useComponent`).
+Hooks: `useToast` · `useTooltip` · `useConfirm` · `useTreeResizer` · `useSearchModal` · `useLookupSuggest` · `useColumnFilter` · `useGridColumnConfig` · `useFieldLayoutEditor` · `useColorPicker` · `useTreeDragDrop` · `usePlanningTimelineDragDrop` · `useResourceScheduleDragDrop` (e o primitivo `useComponent`).
 
 Props têm os mesmos nomes das opções do core. Nos wrappers com `ref`, ele expõe `instance` (a instância do core) e os métodos úteis do componente — `getValues()` no `DynamicFields`/`DynamicPanel`/`FilterPanel`/`MultiSelect`, `reload()` no `LazySections`/`DynamicPanel`, `findNode()` na `Tree`.
 
@@ -388,7 +389,7 @@ Backend Sankhya: os adaptadores do formato do ERP ficam em `@sk-tecnologia/dev-k
 | --- | --- | --- |
 | Desenha num container | `const c = new X(options); c.mount(el); ...; c.destroy()` | DataGrid, Tree, FilterPanel, Pagination, LinkedTabs, CrudScreen |
 | Modal/popover no `body` | `const m = new X(); m.open(options); m.close(); m.isOpen(); m.destroy()` | SearchModal, ColumnFilter, GridColumnConfig, FieldLayoutEditor, ColorPicker |
-| Controller sem UI | `new X(options)` + métodos + `connect(componente)` | TreeDragDrop, PlanningTimelineDragDrop |
+| Controller sem UI | `new X(options)` + métodos + `connect(componente)` | TreeDragDrop, PlanningTimelineDragDrop, LookupSuggest (`connect(input)`) |
 | Objeto global | métodos estáticos | `Toast.success(title, msg)`, `Tooltip.init()` |
 
 - **Sem binding reativo.** Para refletir dados novos: altere `c.options` e chame `c.mount(el)` de novo. `mount` é idempotente (não duplica listener).
@@ -400,13 +401,14 @@ Backend Sankhya: os adaptadores do formato do ERP ficam em `@sk-tecnologia/dev-k
 
 - Props = opções do core, com os mesmos nomes. Callbacks podem ser arrow inline: o wrapper as estabiliza e só redesenha quando uma prop de **dados** muda.
 - O `ref` de um componente expõe `instance` (a instância do core) e os métodos úteis (`getValues`, `reload`…).
-- Modais e controllers viram hooks: `useSearchModal()`, `useConfirm()`, `useTreeDragDrop(opts)`.
+- Modais e controllers viram hooks: `useSearchModal()`, `useConfirm()`, `useTreeDragDrop(opts)`, `useLookupSuggest(inputRef, opts)`.
 
 ## Armadilhas comuns
 
 - `DynamicFields`/`DynamicPanel` **mutam** o objeto `data` no lugar; trocar a referência redesenha, mutar não.
 - `FilterPanel` é não controlado (como `<form>`): leia com `getValues()` ou no `onApply`.
 - `GridToolbar` só desenha o botão cuja callback foi passada (`add`, `save`, `delete`...).
+- Lookup com `search` já tem autocomplete na descrição e resolução do código; com `searchFields`/`loadSearchFields` a lupa abre em cartões. Não monte pesquisa à mão (no Sankhya: `createLookupSource`).
 - Ícones são SVG inline do registro (`iconSvg('check')`); não há fonte de ícones. Nome inexistente devolve `''`.
 - Cores vêm de tokens `--dk-*` (`packages/core/src/styles/tokens.css`). Para tematizar, redefina os tokens; não sobrescreva cor literal.
 
@@ -543,7 +545,7 @@ Todo componente novo entra com teste unitário no core **e** no React, e com pá
 
 Passo a passo para montar uma tela "listagem + cadastro" com a `@sk-tecnologia/dev-kit-ui`: front (CrudScreen e componentes), campos dinâmicos vindos do dicionário, preferências por usuário e o backend Sankhya que sustenta tudo isso, do XML do dicionário e do Java até a tela (seção 3).
 
-**Tela de referência:** Apontamento de OS no addon `modulo-manutecao-skms-all-addon-2`
+**Telas de referência:** Apontamento de OS, Nota de Manutenção e Ordem de Serviço no addon `modulo-manutecao-skms-all-addon-2` (a OS é a mais completa: menu de ações, abas de tabela, botões adicionais)
 - front: `vc/src/main/webapp/html5/MMS_ApontamentoOs/MMS_ApontamentoOs.js`, cerca de 420 linhas, todas de configuração e regra de negócio;
 - backend: `model/src/main/java/br/com/sktecnologia/mms/services/` (`CamposDinamicos*`, `PreferenciaTelaService`, `AbasGenericasConfig`, `ApontamentoOsService`).
 
@@ -726,11 +728,10 @@ function camposDaTabela(tabela) {
                 delete c.tab;
                 if (CAMPOS_TRAVADOS[c.field]) { c.readOnly = true; }                         // regra da tela
                 if (FORMATOS[c.field]) { c.format = FORMATOS[c.field]; }                     // apresentação
-                if (c.type === 'lookup' && !c.readOnly) {
-                    c.title = 'Pesquisa: ' + c.label;
-                    c.search = function (termo) {                                            // lupa genérica
-                        return api.pesquisarCampo(tabela, c.field, termo).then(DevKitUISankhya.toSearchItems);
-                    };
+                if (c.type === 'lookup' && !c.readOnly) {                                    // lupa genérica
+                    Object.assign(c, DevKitUISankhya.createLookupSource({
+                        call: camposCaller, table: tabela, field: c.field, title: 'Pesquisa: ' + c.label
+                    }));                 // search + loadSearchFields (cartões) + searchStoreKey
                 }
                 return c;
             });
@@ -739,6 +740,7 @@ function camposDaTabela(tabela) {
 ```
 
 - **Do dicionário vêm:** tipo, rótulo, obrigatório, somente leitura, opções de lista, lupa (`campoDescricao` diz onde vem a descrição) e aba.
+- **A lupa** (`createLookupSource`, com `camposCaller = createServiceCaller(proxy, CAMPOS)`) dá autocomplete na descrição, código digitado resolvido e pesquisa em cartões com até 8 campos da tabela vinculada, escolhidos na engrenagem. Para a escolha valer em todas as telas, passe `searchStore: DevKitUISankhya.createServerStore({call: prefs, screen: 'DK_PESQUISA'})` ao CrudScreen.
 - **Ficam na tela só:** campos a esconder (chave), campos travados por regra, formatos de exibição e as regras (`validate`, `onFieldChange`).
 - **Ao gravar**, mande os campos do esquema. O backend aceita só as colunas editáveis do dicionário.
 - **Converta** inteiro e lupa numérica para número e vazio para `null` (função `valorParaGravar` do Apontamento).
@@ -987,11 +989,12 @@ Cada endpoint entra numa função do `CrudScreen`:
 | `buscar({nuPed})` | `loadRecord: row => api.buscar(row.NUPED)` |
 | `salvar` / `excluir` (cabeçalho) | `saveRecord` / `deleteRecords` |
 | `obterEsquema({tabela})` | `loadSchema` (formulário) ou `fields` de uma aba (passo 7) |
-| `pesquisar({tabela, campo, termo})` | `search` de cada campo lookup (passo 7) |
+| `pesquisar({tabela, campo, termo, campos?, limite?})` | `search` de cada campo lookup (passo 7, via `createLookupSource`) |
+| `camposPesquisa({tabela, campo})` | `loadSearchFields`: campos da tabela vinculada para os cartões da lupa |
 | `listarItens` / `salvarItem` / `excluirItem` | `load` / `save` / `remove` da aba em `linkedTabs` |
 | `obterPreferencias` / `salvarPreferencia` (`PreferenciaTelaControllerSP`) | `store: DevKitUISankhya.createServerStore(...)` |
 
-Depois: build, deploy, e o roteiro do checklist (seção 5) no navegador.
+Depois: build, deploy, e o roteiro do checklist (seção 6) no navegador.
 
 ---
 
@@ -1007,7 +1010,7 @@ As peças abaixo estão no addon de referência e são genéricas. Para outro ad
 | `DicionarioCamposRepository` | Lê `TDDCAM`, `TDDPCO` (requerido, readOnly, visivel, UITabName), `TDDOPC` e `TDDLGC`/`TDDINS` (ligações). |
 | `LookupDinamicoRegistry` | (4.2) Lupas que o dicionário não cobre: vários campos para a mesma tabela (a Sankhya guarda **uma ligação por par de tabelas**) e filtro fixo (ex.: `TIPO = 'D'`). |
 | `CamposDinamicosCatalogo` (`@Component`) | Monta o esquema, resolve a lupa (registro > dicionário) e diz as `colunasEditaveis(tabela)`. Lista `TABELAS_PERMITIDAS`. |
-| `CamposDinamicosService` (`CamposDinamicosControllerSP`) | Endpoints `obterEsquema({tabela})` e `pesquisar({tabela, campo, termo})`. |
+| `CamposDinamicosService` (`CamposDinamicosControllerSP`) | Endpoints `obterEsquema({tabela})`, `pesquisar({tabela, campo, termo, campos?, limite?})` e `camposPesquisa({tabela, campo})` (contrato em [sankhya-adapters](api/sankhya-adapters.md#pesquisa-com-campos-da-tabela-vinculada-createlookupsource)). |
 | `AbasGenericasConfig` (`@Component`) | Abas genéricas em JSON na `MTL_TELACONFIG`, no lugar de `MTL_TELA*`. Importa uma vez o que existia nas `MTL_*`. |
 
 ### 4.1 Para liberar uma tabela nova
@@ -1047,7 +1050,78 @@ Ordem de resolução: registro → ligação do dicionário (descrição = campo
 
 ---
 
-## 5. Checklist de uma tela nova
+## 5. Padrão visual da tela de cadastro (barras, botões e abas)
+
+Toda tela de cadastro segue o mesmo padrão. Quase tudo vem pronto do `CrudScreen`/`LinkedTabs`; a tela só liga as opções abaixo. Telas de referência no addon: `MMS_OrdemServico`, `MMS_NotaManutencao`, `MMS_ApontamentoOs`.
+
+### Barra de ações (listagem, cadastro e cada aba)
+
+```
+[filtros 2][alternar][+][|< < > >|][excluir][duplicar][✓][atualizar]   ...   [extras right][⋮ ▾][⚙][⚡]
+```
+
+| Botão | De onde vem | Regra |
+| --- | --- | --- |
+| Filtros (com contador) | `filters` | Só na faixa principal. O contador ignora `*Description`. |
+| Alternar / Adicionar / navegação / Excluir / Duplicar / Salvar / Atualizar | `CrudScreen` / `LinkedTabs` | Somem conforme `saveRecord`, `deleteRecords`, `allowAdd`, `readOnly`. Salvar é sempre o **✓ da barra** (não ponha botão "Salvar" no formulário). |
+| Extras à direita | `extraButtons` com `position: 'right'` | Ações do registro aberto (ex.: aprovar/recusar/cancelar da Nota). Ficam antes do ⋮▾. |
+| **⋮ ▾ Ações** | `menuItems` (array ou `(ctx) => []`) + `onMenuItemClick` | Botão com ícone + seta, mais largo (`.dk-toolbar-btn--menu`). Painel de 280px que rola por dentro. Item com `icon`, `disabled` e `title` (o motivo do bloqueio aparece no tooltip). |
+| **⚙ Configurar** | automático | Listagem: colunas. Cadastro com formulário **e** abas: **um editor só** ("Configuração do cadastro", `openRecordConfig`, FieldLayoutEditor `mixed`). |
+| **⚡ Botões adicionais** | `tableButtons: {load, onClick}` | **Toda barra ligada a uma tabela tem o raio** (listagem, cadastro e cada aba de tabela). Lista os botões de ação da tabela; vazio mostra "Nenhum botão cadastrado para esta tabela". `ctx.rows` = registro aberto ou linhas marcadas. |
+
+- Menus (⋮▾ e ⚡) **fecham ao clicar fora** (a barra chama `toggleMenu`/`toggleButtonsMenu`).
+- No addon Sankhya, o ⚡ usa `window.MmsBotoesTabela.criar({proxy, tabela, chaves, aposExecutar})` (`components/mms/BotoesTabela.js`) e o backend `BotoesTabelaControllerSP` (`listar`/`executar`, botões nativos da `TSIBTA` das instâncias da tabela; Rotina Java, Script e Procedure; Lançador aparece desabilitado; `promptParam` vira formulário). Libere a tabela em `BotoesTabelaCatalogo.TABELAS_PERMITIDAS`. Faixa própria (sem `CrudScreen`): `MmsBotoesTabela.raio({..., obterLinhas}).montar(el)`.
+
+### Listagem
+
+- `multiSelect: true` (checkbox por linha) — padrão das telas de cadastro.
+- **Filtros como preferência:** leia `store.get('filters')` antes de montar e passe `initialFilters`; grave em `onFiltersApply` (`store.set('filters', valores)`).
+- `pagination: false` quando a tela pede carga única (o `pageSize` vira 1000).
+- Totais: `gridOptions.totals`. O rodapé fica **sempre na base da área** (a lib cuida disso).
+- Badges: use os do addon (`MmsDevKitAdapters.renderStatusBadge`, `renderCriticidadeBadge`, `renderSimNaoBadge`) — o mesmo badge em todas as telas.
+
+### Cadastro
+
+- Resumo no topo com `renderHeader` (chip, título "NÚMERO · descrição", badges).
+- Formulário **alinhado** (rótulo à esquerda, um campo por linha): depois do `mount`, `el.querySelector('.dk-crud-screen-panel').classList.add('dk-dynamic-fields--aligned')`.
+- Cada seção do formulário com **ícone e subtítulo** no esquema (`tab.icon`, `tab.subtitle`, ex.: "Dados da OS" / "Equipamento, classificação e plano de origem"). O cabeçalho da seção é igual ao dos cartões de aba.
+- Campo S/N vira checkbox (`type: 'boolean'`, `trueValue: 'S'`, `falseValue: 'N'`) — mesmo checkbox da grade (`.dk-checkbox`).
+- Registro bloqueado por status (ex.: nota recusada): no `renderHeader`, marque `readOnly` nos campos de `ctx.screen.getLayout()` guardando o valor de origem; o `saveRecord` também recusa. Depois de salvar a configuração do formulário (`formEditor.save`), reaplique a trava e chame `tela.mount(el)`.
+- Ligações entre tabelas (ex.: Nota ↔ OS) são campos `PESQUISA` no dicionário (`targetInstance`), com a descrição vinda do `buscar` (`DESCRxxx`) ou do `LookupDinamicoRegistry`.
+
+### Abas de vínculo
+
+- `display: 'cards'`; cada aba com `icon`, `subtitle` e, se ligada a tabela, `tableButtons`.
+- Cabeçalho do cartão (e da seção do formulário): ícone de 22px ao lado do título (1,125rem, negrito), subtítulo cinza embaixo, respiro 18×28px, cantos de 24px (`--dk-radius-card`). É o mesmo cartão da Árvore de Ativos.
+- Aba só leitura: `readOnly: true` (sem `save`/`remove`). Corpo próprio (galeria, checklist): `render(el, ctx)` + `ctx.setCount`.
+- A faixa de ações da aba já tem a linha de baixo: o cabeçalho da grade logo abaixo não desenha a linha de cima.
+
+### Preferências (`MTL_TELACONFIG`)
+
+| Chave | O que guarda |
+| --- | --- |
+| `grid` | colunas (ordem, visíveis, "só selecionadas") |
+| `filters` | filtros aplicados |
+| `form` | layout do formulário (seções, ordem, rótulos) |
+| `linkedTabs` | título, ícone, ordem e visibilidade das abas fixas |
+| `abasGenericas` (global) | abas genéricas (`AbasGenericasConfig`) |
+
+Ao migrar, passe no `fallback` do `createServerStore` uma função que converta as chaves antigas do `localStorage` para esses formatos (ver `lerPreferenciaLegada` em `MMS_NotaManutencao.js`/`MMS_OrdemServico.js`).
+
+### Tela sem listagem (árvore + formulário)
+
+Quando a tela não tem listagem (ex.: Árvore de Ativos: árvore à esquerda, item à direita), não use o CrudScreen; monte as mesmas peças direto, com o mesmo visual e as mesmas preferências:
+
+| Peça | Componente | Como |
+| --- | --- | --- |
+| Barra do topo | `GridToolbar` | `add`/`delete`/`refresh`/`save`/`config` + `extraButtons`; ⚡ com `tableButtons: {load, onClick, getRows}` (a barra carrega, abre/fecha e fecha ao clicar fora). No addon: `Object.assign(MmsBotoesTabela.criar({...}), {getRows})`. |
+| Formulário | `DynamicPanel` (`mode: 'sections'`) | Layout = `DevKitUI.schema.mergeSchemaLayout(esquema, store.get('form') \|\| padrão)`; lupas com `search` no campo (o painel abre o SearchModal sozinho); container com `.dk-dynamic-fields--aligned`; obrigatórios com `validateRequired`. |
+| Abas de vínculo | `LinkedTabs` (`display: 'tabs'` + `card: {title, subtitle, icon}`) | A moldura dá o cartão recolhível com o cabeçalho padrão; aba de arquivos com `gallery: {toItem}`; abas com a preferência via `DevKitUI.schema.mergeLinkedTabs(abas, store.get('linkedTabs'))`. |
+| Engrenagem | `FieldLayoutEditor` (`fieldScope: 'mixed'`) | `load`: seções do formulário com `sharedFields: true` + `toLinkedTabsEditorTabs(mergeLinkedTabs(abas, salvo, {includeHidden: true}))`; `save`: separa e grava `'form'` e `'linkedTabs'` (genéricas no servidor). |
+
+Referência: `html5/MMS_ArvoreAtivos/` no addon (`PainelItemController.js`, `RecursosAtivoController.js`).
+
+## 6. Checklist de uma tela nova
 
 - [ ] Java: dicionário, repository, DTOs, service só com endpoints públicos, testes, tela no `menu.xml` (seção 3).
 - [ ] Launchers com `<ignored>`, CSS no `.include`, scripts da lib antes dos da tela.
@@ -1061,13 +1135,14 @@ Ordem de resolução: registro → ligação do dicionário (descrição = campo
 - [ ] `store: createServerStore(...)` com `fallback` local.
 - [ ] Backend: tabela em `TABELAS_PERMITIDAS`, lupas especiais registradas, gravação filtrada pelo dicionário.
 - [ ] Controllers só com endpoints públicos.
+- [ ] Padrão visual (seção 5): ⋮▾ Ações, ⚙, ⚡ `tableButtons` em toda barra ligada a tabela, `multiSelect`, filtros na preferência, formulário alinhado, seções e cartões com ícone + subtítulo.
 - [ ] `npm run test:front`, testes Java, deploy e roteiro no navegador:
   - listar, filtrar, abrir;
   - incluir, salvar, excluir em cada aba;
   - lupas;
   - as três engrenagens, conferindo a `MTL_TELACONFIG`.
 
-## 6. Problemas comuns
+## 7. Problemas comuns
 
 | Sintoma | Causa | Correção |
 | --- | --- | --- |
@@ -1078,6 +1153,8 @@ Ordem de resolução: registro → ligação do dicionário (descrição = campo
 | Campo salvo some | Coluna fora das editáveis do dicionário (readOnly, calculada) | Ajustar o dicionário ou o filtro do endpoint. |
 | `cannot find symbol` em `*SPBean` no build | Tipo aninhado em método não privado de `@Controller` | Tornar o método `private` ou movê-lo para um `@Component`. |
 | Endpoint inesperado exposto | Método não privado no `@Controller` | Idem. |
+| Texto com acento no Java não bate com o banco (ex.: "Outras Informações") | O build do Add-on Studio não compila os fontes como UTF-8 | Escreva o literal com escapes Unicode (`"Outras Informa\u00e7\u00f5es"`). |
+| Seção/aba sem ícone depois de configurar | Layout salvo antigo sem `icon`/`title` | A lib já herda título e ícone do esquema quando o salvo não traz; confira se o esquema define `tab.icon`. |
 
 ---
 
@@ -1690,7 +1767,9 @@ function Pedidos() {
 | `columns` | `DataGridColumn[]` | `[]` | Colunas padrão (a configuração salva reordena/oculta). |
 | `loadList` | `({page, pageSize, filters, signal}) => {rows, total} \| rows[] \| Promise` | — | Carga paginada. Resposta atrasada é descartada. Sem ela, usa `rows`. |
 | `rows` | `Object[]` | — | Linhas fixas (sem `loadList`). |
-| `pageSize` / `pageSizes` | `number` / `number[]` | `20` / padrão do Pagination | |
+| `pageSize` / `pageSizes` | `number` / `number[]` | `20` / padrão do Pagination | Com `pagination: false`, o padrão vira `1000`. |
+| `pagination` | `boolean` | `true` | `false` tira a paginação: a listagem vem numa carga só (`page: 1`, `pageSize`). |
+| `tableButtons` | `{load(ctx) => items \| Promise, onClick(item, ctx)}` | — | Botões adicionais da tabela: liga o menu "Botões adicionais" (raio, depois da engrenagem). `load` roda na primeira abertura; `items` no formato do menu (`{id, label, icon?, disabled?, title?}`). `ctx.rows` no `onClick` = registro aberto, ou as linhas marcadas/selecionada da listagem. |
 | `filters` | `{title, fields}[]` | — | Seções do [FilterPanel](filter-panel.md). Liga a lateral e o botão de filtros (início da faixa, com contador). |
 | `initialFilters` / `filtersOpen` | `Object` / `boolean` | `{}` / `false` | |
 | `multiSelect` | `boolean` | `false` | Checkbox por linha; Excluir age nos marcados. |
@@ -1710,14 +1789,16 @@ function Pedidos() {
 | `saveRecord` | `(data, ctx) => Object \| void \| Promise` | — | Sem ela, não há Adicionar. O objeto devolvido vira o registro aberto. `ctx.isNew` diz se é inclusão. |
 | `deleteRecords` | `(rows, ctx) => void \| Promise` | — | Sem ela, não há Excluir. Sempre pede confirmação. |
 | `validate` | `(data, ctx) => string \| null` | — | Mensagem = inválido (depois da checagem de obrigatórios). |
-| `lookups` | `{[field]: {search(term, ctx), descriptionField?, title?, debounceMs?}}` | — | Pesquisa dos campos `lookup` (formulário e abas). `search` devolve `{code, description}[]` (ou `{value, label}`). O campo do esquema também pode trazer `search` próprio. |
+| `lookups` | `{[field]: {search(term, ctx), descriptionField?, title?, debounceMs?, autocomplete?, searchFields?, loadSearchFields?, searchStoreKey?, maxSearchFields?}}` | — | Pesquisa dos campos `lookup` (formulário e abas). `search` devolve `{code, description}[]` (ou `{value, label}`). O campo do esquema também pode trazer `search` próprio. A mesma `search` alimenta o **autocomplete** da descrição ([LookupSuggest](lookup-suggest.md)), chamada com o contexto da tela + `{limit, isCurrent}`; `autocomplete: false` no lookup ou no campo desliga. **Pesquisa em cartões:** com `searchFields` (ou `loadSearchFields: () => Promise<campos>`) no lookup, a lupa abre a [SearchModal](search-modal.md) em cartões com até 8 campos da tabela vinculada (`maxSearchFields`), engrenagem para escolher e a escolha salva sob `searchStoreKey` (padrão `'search:<campo>'`; use uma chave por tabela, ex. `'pesquisa:TSIEMP'`). A `search` recebe `ctx.fields` (campos exibidos) e devolve itens com `values`. A escolha vai para o `store` da tela. |
+| `autocomplete` | `boolean` | `true` | `false` desliga o autocomplete dos lookups no formulário e nas abas (a lupa continua). |
+| `searchStore` | `{get, set}` | o `store` da tela | Onde a lupa em cartões guarda os campos escolhidos. Para a escolha valer em **todas as telas** (por tabela vinculada), passe um store compartilhado, ex.: `createServerStore({call, screen: 'DK_PESQUISA'})` do pacote Sankhya. |
 | `onFieldChange` | `(field, value, ctx) => boolean \| void` | — | Devolver `true` redesenha o formulário (campo dependente). |
 | `renderHeader` | `(el, ctx) => {destroy?} \| void` | — | Resumo do registro no topo do cadastro (ex.: título + badges). |
 | `recordTitle` | `(record, ctx) => string` | — | Alternativa simples ao `renderHeader`. |
 | `configureForm` | `boolean` | `true` | `false` esconde a engrenagem do cadastro. |
 | `formEditor` | `{tabIcons?, properties?, texts?, save?}` | — | Repassado ao FieldLayoutEditor do formulário. `save(tabs, ctx)` substitui o `store.set('form')` (mesmo contrato do `linkedTabs.editor.save`). |
 | `allowAdd` | `boolean` | `true` | `false` esconde Adicionar/Duplicar. |
-| `menuItems` / `onMenuItemClick` | `{id, label}[] \| (ctx) => []` / `(item, ctx)` | — | Menu "Ações" (só aparece com `menuItems`). |
+| `menuItems` / `onMenuItemClick` | `{id, label, icon?, disabled?, title?}[] \| (ctx) => []` / `(item, ctx)` | — | Menu "Ações" (só aparece com `menuItems`). Item `disabled` aparece apagado, sem clique, com `title` no tooltip. |
 | `extraButtons` | `Array \| (ctx) => Array` | — | Botões extras da faixa (formato do FormToolbar). |
 | `onRecordOpen` / `onModeChange` / `onRowSelect` / `onFiltersApply` | callbacks | — | Ver Eventos. |
 
@@ -1729,9 +1810,9 @@ function Pedidos() {
 | `display` | `'tabs' \| 'cards'` | Visual (padrão `'tabs'`). |
 | `showOnNew` | `boolean` | Mostrar as abas num registro ainda não salvo (padrão `false`). |
 | `configure` | `boolean` | `false` esconde a engrenagem das abas. |
-| `configureIn` | `'toolbar' \| 'tabs'` | Onde fica a engrenagem das abas: `'toolbar'` (padrão) = na faixa principal do cadastro (com formulário configurável também, ela abre um menu "Configurar formulário / Configurar abas"); `'tabs'` = em cada aba. |
+| `configureIn` | `'toolbar' \| 'tabs'` | Onde fica a engrenagem das abas: `'toolbar'` (padrão) = na faixa principal do cadastro (com formulário configurável também, ela abre **um editor só** com as seções do formulário e as abas, ver `openRecordConfig`); `'tabs'` = em cada aba. |
 | `editor` | `{tabIcons?, onCreateTab?, searchSources?, listSourceFields?, allowCreateWithoutSource?, save?, onSave?}` | Repassado ao FieldLayoutEditor `perTab` (criar aba a partir de uma origem). `save(tabs, ctx)` substitui o `store.set('linkedTabs')`: recebe as abas **completas** do editor (chaves do host como `_source` preservadas) e `ctx.overrides`; use para gravar no servidor. Depois dele, `loadTabs` roda de novo. |
-| `lookups`, `getRowKey`, `gridOptions`, `readOnly`, `texts`, `onTabChange`, `onCountChange`, `onRowOpen` | | Repassados ao LinkedTabs. |
+| `lookups`, `autocomplete`, `getRowKey`, `gridOptions`, `readOnly`, `texts`, `onTabChange`, `onCountChange`, `onRowOpen` | | Repassados ao LinkedTabs. |
 
 ## Configurações (as três engrenagens)
 | Onde | Abre | Salva em | Formato |
@@ -1739,6 +1820,7 @@ function Pedidos() {
 | Listagem | GridColumnConfig | `store.set('grid')` | `{columns: [{field, order, visible}], showOnlySelected}`. Arrastar cabeçalho também grava. |
 | Cadastro | FieldLayoutEditor `shared` | `store.set('form')` | `toLayoutOverrides(layout)`: abas e campos só com apresentação. |
 | Abas de vínculo | FieldLayoutEditor `perTab` | `store.set('linkedTabs')` | `{tabs: [{id, title, icon, order, visible, fields}]}`. Aba com `render` entra sem editor de campos (só título, ícone, ocultar). |
+| Cadastro com formulário **e** abas | FieldLayoutEditor `mixed` (um editor só) | as duas acima | Seções do formulário (`sharedFields`, trocam campos entre si) e abas de vínculo (campos próprios) juntas. Ao salvar, cada parte vai para o seu destino (`formEditor.save`/`'form'` e `linkedTabs.editor.save`/`'linkedTabs'`). |
 
 ## Métodos
 | Método | Retorno | Descrição |
@@ -1751,7 +1833,7 @@ function Pedidos() {
 | `deleteSelected()` | `Promise<boolean>` | Exclui o aberto (cadastro) ou os selecionados (listagem), com confirmação. |
 | `backToList()` | `Promise<void>` | Volta para a listagem. |
 | `applyFilters(values)` / `getFilters()` / `toggleFilters(open?)` | | Filtros. |
-| `openGridConfig()` / `openFormConfig()` / `openLinkedTabsConfig()` | | As configurações. |
+| `openGridConfig()` / `openFormConfig()` / `openLinkedTabsConfig()` / `openRecordConfig()` | | As configurações. `openRecordConfig` = formulário + abas num editor só (o que a engrenagem do cadastro abre quando há os dois). |
 | `getMode()` | `'list' \| 'form'` | |
 | `getRecord()` / `getValues()` / `isNewRecord()` | | Registro aberto (objeto mutado), valores lidos agora, inclusão? |
 | `getColumns()` / `getLayout()` / `getLinkedTabs(incluirOcultas?)` | | Configuração em uso. |
@@ -1992,7 +2074,7 @@ function Pedidos({rows}) {
 | `multiSelect` | `boolean` | `false` | Coluna de checkbox com "Selecionar todas". |
 | `selectedRowKeys` | `(string\|number)[]` | `[]` | Chaves marcadas no modo `multiSelect`. Comparadas como texto. |
 | `selectedRowKey` | `string\|number\|null` | `null` | Linha destacada (seleção simples). Comparada como texto. |
-| `totals` | `Object<string, *> \| (rows) => Object<string, *>` | — | Gera um `<tfoot>` com um valor por `field`. A função recebe as linhas **exibidas** (filtradas e ordenadas). Valores são escapados como texto. |
+| `totals` | `Object<string, *> \| (rows) => Object<string, *>` | — | Gera um `<tfoot>` com um valor por `field`. A função recebe as linhas **exibidas** (filtradas e ordenadas). Valores são escapados como texto. O rodapé fica sempre na base da área (container com altura definida): a tabela ocupa 100% da altura e uma linha vazia (`.dk-data-grid-tr-filler`) absorve a sobra. |
 | `getRowKey` | `(row) => string\|number` | `row.id` | Chave de cada linha. |
 | `rowActions` | `(row) => DataGridRowAction[]` | — | Botões de ícone no fim de cada linha (tabela abaixo). |
 | `onFilter`, `onSort`, `onConfigure`, `onCellEdit`, `onRowSelect`, `onRowOpen`, `onSelectionChange`, `onColumnReorder` | função | — | Ver [Eventos](#eventos-callbacks). |
@@ -2530,7 +2612,12 @@ function Cabecalho({registro}) {
 | `texts` | `DynamicFieldsTexts` | `DynamicFields.DEFAULT_TEXTS` | Textos (mesclados). |
 | `booleanValues` | `{trueValue?, falseValue?}` | `{trueValue: true, falseValue: false}` | Padrão dos campos `boolean` que não declaram os próprios. Ex.: `{trueValue: 'S', falseValue: 'N'}` para o S/N do dicionário. |
 | `onFieldChange` | `(field, value) => void` | — | Ver Eventos. |
-| `onLookupOpen` | `(field) => void` | — | Ver Eventos. |
+| `lookupSearch` | `{[field]: fn} \| (field) => fn \| null` | — | Busca do **autocomplete** de cada lookup: `fn(term, {limit, isCurrent})` devolve `Item[]`, `{items}` ou Promise (mesmo contrato da lupa). Campo em `lookupFields`, não `readOnly`, com busca aqui ganha descrição editável com sugestões ([LookupSuggest](lookup-suggest.md)), botão limpar e resolução do código digitado. |
+| `autocomplete` | `boolean` | `true` | `false` desliga o autocomplete de todos os campos. Por campo: `field.autocomplete: false`. |
+| `resolveCode` | `boolean` | `true` | Com autocomplete, código digitado (no `change`) busca a descrição; sem registro único, limpa o campo e chama `onLookupOpen(field, {term})`. `false` grava o código digitado como texto, sem buscar. |
+| `suggestOptions` | `Object` | — | Repasse ao LookupSuggest (`minChars`, `debounceMs`, `limit`, `emptyText`...). |
+| `onLookupError` | `(message) => void` | — | Falha da busca ao resolver um código digitado. |
+| `onLookupOpen` | `(field, extra) => void` | — | Ver Eventos. |
 
 `DynamicField`:
 
@@ -2545,14 +2632,14 @@ function Cabecalho({registro}) {
 | `trueValue` | `*` | `booleanValues.trueValue` ou `true` | `boolean`: valor gravado com o checkbox marcado. Marcado na tela quando `String(data[field]) === String(trueValue)`. |
 | `falseValue` | `*` | `booleanValues.falseValue` ou `false` | `boolean`: valor gravado desmarcado. |
 
-**Tipo `boolean`**: um `<input type="checkbox">` (com `aria-label` = rótulo) dentro de `.dk-dynamic-fields-checkbox`. Grava `trueValue`/`falseValue` **preservando o tipo** (`true` continua booleano, `'S'` continua texto) — em `data`, no `onFieldChange` e em `getValues()`. `readOnly` vira `disabled` (checkbox ignora `readonly`).
+**Tipo `boolean`**: um `<input type="checkbox" class="dk-checkbox">` (o mesmo checkbox da seleção da grade, com `aria-label` = rótulo) dentro de `.dk-dynamic-fields-checkbox`. Grava `trueValue`/`falseValue` **preservando o tipo** (`true` continua booleano, `'S'` continua texto) — em `data`, no `onFieldChange` e em `getValues()`. `readOnly` vira `disabled` (checkbox ignora `readonly`).
 
 ```js
 {field: 'ATIVO', label: 'Ativo', type: 'boolean', trueValue: 'S', falseValue: 'N'}
 // ou, para todos: new DynamicFields({..., booleanValues: {trueValue: 'S', falseValue: 'N'}})
 ```
 
-`DynamicFieldsTexts` (padrões): `empty` 'Nenhum campo configurado nesta aba.', `search` 'Pesquisar', `searchUnavailable` 'Pesquisa por código não disponível neste campo', `codePlaceholder` 'Cód.', `descriptionPlaceholder` '(sem descrição)', `selectPlaceholder` 'Selecione...', `openCalendar` 'Abrir calendário', `datePlaceholder` 'dd/mm/aaaa', `datetimePlaceholder` 'dd/mm/aaaa hh:mm', `timePlaceholder` 'hh:mm'.
+`DynamicFieldsTexts` (padrões): `empty` 'Nenhum campo configurado nesta aba.', `search` 'Pesquisar', `searchUnavailable` 'Pesquisa por código não disponível neste campo', `codePlaceholder` 'Cód.', `descriptionPlaceholder` '(sem descrição)', `typeToSearch` 'Digite para pesquisar...' (descrição com autocomplete), `clear` 'Limpar' (botão do lookup), `selectPlaceholder` 'Selecione...', `openCalendar` 'Abrir calendário', `datePlaceholder` 'dd/mm/aaaa', `datetimePlaceholder` 'dd/mm/aaaa hh:mm', `timePlaceholder` 'hh:mm'.
 
 ## Métodos
 | Método | Retorno | Descrição |
@@ -2574,7 +2661,8 @@ function Cabecalho({registro}) {
 | Callback | Argumentos | Quando dispara |
 | --- | --- | --- |
 | `onFieldChange` | `field: string, value: string` (no `boolean`, o `trueValue`/`falseValue`) | No `change` de um campo editável (blur de texto, escolha de lista, commit do calendário). `data[field]` já foi atualizado. Campos `readonly`/`disabled` não disparam. |
-| `onLookupOpen` | `field: string` | Clique na lupa habilitada. O componente não busca nada: o host abre a pesquisa, grava código e descrição em `data` e remonta. |
+| `onLookupOpen` | `field: string, extra: {term?: string}` | Clique na lupa habilitada (`extra` = `{}`) ou, com autocomplete, código digitado sem registro único (`extra.term` = o código, para abrir a pesquisa já filtrada). O componente não abre modal: o host abre a pesquisa, grava código e descrição em `data` e remonta. |
+| `onFieldChange` (autocomplete) | `field, code` | Escolha numa sugestão, código resolvido, botão limpar ou descrição apagada: `data[field]` e a descrição já foram gravados. |
 
 ## React
 - Props = opções; `onFieldChange`/`onLookupOpen` estáveis.
@@ -2593,6 +2681,8 @@ function Cabecalho({registro}) {
 - Datas: teclado do [DatePicker](date-picker.md) (`h` = agora, `Escape`).
 
 ## Armadilhas
+- Com autocomplete, a descrição digitada **não** é valor: `change` nela é ignorado, `getValues()` devolve a descrição gravada e sair do campo com texto solto restaura a gravada (apagar tudo e sair limpa código e descrição).
+- O autocomplete só funciona com `mount()`; `wireDynamicFields()` não liga sugestões.
 - `data` é mutado e **todo valor gravado é string** (`integer`, `decimal`, `list` inclusive) — exceto `boolean`, que grava o `trueValue`/`falseValue` como declarado.
 - `list` compara opção e valor como texto, então `value` numérico na opção continua selecionado depois que `data[field]` vira string.
 - Datas: depois de um `change`, `data[field]` guarda o texto `dd/mm/aaaa` (ou `dd/mm/aaaa hh:mm`); um novo `mount()` o exibe igual. Formatos fora da lista de `formatDisplayDate` (ex.: `mm/dd/aaaa` americano) aparecem crus, sem conversão.
@@ -2681,12 +2771,16 @@ function Registro({layout, registro}) {
 | `visibleTabs` | `string[]` | todas | Ids das abas exibidas, **nesta ordem**. Ids inexistentes são ignorados. |
 | `collapsible` | `boolean` | `true` | Seções recolhíveis. `false` em `sections` = blocos fixos; em `tabs` = a aba inteira num bloco só, com títulos de grupo. |
 | `data` | `Object` | objeto interno | Valores; **mutado no lugar** (contrato do DynamicFields). |
-| `lookupFields`, `descriptionField`, `placeholders`, `idPrefix`, `texts` | | | Repassados a cada DynamicFields interno (ver [DynamicFields](dynamic-fields.md)). |
+| `lookupFields`, `descriptionField`, `placeholders`, `idPrefix`, `texts`, `autocomplete`, `resolveCode`, `suggestOptions` | | | Repassados a cada DynamicFields interno (ver [DynamicFields](dynamic-fields.md)). |
+| `lookupSearch` | `{[field]: fn} \| (field) => fn` | — | Busca do autocomplete por campo (ver DynamicFields). Campo com `search` já usa a dele, chamada com `{field, data, limit, isCurrent}`. |
 | `emptyText` | `string` | `texts.empty` do DynamicFields | Aba/bloco sem campos, nos dois modos (no `sections`, quando nenhuma aba exibida tem campos). Nunca substitui `texts.noTabs`, que é só para "nenhuma aba exibida". |
 | `texts` | `object` | `DynamicPanel.DEFAULT_TEXTS` | Textos do painel **e** do DynamicFields. Do painel: `loading` 'Carregando layout...', `loadError` 'Não foi possível carregar o layout.', `retry` 'Tentar novamente', `noTabs` 'Nenhuma aba configurada.', `untitledTab` 'Dados'. |
 | `onTabChange` | `(id, tab) => void` | — | Ver Eventos. |
 | `onFieldChange` | `(field, value) => void` | — | Ver Eventos. |
-| `onLookupOpen` | `(field) => void` | — | Ver Eventos. |
+| `onLookupOpen` | `(field, extra) => void` | — | Ver Eventos. Sem ele, campo `lookup` com `search` abre a pesquisa sozinho (ver "Lupa"). |
+| `searchModal` | `SearchModal` | criado sob demanda | Modal usado pela lupa dos campos com `search`. |
+| `searchStore` | `{get, set}` | localStorage | Onde a pesquisa em cartões guarda os campos escolhidos. |
+| `onLookupError` | `(message) => void` | — | Falha da `search` de um campo (lupa ou resolução de código). |
 | `onLoad` | `(layout) => void` | — | Ver Eventos. |
 | `onLoadError` | `(error) => void` | — | Ver Eventos. |
 
@@ -2699,6 +2793,7 @@ function Registro({layout, registro}) {
 | `order` | `number` | fim | Ordenação estável; sem `order` vai para o fim na ordem original. |
 | `visible` | `boolean` | `true` | Oculta com `false`, `'false'`, `'N'` ou `0`. |
 | `icon` | `string` | — | Nome do registry (`iconSvg`). |
+| `subtitle` | `string` | — | Modo `sections`: texto abaixo do título da seção (mesmo cabeçalho dos cartões do LinkedTabs: ícone ao lado do título, subtítulo embaixo). |
 | `fields` | `Field[]` | `[]` | |
 
 `Field` = `DynamicField` (ver [DynamicFields](dynamic-fields.md)) mais:
@@ -2710,6 +2805,20 @@ function Registro({layout, registro}) {
 | `group` | `string \| null` | Título do grupo; vazio = sem grupo. |
 | `defaultValue` | `*` | Gravado em `data[field]` só quando ele é `undefined`. |
 | `required` / `readOnly` | `boolean \| 'true' \| 'S' \| 'Y' \| 1` | Flags de backend são aceitas. |
+
+### Lupa (campo `lookup` com `search`)
+Campo `{type: 'lookup', search: (termo) => items | Promise<items>, descriptionField?, title?}` (o mesmo contrato do CrudScreen/LinkedTabs) ganha a lupa habilitada sem `lookupFields`: o painel abre o SearchModal, grava código e descrição em `data` (`descriptionField`, padrão `<campo>Description`), chama `onFieldChange(field, valor)` e redesenha. `items` = `{code, description}[]` (ou `{itens}` do adaptador Sankhya convertido por `toSearchItems`). Com `onLookupOpen` o host assume a lupa.
+
+O mesmo campo ganha **autocomplete** na descrição ([LookupSuggest](lookup-suggest.md)): digitar sugere com a mesma `search`, Enter/Tab/clique gravam código e descrição; código digitado sem registro único abre a lupa já filtrada pelo código. `autocomplete: false` (no painel ou no campo) volta à descrição só leitura.
+
+**Pesquisa em cartões:** com `searchFields` (ou `loadSearchFields: () => Promise<campos>`) no lookup, a lupa abre a [SearchModal](search-modal.md) em cartões com até 8 campos da tabela vinculada (`maxSearchFields`), engrenagem para escolher e a escolha salva sob `searchStoreKey` (padrão `'search:<campo>'`; use uma chave por tabela, ex. `'pesquisa:TSIEMP'`). A `search` recebe `ctx.fields` (campos exibidos) e devolve itens com `values`.
+
+```js
+new DynamicPanel({mode: 'sections', data: registro, layout: {tabs: [{id: 'a', fields: [
+    {field: 'CODNIVEL', label: 'Nível', type: 'lookup', descriptionField: 'DESCRNIVEL',
+     search: (termo) => api.pesquisarNivel(termo)}
+]}]}, onFieldChange: (campo) => gravarNoNo(campo)}).mount(el);
+```
 
 ## Métodos
 | Método | Retorno | Descrição |
@@ -2736,7 +2845,7 @@ function Registro({layout, registro}) {
 | --- | --- | --- |
 | `onTabChange` | `id: string, tab: Tab` | Troca de aba por clique, teclado ou `setActiveTab()`. |
 | `onFieldChange` | `field: string, value: string` | `change` de um campo (repasse do DynamicFields). |
-| `onLookupOpen` | `field: string` | Clique na lupa habilitada. |
+| `onLookupOpen` | `field: string, extra: {term?: string}` | Clique na lupa habilitada, ou código digitado sem registro único (`extra.term`). |
 | `onLoad` | `layout: {tabs, fields}` (normalizado) | Depois de aplicar o layout vindo de `load`. |
 | `onLoadError` | `error` | `load()` rejeitou ou lançou. O painel mostra o erro com "Tentar novamente". |
 
@@ -2780,6 +2889,7 @@ Export ESM relacionado: `FIELD_LAYOUT_PROPERTIES` (`['label', 'group', 'tab', 'r
 - Deixar o usuário configurar quais campos aparecem numa tela, em que aba, em que ordem, com que agrupamento e flags (obrigatório, protegido, valor padrão).
 - `fieldScope: 'shared'`: um registro com várias abas que dividem o mesmo conjunto de campos (campo pode mudar de aba).
 - `fieldScope: 'perTab'`: cada aba tem os próprios campos (ex.: cada aba lê de uma origem diferente).
+- `fieldScope: 'mixed'`: os dois juntos num editor só. Abas com `sharedFields: true` (ex.: seções do formulário) trocam campos entre si como em `shared`; as demais (ex.: abas de vínculo) têm os próprios campos, como em `perTab`. É o que o [CrudScreen](crud-screen.md) abre quando o cadastro tem formulário e abas configuráveis.
 - **Não use** para exibir o formulário: o layout salvo é desenhado pelo [DynamicPanel](dynamic-panel.md).
 - **Não use** para colunas de grade: use o GridColumnConfig.
 
@@ -2838,13 +2948,13 @@ function BotaoConfigurar({lerLayout, salvarLayout}) {
 
 | Opção | Tipo | Padrão | Descrição |
 | --- | --- | --- | --- |
-| `fieldScope` | `'shared' \| 'perTab'` | `'shared'` | Ver "Quando usar". |
+| `fieldScope` | `'shared' \| 'perTab' \| 'mixed'` | `'shared'` | Ver "Quando usar". |
 | `title` | `string` | `texts.title` ('Configuração da Tela') | Título do cabeçalho. |
 | `subtitle` | `string` | — | Subtítulo. |
 | `load` | `(done) => void \| Promise<tabs>` | — | **Obrigatório.** Responda por `done(tabs)` (array ou `{tabs}`) / `done(null, mensagemDeErro)` **ou** devolvendo uma Promise (resolve com as abas; rejeita = erro, com a `message` do erro ou `texts.loadFailed`). Promise que resolve `undefined` é tratada como "vou responder por `done`". Só a primeira resposta vale. Sem `load`, o editor mostra `texts.noLoad`. |
 | `save` | `(layout, ok, fail) => void \| Promise` | — | Recebe `getLayout()`. `ok()` (ou Promise resolvida) fecha o editor; `fail(msg?)` (ou Promise rejeitada, com a `message` do erro) mostra o erro e mantém aberto. Só a primeira resposta vale. |
 | `properties` | `Array<string \| PropertyDef>` | `FIELD_LAYOUT_PROPERTIES` | Propriedades exibidas no painel do campo, nesta ordem. Nativas: `label`, `group`, `tab` (só `shared`), `required`, `readOnly`, `defaultValue`. Qualquer outra chave vira propriedade customizada. |
-| `tabProperties` | `Array<'visible' \| 'icon' \| PropertyDef>` | `['visible', 'icon']` em `perTab`; `[]` em `shared` | Barra de propriedades da aba ativa. `'icon'` só aparece com `tabIcons`. Objetos `PropertyDef` viram controles editáveis gravados **na aba** (`tab[key]`), ex.: `{key: 'readOnly', label: 'Somente leitura', type: 'checkbox'}`, `{key: 'origin', label: 'Origem', type: 'select', options: [...]}`. |
+| `tabProperties` | `Array<'visible' \| 'icon' \| PropertyDef>` | `['visible', 'icon']` em `perTab`/`mixed`; `[]` em `shared` | Barra de propriedades da aba ativa. `'icon'` só aparece com `tabIcons`. Objetos `PropertyDef` viram controles editáveis gravados **na aba** (`tab[key]`), ex.: `{key: 'readOnly', label: 'Somente leitura', type: 'checkbox'}`, `{key: 'origin', label: 'Origem', type: 'select', options: [...]}`. |
 | `tabIcons` | `string[]` | `[]` | Nomes do registry (`iconSvg`) oferecidos na galeria; nomes inexistentes são ignorados. |
 | `allowAddTab` | `boolean` | `true` | Botão "+". Mesmo `true`, em `perTab` sem `onCreateTab` o "+" não aparece. |
 | `allowRemoveTab` | `boolean` | `true` | Botão excluir aba. |
@@ -2869,6 +2979,7 @@ function BotaoConfigurar({lerLayout, salvarLayout}) {
 | `visible` | `boolean` | `true` | Aba exibida na tela final. |
 | `removable` | `boolean` | `true` | `false` = só renomear, nunca excluir. |
 | `hasFields` | `boolean` | `true` | `false` = aba sem editor de campos (não recebe campos). |
+| `sharedFields` | `boolean` | — | Só em `mixed`: `true` = a aba divide os campos com as outras `sharedFields` (mover entre elas, propriedade `tab`, "Campos disponíveis" juntos). A última delas não pode ser excluída. |
 | `icon` | `string` | — | Nome do registry. |
 | `isNew` | `boolean` | — | Só na saída: aba criada localmente nesta sessão. |
 | `order` | `number` | — | Só na saída: posição da aba (base 1). |
@@ -2920,7 +3031,7 @@ Outras chaves do campo (inclusive propriedades customizadas) são preservadas.
 `useFieldLayoutEditor()` devolve `{open(opts), close(), isOpen(), getLayout(), instance()}` estável. A instância é criada no primeiro uso e destruída no unmount do componente (o que fecha o editor e chama `onClose`).
 
 ## CSS
-- Overlay `.dk-field-layout-editor` (`role="dialog"`, `data-scope="shared|perTab"`, `z-index: var(--dk-z-modal)`), `.dk-field-layout-editor-page`, `-header`, `-titles`, `-subtitle`, `-btn` (+ `--primary`, `--danger`), `-icon-btn`.
+- Overlay `.dk-field-layout-editor` (`role="dialog"`, `data-scope="shared|perTab|mixed"`, `z-index: var(--dk-z-modal)`), `.dk-field-layout-editor-page`, `-header`, `-titles`, `-subtitle`, `-btn` (+ `--primary`, `--danger`), `-icon-btn`.
 - Lateral `.dk-field-layout-editor-sidebar`, `-search`, `-sidebar-list`; abas `-tabs`, `-tab` (+ `--active`, `--locked`, `--hidden`), `-tab-suffix`, `-tab-bar`, `-icon-gallery`, `-icon-option` (+ `--selected`).
 - Canvas `-canvas`, `-groups`, `-group-title`, chips `-chip-wrap` (+ `--selected`), `-chip` (+ `--normal`, `--required`, `--readonly`, `--picked`), `-chip-actions`; painel `-panel`, `-prop` (+ `--check`); diálogo `-dialog-backdrop`, `-dialog`, `-dialog-message`, `-dialog-detail`, `-source` (+ `--selected`); arrasto `-dragging`, `-drop-before`/`-drop-after`/`-drop-over`; erro `-error`.
 - Variáveis próprias (cor dos chips): `--dk-field-layout-editor-chip` (padrão `--dk-brand-gray`), `--dk-field-layout-editor-chip-required` (`--dk-danger-hover`), `--dk-field-layout-editor-chip-readonly` (`--dk-warning`), `--dk-field-layout-editor-chip-text` (`--dk-surface`).
@@ -2934,7 +3045,7 @@ Outras chaves do campo (inclusive propriedades customizadas) são preservadas.
 ## Armadilhas
 - `load`/`save` aceitam callback **ou** Promise, mas uma `load` async que não devolve as abas (resolve `undefined`) e nunca chama `done` deixa o editor carregando.
 - Excluir aba pede confirmação num diálogo interno (textos `removeTabConfirm*`); só exclui no botão de confirmar. Em `shared` os campos dela voltam ocultos para a primeira aba restante com campos; em `perTab` somem junto. Aba `removable: false` ou a última aba mostram mensagem de erro direto, sem perguntar.
-- Em `perTab` não existe mover campo entre abas (arrastar para outra aba é recusado; a propriedade `tab` não aparece).
+- Em `perTab` não existe mover campo entre abas (arrastar para outra aba é recusado; a propriedade `tab` não aparece). Em `mixed` o mesmo vale entre uma aba `sharedFields` e uma que não é.
 - A propriedade `tab` só aparece com 2+ abas com `hasFields`.
 - Texto das propriedades é gravado a cada tecla no objeto do campo; os chips só atualizam no `change` (blur).
 - "Valor fixo" com o campo vazio sai como `defaultValue: null`.
@@ -2950,7 +3061,7 @@ Outras chaves do campo (inclusive propriedades customizadas) são preservadas.
 
 **Pacote:** `@sk-tecnologia/dev-kit-ui` · **React:** reexportadas pelo pacote React · **Global (addon/CDN):** `window.DevKitUI.schema.*` (não ficam soltas em `window`)
 
-Exports: `mergeSchemaLayout`, `normalizeSchema`, `toLayoutOverrides`, `validateRequired`, `createLocalStore`, `isTruthyFlag`, `LAYOUT_FIELD_PROPERTIES`.
+Exports: `mergeSchemaLayout`, `normalizeSchema`, `toLayoutOverrides`, `validateRequired`, `createLocalStore`, `isTruthyFlag`, `LAYOUT_FIELD_PROPERTIES`, `mergeLinkedTabs`, `toLinkedTabsEditorTabs` (global: `DevKitUI.schema.*`).
 
 ## Quando usar
 - Montar um [DynamicPanel](dynamic-panel.md) com campos que vêm do dicionário de dados e um layout que o usuário edita no [FieldLayoutEditor](field-layout-editor.md).
@@ -2988,6 +3099,8 @@ No script clássico: `DevKitUI.schema.mergeSchemaLayout(...)`.
 | `normalizeSchema(schema)` | `{fields, tabs}` | Aceita `fields[]` ou `{fields, tabs}`; descarta campo sem `field` e repetido (vale o primeiro); ids viram texto. |
 | `toLayoutOverrides(layout, opts?)` | `{tabs}` | Reduz ao que vale persistir: aba `{id, title, icon, order, visible}` e campo `{field, label, order, visible, group, required, readOnly, defaultValue}`. `opts.keepTabKeys` / `keepFieldKeys` mantêm chaves extras. |
 | `validateRequired(fields, data)` | `{field, label}[]` | Obrigatórios vazios (`null`, `undefined`, texto em branco), ignorando ocultos e somente leitura. |
+| `mergeLinkedTabs(tabs, saved, opts?)` | `LinkedTab[]` | Aplica a preferência `'linkedTabs'` (`{tabs}` de `toLayoutOverrides`) às abas de vínculo: título, ícone, ordem, visível e, nas abas com `fields`, ordem/rótulo/visível/grupo dos campos (campo fora do salvo fica oculto). Funções (`load`, `save`...) preservadas; aba sem configuração vai para o fim. `opts.includeHidden` mantém as ocultas (para o editor). É o `getLinkedTabs` do CrudScreen, para telas que usam LinkedTabs direto. |
+| `toLinkedTabsEditorTabs(tabs)` | `Object[]` | Abas (saída de `mergeLinkedTabs` com `includeHidden`) no formato do FieldLayoutEditor: sem funções, `hasFields` nas abas com campos. Para montar a "Configuração do cadastro" (`fieldScope: 'mixed'`) fora do CrudScreen. |
 | `createLocalStore(namespace)` | `{get, set, remove}` | localStorage em `dk-<namespace>:<chave>`, JSON, métodos async. Falha de storage nunca lança (`get` → `null`). |
 | `isTruthyFlag(value)` | `boolean` | `true`, `'S'`, `'Y'`, `1`, `'1'`, `'true'`. |
 | `LAYOUT_FIELD_PROPERTIES` | `string[]` | `['label', 'order', 'visible', 'group', 'defaultValue']`: o que o layout sobrescreve. |
@@ -3222,6 +3335,9 @@ function Filtros({recarregar}) {
 | `onApply` | `(values) => void` | — | Ver Eventos. |
 | `footerButtons` | `{label, icon?, onClick?}[]` | `[]` | Botões fixos no rodapé; `icon` é nome do registry (`iconSvg`). |
 | `searchModal` | `{open, renderData}` | — | Instância (tipicamente `SearchModal`) compartilhada; **obrigatória** para campos `lookup` funcionarem. |
+| `autocomplete` | `boolean` | `true` | `false` desliga o autocomplete de todos os lookups. |
+| `searchStore` | `{get, set}` | localStorage | Onde a lupa em cartões guarda os campos escolhidos. |
+| `suggestOptions` | `Object` | — | Repasse ao [LookupSuggest](lookup-suggest.md) (`minChars`, `debounceMs`, `limit`...). |
 | `defaultOpenSection` | `number` | `0` | Índice da seção aberta. Lido **só no construtor**. |
 | `texts` | `FilterPanelTexts` | `FilterPanel.DEFAULT_TEXTS` | Textos exibidos (mesclados). |
 
@@ -3236,9 +3352,11 @@ Seção: `title` (`string`) e `fields` (`FilterPanelField[]`).
 | `type` | `'text' \| 'number' \| 'list' \| 'date' \| 'period' \| 'lookup'` | `'text'` | `period` gera **dois** campos: `<field>Start` e `<field>End`. `lookup` gera `<field>` (código) e `<field>Description`. |
 | `options` | `{value, label?}[]` | `[]` | Para `list`. A primeira opção é sempre "Todos" (`value=""`). `label` ausente mostra o `value`. |
 | `required` | `boolean` | `false` | Só marca o rótulo com `*`; **não valida**. |
-| `search` | `(term) => Item[] \| {items: Item[]} \| Promise` | — | Obrigatório em `lookup`. `Item = {code, description, hiddenId?}`. |
+| `search` | `(term, ctx?) => Item[] \| {items: Item[]} \| Promise` | — | Obrigatório em `lookup`. `Item = {code, description, hiddenId?}`. Também alimenta o autocomplete da descrição (aí `ctx = {limit, isCurrent}`). |
+| `autocomplete` | `boolean` | `true` | `false` mantém a descrição só leitura (sem sugestões). |
+| `searchFields` / `loadSearchFields` / `searchStoreKey` / `maxSearchFields` | | — | Lupa em cartões ([SearchModal](search-modal.md)): campos da tabela vinculada, chave da escolha (padrão `'search:<field>'`) e limite (8). A `search` recebe `{fields}` como 2º argumento. |
 
-`FilterPanelTexts` (padrões): `apply` 'Aplicar', `all` 'Todos', `periodStart` 'Dt. Inicial', `periodEnd` 'Dt. Final', `search` 'Pesquisar', `searchTitle` 'Pesquisa' (título do modal vira "Pesquisa: <label>"), `codePlaceholder` 'Cód.', `descriptionPlaceholder` '(todos)', `datePlaceholder` 'dd/mm/aaaa', `openCalendar` 'Abrir calendário'.
+`FilterPanelTexts` (padrões): `apply` 'Aplicar', `all` 'Todos', `periodStart` 'Dt. Inicial', `periodEnd` 'Dt. Final', `search` 'Pesquisar', `searchTitle` 'Pesquisa' (título do modal vira "Pesquisa: <label>"), `codePlaceholder` 'Cód.', `descriptionPlaceholder` '(todos)', `typeToSearch` 'Digite para pesquisar...', `clear` 'Limpar', `datePlaceholder` 'dd/mm/aaaa', `openCalendar` 'Abrir calendário'.
 
 ## Métodos
 | Método | Retorno | Descrição |
@@ -3254,7 +3372,7 @@ Seção: `title` (`string`) e `fields` (`FilterPanelField[]`).
 | --- | --- | --- |
 | `onApply` | `values: Object<string, string>` | Só no clique em "Aplicar" (digitar não dispara). |
 | `footerButtons[i].onClick` | — | Clique no botão de rodapé. |
-| `field.search` | `term: string` | Ao abrir a lupa (`''`) e a cada busca no modal (debounce de 300ms). |
+| `field.search` | `term: string, ctx?` | Ao abrir a lupa (`''`, ou o código digitado sem registro), a cada busca no modal (debounce de 300ms), a cada termo do autocomplete (com `ctx`) e ao resolver um código digitado. |
 
 ## React
 - Props = opções; `sections`, `footerButtons`, `searchModal`, `texts` redesenham quando mudam (o digitado é preservado); `onApply` é estável.
@@ -3278,6 +3396,7 @@ Seção: `title` (`string`) e `fields` (`FilterPanelField[]`).
 - Chaves derivadas: `period` → `<field>Start`/`<field>End`; `lookup` → `<field>Description` (é o que o `onSelect` do modal grava).
 - O código do lookup é editável à mão; digitar um código não busca nem atualiza a descrição.
 - Lookup sem `searchModal` ou sem `field.search` não faz nada ao clicar na lupa (sem erro).
+- Lookup com `search` tem **autocomplete** ([LookupSuggest](lookup-suggest.md)): a descrição é editável, sugere enquanto digita e o botão × limpa. O texto digitado não é valor: `getValues()` devolve a descrição escolhida, e sair com texto solto restaura a escolhida. Código digitado sem registro único é limpo e a lupa abre filtrada por ele.
 - Toda ação interna redesenha o painel por `innerHTML` (abrir/fechar seção, `clear()`, escolher no lookup, re-mount). Os campos de data são religados ao DatePicker a cada redesenho (idempotente por elemento), mas o foco e a digitação em curso num input recriado se perdem.
 - No React, passar `sections` como literal inline remonta o painel a cada render do pai (redesenho completo a cada render); memorize.
 
@@ -3367,9 +3486,12 @@ function Faixa({registros}) {
 | `hideSave` | `boolean` | `false` | Esconde Salvar mesmo com `hasForm` (desde 0.2.0). |
 | `hideMenu` | `boolean` | `false` | Esconde o menu "Ações" mesmo com `hasForm` (desde 0.2.0). |
 | `menuOpen` | `boolean` | `false` | Menu "Ações" aberto. |
-| `menuItems` | `Array<{id, label}>` | `[]` | Itens do menu; vazio mostra `labels.menuEmpty`. |
+| `buttonsItems` / `buttonsMenuOpen` | `Array<{id, label, icon?, disabled?, title?}>` / `boolean` | — | Menu "Botões adicionais" (raio, `zap`), depois da engrenagem: botões adicionais da tabela. Com o array (mesmo vazio) o botão aparece; vazio mostra `labels.buttonsEmpty`. Clique: `onButtonsItemClick(item)`; abrir/fechar: `actions.toggleButtonsMenu`. Ordem da direita: extras `right`, menu "Ações", engrenagem, raio. |
+| `menuItems` | `Array<{id, label, icon?, disabled?, title?}>` | `[]` | Itens do menu; vazio mostra `labels.menuEmpty`. `icon` (nome no registro) vai antes do texto; `disabled` mostra o item apagado e sem clique; `title` vira tooltip (ex.: motivo do bloqueio). |
 | `actions` | `FormToolbarActions` | `{}` | Mapa ação → callback (abaixo). |
 | `onMenuItemClick` | `(item) => void` | — | Clique num item do menu. |
+
+Com um menu aberto (`menuOpen` ou `buttonsMenuOpen`), um clique fora dele fecha: a barra chama `actions.toggleMenu` / `actions.toggleButtonsMenu` (o mesmo vale para o GridToolbar).
 | `labels` | `FormToolbarLabels` | ver abaixo | Textos/tooltips. |
 | `extraButtons` | `FormToolbarExtraButton[]` | `[]` | Botões-ícone próprios da tela, desenhados **depois de Atualizar** (lado esquerdo). Mesmo formato do GridToolbar. Não são afetados por `readOnly`: o host decide quais passar. |
 | `icons` | `FormToolbarIcons` | — | Troca ícones. `toGrid`/`toForm` = ícone do `toggleMode` por estado (em formulário / em grade); demais chaves pelo nome da ação (`add`, `first`, `previous`, `next`, `last`, `delete`, `duplicate`, `save`, `refresh`, `config`, `menu`). Nome inexistente no registro = botão sem ícone. |
@@ -3438,7 +3560,7 @@ As funções puras só geram HTML: quem as usa liga os próprios listeners (dele
 ## CSS
 - Raiz: `.dk-form-toolbar`; partes `.dk-form-toolbar-left`, `.dk-form-toolbar-right`.
 - Contador dos extras: `.dk-toolbar-btn-badge` (fundo `--dk-danger`), no botão com `.dk-toolbar-btn--has-badge`.
-- Compartilhadas com o GridToolbar (`internal/menu.css`): `.dk-toolbar-btn` (+ `--primary`, `--danger`), `.dk-toolbar-menu-wrap`, `.dk-toolbar-menu`, `.dk-toolbar-menu-item`, `.dk-toolbar-menu-empty`.
+- Compartilhadas com o GridToolbar (`internal/menu.css`): `.dk-toolbar-btn` (+ `--primary`, `--danger`, `--menu` no botão do menu, que traz a seta `.dk-toolbar-menu-caret`), `.dk-toolbar-menu-wrap`, `.dk-toolbar-menu` (mín. 280px, rola por dentro em listas longas), `.dk-toolbar-menu-item` (+ `--icon`; desabilitado em `--dk-text-disabled`), `.dk-toolbar-menu-empty`.
 - Atributos: `data-action` nos botões, `data-menu-item` nos itens.
 - Tokens que mais afetam: `--dk-brand`, `--dk-brand-dark`, `--dk-surface`, `--dk-border`, `--dk-font-sans`, `--dk-z-dropdown`.
 
@@ -3448,7 +3570,7 @@ As funções puras só geram HTML: quem as usa liga os próprios listeners (dele
 
 ## Armadilhas
 
-- **`extraButtons[].position`** (desde 0.1.3): `'start'` põe o botão no início da faixa, antes do alternar (é o lugar do botão de filtros); o padrão `'end'` fica depois de Atualizar. **`active: true`** marca o botão como ligado (`.dk-toolbar-btn--active`, verde claro + `aria-pressed`). O `data-index` é sempre o índice no array inteiro.
+- **`extraButtons[].position`** (desde 0.1.3): `'start'` põe o botão no início da faixa, antes do alternar (é o lugar do botão de filtros); o padrão `'end'` fica depois de Atualizar; `'right'` (desde 0.2.1) põe o botão no grupo da direita, antes da engrenagem — lugar das ações do registro aberto (aprovar, recusar, cancelar). **`active: true`** marca o botão como ligado (`.dk-toolbar-btn--active`, verde claro + `aria-pressed`). O `data-index` é sempre o índice no array inteiro.
 - **Ao contrário do GridToolbar, os botões aparecem mesmo sem callback.** A visibilidade vem do estado (`hasForm`, `hideAdd`...), não de `actions`; botão sem ação em `actions` simplesmente não faz nada.
 - `readOnly` não esconde tudo, por contrato: Atualizar continua, e engrenagem e menu "Ações" dependem só das próprias opções. Para esconder a engrenagem use `hideConfig: true`; se algum item do menu edita dados, tire-o de `menuItems` quando `readOnly`.
 - `next` fica habilitado no último registro real (`currentIndex === total - 1`), levando ao "registro novo em branco" (`currentIndex === total`). Trate esse índice na tela.
@@ -3536,6 +3658,9 @@ Passadas a `open(options)`.
 | `load` | `(done: (data: GridColumnConfigData \| null, error?: string) => void) => void` | — | **Obrigatório.** Fornece as colunas. Pode ser assíncrono; até `done` ser chamado o modal mostra "Carregando...". `done(null, 'mensagem')` mostra o erro. Sem `load`, o modal mostra "Nenhuma função de carregamento configurada." |
 | `save` | `(data, onSuccess, onError) => void` | — | Chamado em "Salvar". Chame `onSuccess()` para fechar ou `onError(msg?)` para reabilitar o botão. Sem `save`, "Salvar" não faz nada. |
 | `onError` | `(message: string) => void` | — | Como o host mostra a falha de salvar (toast etc.). Recebe a mensagem de `onError` do `save` ou `'Falha ao salvar.'`. |
+| `maxVisible` | `number` | — | Limite de selecionadas. Cheio, os botões de mover para "selecionadas" ficam desabilitados, o arrasto é ignorado e a dica `texts.limit` fica em destaque. |
+| `showSharing` | `boolean` | `true` | `false` esconde o checkbox de compartilhamento. |
+| `texts` | `Object` | `GridColumnConfig.DEFAULT_TEXTS` | `section`, `available`, `selected`, `emptyAvailable`, `emptySelected`, `share`, `limit` (`{max}` vira o número). Usado pela SearchModal como seletor de campos. |
 | `allowSharing` | `boolean` | `false` | Habilita o checkbox "Mostrar apenas as colunas selecionadas para os demais usuários". Desabilitado por padrão (com tooltip explicando). |
 | `onClose` | `() => void` | — | Ver Eventos. |
 
@@ -3669,7 +3794,7 @@ function Cabecalho() {
 | `title` | `string` | — | Título (`<h1>`, escapado). Omitido se vazio. |
 | `subtitle` | `string` | — | Subtítulo (escapado). Omitido se vazio. |
 | `search` | `GridToolbarSearch` | — | Liga o campo de pesquisa. Sem isto, não há campo. |
-| `add` | `() => void` | — | Botão "Adicionar" (`plus`, variante `primary-dark`). |
+| `add` | `() => void` | — | Botão "Adicionar" (`plus`, variante `primary`, o verde da marca — o mesmo do FormToolbar). |
 | `print` | `() => void` | — | Botão "Imprimir" (`printer`). |
 | `delete` | `() => void` | — | Botão "Excluir" (`trash-2`, variante `danger`). |
 | `duplicate` | `() => void` | — | Botão "Duplicar" (`copy`). |
@@ -3680,6 +3805,8 @@ function Cabecalho() {
 | `menuOpen` | `boolean` | `false` | Menu "Ações" aberto. |
 | `menuItems` | `Array<{id, label}>` | `[]` | Itens do menu; vazio mostra `labels.menuEmpty`. |
 | `onMenuItemClick` | `(item) => void` | — | Clique num item do menu. |
+| `buttonsItems` / `buttonsMenuOpen` / `toggleButtonsMenu` / `onButtonsItemClick` | `Array` / `boolean` / `() => void` / `(item) => void` | — | Menu "Botões adicionais" (raio, `zap`) depois do menu de ações: botões adicionais da tabela. Com o array (mesmo vazio) o botão aparece. |
+| `tableButtons` | `GridToolbarTableButtons` | — | O mesmo menu "Botões adicionais" **gerido pela barra** (contrato do `tableButtons` do CrudScreen/LinkedTabs): carrega os itens na primeira abertura, guarda aberto/fechado e fecha ao clicar fora. Ignorado quando `buttonsItems` é passado. Para telas sem CrudScreen (ex.: árvore + formulário). |
 | `save` | `() => void` | — | Botão de texto "Salvar", último da barra. |
 | `labels` | `GridToolbarLabels` | ver abaixo | Textos/tooltips sobrescrevíveis. |
 
@@ -3694,6 +3821,26 @@ Ordem fixa dos botões: `add`, `print`, `delete`, `duplicate`, `refresh`, `confi
 | `debounceMs` | `number` | `200` | Atraso entre digitar e chamar `onChange`. |
 | `onChange` | `(term: string) => void` | — | Termo digitado (com debounce). |
 | `onClear` | `() => void` | — | Botão X ou Escape no campo. Sem isto, limpar chama `onChange('')`. |
+
+**`GridToolbarTableButtons`**
+
+| Campo | Tipo | Descrição |
+| --- | --- | --- |
+| `load` | `(ctx: {rows}) => items \| Promise<items>` | Itens `{id, label, icon?, disabled?, title?}`; chamado na primeira abertura (de novo só depois de `reloadTableButtons()`). |
+| `onClick` | `(item, ctx: {rows}) => void` | Clique num item habilitado (o menu fecha antes). |
+| `getRows` | `() => Object[]` | Registros que o botão recebe (ex.: o item selecionado). Sem ele, `ctx.rows` é `[]`. |
+| `onError` | `(message) => void` | Falha do `load`. |
+
+```js
+new GridToolbar({
+    title: 'Árvore de Ativos',
+    tableButtons: {
+        load: () => api.listarBotoes('MMS_TRDADA'),
+        onClick: (botao, {rows}) => api.executar(botao.id, rows),
+        getRows: () => (selecionado ? [{CODMAP: selecionado.codMap}] : [])
+    }
+}).mount(el);
+```
 
 **`GridToolbarExtraButton`**
 
@@ -3714,6 +3861,7 @@ Ordem fixa dos botões: `add`, `print`, `delete`, `duplicate`, `refresh`, `confi
 | `new GridToolbar(options?)` | `GridToolbar` | Guarda `options` por referência em `.options`. |
 | `mount(el)` | `void` | Desenha via `innerHTML`. Liga os listeners por delegação uma vez por container; trocar de container solta o anterior. |
 | `destroy()` | `void` | Solta os listeners e cancela o debounce pendente. Não limpa o HTML. |
+| `reloadTableButtons()` | `void` | Descarta os itens carregados pelo `tableButtons`: a próxima abertura chama `load` de novo. |
 
 ## Eventos (callbacks)
 | Callback | Argumentos | Quando dispara |
@@ -4191,8 +4339,11 @@ import {LinkedTabs} from '@sk-tecnologia/dev-kit-ui-react';
 | `tabs` | `LinkedTab[]` | `[]` | Abas (tabela abaixo). Estado preservado por `id` entre mounts. |
 | `context` | `*` | — | Registro pai; chega em toda chamada (`ctx.context`). Troque com `setContext`. |
 | `display` | `'tabs' \| 'cards'` | `'tabs'` | Barra de abas (uma aberta) ou cards recolhíveis (várias abertas). |
+| `card` | `{title, subtitle?, icon?, collapsed?}` | — | Só no modo `tabs`: envolve a barra de abas num cartão com o mesmo cabeçalho recolhível dos cards (ícone ao lado do título, subtítulo embaixo, chevron). Ex.: "Recursos do Ativo" no fim do formulário. Recolhido, nenhuma aba carrega. `icon` padrão `layers`. |
 | `activeTab` | `string` | primeira | Aba ativa inicial. |
-| `lookups` | `{[field]: {search, descriptionField?, title?, debounceMs?}}` | — | Pesquisa dos campos `lookup` no formulário. |
+| `lookups` | `{[field]: {search, descriptionField?, title?, debounceMs?, autocomplete?, searchFields?, loadSearchFields?, searchStoreKey?, maxSearchFields?}}` | — | Pesquisa dos campos `lookup` no formulário. A mesma `search` alimenta o autocomplete da descrição ([LookupSuggest](lookup-suggest.md)). **Pesquisa em cartões:** com `searchFields` (ou `loadSearchFields: () => Promise<campos>`) no lookup, a lupa abre a [SearchModal](search-modal.md) em cartões com até 8 campos da tabela vinculada (`maxSearchFields`), engrenagem para escolher e a escolha salva sob `searchStoreKey` (padrão `'search:<campo>'`; use uma chave por tabela, ex. `'pesquisa:TSIEMP'`). A `search` recebe `ctx.fields` (campos exibidos) e devolve itens com `values`. |
+| `searchStore` | `{get, set}` | localStorage | Onde a pesquisa em cartões guarda os campos escolhidos (o CrudScreen passa o `store` dele). |
+| `autocomplete` | `boolean` | `true` | `false` desliga o autocomplete dos lookups (a lupa continua). |
 | `readOnly` | `boolean` | `false` | Todas somente leitura. |
 | `getRowKey` | `(row) => key` | `row.id` | Chave padrão das linhas (a aba pode ter a sua). |
 | `gridOptions` | `DataGridOptions` | — | Repassadas a todas as grades (a aba soma as suas). |
@@ -4202,7 +4353,7 @@ import {LinkedTabs} from '@sk-tecnologia/dev-kit-ui-react';
 | `searchModal` / `confirmDialog` | instância | criadas sob demanda | |
 | `texts` | `Object` | `LinkedTabs.DEFAULT_TEXTS` | |
 | `onConfigure` | `(tab) => void` | — | Mostra a engrenagem na faixa de cada aba. |
-| `onTabChange`, `onToggle`, `onCountChange`, `onRowSelect`, `onRowOpen`, `onError`, `onSuccess` | | | Ver Eventos. |
+| `onTabChange`, `onToggle`, `onCardToggle`, `onCountChange`, `onRowSelect`, `onRowOpen`, `onError`, `onSuccess` | | | Ver Eventos. |
 
 `LinkedTab`:
 
@@ -4222,7 +4373,9 @@ import {LinkedTabs} from '@sk-tecnologia/dev-kit-ui-react';
 | `readOnly` / `allowAdd` / `multiSelect` | `boolean` | |
 | `render` | `(el, {context, tab, setCount, reload}) => {destroy?, reload?} \| void` | Corpo próprio (sem faixa de ações). |
 | `getRowKey`, `gridOptions`, `emptyText`, `keyFields`, `labels`, `extraButtons`, `menuItems`, `onMenuItemClick`, `savedText` | | Ajustes por aba. |
+| `tableButtons` | `{load(ctx) => items \| Promise, onClick(item, ctx)}` | Menu "Botões adicionais" (raio) na faixa da aba: botões adicionais da tabela da aba. `ctx.rows` = registro aberto ou linhas marcadas/selecionada. |
 | `expanded` | `boolean` | Modo `cards`: aberto no primeiro mount. |
+| `gallery` | `{toItem(row) => {id?, name?, type?, url?}, emptyText?, iconByType?}` | Modo grade desenhado como [FileGallery](file-gallery.md) (mosaico de arquivos) em vez do DataGrid. Faixa de ações, formulário, seleção e exclusão iguais (clique no cartão seleciona). Ex.: aba "Documentos". |
 | `count` | `number` | Contador antes da carga. |
 
 ## Métodos
@@ -4233,6 +4386,7 @@ import {LinkedTabs} from '@sk-tecnologia/dev-kit-ui-react';
 | `reload(id?)` | `Promise<void>` | Recarrega uma aba (ou todas; as fechadas carregam ao abrir). Abas com `render` chamam o `reload` devolvido. |
 | `save(id)` | `Promise<boolean>` | Salva o formulário aberto da aba. |
 | `setActiveTab(id)` / `getActiveTab()` | `boolean` / `string\|null` | |
+| `setCardCollapsed(collapsed?)` | `boolean` | Recolhe/expande a moldura `card` (sem argumento, alterna). Ao expandir, carrega a aba ativa. Devolve o estado final. |
 | `getTabs()` / `getRows(id)` / `getFormRow(id)` | | Estado. |
 | `destroy()` | `void` | Aborta cargas e limpa o container. |
 
@@ -4241,6 +4395,7 @@ import {LinkedTabs} from '@sk-tecnologia/dev-kit-ui-react';
 | --- | --- | --- |
 | `onTabChange` | `(id, tab)` | Troca de aba. |
 | `onToggle` | `(id, expanded)` | Card aberto/fechado. |
+| `onCardToggle` | `(collapsed)` | Moldura `card` recolhida/expandida. |
 | `onCountChange` | `(id, count)` | Contador mudou (carga ou `setCount`). |
 | `onRowSelect` / `onRowOpen` | `(row, tab)` | Clique / duplo clique (duplo clique em aba editável abre o formulário). |
 | `onError` / `onSuccess` | `(message)` | Padrão: Toast. |
@@ -4250,13 +4405,139 @@ import {LinkedTabs} from '@sk-tecnologia/dev-kit-ui-react';
 - `ref` expõe `{instance, reload, save, setActiveTab, getActiveTab, getRows}`.
 
 ## CSS
-- `.dk-linked-tabs` (`--tabs` / `--cards`), `-bar`, `-strip`, `-tab` (+ `--active`), `-tab-icon`, `-tab-title`, `-count`, `-panel`, `-toolbar`, `-body`, `-form`, cards `-card` (+ `--collapsed`), `-card-header`, `-card-icon`, `-card-title`, `-card-subtitle`, `-card-chevron`, estados `-state` (+ `--error`), `-spinner`, `-retry`.
+- `.dk-linked-tabs` (`--tabs` / `--cards`), `-bar`, `-strip`, `-tab` (+ `--active`), `-tab-icon`, `-tab-title`, `-count`, `-panel`, `-toolbar`, `-body`, `-form`, cards `-card` (+ `--collapsed`), moldura `-frame` / `-frame-body`, `-card-header`, `-card-icon`, `-card-title`, `-card-subtitle`, `-card-chevron`, estados `-state` (+ `--error`), `-spinner`, `-retry`.
 
 ## Armadilhas
 - A aba sem `save` é somente leitura (faixa só com Atualizar e engrenagem).
 - Campos `required` são checados antes do `save` (o DynamicFields só desenha o asterisco).
 - Resposta de `load` que chega depois de `setContext`/`reload` é descartada; use o `signal` para cancelar a requisição.
 - O formulário trabalha numa **cópia** da linha; a grade só muda depois do `save` + recarga.
+
+---
+
+# LookupSuggest
+
+> Autocomplete de campo de pesquisa: enquanto o usuário digita, abre logo abaixo do input uma lista do mesmo tamanho, com o termo destacado; Enter/Tab/clique escolhem.
+
+**Pacote:** `@sk-tecnologia/dev-kit-ui` · **React:** `useLookupSuggest(inputRef, options)` · **Global (addon/CDN):** `window.LookupSuggest` (também `window.DevKitUI.LookupSuggest`; `highlightTerm` em `window.DevKitUI.lookup`)
+
+## Quando usar
+- Campo de chave estrangeira (empresa, parceiro, produto) em que o usuário sabe parte do nome e quer escolher sem abrir a lupa.
+- Junto com a [SearchModal](search-modal.md): a lupa continua para a pesquisa detalhada; o autocomplete resolve o caso rápido. Os dois usam a mesma `search`.
+- **Não use** para poucas opções fixas: use `CustomSelect` (`<Select/>`) ou `MultiSelect`.
+
+## Uso rápido
+### ESM
+```js
+import {LookupSuggest} from '@sk-tecnologia/dev-kit-ui';
+import '@sk-tecnologia/dev-kit-ui/dev-kit-ui.css';
+
+const sugestao = new LookupSuggest({
+    // mesma search da lupa: lista ou {items}, direto ou em Promise
+    search: (term, {limit}) => api.buscarEmpresas(term, limit),
+    onSelect: (item) => { document.getElementById('codEmp').value = item.code; }
+});
+sugestao.connect(document.getElementById('descEmp')); // a descrição escolhida vai para este input
+// ...
+sugestao.destroy();
+```
+### React
+```jsx
+import {useRef} from 'react';
+import {useLookupSuggest} from '@sk-tecnologia/dev-kit-ui-react';
+import '@sk-tecnologia/dev-kit-ui/dev-kit-ui.css';
+
+function CampoEmpresa({onChange}) {
+    const ref = useRef(null);
+    useLookupSuggest(ref, {
+        search: (term, {limit}) => api.buscarEmpresas(term, limit),
+        onSelect: (item) => onChange(item)
+    });
+    return <input ref={ref} className="dk-form-input" placeholder="Empresa" />;
+}
+```
+### Script clássico (CDN / addon)
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.3.0/core/dev-kit-ui.global.css">
+<script src="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.3.0/core/dev-kit-ui.global.js"></script>
+<script>
+    var sugestao = new LookupSuggest({
+        search: function (termo) {
+            return api.pesquisarCampo(tabela, 'CODEMP', termo).then(DevKitUISankhya.toSearchItems);
+        },
+        onSelect: function (item) { document.getElementById('codEmp').value = item.code; }
+    });
+    sugestao.connect(document.getElementById('descEmp'));
+</script>
+```
+
+## Opções
+Passadas no construtor (ficam em `sugestao.options`, que pode ser alterado depois).
+
+| Opção | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `search` | `(term: string, search: {isCurrent: () => boolean, limit: number, context: any}) => LookupSuggestItem[] \| {items} \| Promise<...>` | — | **Obrigatória.** Mesmo contrato da `search` dos campos `lookup`. Só a resposta da busca mais recente é desenhada. |
+| `onSelect` | `(item: LookupSuggestItem, ctx: {context, input}) => void` | — | Escolha por Enter, Tab ou clique. |
+| `onError` | `(message: string) => void` | — | Falha da `search` (rejeição ou exceção). A lista também mostra a mensagem. |
+| `minChars` | `number` | `1` | Mínimo de caracteres (sem espaços nas pontas) para pesquisar. Abaixo disso a lista fecha. |
+| `debounceMs` | `number` | `250` | Espera depois da última tecla. |
+| `limit` | `number` | `10` | Itens mostrados; também vai para a `search`, para pedir só isso ao servidor. `0` = sem limite. |
+| `formatItem` | `(item) => string` | `'code - description'` | Texto da linha. O destaque é aplicado sobre ele; o texto é escapado. |
+| `inputValue` | `((item) => string) \| null` | `item.description` | O que vai para o input na escolha. `null` não mexe no input. |
+| `highlight` | `boolean` | `true` | Destacar o termo nas linhas. |
+| `context` | `any` | `null` | Volta na `search` e no `onSelect`. |
+| `emptyText` | `string` | `'Nenhum registro encontrado.'` | Lista sem resultado. |
+| `loadingText` | `string` | `'Pesquisando...'` | Primeira busca, antes da resposta. |
+| `errorText` | `string` | `'Falha na pesquisa.'` | Erro sem mensagem. |
+
+Os padrões ficam em `LookupSuggest.DEFAULTS`.
+
+**`LookupSuggestItem`**: `{code, description, hiddenId?}` — o mesmo item da `SearchModal`. Itens `{value, label}` também são aceitos (viram `code`/`description`).
+
+## Métodos
+| Método | Retorno | Descrição |
+| --- | --- | --- |
+| `new LookupSuggest(options)` | `LookupSuggest` | Cria o controller. Nada vai para o DOM até a primeira busca. |
+| `connect(inputEl)` | `this` | Liga ao input: `role="combobox"`, `aria-*`, `autocomplete="off"` e os listeners. Idempotente; com outro input, solta o anterior. |
+| `open(term?)` | `Promise<void>` | Pesquisa já, sem debounce (padrão: o valor do input), e abre a lista. |
+| `select(index)` | `void` | Escolhe o item na posição `index` da lista visível. |
+| `close()` | `void` | Fecha a lista e descarta buscas em andamento. |
+| `isOpen()` | `boolean` | Se a lista está aberta. |
+| `disconnect()` | `void` | Fecha, solta os listeners e devolve os atributos originais do input. |
+| `destroy()` | `void` | O mesmo que `disconnect()`. |
+
+Propriedades públicas: `options`, `input`, `listEl` (só enquanto aberta), `items` (lista visível), `activeIndex`.
+
+**`highlightTerm(texto, termo)`** (export à parte): devolve o texto escapado com cada ocorrência do termo em `<mark class="dk-lookup-suggest-mark">`, sem diferenciar maiúsculas nem acentos.
+
+## Eventos (callbacks)
+| Callback | Argumentos | Quando dispara |
+| --- | --- | --- |
+| `search` | `term, {isCurrent, limit, context}` | Após `debounceMs` da última tecla, com `minChars` atingido; na hora em `open()` e em ↓ com a lista fechada. |
+| `onSelect` | `item, {context, input}` | Enter ou Tab com item ativo, ou clique numa linha. A lista fecha antes. |
+| `onError` | `message` | `search` rejeitou ou lançou, e ainda era a busca mais recente. |
+
+## React
+`useLookupSuggest(inputRef, options)` cria o controller uma vez, liga ao `inputRef.current` depois de cada render (idempotente) e chama `destroy()` no unmount. `search`, `onSelect` e `onError` podem ser arrow inline: o controller chama sempre a versão mais nova. Devolve a instância (`open`, `close`, `isOpen`...).
+
+## CSS
+- Raiz: `.dk-lookup-suggest` (também `.dk-scrollbar`), `position: fixed` no `body`, `id` único por instância (o `aria-controls` do input).
+- Partes: `.dk-lookup-suggest-item` (`role="option"`, `data-index`) com `--active`, `.dk-lookup-suggest-mark`, `.dk-lookup-suggest-status` (+ `--error`).
+- Empilhamento: `calc(var(--dk-z-modal) + 1)` — aparece por cima de modais.
+- Tokens que mais afetam: `--dk-highlight` (fundo do destaque), `--dk-row-hover` (item ativo), `--dk-surface`, `--dk-border`, `--dk-shadow-pop`, `--dk-radius-sm`, `--dk-danger`.
+
+## Acessibilidade e teclado
+- Input com `role="combobox"`, `aria-autocomplete="list"`, `aria-expanded`, `aria-controls` e `aria-activedescendant`; lista com `role="listbox"` e opções com `aria-selected`.
+- ↓/↑ navegam (circular); ↓ com a lista fechada pesquisa na hora. Enter escolhe o item ativo; Tab escolhe e deixa o foco seguir; Escape fecha.
+- O primeiro item já vem ativo: Enter logo depois da resposta escolhe o primeiro.
+- O `mousedown` na lista não tira o foco do input; o blur do input fecha a lista.
+
+## Armadilhas
+- O controller não lê nem grava o **código**: ele vai no `onSelect` (`item.code`). O input conectado recebe só a descrição (`inputValue`).
+- Digitar de novo desmarca o item ativo até a resposta nova chegar: Enter nesse intervalo não escolhe nada.
+- Escape só é consumido (`stopPropagation`) quando havia lista aberta: dentro de um modal, o primeiro Escape fecha a lista e o segundo, o modal.
+- Respostas fora de ordem são descartadas; `isCurrent()` serve a quem faz trabalho extra depois da resposta.
+- A lista reposiciona em scroll e resize, mas não acompanha o input se ele mudar de lugar por outro motivo enquanto ela está aberta.
 
 ---
 
@@ -4963,7 +5244,9 @@ Não é componente: cada função recebe o dado de origem e, quando faz sentido,
 ### Pesquisa, listas, grade, filtros, toolbar
 | Função | Descrição |
 | --- | --- |
-| `toSearchItems(corpoOuLista)` / `fromSearchItem(s)` | `{itens}` / `{cod, desc, id_oculto}` / `{codigo, descricao}` ↔ `{code, description, hiddenId}`. |
+| `toSearchItems(corpoOuLista)` / `fromSearchItem(s)` | `{itens}` / `{cod, desc, id_oculto}` / `{codigo, descricao}` ↔ `{code, description, hiddenId}`. `valores` (campos extras do registro) vira `values` (pesquisa em cartões). |
+| `toSearchFields(corpoOuLista)` | Resposta de `camposPesquisa` (`{tabelaAlvo, campos: [{nome, descricao, tipo, opcoes?, apresentacao?}]}`) → `SearchModalField[]` (`{field, label, type, options?, visible?}`). Campo com opções vira `list`; `apresentacao` vira `visible` (só os de apresentação entram no padrão inicial). |
+| `createLookupSource({call, table, field, targetTable?, cards?, title?, methods?})` | Definição pronta para `lookups[field]`: `search` (lupa e autocomplete; manda `campos`/`limite`), `loadSearchFields` (cartões; uma chamada, em cache) e `searchStoreKey` (`'pesquisa:<targetTable>'` ou `'pesquisa:<table>.<field>'`). Ver "Pesquisa com campos da tabela vinculada". |
 | `toSearchModalOptions(o)` | `{itens, onSelect(cod, desc, idOculto, ctx), onSearch}` → `SearchModal.open`. |
 | `toListOptions` / `fromListOptions` / `mapToListOptions` | `{valor, descricao}` ↔ `{value, label}`; `{valor: descricao}` → opções. |
 | `toMenuItems(botoes)` | `[{id, descricao}]` → `menuItems` (preserva o original). |
@@ -5011,6 +5294,33 @@ Não se aplica (sem UI).
 - Ids de aba saem como **texto** (`String(codigo)`).
 - `createLocalStoreWithLegacy` nunca apaga a chave antiga; a nova vence assim que existir.
 
+## Pesquisa com campos da tabela vinculada (`createLookupSource`)
+
+```js
+var campos = DevKitUISankhya.createServiceCaller(ServiceProxy, 'meu-addon@CamposDinamicosControllerSP');
+var prefs = DevKitUISankhya.createServiceCaller(ServiceProxy, 'meu-addon@PreferenciaTelaControllerSP');
+
+new CrudScreen({
+    // ...
+    lookups: {
+        CODEMP: DevKitUISankhya.createLookupSource({call: campos, table: 'TGFCAB', field: 'CODEMP', targetTable: 'TSIEMP'})
+    },
+    // escolha dos campos da pesquisa igual em todas as telas (por tabela vinculada)
+    searchStore: DevKitUISankhya.createServerStore({call: prefs, screen: 'DK_PESQUISA'})
+});
+```
+
+O campo ganha autocomplete na descrição, a lupa abre em cartões com até 8 campos da tabela vinculada e a engrenagem grava a escolha. Contrato do backend (`call.request`):
+
+| Método | Request | Response |
+| --- | --- | --- |
+| `pesquisar` | `{tabela, campo, termo, campos?, limite?}` | `{itens: [{codigo, descricao, idOculto?, valores?: {CAMPO: valor}}]}` — `valores` só dos `campos` pedidos. |
+| `camposPesquisa` | `{tabela, campo}` | `{tabelaAlvo, campos: [{nome, descricao, tipo, opcoes?: [{valor, descricao}], apresentacao?: 'S'\|'N'}]}` |
+
+A tabela vinculada é resolvida no servidor pela ligação do dicionário (TDDLGC → chave primária da tabela alvo). O servidor valida `campos` contra o TDDCAM da tabela alvo antes de montar o SELECT.
+
+**Antes de o addon ter `camposPesquisa`**, use `cards: false`: sem ele, a lupa abre em cartões sem campos (a falha de `camposPesquisa` vira lista vazia, com erro no console).
+
 ## Preferências no servidor (`createServerStore`)
 
 Store do [CrudScreen](crud-screen.md) (`options.store`) que grava as configurações da tela (colunas, layout do formulário, abas de vínculo) **por usuário no banco**, com a mesma interface do `createLocalStore` do core.
@@ -5042,13 +5352,14 @@ Contrato do backend (envelope `{request}`): `obterPreferencias({tela})` → `{va
 
 # SearchModal
 
-> Modal de pesquisa "lupa": campo de busca + lista código/descrição; o clique numa linha devolve o item a quem abriu.
+> Modal de pesquisa "lupa": campo de busca + lista código/descrição, ou cartões com até 8 campos do registro (escolhidos numa engrenagem); o clique devolve o item a quem abriu.
 
 **Pacote:** `@sk-tecnologia/dev-kit-ui` · **React:** `useSearchModal()` · **Global (addon/CDN):** `window.SearchModal` (também `window.DevKitUI.SearchModal`)
 
 ## Quando usar
 - Campo de chave estrangeira (produto, parceiro, centro de resultado) em que o usuário escolhe um registro por código ou descrição.
 - Listas grandes com busca no servidor (`onSearch` + `renderData`).
+- Pesquisa "rica" de cadastro (empresa, parceiro): layout em **cartões** com campos da tabela vinculada (`fields`/`loadFields`), igual à pesquisa do Sankhya.
 - **Não use** para escolher entre poucas opções fixas: use `CustomSelect` (`<Select/>`) ou `MultiSelect`.
 - **Não use** para confirmação: use [ConfirmDialog](confirm-dialog.md).
 
@@ -5084,6 +5395,17 @@ modal.open({
         if (isCurrent()) modal.renderData(itens);
     },
     onSelect: (item) => preencher(item)
+});
+```
+### Cartões com campos da tabela
+```js
+modal.open({
+    title: 'Empresa',
+    loadFields: () => api.camposPesquisa(tabela, 'CODEMP'), // [{field, label, type?, options?}]
+    storeKey: 'pesquisa:TSIEMP',      // escolha dos campos salva (store padrão: localStorage)
+    searchOnOpen: true,               // primeira busca já com os campos certos
+    onSearch: (term, {fields}) => api.pesquisar(tabela, 'CODEMP', term, fields), // itens com `values`
+    onSelect: ({code, description, values}) => preencher(code, description)
 });
 ```
 ### React
@@ -5130,9 +5452,23 @@ Passadas em `open(options)` (o construtor não recebe nada).
 | `emptyText` | `string` | `'Nenhum registro encontrado.'` | Texto da lista vazia. |
 | `selectText` | `string` | `'Selecionar'` | Rótulo da ação em cada linha. |
 | `hiddenIdTooltip` | `string` | `'Código sistêmico'` | Tooltip (`data-dk-tooltip`) do `hiddenId`. |
+| `term` | `string` | `''` | Termo inicial do campo de busca. Com `items` locais (sem `onSearch`) a lista já abre filtrada; com `onSearch`, quem abre faz a primeira busca com ele. |
 | `context` | `any` | `null` | Devolvido no `onSelect`. |
-| `onSearch` | `(term: string, search: {isCurrent: () => boolean}) => void \| SearchModalItem[] \| Promise<SearchModalItem[] \| void>` | — | Se informado, **substitui** o filtro client-side. Se devolver uma lista (ou Promise de lista), o modal a desenha **só se ainda for a busca mais recente**; quem chama `renderData()` manualmente confere `search.isCurrent()` antes. |
+| `onSearch` | `(term: string, search: {isCurrent: () => boolean, fields: string[]}) => void \| SearchModalItem[] \| Promise<SearchModalItem[] \| void>` | — | Se informado, **substitui** o filtro client-side. `fields` = campos exibidos nos cartões (para o servidor devolver só eles em `values`). Se devolver uma lista (ou Promise de lista), o modal a desenha **só se ainda for a busca mais recente**; quem chama `renderData()` manualmente confere `search.isCurrent()` antes. |
 | `onSelect` | `(item: SearchModalSelection) => void` | — | Escolha de uma linha. |
+| `layout` | `'table' \| 'cards'` | `'cards'` com `fields`/`loadFields`, senão `'table'` | Tabela código/descrição ou cartões. |
+| `fields` | `SearchModalField[]` | — | Campos que os cartões podem mostrar (e que a engrenagem lista). |
+| `loadFields` | `() => SearchModalField[] \| Promise` | — | Alternativa a `fields`, chamada a cada `open()`. Falha vira lista vazia (erro no console). |
+| `displayFields` | `string[]` | escolha salva, senão os primeiros `maxDisplayFields` sem `visible: false` | Campos exibidos, na ordem. Vence o store. Sem campos conhecidos, usa as chaves de `values` do primeiro item. |
+| `maxDisplayFields` | `number` | `8` | Limite de campos por cartão (e do seletor). |
+| `configurable` | `boolean` | `true` | `false` esconde a engrenagem. |
+| `store` / `storeKey` | `{get, set}` / `string` | localStorage (`createLocalStore('search-modal')`) quando há `storeKey` | Onde a escolha de campos fica (mesmo contrato do CrudScreen; use `createServerStore` do pacote Sankhya para gravar por usuário). Sem `storeKey`, a escolha vale até fechar. |
+| `onDisplayFieldsChange` | `(fields: string[]) => void` | — | Escolha salva na engrenagem ou por `setDisplayFields`. |
+| `searchMode` | `'typing' \| 'button'` | `'button'` nos cartões, `'typing'` na tabela | `'button'`: busca só no Enter ou no botão "Pesquisar". |
+| `searchDebounceMs` | `number` | `0` | Espera entre teclas no modo `'typing'` com `onSearch`. |
+| `searchOnOpen` | `boolean` | `false` | Faz a primeira busca sozinho (com `onSearch`), depois de carregar campos e escolha salva. |
+| `searchText` / `loadingText` / `configureText` / `fieldsTitle` / `yesText` / `noText` | `string` | `'Pesquisar'` / `'Pesquisando...'` / `'Escolher campos exibidos'` / `'Campos da pesquisa'` / `'Sim'` / `'Não'` | Textos dos cartões e do seletor. |
+| `countText` | `(n: number) => string` | `'N registro(s) encontrado(s)'` | Contador acima dos cartões. |
 | `onClose` | `() => void` | — | Qualquer fechamento (inclusive após selecionar). |
 
 Os padrões ficam em `SearchModal.DEFAULTS`.
@@ -5144,34 +5480,50 @@ Os padrões ficam em `SearchModal.DEFAULTS`.
 | `code` | `string \| number` | Código, 1ª coluna. |
 | `description` | `string` | Descrição, 2ª coluna. |
 | `hiddenId` | `string \| number` (opcional) | Identificador técnico mostrado em miniatura sob o código; entra no filtro e volta no `onSelect`. |
+| `values` | `Object<string, *>` (opcional) | Campos do registro mostrados nos cartões (`displayFields`). Entram no filtro local dos cartões e voltam no `onSelect`. |
 
-**`SearchModalSelection`** (argumento do `onSelect`): `{code, description, hiddenId, context}` — `hiddenId` e `context` vêm `null` quando ausentes.
+**`SearchModalField`**
+
+| Campo | Tipo | Descrição |
+| --- | --- | --- |
+| `field` | `string` | Chave em `item.values`. |
+| `label` | `string` | Rótulo no cartão e no seletor (padrão: `field`). |
+| `type` | `'text' \| 'list' \| 'boolean' \| 'date' \| 'datetime' \| 'integer' \| 'decimal'` | Só formata: lista mostra o rótulo da opção, boolean `Sim`/`Não` (aceita `true`, `'S'`, `1`), data `dd/mm/aaaa`, decimal `1.500,50`. |
+| `options` | `{value, label}[]` | Opções do tipo `list`. |
+| `visible` | `boolean` | `false` deixa o campo fora do padrão inicial (continua escolhível). |
+| `format` | `(value, item) => string` | Texto exibido (vence o `type`). |
+
+**`SearchModalSelection`** (argumento do `onSelect`): `{code, description, hiddenId, context, values}` — `hiddenId`, `context` e `values` vêm `null` quando ausentes.
 
 ## Métodos
 | Método | Retorno | Descrição |
 | --- | --- | --- |
 | `new SearchModal()` | `SearchModal` | Cria o overlay **desta instância** no `body` (`.dk-search-modal-overlay[data-dk-search-modal]`, id `dk-search-modal-<n>`). |
-| `open(options?)` | `void` | Aplica as opções, limpa o campo, desenha `items`, mostra e foca o campo. Guarda o elemento focado para devolver o foco. |
+| `open(options?)` | `void` | Aplica as opções, põe `term` no campo (ou limpa), desenha `items`, mostra e foca o campo. Guarda o elemento focado para devolver o foco. |
 | `close()` | `void` | Esconde, chama `onClose` e devolve o foco a quem abriu. |
 | `isOpen()` | `boolean` | Se o overlay está visível. |
+| `getDisplayFields()` | `string[]` | Campos exibidos agora nos cartões, na ordem. |
+| `setDisplayFields(fields)` | `Promise<void>` | Troca os campos exibidos: grava no store (com `storeKey`), chama `onDisplayFieldsChange`, refaz a última busca (com `onSearch`) ou redesenha. |
+| `openFieldConfig()` | `void` | Abre o seletor de campos (o mesmo da engrenagem): um [GridColumnConfig](grid-column-config.md) com `maxVisible`. |
 | `renderData(items)` | `void` | Redesenha a lista. Ponto de entrada da busca server-side. |
 | `filterData()` | `void` | Filtro client-side (code, description, hiddenId; sem diferenciar maiúsculas) com o termo atual sobre `items`. |
 | `destroy()` | `void` | Remove o overlay desta instância do DOM (outras instâncias não são afetadas). |
 
-Propriedades públicas: `options`, `allItems` (lista do `open()`), `overlay`, `inputEl`, `tbodyEl`, `titleEl`, `closeBtn`.
+Propriedades públicas: `options`, `allItems` (lista do `open()`), `overlay`, `inputEl`, `tbodyEl`, `listEl` (cartões), `countEl`, `titleEl`, `closeBtn`, `searchBtn`, `configBtn`.
 
 ## Eventos (callbacks)
 | Callback | Argumentos | Quando dispara |
 | --- | --- | --- |
-| `onSearch` | `term: string, {isCurrent}` | A cada `input` no campo (sem debounce). `isCurrent()` fica `false` assim que outro termo é digitado ou o modal fecha. |
+| `onSearch` | `term: string, {isCurrent, fields}` | Modo `'typing'`: a cada `input` (com `searchDebounceMs`). Modo `'button'`: Enter ou botão "Pesquisar". Também no `open()` com `searchOnOpen` e ao trocar os campos exibidos. `isCurrent()` fica `false` assim que outro termo é digitado ou o modal fecha. |
 | `onSelect` | `{code, description, hiddenId, context}` | Clique numa linha, Enter/Espaço numa linha focada, ou Enter no campo quando há exatamente 1 resultado visível. O modal fecha em seguida. |
 | `onClose` | — | Botão X, Escape, clique no overlay, `close()` e também depois de `onSelect`. |
 
 ## React
-`useSearchModal()` devolve um objeto estável `{open, close, isOpen, renderData, instance}`. A instância só é criada no primeiro uso e recebe `destroy()` no unmount do componente que chamou o hook. Cada chamada do hook tem o próprio overlay, então vários componentes com `useSearchModal` convivem. Callbacks passadas em `open()` valem até o próximo `open()`.
+`useSearchModal()` devolve um objeto estável `{open, close, isOpen, renderData, getDisplayFields, setDisplayFields, openFieldConfig, instance}`. A instância só é criada no primeiro uso e recebe `destroy()` no unmount do componente que chamou o hook. Cada chamada do hook tem o próprio overlay, então vários componentes com `useSearchModal` convivem. Callbacks passadas em `open()` valem até o próximo `open()`.
 
 ## CSS
-- Raiz: `.dk-search-modal-overlay` (escondido com `.dk-hidden`), card `.dk-search-modal-card`.
+- Raiz: `.dk-search-modal-overlay` (escondido com `.dk-hidden`; `--cards` no layout cartões), card `.dk-search-modal-card`.
+- Cartões: `.dk-search-modal-configure` (engrenagem), `-search-field`, `-search-btn`, `-count`, `-list` (`role="listbox"`), `-item` (`role="option"`, `data-index`), `-item-title`, `-item-code`, `-item-description`, `-item-fields` (`<dl>` em duas colunas; uma abaixo de 560px), `-item-field`.
 - Partes: `.dk-search-modal-header`, `-title`, `-close`, `-search`, `-search-icon`, `-input` (também `.dk-form-input`), `-body` (também `.dk-scrollbar`), `-table`, `-th` (+ `--code`, `--action`), `-row` (`data-index`), `-td` (+ `--code`, `--description`, `--action`), `-code`, `-hidden-id`, `-select-btn`, `-empty`.
 - Atributo `data-dk-search-modal` na raiz; ids únicos por instância (`dk-search-modal-<n>`, `-title`, `-input`). Não dependa do id para estilizar: use as classes.
 - Tokens que mais afetam: `--dk-brand-light`, `--dk-brand-hover`, `--dk-surface`, `--dk-border-soft`, `--dk-text`, `--dk-text-muted`, `--dk-text-faint`, `--dk-radius-lg`, `--dk-shadow-pop`, `--dk-z-modal`.
@@ -5179,12 +5531,17 @@ Propriedades públicas: `options`, `allItems` (lista do `open()`), `overlay`, `i
 ## Acessibilidade e teclado
 - `role="dialog"`, `aria-modal="true"`, `aria-labelledby` no título; foco no campo ao abrir e devolvido a quem abriu ao fechar.
 - Escape fecha (e para a propagação); Enter no campo escolhe quando sobrou um único resultado.
-- As linhas têm `tabindex="0"`: Enter ou Espaço numa linha focada seleciona. Não há trap de foco nem navegação por setas.
+- As linhas e cartões têm `tabindex="0"`: Enter ou Espaço seleciona. ↓ no campo vai ao primeiro resultado; ↑/↓ navegam; ↑ no primeiro volta ao campo. Não há trap de foco.
+- Modo `'button'`: Enter no campo pesquisa; se a lista na tela já é deste termo e tem um resultado, Enter escolhe.
 
 ## Armadilhas
 - Cada instância tem o próprio overlay e listeners; `destroy()` de uma não afeta as outras. Se o host limpar o `body`, o overlay volta no próximo `open()`.
 - `onClose` dispara também após uma seleção — não trate `onClose` como "cancelou".
-- Com `onSearch`, o filtro interno é desligado: a lista só muda se `onSearch` devolver a lista/Promise ou se você chamar `renderData()`. Respostas fora de ordem são descartadas quando `onSearch` **devolve** a Promise; o padrão antigo `async (t) => modal.renderData(await api(t))` não devolve lista e, portanto, **não** é protegido — confira `isCurrent()` antes do `renderData()`. Não há debounce.
+- Com `onSearch`, o filtro interno é desligado: a lista só muda se `onSearch` devolver a lista/Promise ou se você chamar `renderData()`. Respostas fora de ordem são descartadas quando `onSearch` **devolve** a Promise; o padrão antigo `async (t) => modal.renderData(await api(t))` não devolve lista e, portanto, **não** é protegido — confira `isCurrent()` antes do `renderData()`. Debounce só com `searchDebounceMs` (modo `'typing'`).
+- Cartões: o modal **não** busca os `values` sozinho — o host devolve, em cada item, os campos de `fields` (recebidos em `onSearch`). Trocar os campos na engrenagem refaz a última busca para isso.
+- `loadFields` roda a cada `open()`; guarde o resultado no host se a chamada for cara.
+- A escolha salva vale por `storeKey`: use uma chave por tabela vinculada (ex.: `'pesquisa:TSIEMP'`) para a pesquisa ficar igual em todas as telas.
+- O seletor de campos é outro modal por cima; fechar a pesquisa fecha o seletor junto.
 - O índice clicado é resolvido na lista **visível** (a última passada a `renderData`), não em `items`.
 - `code`/`description` passam por `String()`: `description` ausente aparece como `"undefined"`.
 - Código e descrição são escapados (texto, não HTML).

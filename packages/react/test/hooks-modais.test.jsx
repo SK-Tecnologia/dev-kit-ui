@@ -76,6 +76,21 @@ describe('useSearchModal', () => {
     });
 });
 
+describe('useSearchModal - cartões', () => {
+    test('expõe os métodos de campos exibidos', async () => {
+        const {api} = montarHook(useSearchModal);
+        act(() => api.current.open({items: [{code: 1, description: 'A', values: {X: 'x', Y: 'y'}}],
+            fields: [{field: 'X', label: 'Xis'}, {field: 'Y', label: 'Ípsilon'}]}));
+        await act(async () => {
+            await new Promise((r) => setTimeout(r, 0));
+        });
+        expect(api.current.getDisplayFields()).toEqual(['X', 'Y']);
+        await act(() => api.current.setDisplayFields(['Y']));
+        expect([...document.querySelectorAll('.dk-search-modal-item dt')].map((d) => d.textContent)).toEqual(['Ípsilon:']);
+        act(() => api.current.close());
+    });
+});
+
 describe('useColumnFilter', () => {
     const VALORES = [{value: 'S', label: 'Sim', count: 2}, {value: 'N', label: 'Não', count: 1}];
 

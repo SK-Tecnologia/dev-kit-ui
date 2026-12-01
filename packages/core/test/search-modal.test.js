@@ -226,7 +226,8 @@ describe('SearchModal', () => {
             code: '2010',
             description: 'Óleo lubrificante',
             hiddenId: 'OL-99',
-            context: {campo: 'produto'}
+            context: {campo: 'produto'},
+            values: null
         });
         expect(modal.overlay.classList.contains('dk-hidden')).toBe(true);
     });

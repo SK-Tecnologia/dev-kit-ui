@@ -77,12 +77,16 @@ function Registro({layout, registro}) {
 | `visibleTabs` | `string[]` | todas | Ids das abas exibidas, **nesta ordem**. Ids inexistentes são ignorados. |
 | `collapsible` | `boolean` | `true` | Seções recolhíveis. `false` em `sections` = blocos fixos; em `tabs` = a aba inteira num bloco só, com títulos de grupo. |
 | `data` | `Object` | objeto interno | Valores; **mutado no lugar** (contrato do DynamicFields). |
-| `lookupFields`, `descriptionField`, `placeholders`, `idPrefix`, `texts` | | | Repassados a cada DynamicFields interno (ver [DynamicFields](dynamic-fields.md)). |
+| `lookupFields`, `descriptionField`, `placeholders`, `idPrefix`, `texts`, `autocomplete`, `resolveCode`, `suggestOptions` | | | Repassados a cada DynamicFields interno (ver [DynamicFields](dynamic-fields.md)). |
+| `lookupSearch` | `{[field]: fn} \| (field) => fn` | — | Busca do autocomplete por campo (ver DynamicFields). Campo com `search` já usa a dele, chamada com `{field, data, limit, isCurrent}`. |
 | `emptyText` | `string` | `texts.empty` do DynamicFields | Aba/bloco sem campos, nos dois modos (no `sections`, quando nenhuma aba exibida tem campos). Nunca substitui `texts.noTabs`, que é só para "nenhuma aba exibida". |
 | `texts` | `object` | `DynamicPanel.DEFAULT_TEXTS` | Textos do painel **e** do DynamicFields. Do painel: `loading` 'Carregando layout...', `loadError` 'Não foi possível carregar o layout.', `retry` 'Tentar novamente', `noTabs` 'Nenhuma aba configurada.', `untitledTab` 'Dados'. |
 | `onTabChange` | `(id, tab) => void` | — | Ver Eventos. |
 | `onFieldChange` | `(field, value) => void` | — | Ver Eventos. |
-| `onLookupOpen` | `(field) => void` | — | Ver Eventos. |
+| `onLookupOpen` | `(field, extra) => void` | — | Ver Eventos. Sem ele, campo `lookup` com `search` abre a pesquisa sozinho (ver "Lupa"). |
+| `searchModal` | `SearchModal` | criado sob demanda | Modal usado pela lupa dos campos com `search`. |
+| `searchStore` | `{get, set}` | localStorage | Onde a pesquisa em cartões guarda os campos escolhidos. |
+| `onLookupError` | `(message) => void` | — | Falha da `search` de um campo (lupa ou resolução de código). |
 | `onLoad` | `(layout) => void` | — | Ver Eventos. |
 | `onLoadError` | `(error) => void` | — | Ver Eventos. |
 
@@ -95,6 +99,7 @@ function Registro({layout, registro}) {
 | `order` | `number` | fim | Ordenação estável; sem `order` vai para o fim na ordem original. |
 | `visible` | `boolean` | `true` | Oculta com `false`, `'false'`, `'N'` ou `0`. |
 | `icon` | `string` | — | Nome do registry (`iconSvg`). |
+| `subtitle` | `string` | — | Modo `sections`: texto abaixo do título da seção (mesmo cabeçalho dos cartões do LinkedTabs: ícone ao lado do título, subtítulo embaixo). |
 | `fields` | `Field[]` | `[]` | |
 
 `Field` = `DynamicField` (ver [DynamicFields](dynamic-fields.md)) mais:
@@ -106,6 +111,20 @@ function Registro({layout, registro}) {
 | `group` | `string \| null` | Título do grupo; vazio = sem grupo. |
 | `defaultValue` | `*` | Gravado em `data[field]` só quando ele é `undefined`. |
 | `required` / `readOnly` | `boolean \| 'true' \| 'S' \| 'Y' \| 1` | Flags de backend são aceitas. |
+
+### Lupa (campo `lookup` com `search`)
+Campo `{type: 'lookup', search: (termo) => items | Promise<items>, descriptionField?, title?}` (o mesmo contrato do CrudScreen/LinkedTabs) ganha a lupa habilitada sem `lookupFields`: o painel abre o SearchModal, grava código e descrição em `data` (`descriptionField`, padrão `<campo>Description`), chama `onFieldChange(field, valor)` e redesenha. `items` = `{code, description}[]` (ou `{itens}` do adaptador Sankhya convertido por `toSearchItems`). Com `onLookupOpen` o host assume a lupa.
+
+O mesmo campo ganha **autocomplete** na descrição ([LookupSuggest](lookup-suggest.md)): digitar sugere com a mesma `search`, Enter/Tab/clique gravam código e descrição; código digitado sem registro único abre a lupa já filtrada pelo código. `autocomplete: false` (no painel ou no campo) volta à descrição só leitura.
+
+**Pesquisa em cartões:** com `searchFields` (ou `loadSearchFields: () => Promise<campos>`) no lookup, a lupa abre a [SearchModal](search-modal.md) em cartões com até 8 campos da tabela vinculada (`maxSearchFields`), engrenagem para escolher e a escolha salva sob `searchStoreKey` (padrão `'search:<campo>'`; use uma chave por tabela, ex. `'pesquisa:TSIEMP'`). A `search` recebe `ctx.fields` (campos exibidos) e devolve itens com `values`.
+
+```js
+new DynamicPanel({mode: 'sections', data: registro, layout: {tabs: [{id: 'a', fields: [
+    {field: 'CODNIVEL', label: 'Nível', type: 'lookup', descriptionField: 'DESCRNIVEL',
+     search: (termo) => api.pesquisarNivel(termo)}
+]}]}, onFieldChange: (campo) => gravarNoNo(campo)}).mount(el);
+```
 
 ## Métodos
 | Método | Retorno | Descrição |
@@ -132,7 +151,7 @@ function Registro({layout, registro}) {
 | --- | --- | --- |
 | `onTabChange` | `id: string, tab: Tab` | Troca de aba por clique, teclado ou `setActiveTab()`. |
 | `onFieldChange` | `field: string, value: string` | `change` de um campo (repasse do DynamicFields). |
-| `onLookupOpen` | `field: string` | Clique na lupa habilitada. |
+| `onLookupOpen` | `field: string, extra: {term?: string}` | Clique na lupa habilitada, ou código digitado sem registro único (`extra.term`). |
 | `onLoad` | `layout: {tabs, fields}` (normalizado) | Depois de aplicar o layout vindo de `load`. |
 | `onLoadError` | `error` | `load()` rejeitou ou lançou. O painel mostra o erro com "Tentar novamente". |
 

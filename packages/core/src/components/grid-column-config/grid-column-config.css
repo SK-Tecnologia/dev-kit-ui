@@ -421,3 +421,15 @@
         justify-content: center;
     }
 }
+
+/* Dica do limite (`maxVisible`); destacada quando a lista selecionada encheu. */
+.dk-grid-column-config-limit {
+    margin: 0 0 10px;
+    font-size: 0.75rem;
+    color: var(--dk-text-muted);
+}
+
+.dk-grid-column-config-limit--full {
+    color: var(--dk-warning);
+    font-weight: 600;
+}

@@ -80,12 +80,13 @@
     cursor: pointer;
 }
 
+/* Visual do checkbox: .dk-checkbox (styles/base.css), o mesmo da selecao da grade. */
 .dk-dynamic-fields-checkbox input {
-    width: 18px;
-    height: 18px;
-    margin: 0;
-    accent-color: var(--dk-brand);
     cursor: inherit;
+}
+
+.dk-dynamic-fields-checkbox input:disabled {
+    opacity: 0.6;
 }
 
 .dk-dynamic-fields-checkbox.dk-dynamic-fields-readonly {

@@ -77,7 +77,12 @@ function Cabecalho({registro}) {
 | `texts` | `DynamicFieldsTexts` | `DynamicFields.DEFAULT_TEXTS` | Textos (mesclados). |
 | `booleanValues` | `{trueValue?, falseValue?}` | `{trueValue: true, falseValue: false}` | Padrão dos campos `boolean` que não declaram os próprios. Ex.: `{trueValue: 'S', falseValue: 'N'}` para o S/N do dicionário. |
 | `onFieldChange` | `(field, value) => void` | — | Ver Eventos. |
-| `onLookupOpen` | `(field) => void` | — | Ver Eventos. |
+| `lookupSearch` | `{[field]: fn} \| (field) => fn \| null` | — | Busca do **autocomplete** de cada lookup: `fn(term, {limit, isCurrent})` devolve `Item[]`, `{items}` ou Promise (mesmo contrato da lupa). Campo em `lookupFields`, não `readOnly`, com busca aqui ganha descrição editável com sugestões ([LookupSuggest](lookup-suggest.md)), botão limpar e resolução do código digitado. |
+| `autocomplete` | `boolean` | `true` | `false` desliga o autocomplete de todos os campos. Por campo: `field.autocomplete: false`. |
+| `resolveCode` | `boolean` | `true` | Com autocomplete, código digitado (no `change`) busca a descrição; sem registro único, limpa o campo e chama `onLookupOpen(field, {term})`. `false` grava o código digitado como texto, sem buscar. |
+| `suggestOptions` | `Object` | — | Repasse ao LookupSuggest (`minChars`, `debounceMs`, `limit`, `emptyText`...). |
+| `onLookupError` | `(message) => void` | — | Falha da busca ao resolver um código digitado. |
+| `onLookupOpen` | `(field, extra) => void` | — | Ver Eventos. |
 
 `DynamicField`:
 
@@ -92,14 +97,14 @@ function Cabecalho({registro}) {
 | `trueValue` | `*` | `booleanValues.trueValue` ou `true` | `boolean`: valor gravado com o checkbox marcado. Marcado na tela quando `String(data[field]) === String(trueValue)`. |
 | `falseValue` | `*` | `booleanValues.falseValue` ou `false` | `boolean`: valor gravado desmarcado. |
 
-**Tipo `boolean`**: um `<input type="checkbox">` (com `aria-label` = rótulo) dentro de `.dk-dynamic-fields-checkbox`. Grava `trueValue`/`falseValue` **preservando o tipo** (`true` continua booleano, `'S'` continua texto) — em `data`, no `onFieldChange` e em `getValues()`. `readOnly` vira `disabled` (checkbox ignora `readonly`).
+**Tipo `boolean`**: um `<input type="checkbox" class="dk-checkbox">` (o mesmo checkbox da seleção da grade, com `aria-label` = rótulo) dentro de `.dk-dynamic-fields-checkbox`. Grava `trueValue`/`falseValue` **preservando o tipo** (`true` continua booleano, `'S'` continua texto) — em `data`, no `onFieldChange` e em `getValues()`. `readOnly` vira `disabled` (checkbox ignora `readonly`).
 
 ```js
 {field: 'ATIVO', label: 'Ativo', type: 'boolean', trueValue: 'S', falseValue: 'N'}
 // ou, para todos: new DynamicFields({..., booleanValues: {trueValue: 'S', falseValue: 'N'}})
 ```
 
-`DynamicFieldsTexts` (padrões): `empty` 'Nenhum campo configurado nesta aba.', `search` 'Pesquisar', `searchUnavailable` 'Pesquisa por código não disponível neste campo', `codePlaceholder` 'Cód.', `descriptionPlaceholder` '(sem descrição)', `selectPlaceholder` 'Selecione...', `openCalendar` 'Abrir calendário', `datePlaceholder` 'dd/mm/aaaa', `datetimePlaceholder` 'dd/mm/aaaa hh:mm', `timePlaceholder` 'hh:mm'.
+`DynamicFieldsTexts` (padrões): `empty` 'Nenhum campo configurado nesta aba.', `search` 'Pesquisar', `searchUnavailable` 'Pesquisa por código não disponível neste campo', `codePlaceholder` 'Cód.', `descriptionPlaceholder` '(sem descrição)', `typeToSearch` 'Digite para pesquisar...' (descrição com autocomplete), `clear` 'Limpar' (botão do lookup), `selectPlaceholder` 'Selecione...', `openCalendar` 'Abrir calendário', `datePlaceholder` 'dd/mm/aaaa', `datetimePlaceholder` 'dd/mm/aaaa hh:mm', `timePlaceholder` 'hh:mm'.
 
 ## Métodos
 | Método | Retorno | Descrição |
@@ -121,7 +126,8 @@ function Cabecalho({registro}) {
 | Callback | Argumentos | Quando dispara |
 | --- | --- | --- |
 | `onFieldChange` | `field: string, value: string` (no `boolean`, o `trueValue`/`falseValue`) | No `change` de um campo editável (blur de texto, escolha de lista, commit do calendário). `data[field]` já foi atualizado. Campos `readonly`/`disabled` não disparam. |
-| `onLookupOpen` | `field: string` | Clique na lupa habilitada. O componente não busca nada: o host abre a pesquisa, grava código e descrição em `data` e remonta. |
+| `onLookupOpen` | `field: string, extra: {term?: string}` | Clique na lupa habilitada (`extra` = `{}`) ou, com autocomplete, código digitado sem registro único (`extra.term` = o código, para abrir a pesquisa já filtrada). O componente não abre modal: o host abre a pesquisa, grava código e descrição em `data` e remonta. |
+| `onFieldChange` (autocomplete) | `field, code` | Escolha numa sugestão, código resolvido, botão limpar ou descrição apagada: `data[field]` e a descrição já foram gravados. |
 
 ## React
 - Props = opções; `onFieldChange`/`onLookupOpen` estáveis.
@@ -140,6 +146,8 @@ function Cabecalho({registro}) {
 - Datas: teclado do [DatePicker](date-picker.md) (`h` = agora, `Escape`).
 
 ## Armadilhas
+- Com autocomplete, a descrição digitada **não** é valor: `change` nela é ignorado, `getValues()` devolve a descrição gravada e sair do campo com texto solto restaura a gravada (apagar tudo e sair limpa código e descrição).
+- O autocomplete só funciona com `mount()`; `wireDynamicFields()` não liga sugestões.
 - `data` é mutado e **todo valor gravado é string** (`integer`, `decimal`, `list` inclusive) — exceto `boolean`, que grava o `trueValue`/`falseValue` como declarado.
 - `list` compara opção e valor como texto, então `value` numérico na opção continua selecionado depois que `data[field]` vira string.
 - Datas: depois de um `change`, `data[field]` guarda o texto `dd/mm/aaaa` (ou `dd/mm/aaaa hh:mm`); um novo `mount()` o exibe igual. Formatos fora da lista de `formatDisplayDate` (ex.: `mm/dd/aaaa` americano) aparecem crus, sem conversão.

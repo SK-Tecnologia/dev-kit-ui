@@ -13,6 +13,32 @@ const PRODUTOS = [
     {code: '3100', description: 'Mancal bipartido SN-511'}
 ];
 
+// Simula a tabela vinculada (ex.: TSIEMP): campos do dicionário + registros com `values`.
+const CAMPOS_EMPRESA = [
+    {field: 'RAZAOSOCIAL', label: 'Razão Social'},
+    {field: 'CGC', label: 'CNPJ/CPF'},
+    {field: 'COOPERATIVA', label: 'Cooperativa', type: 'boolean'},
+    {field: 'INSCESTAD', label: 'Inscrição Estadual'},
+    {field: 'TELEFONE', label: 'Telefone'},
+    {field: 'TIPO', label: 'Tipo', type: 'list', options: [{value: 'M', label: 'Matriz'}, {value: 'F', label: 'Filial'}]},
+    {field: 'DTCAD', label: 'Cadastro', type: 'date'},
+    {field: 'CAPITAL', label: 'Capital social', type: 'decimal'},
+    {field: 'EMAIL', label: 'E-mail'},
+    {field: 'CIDADE', label: 'Cidade'},
+    {field: 'UF', label: 'UF'}
+];
+const EMPRESAS = [
+    {code: 1, description: 'DISTRIBUIDORA HOMOLOGACAO', values: {RAZAOSOCIAL: 'DISTRIBUIDORA HOSPITALAR HOMOLOG LTDA',
+        CGC: '11222333000181', COOPERATIVA: 'N', INSCESTAD: '109876543', TELEFONE: '', TIPO: 'M', DTCAD: '2021-02-10',
+        CAPITAL: 250000, EMAIL: 'contato@homolog.com.br', CIDADE: 'Uberlândia', UF: 'MG'}},
+    {code: 2, description: 'FILIAL CENTRO-OESTE', values: {RAZAOSOCIAL: 'DISTRIBUIDORA HOSPITALAR HOMOLOG LTDA',
+        CGC: '11222333000262', COOPERATIVA: 'N', INSCESTAD: '209876111', TELEFONE: '(62) 3333-1000', TIPO: 'F',
+        DTCAD: '2023-07-01', CAPITAL: 0, EMAIL: 'go@homolog.com.br', CIDADE: 'Goiânia', UF: 'GO'}},
+    {code: 3, description: 'COOPERATIVA AGRO SUL', values: {RAZAOSOCIAL: 'COOP. AGROPECUARIA DO SUL',
+        CGC: '33444555000199', COOPERATIVA: 'S', INSCESTAD: '0451234', TELEFONE: '(51) 3222-9000', TIPO: 'M',
+        DTCAD: '2019-11-20', CAPITAL: 1200000.5, EMAIL: 'agro@coopsul.coop.br', CIDADE: 'Passo Fundo', UF: 'RS'}}
+];
+
 export default {
     id: 'search-modal',
     nome: 'SearchModal',
@@ -61,6 +87,28 @@ export default {
             });
         });
 
+        // Layout em cartões: campos da tabela vinculada, escolha salva (localStorage) e busca no botão.
+        const btnCartoes = h('button.doc-btn', {type: 'button', texto: 'cartões + campos'});
+        btnCartoes.addEventListener('click', () => {
+            modal.open({
+                title: 'Empresa',
+                loadFields: () => {
+                    log.log('loadFields() → ' + CAMPOS_EMPRESA.length + ' campos da tabela');
+                    return Promise.resolve(CAMPOS_EMPRESA);
+                },
+                storeKey: 'pesquisa:TSIEMP',
+                searchOnOpen: true,
+                onSearch: (termo, {fields}) => {
+                    log.log('onSearch("' + termo + '", {fields: [' + fields.join(', ') + ']})');
+                    const t = termo.toLowerCase();
+                    return new Promise((resolve) => setTimeout(() => resolve(EMPRESAS.filter((e) =>
+                        !t || e.description.toLowerCase().includes(t) || String(e.code) === t)), 200));
+                },
+                onDisplayFieldsChange: (f) => log.log('→ onDisplayFieldsChange([' + f.join(', ') + '])'),
+                onSelect: (item) => log.log('→ onSelect(' + item.code + ' - ' + item.description + ')')
+            });
+        });
+
         const btnVazio = h('button.doc-chip', {type: 'button', texto: 'lista vazia'});
         btnVazio.addEventListener('click', () => modal.open({title: 'Sem resultados', items: []}));
 
@@ -94,10 +142,21 @@ export default {
                 demo({
                     titulo: 'SearchModal',
                     xadrez: true,
-                    conteudo: h('div.doc-linha', btnLocal, btnServidor),
+                    conteudo: h('div.doc-linha', btnLocal, btnServidor, btnCartoes),
                     acoes: [btnVazio, btnHostil],
                     log: log.el,
                     codigo: [
+                        {rotulo: 'cartões', codigo: `
+// Campos da tabela vinculada em cartões; a engrenagem escolhe até 8 (salvo no store).
+modal.open({
+    title: 'Empresa',
+    loadFields: () => api.camposPesquisa(tabela, 'CODEMP'),   // [{field, label, type?, options?}]
+    storeKey: 'pesquisa:TSIEMP',                              // + store: {get, set} (padrão: localStorage)
+    searchOnOpen: true,
+    onSearch: (term, {fields}) => api.pesquisar(tabela, 'CODEMP', term, fields), // itens com values
+    onSelect: ({code, description, values}) => preencher(code, description)
+});
+`},
                         {rotulo: 'vanilla', codigo: `
 import {SearchModal} from '@sk-tecnologia/dev-kit-ui';
 

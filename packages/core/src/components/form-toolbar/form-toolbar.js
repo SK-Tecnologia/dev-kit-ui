@@ -71,7 +71,7 @@
 import './form-toolbar.css';
 import {escapeAttr} from '../../internal/dom.js';
 import {iconSvg} from '../../icons/index.js';
-import {renderMenu, menuItemFromEvent, renderToolbarButton} from '../../internal/menu.js';
+import {renderMenu, renderMenuButton, menuItemFromEvent, renderToolbarButton} from '../../internal/menu.js';
 
 /** Textos padrao (pt-BR), sobrescreviveis por `options.labels`. */
 const LABELS_PADRAO = {
@@ -88,7 +88,9 @@ const LABELS_PADRAO = {
     refresh: 'Atualizar',
     config: 'Configurar abas',
     menu: 'Ações',
-    menuEmpty: 'Nenhuma ação cadastrada'
+    menuEmpty: 'Nenhuma ação cadastrada',
+    buttons: 'Botões adicionais',
+    buttonsEmpty: 'Nenhum botão cadastrado para esta tabela'
 };
 
 /**
@@ -131,6 +133,10 @@ const LABELS_PADRAO = {
  * @property {boolean=} hideMenu esconde o menu "Ações" (desde 0.2.0)
  * @property {boolean=} menuOpen
  * @property {Array<{id: string|number, label: string}>=} menuItems
+ * @property {Array<{id: string|number, label: string}>=} buttonsItems menu
+ *   "Botões adicionais" (raio, depois da engrenagem): botoes adicionais ligados a
+ *   tabela. Com o array (mesmo vazio) o botao aparece; sem ele, nao.
+ * @property {boolean=} buttonsMenuOpen
  * @property {FormToolbarLabels=} labels
  * @property {FormToolbarExtraButton[]=} extraButtons botoes-icone extras,
  *   depois de Atualizar (ou no inicio da faixa, com `position: 'start'`);
@@ -146,8 +152,9 @@ const LABELS_PADRAO = {
  * @property {'primary'|'primary-dark'|'danger'=} variant
  * @property {boolean=} disabled
  * @property {number|string=} badge contador no canto do botao; 0/vazio esconde
- * @property {'start'|'end'=} position 'start' poe o botao no inicio da faixa
- *   (antes do alternar); padrao 'end' (depois de Atualizar)
+ * @property {'start'|'end'|'right'=} position 'start' poe o botao no inicio da
+ *   faixa (antes do alternar); padrao 'end' (depois de Atualizar); 'right' poe
+ *   no grupo da direita, antes da engrenagem (acoes do registro aberto)
  * @property {boolean=} active estado ligado/pressionado (ex.: painel de
  *   filtros aberto): classe `dk-toolbar-btn--active` + `aria-pressed`
  */
@@ -187,6 +194,7 @@ const LABELS_PADRAO = {
  * @property {() => void=} refresh
  * @property {() => void=} config
  * @property {() => void=} toggleMenu
+ * @property {() => void=} toggleButtonsMenu abre/fecha o menu "Botões adicionais"
  */
 
 /**
@@ -194,6 +202,7 @@ const LABELS_PADRAO = {
  * @augments FormToolbarState
  * @property {FormToolbarActions=} actions mapa acao -> callback
  * @property {(item: {id: string|number, label: string}) => void=} onMenuItemClick
+ * @property {(item: {id: string|number, label: string}) => void=} onButtonsItemClick item do menu "Botões adicionais"
  */
 
 function labelsDe(o) {
@@ -218,12 +227,16 @@ function iconeDe(state, chave, padrao) {
  * @param {FormToolbarState} state
  * @returns {string}
  */
+function posicaoDe(b) {
+    return b.position === 'start' || b.position === 'right' ? b.position : 'end';
+}
+
 export function renderExtraButtons(state, position) {
     const extras = (state && state.extraButtons) || [];
     // `data-index` e o indice no array inteiro (nao no grupo), para o clique
     // achar o botao certo independente da posicao.
     return extras.map((b, i) => (
-        position && (b.position === 'start' ? 'start' : 'end') !== position ? '' : renderToolbarButton({
+        position && posicaoDe(b) !== position ? '' : renderToolbarButton({
         action: 'extra',
         icon: b.icon,
         title: b.title || '',
@@ -317,31 +330,84 @@ export function renderActionsMenu(state) {
     const l = labelsDe(e);
     return '' +
         '<div class="dk-toolbar-menu-wrap">' +
-            '<button type="button" class="dk-toolbar-btn" data-action="toggleMenu" '
-                + 'data-dk-tooltip="' + escapeAttr(l.menu) + '" aria-label="' + escapeAttr(l.menu) + '" '
-                + 'aria-haspopup="menu" '
-                + 'aria-expanded="' + (e.menuOpen ? 'true' : 'false') + '">'
-                + iconSvg(iconeDe(e, 'menu', 'more-vertical')) + '</button>' +
+            renderMenuButton({open: !!e.menuOpen, label: l.menu, icon: iconeDe(e, 'menu', 'more-vertical')}) +
             renderMenu({items: e.menuItems, open: !!e.menuOpen, emptyText: l.menuEmpty}) +
         '</div>';
 }
 
 /**
- * Botoes da direita: engrenagem + menu de acoes.
+ * Menu "Botões adicionais" (raio): botoes adicionais ligados a tabela.
+ * @param {FormToolbarState} state
+ * @returns {string}
+ */
+export function renderButtonsMenu(state) {
+    const e = state || {};
+    const l = labelsDe(e);
+    return '' +
+        '<div class="dk-toolbar-menu-wrap">' +
+            renderMenuButton({open: !!e.buttonsMenuOpen, label: l.buttons, icon: iconeDe(e, 'buttons', 'zap'),
+                action: 'toggleButtonsMenu', caret: false}) +
+            renderMenu({items: e.buttonsItems, open: !!e.buttonsMenuOpen, emptyText: l.buttonsEmpty, attr: 'data-buttons-item'}) +
+        '</div>';
+}
+
+/**
+ * Botoes da direita, nesta ordem: extras `right`, menu de acoes, engrenagem e
+ * menu "Botões adicionais" (raio).
  * @param {FormToolbarState} opts
  * @returns {string}
  */
 export function renderRight(opts) {
     const o = opts || {};
     const l = labelsDe(o);
-    let html = '';
-    if (o.hideConfig !== true) {
-        html += btn('config', iconeDe(o, 'config', 'settings'), l.config);
-    }
+    let html = renderExtraButtons(o, 'right');
     if (o.hasForm && o.hideMenu !== true) {
         html += renderActionsMenu(o);
     }
+    if (o.hideConfig !== true) {
+        html += btn('config', iconeDe(o, 'config', 'settings'), l.config);
+    }
+    if (Array.isArray(o.buttonsItems)) {
+        html += renderButtonsMenu(o);
+    }
     return html;
+}
+
+/**
+ * Menu aberto + clique fora dele (no documento) = fecha, chamando a mesma acao
+ * de abrir/fechar do host (o estado do menu e' do host). Liga o listener so
+ * enquanto ha menu aberto; devolve o listener ativo (ou null).
+ */
+export function sincronizarCliqueFora(dono, containerEl, estado, acoes) {
+    const doc = containerEl && containerEl.ownerDocument;
+    if (dono._cliqueFora) {
+        dono._cliqueFora.doc.removeEventListener('click', dono._cliqueFora.fn, true);
+        dono._cliqueFora = null;
+    }
+    const abertos = [];
+    if (estado.menuOpen && typeof acoes.toggleMenu === 'function') {
+        abertos.push(acoes.toggleMenu);
+    }
+    if (estado.buttonsMenuOpen && typeof acoes.toggleButtonsMenu === 'function') {
+        abertos.push(acoes.toggleButtonsMenu);
+    }
+    if (!doc || !abertos.length) {
+        return null;
+    }
+    const fn = (ev) => {
+        const wrap = ev.target && ev.target.closest ? ev.target.closest('.dk-toolbar-menu-wrap') : null;
+        if (wrap && containerEl.contains(wrap)) {
+            return;
+        }
+        if (dono._cliqueFora && dono._cliqueFora.fn === fn) {
+            doc.removeEventListener('click', fn, true);
+            dono._cliqueFora = null;
+        }
+        abertos.forEach((fechar) => fechar());
+    };
+    doc.addEventListener('click', fn, true);
+    dono._cliqueFora = {doc, fn};
+    return fn;
 }
 
 export class FormToolbar {
@@ -368,10 +434,19 @@ export class FormToolbar {
                 '<div class="dk-form-toolbar-left">' + renderLeft(this.options) + '</div>' +
                 '<div class="dk-form-toolbar-right">' + renderRight(this.options) + '</div>' +
             '</div>';
+        this._fecharAoClicarFora = sincronizarCliqueFora(this, containerEl, this.options, this.options.actions || {});
     }
 
     _wireEvents(containerEl) {
         this._onClick = (ev) => {
+            const botao = menuItemFromEvent(ev, this.options.buttonsItems, 'data-buttons-item');
+            if (botao) {
+                ev.stopPropagation();
+                if (typeof this.options.onButtonsItemClick === 'function') {
+                    this.options.onButtonsItemClick(botao);
+                }
+                return;
+            }
             const item = menuItemFromEvent(ev, this.options.menuItems);
             if (item) {
                 ev.stopPropagation();
@@ -403,6 +478,7 @@ export class FormToolbar {
 
     /** Solta o listener do container. */
     destroy() {
+        sincronizarCliqueFora(this, this._container, {}, {});
         if (this._container && this._onClick) {
             this._container.removeEventListener('click', this._onClick);
         }

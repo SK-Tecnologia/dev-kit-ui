@@ -22,6 +22,7 @@ export const COBERTURA_DO_CORE = Object.freeze({
     CustomSelect: {tipo: 'componente', react: 'Select'},
     DatePicker: {tipo: 'componente', react: 'DateInput'},
     SearchModal: {tipo: 'hook', react: 'useSearchModal'},
+    LookupSuggest: {tipo: 'hook', react: 'useLookupSuggest'},
     ColumnFilter: {tipo: 'hook', react: 'useColumnFilter'},
     FileGallery: {tipo: 'componente', react: 'FileGallery'},
     FilterPanel: {tipo: 'componente', react: 'FilterPanel'},

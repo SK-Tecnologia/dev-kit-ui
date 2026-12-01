@@ -46,9 +46,9 @@ import {ConfirmDialog} from '../confirm-dialog/confirm-dialog.js';
 import {Toast} from '../toast/toast.js';
 import {LinkedTabs} from '../linked-tabs/linked-tabs.js';
 import {
-    mergeSchemaLayout, toLayoutOverrides, validateRequired, createLocalStore
+    mergeSchemaLayout, toLayoutOverrides, validateRequired, createLocalStore, mergeLinkedTabs, toLinkedTabsEditorTabs
 } from '../field-schema/field-schema.js';
-import {descriptionFieldOf, errorMessage, openLookup, attempt} from '../../internal/record.js';
+import {descriptionFieldOf, errorMessage, openLookup, attempt, lookupSearchOf} from '../../internal/record.js';
 
 const DEFAULT_TEXTS = Object.freeze({
     filters: 'Filtros',
@@ -72,6 +72,7 @@ const DEFAULT_TEXTS = Object.freeze({
     configureTabs: 'Configurar abas',
     configure: 'Configurar',
     formEditorTitle: 'Configuração do formulário',
+    recordEditorTitle: 'Configuração do cadastro',
     tabsEditorTitle: 'Configuração das abas',
     defaultTab: 'Dados',
     empty: 'Nenhum registro',
@@ -80,9 +81,8 @@ const DEFAULT_TEXTS = Object.freeze({
     successTitle: 'Sucesso'
 });
 
-function visivel(v) {
-    return !(v === false || v === 'N' || v === 'false' || v === 0);
-}
+const ABA_ICONES_PADRAO = ['table', 'file-text', 'clock', 'users', 'wrench', 'layers', 'calendar', 'clipboard-list',
+    'alert-triangle', 'banknote', 'image', 'grid'];
 
 function contarFiltros(valores) {
     return Object.keys(valores || {}).filter((k) => !/Description$/.test(k))
@@ -98,7 +98,8 @@ export class CrudScreen {
         this._rows = [];
         this._total = 0;
         this._page = 1;
-        this._pageSize = this.options.pageSize || 20;
+        // Sem paginacao (pagination: false) a listagem vem numa carga so' (padrao 1000 linhas).
+        this._pageSize = this.options.pageSize || (this.options.pagination === false ? 1000 : 20);
         this._filters = {...(this.options.initialFilters || {})};
         this._filtersOpen = !!this.options.filtersOpen;
         this._selectedKey = null;
@@ -209,6 +210,7 @@ export class CrudScreen {
                     sections: this.options.filters,
                     initialValues: this._filters,
                     searchModal: this._modal(),
+                    searchStore: this.options.searchStore || this.store,
                     texts: this.options.filterTexts,
                     onApply: (valores) => this.applyFilters(valores)
                 });
@@ -407,6 +409,9 @@ export class CrudScreen {
             onColumnReorder: (ordem) => this._reordenarColunas(ordem),
             onSelectionChange: (keys) => {
                 this._selectedKeys = (keys || []).map(String);
+                // grade controlada: ela redesenha logo depois com options.selectedRowKeys,
+                // que ainda apontaria para o array antigo (a marcacao voltava).
+                this._grid.options.selectedRowKeys = this._selectedKeys;
                 this._renderToolbar();
             },
             onRowSelect: (row) => {
@@ -423,6 +428,10 @@ export class CrudScreen {
             }
         };
         this._grid.mount(slot);
+        if (this.options.pagination === false) {
+            this._slot('pagination').innerHTML = '';
+            return;
+        }
         this._pagination.options = {
             page: this._page, pageSize: this._pageSize, total: this._total, pageSizes: this.options.pageSizes,
             onPageChange: ({page, pageSize}) => {
@@ -489,6 +498,16 @@ export class CrudScreen {
             menuOpen: !!this._menuOpen,
             menuItems: typeof o.menuItems === 'function' ? o.menuItems(this._ctx()) : (o.menuItems || []),
             hideMenu: !o.menuItems,
+            // Menu "Botões adicionais" (raio): botoes adicionais ligados a tabela da tela.
+            buttonsItems: o.tableButtons ? (this._buttons || []) : undefined,
+            buttonsMenuOpen: !!this._buttonsOpen,
+            onButtonsItemClick: (item) => {
+                this._buttonsOpen = false;
+                this._renderToolbar();
+                if (o.tableButtons && typeof o.tableButtons.onClick === 'function') {
+                    o.tableButtons.onClick(item, this._ctx({rows: this._linhasSelecionadas()}));
+                }
+            },
             hideSave: typeof o.saveRecord !== 'function',
             onMenuItemClick: (item) => {
                 this._menuOpen = false;
@@ -518,7 +537,7 @@ export class CrudScreen {
                     if (!form) {
                         this.openGridConfig();
                     } else if (temConfigForm && temConfigAbas) {
-                        this._alternarMenuConfig();
+                        this.openRecordConfig();
                     } else if (temConfigForm) {
                         this.openFormConfig();
                     } else {
@@ -527,60 +546,47 @@ export class CrudScreen {
                 },
                 toggleMenu: () => {
                     this._menuOpen = !this._menuOpen;
+                    this._buttonsOpen = false;
                     this._renderToolbar();
-                }
+                },
+                toggleButtonsMenu: () => this._alternarBotoesTabela()
             }
         };
         this._toolbar.mount(slot);
+    }
+
+    /** Linhas que um botao da tabela recebe: o registro aberto, ou as marcadas/selecionada na listagem. */
+    _linhasSelecionadas() {
+        if (this._mode === 'form') {
+            return this._record && !this._isNew ? [this._record] : [];
+        }
+        const chaves = this._selectedKeys.length ? this._selectedKeys : (this._selectedKey != null ? [this._selectedKey] : []);
+        return this._rows.filter((r) => chaves.indexOf(this._key(r)) !== -1);
+    }
+
+    /** Abre/fecha o menu "Botões adicionais"; carrega os botoes (tableButtons.load) na primeira vez. */
+    _alternarBotoesTabela() {
+        const o = this.options;
+        this._buttonsOpen = !this._buttonsOpen;
+        this._menuOpen = false;
+        if (this._buttonsOpen && this._buttons == null && o.tableButtons && typeof o.tableButtons.load === 'function') {
+            this._buttons = [];
+            attempt(o.tableButtons.load, this._ctx()).then((itens) => {
+                this._buttons = Array.isArray(itens) ? itens : [];
+                this._renderToolbar();
+            }, (e) => {
+                this._buttons = null;
+                this._erro(errorMessage(e, this.texts.loadError));
+                this._renderToolbar();
+            });
+        }
+        this._renderToolbar();
     }
 
     /** Engrenagem das abas de vinculo na faixa principal (padrao) em vez de dentro das abas. */
     _configAbasNaFaixa() {
         const cfg = this.options.linkedTabs;
         return !!cfg && cfg.configure !== false && cfg.configureIn !== 'tabs';
-    }
-
-    /** Menu da engrenagem do cadastro quando ha formulario E abas configuraveis. */
-    _alternarMenuConfig(abrir) {
-        const slot = this._slot('toolbar');
-        const atual = slot ? slot.querySelector('.dk-crud-screen-config-menu') : null;
-        const deveAbrir = abrir == null ? !atual : !!abrir;
-        if (atual) {
-            atual.remove();
-        }
-        if (this._fecharMenuConfig) {
-            document.removeEventListener('click', this._fecharMenuConfig, true);
-            this._fecharMenuConfig = null;
-        }
-        if (!deveAbrir || !slot) {
-            return;
-        }
-        const t = this.texts;
-        const menu = document.createElement('div');
-        menu.className = 'dk-toolbar-menu dk-crud-screen-config-menu';
-        menu.setAttribute('role', 'menu');
-        menu.innerHTML =
-            '<button type="button" class="dk-toolbar-menu-item" role="menuitem" data-config="form">' + escapeHtml(t.configureForm) + '</button>' +
-            '<button type="button" class="dk-toolbar-menu-item" role="menuitem" data-config="tabs">' + escapeHtml(t.configureTabs) + '</button>';
-        menu.addEventListener('click', (ev) => {
-            const btn = ev.target.closest('[data-config]');
-            if (!btn) {
-                return;
-            }
-            this._alternarMenuConfig(false);
-            if (btn.getAttribute('data-config') === 'form') {
-                this.openFormConfig();
-            } else {
-                this.openLinkedTabsConfig();
-            }
-        });
-        slot.appendChild(menu);
-        this._fecharMenuConfig = (ev) => {
-            if (!menu.contains(ev.target) && !ev.target.closest('[data-action="config"]')) {
-                this._alternarMenuConfig(false);
-            }
-        };
-        document.addEventListener('click', this._fecharMenuConfig, true);
     }
 
     /* --------------------------------------------------------------- cadastro */
@@ -817,7 +823,7 @@ export class CrudScreen {
                     this._renderPainel();
                 }
             },
-            onLookupOpen: (field) => {
+            onLookupOpen: (field, extra) => {
                 const campo = campos.find((f) => f.field === field);
                 const def = campo && typeof campo.search === 'function' ? campo : lookups[field];
                 if (!def) {
@@ -829,8 +835,10 @@ export class CrudScreen {
                         o.onFieldChange(field, this._record[field], this._ctx());
                     }
                     this._renderPainel();
-                }, (m) => this._erro(m));
-            }
+                }, (m) => this._erro(m), {term: extra && extra.term, store: this.options.searchStore || this.store});
+            },
+            lookupSearch: o.autocomplete === false ? null : lookupSearchOf(campos, lookups, (field) => this._ctx({field})),
+            onLookupError: (m) => this._erro(m)
         };
         if (!this._panel) {
             this._panel = new DynamicPanel(opcoes);
@@ -866,35 +874,7 @@ export class CrudScreen {
 
     /** Abas de vinculo com a configuracao salva (titulo, icone, ordem, visivel, campos). */
     getLinkedTabs(incluirOcultas) {
-        const salvo = this._linkedConfig && Array.isArray(this._linkedConfig.tabs) ? this._linkedConfig.tabs : [];
-        const porId = new Map(salvo.map((t) => [String(t.id), t]));
-        const fim = salvo.length;
-        const abas = this._abasBase().map((t, i) => {
-            const s = porId.get(String(t.id));
-            const aba = {...t};
-            if (s) {
-                ['title', 'icon', 'order'].forEach((k) => {
-                    if (s[k] != null && s[k] !== '') {
-                        aba[k] = s[k];
-                    }
-                });
-                aba.visible = s.visible !== false && visivel(t.visible);
-            } else if (aba.order == null) {
-                aba.order = fim + i + 1;
-            }
-            if (Array.isArray(t.fields) && t.fields.length && typeof t.render !== 'function') {
-                const merged = mergeSchemaLayout({fields: t.fields}, s && s.fields ? [{id: 'x', fields: s.fields}] : null);
-                aba.fields = merged.tabs[0].fields;
-            }
-            return aba;
-        });
-        // ordem configurada (estavel): o editor de abas recebe a mesma ordem que a tela mostra
-        const ordenadas = abas.map((t, i) => ({t, i})).sort((x, y) => {
-            const ox = x.t.order == null ? Infinity : Number(x.t.order);
-            const oy = y.t.order == null ? Infinity : Number(y.t.order);
-            return ox !== oy ? ox - oy : x.i - y.i;
-        }).map((x) => x.t);
-        return incluirOcultas ? ordenadas : ordenadas.filter((t) => visivel(t.visible));
+        return mergeLinkedTabs(this._abasBase(), this._linkedConfig, {includeHidden: !!incluirOcultas});
     }
 
     _renderAbas(novoRegistro) {
@@ -915,7 +895,9 @@ export class CrudScreen {
             lt.options = {
                 display: cfg.display || 'tabs',
                 lookups: {...(this.options.lookups || {}), ...(cfg.lookups || {})},
+                autocomplete: cfg.autocomplete != null ? cfg.autocomplete : this.options.autocomplete,
                 searchModal: this._modal(),
+                searchStore: this.options.searchStore || this.store,
                 confirmDialog: this._confirmDialog(),
                 getRowKey: cfg.getRowKey,
                 gridOptions: cfg.gridOptions,
@@ -1100,29 +1082,20 @@ export class CrudScreen {
             if (!this._formEditor) {
                 this._formEditor = new FieldLayoutEditor();
             }
-            const o = this.options;
-            const ed = o.formEditor || {};
+            const ed = this.options.formEditor || {};
             this._formEditor.open({
                 title: this.texts.formEditorTitle,
-                subtitle: o.title,
+                subtitle: this.options.title,
                 fieldScope: 'shared',
                 tabIcons: ed.tabIcons,
                 tabProperties: ed.tabIcons ? ['icon'] : undefined,
                 properties: ed.properties,
                 texts: ed.texts,
-                load: (done) => done(JSON.parse(JSON.stringify(mergeSchemaLayout(this._schema, this._formSaved,
-                    {defaultTabTitle: this.texts.defaultTab}).tabs, (k, v) => (typeof v === 'function' ? undefined : v)))),
+                load: (done) => done(this._abasFormularioParaEditor()),
                 save: (novo, ok, fail) => {
-                    const salvo = toLayoutOverrides(novo);
-                    const persistir = typeof ed.save === 'function'
-                        ? attempt(ed.save, novo.map ? novo : (novo.tabs || []), this._ctx({overrides: salvo}))
-                        : attempt(() => this.store.set('form', salvo));
-                    persistir.then(() => {
-                        this._formSaved = salvo;
-                        this._layout = mergeSchemaLayout(this._schema, salvo, {defaultTabTitle: this.texts.defaultTab});
+                    this._gravarFormulario(novo.map ? novo : (novo.tabs || [])).then(() => {
                         ok();
-                        this._lerPainel();
-                        this._renderPainel();
+                        this._depoisDeGravarFormulario();
                     }, (e) => fail(errorMessage(e, this.texts.saveError)));
                 },
                 onError: (m) => this._erro(m)
@@ -1140,87 +1113,186 @@ export class CrudScreen {
             this._tabsEditor = new FieldLayoutEditor();
         }
         const ed = cfg.editor || {};
-        const semFuncoes = (obj) => {
-            const c = {};
-            Object.keys(obj).forEach((k) => {
-                if (typeof obj[k] !== 'function' && k !== 'fields' && k !== 'columns') {
-                    c[k] = obj[k];
-                }
-            });
-            return c;
-        };
-        const paraEditor = () => this.getLinkedTabs(true).map((t) => ({
-            ...semFuncoes(t),
-            id: String(t.id),
-            title: t.title,
-            icon: t.icon,
-            visible: visivel(t.visible),
-            removable: t.removable === true,
-            hasFields: typeof t.render !== 'function' && Array.isArray(t.fields) && t.fields.length > 0,
-            fields: (t.fields || []).map((f) => {
-                const c = {};
-                Object.keys(f).forEach((k) => {
-                    if (typeof f[k] !== 'function') {
-                        c[k] = f[k];
-                    }
-                });
-                return c;
-            })
-        }));
         this._tabsEditor.open({
             title: this.texts.tabsEditorTitle,
             subtitle: this.options.title,
             fieldScope: 'perTab',
-            tabIcons: ed.tabIcons || ['table', 'file-text', 'clock', 'users', 'wrench', 'layers', 'calendar', 'clipboard-list', 'alert-triangle', 'banknote', 'image', 'grid'],
+            tabIcons: ed.tabIcons || ABA_ICONES_PADRAO,
             allowRenameTab: ed.allowRenameTab !== false,
             allowRemoveTab: !!ed.onRemoveTab,
-            onCreateTab: ed.onCreateTab ? (data, ok, fail) => {
-                attempt(ed.onCreateTab, data, this._ctx()).then((aba) => {
-                    this._abasDinamicas = null;
-                    if (aba && typeof aba === 'object') {
-                        ok({...aba, id: String(aba.id)});
-                    } else {
-                        ok();
-                    }
-                }, (e) => fail(errorMessage(e, this.texts.saveError)));
-            } : undefined,
+            onCreateTab: this._criarAbaNoEditor(),
             searchSources: ed.searchSources,
             listSourceFields: ed.listSourceFields,
             allowCreateWithoutSource: ed.allowCreateWithoutSource,
             texts: ed.texts,
             load: (done) => {
-                if (typeof cfg.loadTabs === 'function' && !this._abasDinamicas) {
-                    attempt(cfg.loadTabs, this._ctx()).then((abas) => {
-                        this._abasDinamicas = Array.isArray(abas) ? abas : [];
-                        done(paraEditor());
-                    }, (e) => done(null, errorMessage(e, this.texts.loadError)));
-                    return;
-                }
-                done(paraEditor());
+                this._garantirAbasDinamicas().then(() => done(this._abasVinculoParaEditor()),
+                    (e) => done(null, errorMessage(e, this.texts.loadError)));
             },
             save: (layout, ok, fail) => {
-                const salvo = toLayoutOverrides(layout);
-                // editor.save: o host persiste por conta propria (ex.: abas genericas no
-                // servidor com o formato completo, `_source` incluso); senao, o store.
-                const persistir = typeof ed.save === 'function'
-                    ? attempt(ed.save, layout.map ? layout : (layout.tabs || []), this._ctx({overrides: salvo}))
-                    : attempt(() => this.store.set('linkedTabs', salvo));
-                persistir.then(() => {
-                    this._linkedConfig = salvo;
-                    if (typeof ed.save === 'function' && typeof cfg.loadTabs === 'function') {
-                        this._abasDinamicas = null;
-                    }
+                this._gravarAbasVinculo(layout.map ? layout : (layout.tabs || [])).then((salvo) => {
                     ok();
-                    if (typeof ed.onSave === 'function') {
-                        ed.onSave(salvo, this._ctx());
-                    }
-                    if (this._mode === 'form') {
-                        this._renderAbas(false);
-                    }
+                    this._depoisDeGravarAbas(salvo);
                 }, (e) => fail(errorMessage(e, this.texts.saveError)));
             },
             onError: (m) => this._erro(m)
         });
+    }
+
+    /**
+     * Configuracao do cadastro inteiro num editor so (formulario + abas de
+     * vinculo), usado pela engrenagem quando os dois sao configuraveis. As
+     * secoes do formulario trocam campos entre si (`sharedFields`); cada aba
+     * de vinculo tem os proprios campos (FieldLayoutEditor `fieldScope:
+     * 'mixed'`). Ao salvar, cada parte vai para o seu destino (formEditor.save
+     * ou store 'form'; linkedTabs.editor.save ou store 'linkedTabs').
+     */
+    openRecordConfig() {
+        const cfg = this.options.linkedTabs;
+        if (!cfg) {
+            return this.openFormConfig();
+        }
+        return this._garantirLayout().then((layout) => {
+            if (!layout) {
+                return this.openLinkedTabsConfig();
+            }
+            if (!this._recordEditor) {
+                this._recordEditor = new FieldLayoutEditor();
+            }
+            const fed = this.options.formEditor || {};
+            const led = cfg.editor || {};
+            this._recordEditor.open({
+                title: this.texts.recordEditorTitle,
+                subtitle: this.options.title,
+                fieldScope: 'mixed',
+                tabIcons: led.tabIcons || fed.tabIcons || ABA_ICONES_PADRAO,
+                properties: fed.properties,
+                allowRenameTab: led.allowRenameTab !== false,
+                onCreateTab: this._criarAbaNoEditor((aba) => ({...aba, _dkPart: 'linked'})),
+                searchSources: led.searchSources,
+                listSourceFields: led.listSourceFields,
+                allowCreateWithoutSource: led.allowCreateWithoutSource,
+                texts: {...(fed.texts || {}), ...(led.texts || {})},
+                load: (done) => {
+                    this._garantirAbasDinamicas().then(() => done(
+                        this._abasFormularioParaEditor().map((t) => ({...t, sharedFields: true, _dkPart: 'form'}))
+                            .concat(this._abasVinculoParaEditor().map((t) => ({...t, _dkPart: 'linked'})))
+                    ), (e) => done(null, errorMessage(e, this.texts.loadError)));
+                },
+                save: (layout, ok, fail) => {
+                    const limpar = (t) => {
+                        const c = {...t};
+                        delete c._dkPart;
+                        delete c.sharedFields;
+                        return c;
+                    };
+                    const abas = layout.map ? layout : (layout.tabs || []);
+                    const doForm = abas.filter((t) => t._dkPart !== 'linked').map(limpar);
+                    const deVinculo = abas.filter((t) => t._dkPart === 'linked').map(limpar);
+                    let salvoAbas = null;
+                    this._gravarFormulario(doForm)
+                        .then(() => this._gravarAbasVinculo(deVinculo))
+                        .then((salvo) => {
+                            salvoAbas = salvo;
+                            ok();
+                            this._depoisDeGravarFormulario();
+                            this._depoisDeGravarAbas(salvoAbas);
+                        }, (e) => fail(errorMessage(e, this.texts.saveError)));
+                },
+                onError: (m) => this._erro(m)
+            });
+        });
+    }
+
+    /** Abas do formulario (esquema + configuracao salva) no formato do editor, sem funcoes. */
+    _abasFormularioParaEditor() {
+        return JSON.parse(JSON.stringify(mergeSchemaLayout(this._schema, this._formSaved,
+            {defaultTabTitle: this.texts.defaultTab}).tabs, (k, v) => (typeof v === 'function' ? undefined : v)));
+    }
+
+    /** Grava o layout do formulario (formEditor.save ou store 'form'). */
+    _gravarFormulario(abas) {
+        const ed = this.options.formEditor || {};
+        const salvo = toLayoutOverrides(abas);
+        const persistir = typeof ed.save === 'function'
+            ? attempt(ed.save, abas, this._ctx({overrides: salvo}))
+            : attempt(() => this.store.set('form', salvo));
+        return persistir.then(() => {
+            this._formSaved = salvo;
+            this._layout = mergeSchemaLayout(this._schema, salvo, {defaultTabTitle: this.texts.defaultTab});
+        });
+    }
+
+    _depoisDeGravarFormulario() {
+        this._lerPainel();
+        this._renderPainel();
+    }
+
+    /** Abas dinamicas carregadas (loadTabs) antes de abrir um editor. */
+    _garantirAbasDinamicas() {
+        const cfg = this.options.linkedTabs || {};
+        if (typeof cfg.loadTabs === 'function' && !this._abasDinamicas) {
+            return attempt(cfg.loadTabs, this._ctx()).then((abas) => {
+                this._abasDinamicas = Array.isArray(abas) ? abas : [];
+            });
+        }
+        return Promise.resolve();
+    }
+
+    /** Abas de vinculo (com a configuracao salva, ocultas inclusas) no formato do editor. */
+    _abasVinculoParaEditor() {
+        return toLinkedTabsEditorTabs(this.getLinkedTabs(true));
+    }
+
+    /** onCreateTab do editor (assistente de nova aba de vinculo), ou undefined. */
+    _criarAbaNoEditor(marcar) {
+        const ed = (this.options.linkedTabs && this.options.linkedTabs.editor) || {};
+        if (!ed.onCreateTab) {
+            return undefined;
+        }
+        return (data, ok, fail) => {
+            attempt(ed.onCreateTab, data, this._ctx()).then((aba) => {
+                this._abasDinamicas = null;
+                if (aba && typeof aba === 'object') {
+                    const nova = {...aba, id: String(aba.id)};
+                    ok(marcar ? marcar(nova) : nova);
+                } else {
+                    ok();
+                }
+            }, (e) => fail(errorMessage(e, this.texts.saveError)));
+        };
+    }
+
+    /**
+     * Grava a configuracao das abas de vinculo: editor.save (o host persiste
+     * por conta propria, ex.: abas genericas no servidor com o formato
+     * completo, `_source` incluso) ou o store 'linkedTabs'.
+     * @returns {Promise<Object>} o que foi salvo (overrides)
+     */
+    _gravarAbasVinculo(abas) {
+        const cfg = this.options.linkedTabs || {};
+        const ed = cfg.editor || {};
+        const salvo = toLayoutOverrides(abas);
+        const persistir = typeof ed.save === 'function'
+            ? attempt(ed.save, abas, this._ctx({overrides: salvo}))
+            : attempt(() => this.store.set('linkedTabs', salvo));
+        return persistir.then(() => {
+            this._linkedConfig = salvo;
+            if (typeof ed.save === 'function' && typeof cfg.loadTabs === 'function') {
+                this._abasDinamicas = null;
+            }
+            return salvo;
+        });
+    }
+
+    _depoisDeGravarAbas(salvo) {
+        const ed = (this.options.linkedTabs && this.options.linkedTabs.editor) || {};
+        if (typeof ed.onSave === 'function') {
+            ed.onSave(salvo, this._ctx());
+        }
+        if (this._mode === 'form') {
+            this._renderAbas(false);
+        }
     }
 
     /* --------------------------------------------------------------- fim */
@@ -1231,7 +1303,7 @@ export class CrudScreen {
             this._listCtrl.abort();
         }
         this._descartarCabecalho();
-        ['_grid', '_pagination', '_toolbar', '_filterPanel', '_panel', '_linked', '_gridCfg', '_formEditor', '_tabsEditor', '_searchModal', '_confirm']
+        ['_grid', '_pagination', '_toolbar', '_filterPanel', '_panel', '_linked', '_gridCfg', '_formEditor', '_tabsEditor', '_recordEditor', '_searchModal', '_confirm']
             .forEach((k) => {
                 if (this[k] && typeof this[k].destroy === 'function') {
                     this[k].destroy();

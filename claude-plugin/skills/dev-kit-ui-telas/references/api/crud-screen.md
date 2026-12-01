@@ -87,7 +87,9 @@ function Pedidos() {
 | `columns` | `DataGridColumn[]` | `[]` | Colunas padrão (a configuração salva reordena/oculta). |
 | `loadList` | `({page, pageSize, filters, signal}) => {rows, total} \| rows[] \| Promise` | — | Carga paginada. Resposta atrasada é descartada. Sem ela, usa `rows`. |
 | `rows` | `Object[]` | — | Linhas fixas (sem `loadList`). |
-| `pageSize` / `pageSizes` | `number` / `number[]` | `20` / padrão do Pagination | |
+| `pageSize` / `pageSizes` | `number` / `number[]` | `20` / padrão do Pagination | Com `pagination: false`, o padrão vira `1000`. |
+| `pagination` | `boolean` | `true` | `false` tira a paginação: a listagem vem numa carga só (`page: 1`, `pageSize`). |
+| `tableButtons` | `{load(ctx) => items \| Promise, onClick(item, ctx)}` | — | Botões adicionais da tabela: liga o menu "Botões adicionais" (raio, depois da engrenagem). `load` roda na primeira abertura; `items` no formato do menu (`{id, label, icon?, disabled?, title?}`). `ctx.rows` no `onClick` = registro aberto, ou as linhas marcadas/selecionada da listagem. |
 | `filters` | `{title, fields}[]` | — | Seções do [FilterPanel](filter-panel.md). Liga a lateral e o botão de filtros (início da faixa, com contador). |
 | `initialFilters` / `filtersOpen` | `Object` / `boolean` | `{}` / `false` | |
 | `multiSelect` | `boolean` | `false` | Checkbox por linha; Excluir age nos marcados. |
@@ -107,14 +109,16 @@ function Pedidos() {
 | `saveRecord` | `(data, ctx) => Object \| void \| Promise` | — | Sem ela, não há Adicionar. O objeto devolvido vira o registro aberto. `ctx.isNew` diz se é inclusão. |
 | `deleteRecords` | `(rows, ctx) => void \| Promise` | — | Sem ela, não há Excluir. Sempre pede confirmação. |
 | `validate` | `(data, ctx) => string \| null` | — | Mensagem = inválido (depois da checagem de obrigatórios). |
-| `lookups` | `{[field]: {search(term, ctx), descriptionField?, title?, debounceMs?}}` | — | Pesquisa dos campos `lookup` (formulário e abas). `search` devolve `{code, description}[]` (ou `{value, label}`). O campo do esquema também pode trazer `search` próprio. |
+| `lookups` | `{[field]: {search(term, ctx), descriptionField?, title?, debounceMs?, autocomplete?, searchFields?, loadSearchFields?, searchStoreKey?, maxSearchFields?}}` | — | Pesquisa dos campos `lookup` (formulário e abas). `search` devolve `{code, description}[]` (ou `{value, label}`). O campo do esquema também pode trazer `search` próprio. A mesma `search` alimenta o **autocomplete** da descrição ([LookupSuggest](lookup-suggest.md)), chamada com o contexto da tela + `{limit, isCurrent}`; `autocomplete: false` no lookup ou no campo desliga. **Pesquisa em cartões:** com `searchFields` (ou `loadSearchFields: () => Promise<campos>`) no lookup, a lupa abre a [SearchModal](search-modal.md) em cartões com até 8 campos da tabela vinculada (`maxSearchFields`), engrenagem para escolher e a escolha salva sob `searchStoreKey` (padrão `'search:<campo>'`; use uma chave por tabela, ex. `'pesquisa:TSIEMP'`). A `search` recebe `ctx.fields` (campos exibidos) e devolve itens com `values`. A escolha vai para o `store` da tela. |
+| `autocomplete` | `boolean` | `true` | `false` desliga o autocomplete dos lookups no formulário e nas abas (a lupa continua). |
+| `searchStore` | `{get, set}` | o `store` da tela | Onde a lupa em cartões guarda os campos escolhidos. Para a escolha valer em **todas as telas** (por tabela vinculada), passe um store compartilhado, ex.: `createServerStore({call, screen: 'DK_PESQUISA'})` do pacote Sankhya. |
 | `onFieldChange` | `(field, value, ctx) => boolean \| void` | — | Devolver `true` redesenha o formulário (campo dependente). |
 | `renderHeader` | `(el, ctx) => {destroy?} \| void` | — | Resumo do registro no topo do cadastro (ex.: título + badges). |
 | `recordTitle` | `(record, ctx) => string` | — | Alternativa simples ao `renderHeader`. |
 | `configureForm` | `boolean` | `true` | `false` esconde a engrenagem do cadastro. |
 | `formEditor` | `{tabIcons?, properties?, texts?, save?}` | — | Repassado ao FieldLayoutEditor do formulário. `save(tabs, ctx)` substitui o `store.set('form')` (mesmo contrato do `linkedTabs.editor.save`). |
 | `allowAdd` | `boolean` | `true` | `false` esconde Adicionar/Duplicar. |
-| `menuItems` / `onMenuItemClick` | `{id, label}[] \| (ctx) => []` / `(item, ctx)` | — | Menu "Ações" (só aparece com `menuItems`). |
+| `menuItems` / `onMenuItemClick` | `{id, label, icon?, disabled?, title?}[] \| (ctx) => []` / `(item, ctx)` | — | Menu "Ações" (só aparece com `menuItems`). Item `disabled` aparece apagado, sem clique, com `title` no tooltip. |
 | `extraButtons` | `Array \| (ctx) => Array` | — | Botões extras da faixa (formato do FormToolbar). |
 | `onRecordOpen` / `onModeChange` / `onRowSelect` / `onFiltersApply` | callbacks | — | Ver Eventos. |
 
@@ -126,9 +130,9 @@ function Pedidos() {
 | `display` | `'tabs' \| 'cards'` | Visual (padrão `'tabs'`). |
 | `showOnNew` | `boolean` | Mostrar as abas num registro ainda não salvo (padrão `false`). |
 | `configure` | `boolean` | `false` esconde a engrenagem das abas. |
-| `configureIn` | `'toolbar' \| 'tabs'` | Onde fica a engrenagem das abas: `'toolbar'` (padrão) = na faixa principal do cadastro (com formulário configurável também, ela abre um menu "Configurar formulário / Configurar abas"); `'tabs'` = em cada aba. |
+| `configureIn` | `'toolbar' \| 'tabs'` | Onde fica a engrenagem das abas: `'toolbar'` (padrão) = na faixa principal do cadastro (com formulário configurável também, ela abre **um editor só** com as seções do formulário e as abas, ver `openRecordConfig`); `'tabs'` = em cada aba. |
 | `editor` | `{tabIcons?, onCreateTab?, searchSources?, listSourceFields?, allowCreateWithoutSource?, save?, onSave?}` | Repassado ao FieldLayoutEditor `perTab` (criar aba a partir de uma origem). `save(tabs, ctx)` substitui o `store.set('linkedTabs')`: recebe as abas **completas** do editor (chaves do host como `_source` preservadas) e `ctx.overrides`; use para gravar no servidor. Depois dele, `loadTabs` roda de novo. |
-| `lookups`, `getRowKey`, `gridOptions`, `readOnly`, `texts`, `onTabChange`, `onCountChange`, `onRowOpen` | | Repassados ao LinkedTabs. |
+| `lookups`, `autocomplete`, `getRowKey`, `gridOptions`, `readOnly`, `texts`, `onTabChange`, `onCountChange`, `onRowOpen` | | Repassados ao LinkedTabs. |
 
 ## Configurações (as três engrenagens)
 | Onde | Abre | Salva em | Formato |
@@ -136,6 +140,7 @@ function Pedidos() {
 | Listagem | GridColumnConfig | `store.set('grid')` | `{columns: [{field, order, visible}], showOnlySelected}`. Arrastar cabeçalho também grava. |
 | Cadastro | FieldLayoutEditor `shared` | `store.set('form')` | `toLayoutOverrides(layout)`: abas e campos só com apresentação. |
 | Abas de vínculo | FieldLayoutEditor `perTab` | `store.set('linkedTabs')` | `{tabs: [{id, title, icon, order, visible, fields}]}`. Aba com `render` entra sem editor de campos (só título, ícone, ocultar). |
+| Cadastro com formulário **e** abas | FieldLayoutEditor `mixed` (um editor só) | as duas acima | Seções do formulário (`sharedFields`, trocam campos entre si) e abas de vínculo (campos próprios) juntas. Ao salvar, cada parte vai para o seu destino (`formEditor.save`/`'form'` e `linkedTabs.editor.save`/`'linkedTabs'`). |
 
 ## Métodos
 | Método | Retorno | Descrição |
@@ -148,7 +153,7 @@ function Pedidos() {
 | `deleteSelected()` | `Promise<boolean>` | Exclui o aberto (cadastro) ou os selecionados (listagem), com confirmação. |
 | `backToList()` | `Promise<void>` | Volta para a listagem. |
 | `applyFilters(values)` / `getFilters()` / `toggleFilters(open?)` | | Filtros. |
-| `openGridConfig()` / `openFormConfig()` / `openLinkedTabsConfig()` | | As configurações. |
+| `openGridConfig()` / `openFormConfig()` / `openLinkedTabsConfig()` / `openRecordConfig()` | | As configurações. `openRecordConfig` = formulário + abas num editor só (o que a engrenagem do cadastro abre quando há os dois). |
 | `getMode()` | `'list' \| 'form'` | |
 | `getRecord()` / `getValues()` / `isNewRecord()` | | Registro aberto (objeto mutado), valores lidos agora, inclusão? |
 | `getColumns()` / `getLayout()` / `getLinkedTabs(incluirOcultas?)` | | Configuração em uso. |

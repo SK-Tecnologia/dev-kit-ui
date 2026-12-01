@@ -195,7 +195,7 @@ describe("DynamicPanel - mode 'tabs'", () => {
             onLookupOpen
         }).mount(host);
         $('[data-lookup="equip"]').click();
-        expect(onLookupOpen).toHaveBeenCalledWith('equip');
+        expect(onLookupOpen).toHaveBeenCalledWith('equip', {});
     });
 
     it('getTab / getGroups / getTabs', () => {
@@ -396,5 +396,51 @@ describe('DynamicPanel - ciclo de vida', () => {
     it('escapa títulos', () => {
         new DynamicPanel({layout: [{id: 'x', title: '<img src=x onerror=1>', fields: []}]}).mount(host);
         expect($('img')).toBe(null);
+    });
+});
+
+describe('DynamicPanel - campo lookup com search', () => {
+    it('abre a pesquisa sozinho, grava código e descrição e avisa onFieldChange', async () => {
+        let abertura = null;
+        const modal = {
+            open: vi.fn((o) => { abertura = o; }),
+            isOpen: () => true,
+            renderData: vi.fn()
+        };
+        const search = vi.fn(() => Promise.resolve([{code: '7', description: 'Planta'}]));
+        const data = {};
+        const onFieldChange = vi.fn();
+        const painel = new DynamicPanel({
+            mode: 'sections', data, searchModal: modal, onFieldChange,
+            layout: {tabs: [{id: 'a', title: 'A', fields: [
+                {field: 'CODNIVEL', label: 'Nível', type: 'lookup', descriptionField: 'DESCRNIVEL', search}
+            ]}]}
+        });
+        painel.mount(host);
+
+        const lupa = $('[data-lookup="CODNIVEL"]');
+        expect(lupa.disabled).toBe(false);
+        lupa.click();
+        expect(modal.open).toHaveBeenCalledTimes(1);
+        await new Promise((r) => setTimeout(r, 0));
+        expect(search).toHaveBeenCalled();
+        expect(modal.renderData).toHaveBeenCalled();
+
+        abertura.onSelect({code: '7', description: 'Planta'});
+        expect(data.CODNIVEL).toBe('7');
+        expect(data.DESCRNIVEL).toBe('Planta');
+        expect(onFieldChange).toHaveBeenCalledWith('CODNIVEL', '7');
+    });
+
+    it('com onLookupOpen do host, o painel não abre a pesquisa', () => {
+        const modal = {open: vi.fn(), isOpen: () => true, renderData: vi.fn()};
+        const onLookupOpen = vi.fn();
+        new DynamicPanel({
+            mode: 'sections', searchModal: modal, onLookupOpen,
+            layout: {tabs: [{id: 'a', fields: [{field: 'COD', type: 'lookup', search: () => []}]}]}
+        }).mount(host);
+        $('[data-lookup="COD"]').click();
+        expect(onLookupOpen).toHaveBeenCalledWith('COD', {});
+        expect(modal.open).not.toHaveBeenCalled();
     });
 });

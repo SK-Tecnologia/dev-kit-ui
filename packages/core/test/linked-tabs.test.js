@@ -270,8 +270,72 @@ describe('LinkedTabs', () => {
         expect(painel('a').querySelector('.dk-data-grid-tr').textContent).toContain('05/12/2026');
     });
 
+    it('tableButtons: raio na faixa da aba, com a linha selecionada', async () => {
+        const load = vi.fn(() => [{id: 'X', label: 'Gerar etiqueta'}]);
+        const onClick = vi.fn();
+        montar({tabs: [{id: 'a', title: 'Alfa', fields: CAMPOS, load: () => [{id: 1, DATA: '01/12/2026'}, {id: 2}],
+            save: vi.fn(), tableButtons: {load, onClick}}]});
+        await flush();
+        painel('a').querySelector('.dk-data-grid-tr').click();
+        acao('a', 'toggleButtonsMenu').click();
+        await flush();
+        await flush();
+        painel('a').querySelector('[data-buttons-item="X"]').click();
+        expect(load).toHaveBeenCalledTimes(1);
+        expect(onClick).toHaveBeenCalledWith(expect.objectContaining({id: 'X'}),
+            expect.objectContaining({context: {pai: 7}, rows: [expect.objectContaining({id: 1})]}));
+    });
+
     it('sem abas mostra o texto noTabs', () => {
         montar({tabs: []});
         expect(host.textContent).toContain('Nenhuma aba configurada.');
+    });
+
+    it('card: moldura com cabeçalho recolhível em volta da barra de abas', async () => {
+        const load = vi.fn(() => [{id: 1}]);
+        const onCardToggle = vi.fn();
+        const lt = montar({
+            card: {title: 'Recursos do Ativo', subtitle: 'Peças e planos', icon: 'layers', collapsed: true},
+            onCardToggle,
+            tabs: [{id: 'a', title: 'Alfa', fields: CAMPOS, load}]
+        });
+        await flush();
+        const frame = host.querySelector('.dk-linked-tabs-frame');
+        expect(frame.querySelector('.dk-linked-tabs-card-title').textContent).toContain('Recursos do Ativo');
+        expect(frame.querySelector('.dk-linked-tabs-card-subtitle').textContent).toBe('Peças e planos');
+        expect(frame.classList.contains('dk-linked-tabs-card--collapsed')).toBe(true);
+        expect(load).not.toHaveBeenCalled();
+
+        host.querySelector('[data-action="toggle-frame"]').click();
+        await flush();
+        expect(onCardToggle).toHaveBeenCalledWith(false);
+        expect(load).toHaveBeenCalledTimes(1);
+        expect(host.querySelector('.dk-linked-tabs-frame-body').hidden).toBe(false);
+        expect(lt.setCardCollapsed()).toBe(true);
+        expect(host.querySelector('.dk-linked-tabs-frame-body').hidden).toBe(true);
+    });
+
+    it('card é ignorado no modo cards', () => {
+        montar({display: 'cards', card: {title: 'Moldura'}, tabs: [{id: 'a', title: 'Alfa', load: () => []}]});
+        expect(host.querySelector('.dk-linked-tabs-frame')).toBe(null);
+    });
+
+    it('gallery: modo grade em mosaico, seleção liga Excluir', async () => {
+        const remove = vi.fn(() => Promise.resolve());
+        montar({tabs: [{
+            id: 'docs', title: 'Documentos', fields: CAMPOS,
+            getRowKey: (r) => r.SEQ,
+            load: () => [{SEQ: 1, DESCR: 'Manual', TIPO: 'PDF', LINK: 'http://x/m.pdf'}, {SEQ: 2, DESCR: 'Foto', TIPO: 'PNG', LINK: 'http://x/f.png'}],
+            gallery: {toItem: (r) => ({id: r.SEQ, name: r.DESCR, type: r.TIPO, url: r.LINK})},
+            save: vi.fn(), remove
+        }]});
+        await flush();
+        expect(painel('docs').querySelector('.dk-data-grid')).toBe(null);
+        const cartoes = painel('docs').querySelectorAll('.dk-file-gallery-card, [data-item-key]');
+        expect(cartoes.length).toBeGreaterThan(0);
+        expect(painel('docs').textContent).toContain('Manual');
+        expect(acao('docs', 'delete').disabled).toBe(true);
+        cartoes[0].click();
+        expect(acao('docs', 'delete').disabled).toBe(false);
     });
 });

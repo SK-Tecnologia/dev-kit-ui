@@ -28,6 +28,8 @@ import {
     MultiSelect,
     DatePicker,
     SearchModal,
+    LookupSuggest,
+    highlightTerm,
     ColumnFilter,
     FileGallery,
     FilterPanel,
@@ -48,6 +50,8 @@ import {
     createLocalStore,
     isTruthyFlag,
     LAYOUT_FIELD_PROPERTIES,
+    mergeLinkedTabs,
+    toLinkedTabsEditorTabs,
     Tree,
     TreeDragDrop,
     PlanningTimeline,
@@ -110,6 +114,7 @@ if (typeof window !== 'undefined') {
     window.MultiSelect = MultiSelect;
     window.DatePicker = DatePicker;
     window.SearchModal = SearchModal;
+    window.LookupSuggest = LookupSuggest;
     window.ColumnFilter = ColumnFilter;
     window.FileGallery = FileGallery;
     window.FilterPanel = FilterPanel;
@@ -148,6 +153,7 @@ if (typeof window !== 'undefined') {
         MultiSelect,
         DatePicker,
         SearchModal,
+        LookupSuggest,
         ColumnFilter,
         FileGallery,
         FilterPanel,
@@ -189,9 +195,10 @@ if (typeof window !== 'undefined') {
         layout: {normalizeLayout, groupFields, FIELD_LAYOUT_PROPERTIES},
         schema: {
             mergeSchemaLayout, normalizeSchema, toLayoutOverrides, validateRequired,
-            createLocalStore, isTruthyFlag, LAYOUT_FIELD_PROPERTIES
+            createLocalStore, isTruthyFlag, LAYOUT_FIELD_PROPERTIES, mergeLinkedTabs, toLinkedTabsEditorTabs
         },
         filters: {FILTER_CONDITIONS},
+        lookup: {highlightTerm},
         files: {FILE_TYPE_ICONS, IMAGE_TYPES},
         dates: {diffDays, addDays},
         dom: {escapeHtml, escapeAttr},

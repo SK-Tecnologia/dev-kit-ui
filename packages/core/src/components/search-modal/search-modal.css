@@ -80,14 +80,22 @@
 /* ------------------------------------------------------------------- busca */
 
 .dk-search-modal-search {
-    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     padding: 12px 20px;
+}
+
+.dk-search-modal-search-field {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .dk-search-modal-search-icon {
     position: absolute;
     top: 50%;
-    left: 32px;
+    left: 12px;
     transform: translateY(-50%);
     display: flex;
     color: var(--dk-text-faint);
@@ -209,4 +217,150 @@
     text-align: center;
     color: var(--dk-text-faint);
     font-size: 0.875rem;
+}
+
+/* ------------------------------------------------- engrenagem / pesquisar */
+
+.dk-search-modal-configure {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border: 0;
+    border-radius: var(--dk-radius-sm);
+    background: transparent;
+    color: var(--dk-text-muted);
+    cursor: pointer;
+}
+
+.dk-search-modal-configure:hover {
+    background: var(--dk-border-soft);
+    color: var(--dk-text);
+}
+
+.dk-search-modal-configure .dk-icon {
+    width: 17px;
+    height: 17px;
+}
+
+.dk-search-modal-search-btn {
+    flex: none;
+    height: var(--dk-campo-h);
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-brand);
+    color: var(--dk-surface);
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.dk-search-modal-search-btn:hover {
+    background: var(--dk-brand-hover);
+}
+
+[hidden].dk-search-modal-configure,
+[hidden].dk-search-modal-search-btn,
+[hidden].dk-search-modal-count,
+.dk-search-modal-list[hidden],
+.dk-search-modal-table[hidden] {
+    display: none;
+}
+
+/* ---------------------------------------------------------------- cartoes */
+
+.dk-search-modal-overlay--cards .dk-search-modal-card {
+    max-width: 720px;
+    height: min(640px, calc(100vh - 128px));
+}
+
+.dk-search-modal-overlay--cards .dk-search-modal-header {
+    border-bottom: 0;
+    padding-bottom: 4px;
+}
+
+.dk-search-modal-overlay--cards .dk-search-modal-search {
+    padding-bottom: 6px;
+}
+
+.dk-search-modal-overlay--cards .dk-search-modal-body {
+    border-top: 0;
+}
+
+.dk-search-modal-count {
+    padding: 0 20px 8px;
+    font-size: 0.75rem;
+    color: var(--dk-text-muted);
+}
+
+.dk-search-modal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 16px 16px;
+}
+
+.dk-search-modal-item {
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-bg);
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.dk-search-modal-item:hover,
+.dk-search-modal-item:focus-visible {
+    background: var(--dk-brand-light);
+    border-color: var(--dk-brand);
+    outline: none;
+}
+
+.dk-search-modal-item-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--dk-text);
+    text-transform: uppercase;
+}
+
+.dk-search-modal-item-title .dk-search-modal-hidden-id {
+    display: inline;
+    margin-left: 6px;
+    text-transform: none;
+}
+
+.dk-search-modal-item-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 24px;
+    margin: 6px 0 0;
+}
+
+.dk-search-modal-item-field {
+    display: flex;
+    gap: 4px;
+    min-width: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.dk-search-modal-item-field dt {
+    flex: none;
+    color: var(--dk-text-muted);
+}
+
+.dk-search-modal-item-field dd {
+    margin: 0;
+    min-width: 0;
+    color: var(--dk-text);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+    .dk-search-modal-item-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

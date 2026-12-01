@@ -32,6 +32,7 @@ export {
 export {schemaFromRenderizarTela, schemaFromConfiguracao, linkedTabsFromConfiguracao} from './schema.js';
 export {createServiceCaller, toServiceError, unwrapResponse} from './service.js';
 export {createServerStore} from './preferences.js';
+export {toSearchFields, createLookupSource} from './lookups.js';
 export {
     GRID_WIDTHS_PREFIX, migrateStorageKey, migrateGridWidths, migrateLegacyStorage, createLocalStoreWithLegacy
 } from './storage.js';

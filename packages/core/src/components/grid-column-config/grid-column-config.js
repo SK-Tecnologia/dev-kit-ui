@@ -60,6 +60,17 @@ import {iconSvg} from '../../icons/index.js';
 const DICA_COMPARTILHAR = 'Recurso futuro: a configuração de colunas hoje é salva '
     + 'neste navegador, não por usuário.';
 
+/** Textos trocaveis por `options.texts` (o seletor de campos da SearchModal usa). */
+const DEFAULT_TEXTS = {
+    section: 'Seleção de coluna',
+    available: 'Colunas disponíveis',
+    selected: 'Colunas selecionadas',
+    emptyAvailable: 'Nenhuma coluna disponível.',
+    emptySelected: 'Nenhuma coluna selecionada.',
+    share: 'Mostrar apenas as "Colunas selecionadas" para os demais usuários',
+    limit: 'Máximo de {max} selecionadas.'
+};
+
 const BOTOES_MOVER = [
     {acao: 'allToSelected', icon: 'chevrons-right', titulo: 'Selecionar todas'},
     {acao: 'toSelected', icon: 'chevron-right', titulo: 'Selecionar'},
@@ -99,6 +110,11 @@ const BOTOES_REORDENAR = [
  *   salvar (toast, banner...). Sem isto, a falha so reabilita o botao
  * @property {boolean=} allowSharing habilita o checkbox de
  *   compartilhamento, quando houver backend de preferencia por usuario
+ * @property {boolean=} showSharing false esconde o checkbox de
+ *   compartilhamento (default true)
+ * @property {number=} maxVisible limite de selecionadas; com ele cheio, mover
+ *   para "selecionadas" fica bloqueado e a dica `texts.limit` aparece
+ * @property {Partial<typeof DEFAULT_TEXTS>=} texts
  * @property {() => void=} onClose
  */
 
@@ -256,6 +272,20 @@ export class GridColumnConfig {
             '</div>';
     }
 
+    /** Textos efetivos: default + `options.texts`. */
+    get texts() {
+        return Object.assign({}, DEFAULT_TEXTS, this.options.texts || {});
+    }
+
+    /** Quantas colunas ainda cabem em "selecionadas" (Infinity sem `maxVisible`). */
+    _vagas() {
+        const max = Number(this.options.maxVisible);
+        if (!(max > 0)) {
+            return Infinity;
+        }
+        return Math.max(0, max - this._colunas.filter((c) => c.visible !== false).length);
+    }
+
     /* ------------------------------------------------------------- render */
 
     _render() {
@@ -267,30 +297,38 @@ export class GridColumnConfig {
     _renderSecaoColunas() {
         const aberta = this._secoes.columns;
         const podeCompartilhar = this.options.allowSharing === true;
+        const t = this.texts;
+        const max = Number(this.options.maxVisible);
+        const compartilhar = this.options.showSharing === false ? '' : (
+            '<label class="dk-grid-column-config-checkbox"'
+                + (podeCompartilhar ? '' : ' data-dk-tooltip="' + escapeAttr(DICA_COMPARTILHAR) + '"') + '>' +
+                '<input type="checkbox" class="dk-checkbox" data-role="share"'
+                    + (podeCompartilhar ? '' : ' disabled')
+                    + (this._mostrarSomenteSelecionadas ? ' checked' : '') + '>' +
+                '<span>' + escapeHtml(t.share) + '</span>' +
+            '</label>');
+        const limite = max > 0
+            ? '<div class="dk-grid-column-config-limit" data-role="limit">'
+                + escapeHtml(String(t.limit).replace('{max}', String(max))) + '</div>'
+            : '';
 
         return '' +
             '<section class="dk-grid-column-config-section'
                 + (aberta ? '' : ' dk-grid-column-config-section--collapsed') + '" data-section="columns">' +
                 '<button type="button" class="dk-grid-column-config-section-header" '
                     + 'data-toggle-section="columns" aria-expanded="' + (aberta ? 'true' : 'false') + '">' +
-                    '<span>Seleção de coluna</span>' +
+                    '<span>' + escapeHtml(t.section) + '</span>' +
                     '<span class="dk-grid-column-config-section-chevron" aria-hidden="true">'
                         + iconSvg('chevron-down') + '</span>' +
                 '</button>' +
                 '<div class="dk-grid-column-config-section-body">' +
-                    '<label class="dk-grid-column-config-checkbox"'
-                        + (podeCompartilhar ? '' : ' data-dk-tooltip="' + escapeAttr(DICA_COMPARTILHAR) + '"') + '>' +
-                        '<input type="checkbox" class="dk-checkbox" data-role="share"'
-                            + (podeCompartilhar ? '' : ' disabled')
-                            + (this._mostrarSomenteSelecionadas ? ' checked' : '') + '>' +
-                        '<span>Mostrar apenas as "Colunas selecionadas" para os demais usuários</span>' +
-                    '</label>' +
+                    compartilhar + limite +
                     '<div class="dk-grid-column-config-dual">' +
-                        this._renderColunaLista('available', 'Colunas disponíveis') +
+                        this._renderColunaLista('available', t.available) +
                         '<div class="dk-grid-column-config-buttons">'
                             + BOTOES_MOVER.map((b) => this._renderBotaoIcone('move', b)).join('') +
                         '</div>' +
-                        this._renderColunaLista('selected', 'Colunas selecionadas') +
+                        this._renderColunaLista('selected', t.selected) +
                         '<div class="dk-grid-column-config-buttons">'
                             + BOTOES_REORDENAR.map((b) => this._renderBotaoIcone('reorder', b)).join('') +
                         '</div>' +
@@ -303,11 +341,11 @@ export class GridColumnConfig {
         const valor = lista === 'available' ? this._buscaDisponiveis : this._buscaSelecionadas;
         return '' +
             '<div class="dk-grid-column-config-column">' +
-                '<div class="dk-grid-column-config-column-title">' + titulo + '</div>' +
+                '<div class="dk-grid-column-config-column-title">' + escapeHtml(titulo) + '</div>' +
                 '<div class="dk-grid-column-config-search">' +
                     '<span aria-hidden="true">' + iconSvg('search') + '</span>' +
                     '<input type="text" placeholder="Pesquisar..." data-search="' + lista + '" '
-                        + 'value="' + escapeAttr(valor) + '" aria-label="Pesquisar em ' + titulo + '">' +
+                        + 'value="' + escapeAttr(valor) + '" aria-label="' + escapeAttr('Pesquisar em ' + titulo) + '">' +
                 '</div>' +
                 '<div class="dk-grid-column-config-list dk-scrollbar" data-list="' + lista + '"></div>' +
             '</div>';
@@ -342,7 +380,7 @@ export class GridColumnConfig {
         const itens = this._colunasDisponiveisFiltradas();
         container.innerHTML = itens.length
             ? itens.map((c) => this._itemHtml(c, 'available')).join('')
-            : '<div class="dk-grid-column-config-empty">Nenhuma coluna disponível.</div>';
+            : '<div class="dk-grid-column-config-empty">' + escapeHtml(this.texts.emptyAvailable) + '</div>';
         this._atualizarBotoes();
     }
 
@@ -354,7 +392,7 @@ export class GridColumnConfig {
         const itens = this._colunasSelecionadasFiltradas();
         container.innerHTML = itens.length
             ? itens.map((c) => this._itemHtml(c, 'selected')).join('')
-            : '<div class="dk-grid-column-config-empty">Nenhuma coluna selecionada.</div>';
+            : '<div class="dk-grid-column-config-empty">' + escapeHtml(this.texts.emptySelected) + '</div>';
         this._atualizarBotoes();
     }
 
@@ -375,8 +413,13 @@ export class GridColumnConfig {
             }
         };
 
-        set('[data-move="allToSelected"]', totalDisponiveis === 0);
-        set('[data-move="toSelected"]', !temSelDisp);
+        const cheio = this._vagas() === 0;
+        set('[data-move="allToSelected"]', totalDisponiveis === 0 || cheio);
+        set('[data-move="toSelected"]', !temSelDisp || cheio);
+        const dica = root.querySelector('[data-role="limit"]');
+        if (dica) {
+            dica.classList.toggle('dk-grid-column-config-limit--full', cheio);
+        }
         set('[data-move="toAvailable"]', !temSelSel);
         set('[data-move="allToAvailable"]', totalSelecionadas === 0);
         BOTOES_REORDENAR.forEach((b) => set('[data-reorder="' + b.acao + '"]', !temSelSel));
@@ -541,10 +584,12 @@ export class GridColumnConfig {
         let maiorOrdem = this._colunas
             .filter((c) => c.visible !== false)
             .reduce((acc, c) => Math.max(acc, c.order || 0), 0);
+        let vagas = this._vagas();
 
         codigos.forEach((codigo) => {
             const coluna = this._colunaPorCampo(codigo);
-            if (coluna && coluna.visible === false) {
+            if (coluna && coluna.visible === false && vagas > 0) {
+                vagas -= 1;
                 maiorOrdem += 1;
                 coluna.visible = true;
                 coluna.order = maiorOrdem;
@@ -715,6 +760,10 @@ export class GridColumnConfig {
     _soltarSobreItemSelecionado(dadosArrastados, codigoAlvo, antes) {
         if (dadosArrastados.source === 'available') {
             this._moverParaSelecionadas([dadosArrastados.field]);
+            const trazida = this._colunaPorCampo(dadosArrastados.field);
+            if (!trazida || trazida.visible === false) {
+                return; // sem vaga (maxVisible)
+            }
         }
 
         const ordenados = this._colunas
@@ -805,5 +854,7 @@ export class GridColumnConfig {
         );
     }
 }
+
+GridColumnConfig.DEFAULT_TEXTS = DEFAULT_TEXTS;
 
 export default GridColumnConfig;

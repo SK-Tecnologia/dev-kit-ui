@@ -32,6 +32,7 @@ import './linked-tabs.css';
 import {escapeHtml, escapeAttr} from '../../internal/dom.js';
 import {iconSvg} from '../../icons/index.js';
 import {DataGrid} from '../data-grid/data-grid.js';
+import {FileGallery} from '../file-gallery/file-gallery.js';
 import {DynamicFields} from '../dynamic-fields/dynamic-fields.js';
 import {FormToolbar} from '../form-toolbar/form-toolbar.js';
 import {SearchModal} from '../search-modal/search-modal.js';
@@ -40,7 +41,7 @@ import {Toast} from '../toast/toast.js';
 import {groupFields} from '../dynamic-panel/dynamic-panel.js';
 import {validateRequired} from '../field-schema/field-schema.js';
 import {
-    visibleFields, columnsFromFields, descriptionFieldOf, errorMessage, openLookup, attempt
+    visibleFields, columnsFromFields, descriptionFieldOf, errorMessage, openLookup, attempt, lookupSearchOf
 } from '../../internal/record.js';
 
 const DEFAULT_TEXTS = Object.freeze({
@@ -84,6 +85,23 @@ const DEFAULT_TEXTS = Object.freeze({
  * @property {Object=} gridOptions repassadas ao DataGrid desta aba
  * @property {boolean=} expanded modo cards: aberto no primeiro mount
  * @property {number=} count contador inicial (antes da carga)
+ * @property {LinkedTabGallery=} gallery modo grade desenhado como FileGallery
+ *   (mosaico de arquivos) em vez de DataGrid; faixa de acoes e formulario iguais
+ */
+
+/**
+ * @typedef {Object} LinkedTabGallery
+ * @property {(row: Object) => {id?, name?, type?, url?}} toItem linha -> item do FileGallery
+ * @property {string=} emptyText texto sem itens (padrao: `tab.emptyText`/`texts.empty`)
+ * @property {Object=} iconByType repassado ao FileGallery
+ */
+
+/**
+ * @typedef {Object} LinkedTabsCard
+ * @property {string} title titulo da moldura (modo `tabs`)
+ * @property {string=} subtitle
+ * @property {string=} icon nome do registro de icones (padrao `layers`)
+ * @property {boolean=} collapsed comeca recolhida
  */
 
 /**
@@ -117,6 +135,47 @@ export class LinkedTabs {
         this._seq = 0;
         this._searchModal = null;
         this._confirm = null;
+        /** Moldura (`card`) recolhida; null = ainda nao lida de `card.collapsed`. */
+        this._cardRecolhido = null;
+    }
+
+    /** Moldura de cartao em volta da barra de abas (`card`, so no modo `tabs`). */
+    _card() {
+        const c = this.options.card;
+        return this._display() === 'tabs' && c && typeof c === 'object' ? c : null;
+    }
+
+    _cardFechado() {
+        const c = this._card();
+        if (!c) {
+            return false;
+        }
+        if (this._cardRecolhido == null) {
+            this._cardRecolhido = !!c.collapsed;
+        }
+        return this._cardRecolhido;
+    }
+
+    /**
+     * Recolhe/expande a moldura (`card`). Ao expandir, carrega a aba ativa.
+     * @param {boolean=} collapsed sem valor, alterna
+     * @returns {boolean} recolhida depois da chamada
+     */
+    setCardCollapsed(collapsed) {
+        if (!this._card()) {
+            return false;
+        }
+        const antes = this._cardFechado();
+        this._cardRecolhido = collapsed == null ? !antes : !!collapsed;
+        if (this._cardRecolhido !== antes) {
+            if (this._container) {
+                this.mount(this._container);
+            }
+            if (typeof this.options.onCardToggle === 'function') {
+                this.options.onCardToggle(this._cardRecolhido);
+            }
+        }
+        return this._cardRecolhido;
     }
 
     get texts() {
@@ -221,8 +280,8 @@ export class LinkedTabs {
         });
         if (!abas.length) {
             this._ativa = null;
-            containerEl.innerHTML = '<div class="dk-linked-tabs dk-linked-tabs--empty"><div class="dk-linked-tabs-state">' +
-                escapeHtml(this.texts.noTabs) + '</div></div>';
+            containerEl.innerHTML = this._moldura('<div class="dk-linked-tabs dk-linked-tabs--empty"><div class="dk-linked-tabs-state">' +
+                escapeHtml(this.texts.noTabs) + '</div></div>');
             return;
         }
         const pedido = this.options.activeTab != null && ids.has(String(this.options.activeTab)) ? String(this.options.activeTab) : null;
@@ -230,7 +289,7 @@ export class LinkedTabs {
             this._ativa = pedido || String(abas[0].id);
         }
         abas.forEach((t) => this._descartarCorpo(this._st(t.id)));
-        containerEl.innerHTML = this._display() === 'cards' ? this._htmlCards(abas) : this._htmlAbas(abas);
+        containerEl.innerHTML = this._display() === 'cards' ? this._htmlCards(abas) : this._moldura(this._htmlAbas(abas));
         abas.forEach((t) => {
             const st = this._st(t.id);
             if (this._aberta(t)) {
@@ -244,7 +303,7 @@ export class LinkedTabs {
 
     _aberta(tab) {
         if (this._display() === 'tabs') {
-            return String(tab.id) === this._ativa;
+            return String(tab.id) === this._ativa && !this._cardFechado();
         }
         const st = this._st(tab.id);
         if (st.expanded == null) {
@@ -279,14 +338,32 @@ export class LinkedTabs {
         return html + '</div>';
     }
 
+    /** Envolve a barra de abas no cartao da moldura (`card`), com o mesmo cabecalho dos cards. */
+    _moldura(html) {
+        const c = this._card();
+        if (!c) {
+            return html;
+        }
+        const fechado = this._cardFechado();
+        return '<section class="dk-linked-tabs-card dk-linked-tabs-frame' + (fechado ? ' dk-linked-tabs-card--collapsed' : '') + '">' +
+            '<button type="button" class="dk-linked-tabs-card-header" data-action="toggle-frame" aria-expanded="' + !fechado + '">' +
+            '<span class="dk-linked-tabs-card-titles"><span class="dk-linked-tabs-card-title">' +
+            '<span class="dk-linked-tabs-card-icon">' + iconSvg(c.icon || 'layers', 16) + '</span>' +
+            escapeHtml(c.title || '') + '</span>' +
+            (c.subtitle ? '<span class="dk-linked-tabs-card-subtitle">' + escapeHtml(c.subtitle) + '</span>' : '') + '</span>' +
+            '<span class="dk-linked-tabs-card-chevron">' + iconSvg('chevron-down', 16) + '</span></button>' +
+            '<div class="dk-linked-tabs-frame-body"' + (fechado ? ' hidden' : '') + '>' + html + '</div></section>';
+    }
+
     _htmlCards(abas) {
         let html = '<div class="dk-linked-tabs dk-linked-tabs--cards">';
         abas.forEach((t) => {
             const aberta = this._aberta(t);
             html += '<section class="dk-linked-tabs-card' + (aberta ? '' : ' dk-linked-tabs-card--collapsed') + '" data-card="' + escapeAttr(t.id) + '">' +
                 '<button type="button" class="dk-linked-tabs-card-header" data-action="toggle-card" data-tab="' + escapeAttr(t.id) + '" aria-expanded="' + aberta + '">' +
+                '<span class="dk-linked-tabs-card-titles"><span class="dk-linked-tabs-card-title">' +
                 '<span class="dk-linked-tabs-card-icon">' + iconSvg(t.icon || 'table', 16) + '</span>' +
-                '<span class="dk-linked-tabs-card-titles"><span class="dk-linked-tabs-card-title">' + escapeHtml(t.title || t.id) + this._htmlContador(t) + '</span>' +
+                escapeHtml(t.title || t.id) + this._htmlContador(t) + '</span>' +
                 (t.subtitle ? '<span class="dk-linked-tabs-card-subtitle">' + escapeHtml(t.subtitle) + '</span>' : '') + '</span>' +
                 '<span class="dk-linked-tabs-card-chevron">' + iconSvg('chevron-down', 16) + '</span></button>' +
                 '<div class="dk-linked-tabs-panel" data-panel="' + escapeAttr(t.id) + '"' + (aberta ? '' : ' hidden') + '>' + this._htmlSlots(t) + '</div>' +
@@ -387,6 +464,16 @@ export class LinkedTabs {
             hideMenu: !(tab.menuItems && tab.menuItems.length),
             menuItems: tab.menuItems || [],
             menuOpen: !!st.menuOpen,
+            // Menu "Botões adicionais" (raio): botoes adicionais da tabela da aba.
+            buttonsItems: tab.tableButtons ? (st.buttons || []) : undefined,
+            buttonsMenuOpen: !!st.buttonsOpen,
+            onButtonsItemClick: (item) => {
+                st.buttonsOpen = false;
+                this._renderToolbar(tab, this._painel(tab).querySelector('[data-slot="toolbar"]'));
+                if (tab.tableButtons && typeof tab.tableButtons.onClick === 'function') {
+                    tab.tableButtons.onClick(item, this._ctx(tab, {row: st.formRow, rows: this._selecionadas(tab)}));
+                }
+            },
             onMenuItemClick: (item) => {
                 st.menuOpen = false;
                 this._renderToolbar(tab, this._painel(tab).querySelector('[data-slot="toolbar"]'));
@@ -410,10 +497,44 @@ export class LinkedTabs {
                 config: () => this.options.onConfigure(tab),
                 toggleMenu: () => {
                     st.menuOpen = !st.menuOpen;
+                    st.buttonsOpen = false;
                     this._renderToolbar(tab, this._painel(tab).querySelector('[data-slot="toolbar"]'));
-                }
+                },
+                toggleButtonsMenu: () => this._alternarBotoesTabela(tab)
             }
         };
+    }
+
+    /** Linhas que um botao da tabela recebe: o registro aberto, ou as marcadas/selecionada na grade. */
+    _selecionadas(tab) {
+        const st = this._st(tab.id);
+        if (st.mode === 'form') {
+            return st.formRow && !st.isNew ? [st.formRow] : [];
+        }
+        const chaves = st.selectedKeys.length ? st.selectedKeys : (st.selectedKey != null ? [st.selectedKey] : []);
+        return st.rows.filter((r) => chaves.indexOf(this._chave(tab, r)) !== -1);
+    }
+
+    /** Abre/fecha o menu "Botões adicionais"; carrega os botoes (tab.tableButtons.load) na primeira vez. */
+    _alternarBotoesTabela(tab) {
+        const st = this._st(tab.id);
+        const slot = () => this._painel(tab).querySelector('[data-slot="toolbar"]');
+        st.buttonsOpen = !st.buttonsOpen;
+        st.menuOpen = false;
+        if (st.buttonsOpen && st.buttons == null && tab.tableButtons && typeof tab.tableButtons.load === 'function') {
+            st.buttons = [];
+            Promise.resolve()
+                .then(() => tab.tableButtons.load(this._ctx(tab)))
+                .then((itens) => { st.buttons = Array.isArray(itens) ? itens : []; },
+                    (e) => {
+                        st.buttons = null;
+                        if (typeof this.options.onError === 'function') {
+                            this.options.onError((e && e.message) || String(e));
+                        }
+                    })
+                .then(() => this._renderToolbar(tab, slot()));
+        }
+        this._renderToolbar(tab, slot());
     }
 
     _renderToolbar(tab, slot) {
@@ -435,6 +556,16 @@ export class LinkedTabs {
         if (st.fields) {
             st.fields.destroy();
             st.fields = null;
+        }
+        const tipo = tab.gallery && typeof tab.gallery.toItem === 'function' ? 'gallery' : 'grid';
+        if (st.grid && st.gridKind !== tipo) {
+            st.grid.destroy && st.grid.destroy();
+            st.grid = null;
+        }
+        st.gridKind = tipo;
+        if (tipo === 'gallery') {
+            this._renderGaleria(tab, slot);
+            return;
         }
         const colunas = (st.columns && st.columns.length) ? st.columns
             : (tab.columns && tab.columns.length ? tab.columns : columnsFromFields(this._campos(tab), this.options.lookups, this.texts));
@@ -477,6 +608,36 @@ export class LinkedTabs {
         st.grid.mount(slot);
     }
 
+    /** Modo grade em mosaico (`tab.gallery`): selecao por clique, mesma faixa de acoes. */
+    _renderGaleria(tab, slot) {
+        const st = this._st(tab.id);
+        const g = tab.gallery;
+        const opcoes = {
+            emptyText: g.emptyText || tab.emptyText || this.texts.empty,
+            iconByType: g.iconByType,
+            items: st.rows.map((r) => ({...g.toItem(r), _dkRow: r})),
+            getItemKey: (item) => this._chave(tab, item._dkRow),
+            selectedItemKey: st.selectedKey,
+            onSelect: (item) => {
+                const row = item ? item._dkRow : null;
+                st.selectedKey = row ? this._chave(tab, row) : null;
+                this._renderToolbar(tab, this._painel(tab).querySelector('[data-slot="toolbar"]'));
+                if (typeof this.options.onRowSelect === 'function') {
+                    this.options.onRowSelect(row, tab);
+                }
+            }
+        };
+        if (opcoes.iconByType == null) {
+            delete opcoes.iconByType;
+        }
+        if (!st.grid) {
+            st.grid = new FileGallery(opcoes);
+        } else {
+            st.grid.options = opcoes;
+        }
+        st.grid.mount(slot);
+    }
+
     _renderForm(tab, slot) {
         const st = this._st(tab.id);
         if (st.grid) {
@@ -508,7 +669,7 @@ export class LinkedTabs {
                     }
                 }
             },
-            onLookupOpen: (field) => {
+            onLookupOpen: (field, extra) => {
                 const campo = campos.find((f) => f.field === field);
                 const def = campo && typeof campo.search === 'function' ? campo : lookups[field];
                 if (!campo || !def) {
@@ -519,8 +680,11 @@ export class LinkedTabs {
                         tab.onFieldChange(field, st.formRow[field], this._ctx(tab, {row: st.formRow, isNew: st.isNew}));
                     }
                     this._renderCorpo(tab);
-                }, (m) => this._erro(m));
-            }
+                }, (m) => this._erro(m), {term: extra && extra.term, store: this.options.searchStore});
+            },
+            lookupSearch: this.options.autocomplete === false ? null
+                : lookupSearchOf(campos, lookups, () => this._ctx(tab, {row: st.formRow})),
+            onLookupError: (m) => this._erro(m)
         };
         if (!st.fields) {
             st.fields = new DynamicFields(opcoes);
@@ -658,6 +822,10 @@ export class LinkedTabs {
             return;
         }
         const acao = btn.getAttribute('data-action');
+        if (acao === 'toggle-frame') {
+            this.setCardCollapsed();
+            return;
+        }
         const tab = this._aba(btn.getAttribute('data-tab'));
         if (!tab) {
             return;

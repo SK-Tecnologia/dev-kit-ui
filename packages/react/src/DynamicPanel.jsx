@@ -4,11 +4,24 @@ import {useWrapper} from './internal/useWrapper.js';
 
 const DADOS = [
     'layout', 'mode', 'activeTab', 'visibleTabs', 'collapsible', 'data',
-    'lookupFields', 'descriptionField', 'placeholders', 'idPrefix', 'emptyText', 'texts'
+    'lookupFields', 'descriptionField', 'placeholders', 'idPrefix', 'emptyText', 'texts',
+    'autocomplete', 'resolveCode', 'suggestOptions', 'searchModal', 'searchStore'
 ];
 // `load` entra como callback estável: trocar a identidade da função não
 // recarrega o layout (use `ref.current.reload()` para isso).
-const CALLBACKS = ['load', 'onTabChange', 'onFieldChange', 'onLookupOpen', 'onLoad', 'onLoadError'];
+const CALLBACKS = ['load', 'onTabChange', 'onFieldChange', 'onLookupOpen', 'onLookupError', 'lookupSearch', 'onLoad', 'onLoadError'];
+
+/**
+ * `lookupSearch` vira callback estável: na forma objeto `{[field]: fn}`, é
+ * convertida numa função que lê o objeto do último render.
+ */
+function comLookupSearch(props) {
+    const ls = props.lookupSearch;
+    if (ls && typeof ls === 'object') {
+        return {...props, lookupSearch: (field) => ls[field] || null};
+    }
+    return props;
+}
 
 /**
  * Painel de abas x grupos x campos a partir de um layout (formato do
@@ -29,7 +42,7 @@ const CALLBACKS = ['load', 'onTabChange', 'onFieldChange', 'onLookupOpen', 'onLo
 export const DynamicPanel = forwardRef(function DynamicPanel(props, ref) {
     const containerRef = useWrapper({
         criar: () => new DynamicPanelCore({}),
-        props,
+        props: comLookupSearch(props),
         dados: DADOS,
         callbacks: CALLBACKS,
         ref,

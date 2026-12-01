@@ -31,6 +31,7 @@ import datePicker from './paginas/date-picker.js';
 import treeStructure from './paginas/tree-structure.js';
 import treeResizer from './paginas/tree-resizer.js';
 import searchModal from './paginas/search-modal.js';
+import lookupSuggest from './paginas/lookup-suggest.js';
 import columnFilter from './paginas/column-filter.js';
 import filterPanel from './paginas/filter-panel.js';
 import dataGrid from './paginas/data-grid.js';
@@ -60,7 +61,7 @@ const PORTADOS = [
     infoCard, pagination,
     customSelect, datePicker,
     treeStructure, treeResizer,
-    searchModal,
+    searchModal, lookupSuggest,
     dataGrid, columnFilter, filterPanel, gridColumnConfig, fileGallery,
     gridToolbar, formToolbar, dynamicFields,
     tree, planningTimeline, resourceSchedule, dayBoard,

@@ -16,6 +16,7 @@ const COMPONENTES = [
     'CustomSelect',
     'DatePicker',
     'SearchModal',
+    'LookupSuggest',
     'ColumnFilter',
     'FileGallery',
     'FilterPanel',
@@ -55,7 +56,7 @@ describe('índice ESM', () => {
             'DEFAULT_COLOR_PALETTE', 'DEFAULT_RECENT_STORAGE_KEY', 'diffDays', 'addDays',
             'FILTER_CONDITIONS', 'FILE_TYPE_ICONS', 'IMAGE_TYPES',
             'renderFormToolbarLeft', 'renderFormToolbarRight', 'renderFormToolbarMenu',
-            'renderBadge', 'BADGE_VARIANTS', 'mergeSchemaLayout', 'normalizeSchema', 'toLayoutOverrides',
+            'renderBadge', 'BADGE_VARIANTS', 'highlightTerm', 'mergeSchemaLayout', 'normalizeSchema', 'toLayoutOverrides',
             'validateRequired', 'createLocalStore', 'isTruthyFlag', 'LAYOUT_FIELD_PROPERTIES']
             .forEach((nome) => expect(core[nome], nome).toBeDefined());
     });
@@ -92,6 +93,7 @@ describe('globais do IIFE', () => {
             layout: ['normalizeLayout', 'groupFields', 'FIELD_LAYOUT_PROPERTIES'],
             colorUtils: ['DEFAULT_COLOR_PALETTE', 'DEFAULT_RECENT_STORAGE_KEY', 'getRecentColors'],
             filters: ['FILTER_CONDITIONS'],
+            lookup: ['highlightTerm'],
             files: ['FILE_TYPE_ICONS', 'IMAGE_TYPES'],
             dates: ['diffDays', 'addDays'],
             schema: ['mergeSchemaLayout', 'normalizeSchema', 'toLayoutOverrides', 'validateRequired',

@@ -2,7 +2,7 @@
 
 Passo a passo para montar uma tela "listagem + cadastro" com a `@sk-tecnologia/dev-kit-ui`: front (CrudScreen e componentes), campos dinâmicos vindos do dicionário, preferências por usuário e o backend Sankhya que sustenta tudo isso, do XML do dicionário e do Java até a tela (seção 3).
 
-**Tela de referência:** Apontamento de OS no addon `modulo-manutecao-skms-all-addon-2`
+**Telas de referência:** Apontamento de OS, Nota de Manutenção e Ordem de Serviço no addon `modulo-manutecao-skms-all-addon-2` (a OS é a mais completa: menu de ações, abas de tabela, botões adicionais)
 - front: `vc/src/main/webapp/html5/MMS_ApontamentoOs/MMS_ApontamentoOs.js`, cerca de 420 linhas, todas de configuração e regra de negócio;
 - backend: `model/src/main/java/br/com/sktecnologia/mms/services/` (`CamposDinamicos*`, `PreferenciaTelaService`, `AbasGenericasConfig`, `ApontamentoOsService`).
 
@@ -185,11 +185,10 @@ function camposDaTabela(tabela) {
                 delete c.tab;
                 if (CAMPOS_TRAVADOS[c.field]) { c.readOnly = true; }                         // regra da tela
                 if (FORMATOS[c.field]) { c.format = FORMATOS[c.field]; }                     // apresentação
-                if (c.type === 'lookup' && !c.readOnly) {
-                    c.title = 'Pesquisa: ' + c.label;
-                    c.search = function (termo) {                                            // lupa genérica
-                        return api.pesquisarCampo(tabela, c.field, termo).then(DevKitUISankhya.toSearchItems);
-                    };
+                if (c.type === 'lookup' && !c.readOnly) {                                    // lupa genérica
+                    Object.assign(c, DevKitUISankhya.createLookupSource({
+                        call: camposCaller, table: tabela, field: c.field, title: 'Pesquisa: ' + c.label
+                    }));                 // search + loadSearchFields (cartões) + searchStoreKey
                 }
                 return c;
             });
@@ -198,6 +197,7 @@ function camposDaTabela(tabela) {
 ```
 
 - **Do dicionário vêm:** tipo, rótulo, obrigatório, somente leitura, opções de lista, lupa (`campoDescricao` diz onde vem a descrição) e aba.
+- **A lupa** (`createLookupSource`, com `camposCaller = createServiceCaller(proxy, CAMPOS)`) dá autocomplete na descrição, código digitado resolvido e pesquisa em cartões com até 8 campos da tabela vinculada, escolhidos na engrenagem. Para a escolha valer em todas as telas, passe `searchStore: DevKitUISankhya.createServerStore({call: prefs, screen: 'DK_PESQUISA'})` ao CrudScreen.
 - **Ficam na tela só:** campos a esconder (chave), campos travados por regra, formatos de exibição e as regras (`validate`, `onFieldChange`).
 - **Ao gravar**, mande os campos do esquema. O backend aceita só as colunas editáveis do dicionário.
 - **Converta** inteiro e lupa numérica para número e vazio para `null` (função `valorParaGravar` do Apontamento).
@@ -446,11 +446,12 @@ Cada endpoint entra numa função do `CrudScreen`:
 | `buscar({nuPed})` | `loadRecord: row => api.buscar(row.NUPED)` |
 | `salvar` / `excluir` (cabeçalho) | `saveRecord` / `deleteRecords` |
 | `obterEsquema({tabela})` | `loadSchema` (formulário) ou `fields` de uma aba (passo 7) |
-| `pesquisar({tabela, campo, termo})` | `search` de cada campo lookup (passo 7) |
+| `pesquisar({tabela, campo, termo, campos?, limite?})` | `search` de cada campo lookup (passo 7, via `createLookupSource`) |
+| `camposPesquisa({tabela, campo})` | `loadSearchFields`: campos da tabela vinculada para os cartões da lupa |
 | `listarItens` / `salvarItem` / `excluirItem` | `load` / `save` / `remove` da aba em `linkedTabs` |
 | `obterPreferencias` / `salvarPreferencia` (`PreferenciaTelaControllerSP`) | `store: DevKitUISankhya.createServerStore(...)` |
 
-Depois: build, deploy, e o roteiro do checklist (seção 5) no navegador.
+Depois: build, deploy, e o roteiro do checklist (seção 6) no navegador.
 
 ---
 
@@ -466,7 +467,7 @@ As peças abaixo estão no addon de referência e são genéricas. Para outro ad
 | `DicionarioCamposRepository` | Lê `TDDCAM`, `TDDPCO` (requerido, readOnly, visivel, UITabName), `TDDOPC` e `TDDLGC`/`TDDINS` (ligações). |
 | `LookupDinamicoRegistry` | (4.2) Lupas que o dicionário não cobre: vários campos para a mesma tabela (a Sankhya guarda **uma ligação por par de tabelas**) e filtro fixo (ex.: `TIPO = 'D'`). |
 | `CamposDinamicosCatalogo` (`@Component`) | Monta o esquema, resolve a lupa (registro > dicionário) e diz as `colunasEditaveis(tabela)`. Lista `TABELAS_PERMITIDAS`. |
-| `CamposDinamicosService` (`CamposDinamicosControllerSP`) | Endpoints `obterEsquema({tabela})` e `pesquisar({tabela, campo, termo})`. |
+| `CamposDinamicosService` (`CamposDinamicosControllerSP`) | Endpoints `obterEsquema({tabela})`, `pesquisar({tabela, campo, termo, campos?, limite?})` e `camposPesquisa({tabela, campo})` (contrato em [sankhya-adapters](api/sankhya-adapters.md#pesquisa-com-campos-da-tabela-vinculada-createlookupsource)). |
 | `AbasGenericasConfig` (`@Component`) | Abas genéricas em JSON na `MTL_TELACONFIG`, no lugar de `MTL_TELA*`. Importa uma vez o que existia nas `MTL_*`. |
 
 ### 4.1 Para liberar uma tabela nova
@@ -506,7 +507,78 @@ Ordem de resolução: registro → ligação do dicionário (descrição = campo
 
 ---
 
-## 5. Checklist de uma tela nova
+## 5. Padrão visual da tela de cadastro (barras, botões e abas)
+
+Toda tela de cadastro segue o mesmo padrão. Quase tudo vem pronto do `CrudScreen`/`LinkedTabs`; a tela só liga as opções abaixo. Telas de referência no addon: `MMS_OrdemServico`, `MMS_NotaManutencao`, `MMS_ApontamentoOs`.
+
+### Barra de ações (listagem, cadastro e cada aba)
+
+```
+[filtros 2][alternar][+][|< < > >|][excluir][duplicar][✓][atualizar]   ...   [extras right][⋮ ▾][⚙][⚡]
+```
+
+| Botão | De onde vem | Regra |
+| --- | --- | --- |
+| Filtros (com contador) | `filters` | Só na faixa principal. O contador ignora `*Description`. |
+| Alternar / Adicionar / navegação / Excluir / Duplicar / Salvar / Atualizar | `CrudScreen` / `LinkedTabs` | Somem conforme `saveRecord`, `deleteRecords`, `allowAdd`, `readOnly`. Salvar é sempre o **✓ da barra** (não ponha botão "Salvar" no formulário). |
+| Extras à direita | `extraButtons` com `position: 'right'` | Ações do registro aberto (ex.: aprovar/recusar/cancelar da Nota). Ficam antes do ⋮▾. |
+| **⋮ ▾ Ações** | `menuItems` (array ou `(ctx) => []`) + `onMenuItemClick` | Botão com ícone + seta, mais largo (`.dk-toolbar-btn--menu`). Painel de 280px que rola por dentro. Item com `icon`, `disabled` e `title` (o motivo do bloqueio aparece no tooltip). |
+| **⚙ Configurar** | automático | Listagem: colunas. Cadastro com formulário **e** abas: **um editor só** ("Configuração do cadastro", `openRecordConfig`, FieldLayoutEditor `mixed`). |
+| **⚡ Botões adicionais** | `tableButtons: {load, onClick}` | **Toda barra ligada a uma tabela tem o raio** (listagem, cadastro e cada aba de tabela). Lista os botões de ação da tabela; vazio mostra "Nenhum botão cadastrado para esta tabela". `ctx.rows` = registro aberto ou linhas marcadas. |
+
+- Menus (⋮▾ e ⚡) **fecham ao clicar fora** (a barra chama `toggleMenu`/`toggleButtonsMenu`).
+- No addon Sankhya, o ⚡ usa `window.MmsBotoesTabela.criar({proxy, tabela, chaves, aposExecutar})` (`components/mms/BotoesTabela.js`) e o backend `BotoesTabelaControllerSP` (`listar`/`executar`, botões nativos da `TSIBTA` das instâncias da tabela; Rotina Java, Script e Procedure; Lançador aparece desabilitado; `promptParam` vira formulário). Libere a tabela em `BotoesTabelaCatalogo.TABELAS_PERMITIDAS`. Faixa própria (sem `CrudScreen`): `MmsBotoesTabela.raio({..., obterLinhas}).montar(el)`.
+
+### Listagem
+
+- `multiSelect: true` (checkbox por linha) — padrão das telas de cadastro.
+- **Filtros como preferência:** leia `store.get('filters')` antes de montar e passe `initialFilters`; grave em `onFiltersApply` (`store.set('filters', valores)`).
+- `pagination: false` quando a tela pede carga única (o `pageSize` vira 1000).
+- Totais: `gridOptions.totals`. O rodapé fica **sempre na base da área** (a lib cuida disso).
+- Badges: use os do addon (`MmsDevKitAdapters.renderStatusBadge`, `renderCriticidadeBadge`, `renderSimNaoBadge`) — o mesmo badge em todas as telas.
+
+### Cadastro
+
+- Resumo no topo com `renderHeader` (chip, título "NÚMERO · descrição", badges).
+- Formulário **alinhado** (rótulo à esquerda, um campo por linha): depois do `mount`, `el.querySelector('.dk-crud-screen-panel').classList.add('dk-dynamic-fields--aligned')`.
+- Cada seção do formulário com **ícone e subtítulo** no esquema (`tab.icon`, `tab.subtitle`, ex.: "Dados da OS" / "Equipamento, classificação e plano de origem"). O cabeçalho da seção é igual ao dos cartões de aba.
+- Campo S/N vira checkbox (`type: 'boolean'`, `trueValue: 'S'`, `falseValue: 'N'`) — mesmo checkbox da grade (`.dk-checkbox`).
+- Registro bloqueado por status (ex.: nota recusada): no `renderHeader`, marque `readOnly` nos campos de `ctx.screen.getLayout()` guardando o valor de origem; o `saveRecord` também recusa. Depois de salvar a configuração do formulário (`formEditor.save`), reaplique a trava e chame `tela.mount(el)`.
+- Ligações entre tabelas (ex.: Nota ↔ OS) são campos `PESQUISA` no dicionário (`targetInstance`), com a descrição vinda do `buscar` (`DESCRxxx`) ou do `LookupDinamicoRegistry`.
+
+### Abas de vínculo
+
+- `display: 'cards'`; cada aba com `icon`, `subtitle` e, se ligada a tabela, `tableButtons`.
+- Cabeçalho do cartão (e da seção do formulário): ícone de 22px ao lado do título (1,125rem, negrito), subtítulo cinza embaixo, respiro 18×28px, cantos de 24px (`--dk-radius-card`). É o mesmo cartão da Árvore de Ativos.
+- Aba só leitura: `readOnly: true` (sem `save`/`remove`). Corpo próprio (galeria, checklist): `render(el, ctx)` + `ctx.setCount`.
+- A faixa de ações da aba já tem a linha de baixo: o cabeçalho da grade logo abaixo não desenha a linha de cima.
+
+### Preferências (`MTL_TELACONFIG`)
+
+| Chave | O que guarda |
+| --- | --- |
+| `grid` | colunas (ordem, visíveis, "só selecionadas") |
+| `filters` | filtros aplicados |
+| `form` | layout do formulário (seções, ordem, rótulos) |
+| `linkedTabs` | título, ícone, ordem e visibilidade das abas fixas |
+| `abasGenericas` (global) | abas genéricas (`AbasGenericasConfig`) |
+
+Ao migrar, passe no `fallback` do `createServerStore` uma função que converta as chaves antigas do `localStorage` para esses formatos (ver `lerPreferenciaLegada` em `MMS_NotaManutencao.js`/`MMS_OrdemServico.js`).
+
+### Tela sem listagem (árvore + formulário)
+
+Quando a tela não tem listagem (ex.: Árvore de Ativos: árvore à esquerda, item à direita), não use o CrudScreen; monte as mesmas peças direto, com o mesmo visual e as mesmas preferências:
+
+| Peça | Componente | Como |
+| --- | --- | --- |
+| Barra do topo | `GridToolbar` | `add`/`delete`/`refresh`/`save`/`config` + `extraButtons`; ⚡ com `tableButtons: {load, onClick, getRows}` (a barra carrega, abre/fecha e fecha ao clicar fora). No addon: `Object.assign(MmsBotoesTabela.criar({...}), {getRows})`. |
+| Formulário | `DynamicPanel` (`mode: 'sections'`) | Layout = `DevKitUI.schema.mergeSchemaLayout(esquema, store.get('form') \|\| padrão)`; lupas com `search` no campo (o painel abre o SearchModal sozinho); container com `.dk-dynamic-fields--aligned`; obrigatórios com `validateRequired`. |
+| Abas de vínculo | `LinkedTabs` (`display: 'tabs'` + `card: {title, subtitle, icon}`) | A moldura dá o cartão recolhível com o cabeçalho padrão; aba de arquivos com `gallery: {toItem}`; abas com a preferência via `DevKitUI.schema.mergeLinkedTabs(abas, store.get('linkedTabs'))`. |
+| Engrenagem | `FieldLayoutEditor` (`fieldScope: 'mixed'`) | `load`: seções do formulário com `sharedFields: true` + `toLinkedTabsEditorTabs(mergeLinkedTabs(abas, salvo, {includeHidden: true}))`; `save`: separa e grava `'form'` e `'linkedTabs'` (genéricas no servidor). |
+
+Referência: `html5/MMS_ArvoreAtivos/` no addon (`PainelItemController.js`, `RecursosAtivoController.js`).
+
+## 6. Checklist de uma tela nova
 
 - [ ] Java: dicionário, repository, DTOs, service só com endpoints públicos, testes, tela no `menu.xml` (seção 3).
 - [ ] Launchers com `<ignored>`, CSS no `.include`, scripts da lib antes dos da tela.
@@ -520,13 +592,14 @@ Ordem de resolução: registro → ligação do dicionário (descrição = campo
 - [ ] `store: createServerStore(...)` com `fallback` local.
 - [ ] Backend: tabela em `TABELAS_PERMITIDAS`, lupas especiais registradas, gravação filtrada pelo dicionário.
 - [ ] Controllers só com endpoints públicos.
+- [ ] Padrão visual (seção 5): ⋮▾ Ações, ⚙, ⚡ `tableButtons` em toda barra ligada a tabela, `multiSelect`, filtros na preferência, formulário alinhado, seções e cartões com ícone + subtítulo.
 - [ ] `npm run test:front`, testes Java, deploy e roteiro no navegador:
   - listar, filtrar, abrir;
   - incluir, salvar, excluir em cada aba;
   - lupas;
   - as três engrenagens, conferindo a `MTL_TELACONFIG`.
 
-## 6. Problemas comuns
+## 7. Problemas comuns
 
 | Sintoma | Causa | Correção |
 | --- | --- | --- |
@@ -537,3 +610,5 @@ Ordem de resolução: registro → ligação do dicionário (descrição = campo
 | Campo salvo some | Coluna fora das editáveis do dicionário (readOnly, calculada) | Ajustar o dicionário ou o filtro do endpoint. |
 | `cannot find symbol` em `*SPBean` no build | Tipo aninhado em método não privado de `@Controller` | Tornar o método `private` ou movê-lo para um `@Component`. |
 | Endpoint inesperado exposto | Método não privado no `@Controller` | Idem. |
+| Texto com acento no Java não bate com o banco (ex.: "Outras Informações") | O build do Add-on Studio não compila os fontes como UTF-8 | Escreva o literal com escapes Unicode (`"Outras Informa\u00e7\u00f5es"`). |
+| Seção/aba sem ícone depois de configurar | Layout salvo antigo sem `icon`/`title` | A lib já herda título e ícone do esquema quando o salvo não traz; confira se o esquema define `tab.icon`. |

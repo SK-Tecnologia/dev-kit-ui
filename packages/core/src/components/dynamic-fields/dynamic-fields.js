@@ -70,6 +70,7 @@ import {escapeHtml, escapeAttr} from '../../internal/dom.js';
 import {iconSvg} from '../../icons/index.js';
 import {CustomSelect} from '../custom-select/custom-select.js';
 import {DatePicker} from '../date-picker/date-picker.js';
+import {LookupAutocomplete} from '../../internal/lookup-autocomplete.js';
 
 const DEFAULT_ID_PREFIX = 'dk-field-';
 
@@ -80,6 +81,8 @@ const DEFAULT_TEXTS = {
     searchUnavailable: 'Pesquisa por código não disponível neste campo',
     codePlaceholder: 'Cód.',
     descriptionPlaceholder: '(sem descrição)',
+    typeToSearch: 'Digite para pesquisar...',
+    clear: 'Limpar',
     selectPlaceholder: 'Selecione...',
     openCalendar: 'Abrir calendário',
     datePlaceholder: 'dd/mm/aaaa',
@@ -213,6 +216,8 @@ export function formatDisplayDate(value, withTime) {
  * @property {string=} searchUnavailable tooltip da lupa fora de `lookupFields`
  * @property {string=} codePlaceholder
  * @property {string=} descriptionPlaceholder
+ * @property {string=} typeToSearch placeholder da descricao com autocomplete
+ * @property {string=} clear aria-label do botao de limpar do lookup
  * @property {string=} selectPlaceholder primeira opcao das listas
  * @property {string=} openCalendar aria-label do botao do calendario
  * @property {string=} datePlaceholder
@@ -234,8 +239,23 @@ export function formatDisplayDate(value, withTime) {
  * @property {{trueValue?: *, falseValue?: *}=} booleanValues padrao dos
  *   campos 'boolean' que nao declaram os proprios (ex.: `{trueValue: 'S',
  *   falseValue: 'N'}`)
+ * @property {Object<string, Function>|((field: string) => Function|null)=} lookupSearch
+ *   busca de cada lookup para o AUTOCOMPLETE: `(term, {limit, isCurrent}) =>
+ *   Item[] | {items} | Promise`. Campo em `lookupFields` com busca aqui ganha
+ *   descricao editavel com sugestoes (LookupSuggest), botao limpar e
+ *   resolucao do codigo digitado.
+ * @property {boolean=} autocomplete false desliga o autocomplete de todos
+ *   os campos (default true); por campo, `field.autocomplete: false`
+ * @property {boolean=} resolveCode codigo digitado busca a descricao e, sem
+ *   registro unico, abre a lupa filtrada (default true)
+ * @property {Object=} suggestOptions repasse ao LookupSuggest (`minChars`,
+ *   `debounceMs`, `limit`, `emptyText`...)
+ * @property {(message: string) => void=} onLookupError falha da busca do
+ *   autocomplete ao resolver um codigo digitado
  * @property {(field: string, value: *) => void=} onFieldChange
- * @property {(field: string) => void=} onLookupOpen
+ * @property {(field: string, extra: {term?: string}) => void=} onLookupOpen
+ *   lupa clicada (`extra` vazio) ou codigo digitado sem registro unico
+ *   (`extra.term` = o codigo)
  */
 
 /* -------------------------------------------------------------------------
@@ -251,6 +271,13 @@ function resolverDescricao(nome, options) {
         return d[nome] || null;
     }
     return defaultDescriptionField(nome);
+}
+
+/** Busca do autocomplete de um campo, ou null. */
+function buscaDoCampo(nome, options) {
+    const b = options && options.lookupSearch;
+    const fn = typeof b === 'function' ? b(nome) : (b && b[nome]);
+    return typeof fn === 'function' ? fn : null;
 }
 
 function textos(options) {
@@ -314,9 +341,12 @@ export function renderField(campo, data, opts) {
         // botao habilitado e dispara o callback.
         const temLupa = !!(o.lookupFields && o.lookupFields.indexOf(nome) !== -1);
         const lupaAtiva = temLupa && !somenteLeitura;
+        const sugere = lupaAtiva && o.autocomplete !== false && campo.autocomplete !== false
+            && !!buscaDoCampo(nome, o);
 
         corpo = '<div class="dk-dynamic-fields-lookup'
-                + (somenteLeitura ? ' dk-dynamic-fields-lookup--readonly' : '') + '">'
+                + (somenteLeitura ? ' dk-dynamic-fields-lookup--readonly' : '') + '"'
+                + (sugere ? ' data-lookup-wrap="' + nomeAttr + '"' : '') + '>'
             + '<div class="dk-dynamic-fields-lookup-code">'
                 + '<button type="button" class="dk-dynamic-fields-lookup-btn" '
                     + 'data-lookup="' + nomeAttr + '"' + (lupaAtiva ? '' : ' disabled')
@@ -325,13 +355,25 @@ export function renderField(campo, data, opts) {
                     + iconSvg('search') + '</button>'
                 + '<input type="text" class="dk-form-input" placeholder="' + escapeAttr(t.codePlaceholder) + '" '
                     + 'data-field="' + nomeAttr + '" value="' + escapeAttr(valor) + '"'
+                    + (sugere ? ' data-lookup-code="' + nomeAttr + '"' : '')
                     + (somenteLeitura ? ' readonly' : '') + '>'
             + '</div>'
             // data-field tambem na descricao: e o que a faz sobreviver a um
-            // re-render (mesmo cuidado do FilterPanel).
-            + '<input type="text" class="dk-form-input dk-dynamic-fields-lookup-description" readonly '
-                + 'placeholder="' + escapeAttr(t.descriptionPlaceholder) + '" value="' + escapeAttr(desc) + '"'
-                + (campoDesc ? ' data-field="' + escapeAttr(campoDesc) + '"' : '') + ' tabindex="-1">'
+            // re-render (mesmo cuidado do FilterPanel). Com autocomplete ela
+            // e editavel (data-lookup-suggest) e o `value` do HTML guarda a
+            // descricao gravada (ver internal/lookup-autocomplete.js).
+            + (sugere
+                ? '<div class="dk-lookup-desc">'
+                    + '<input type="text" class="dk-form-input dk-dynamic-fields-lookup-description" '
+                        + 'placeholder="' + escapeAttr(t.typeToSearch) + '" value="' + escapeAttr(desc) + '" '
+                        + 'data-lookup-suggest="' + nomeAttr + '"'
+                        + (campoDesc ? ' data-field="' + escapeAttr(campoDesc) + '"' : '') + '>'
+                    + '<button type="button" class="dk-lookup-clear" data-lookup-clear="' + nomeAttr + '" '
+                        + 'tabindex="-1" aria-label="' + escapeAttr(t.clear) + '">' + iconSvg('x') + '</button>'
+                + '</div>'
+                : '<input type="text" class="dk-form-input dk-dynamic-fields-lookup-description" readonly '
+                    + 'placeholder="' + escapeAttr(t.descriptionPlaceholder) + '" value="' + escapeAttr(desc) + '"'
+                    + (campoDesc ? ' data-field="' + escapeAttr(campoDesc) + '"' : '') + ' tabindex="-1">')
             + '</div>';
 
     } else if (tipo === 'list') {
@@ -382,7 +424,8 @@ export function renderField(campo, data, opts) {
         const marcado = valor != null && String(valor) === String(trueValue);
         corpo = '<label class="dk-dynamic-fields-checkbox'
                 + (somenteLeitura ? ' dk-dynamic-fields-readonly' : '') + '">'
-            + '<input type="checkbox" data-field="' + nomeAttr + '" '
+            // mesmo checkbox da grade (.dk-checkbox, styles/base.css)
+            + '<input type="checkbox" class="dk-checkbox" data-field="' + nomeAttr + '" '
                 + 'data-true-value="' + escapeAttr(JSON.stringify(trueValue)) + '" '
                 + 'data-false-value="' + escapeAttr(JSON.stringify(falseValue)) + '" '
                 + 'aria-label="' + escapeAttr(rotulo) + '"'
@@ -447,6 +490,7 @@ export class DynamicFields {
         this._datePicker = null;
         this._onChange = null;
         this._onClick = null;
+        this._lookup = null;
     }
 
     /** @param {HTMLElement} containerEl */
@@ -469,6 +513,44 @@ export class DynamicFields {
         // Os dois são idempotentes e precisam rodar depois do innerHTML.
         CustomSelect(containerEl);
         this._wireDatePickers(containerEl);
+        this._wireLookups(containerEl);
+    }
+
+    /** Autocomplete dos lookups (so quando algum campo tem `lookupSearch`). */
+    _wireLookups(containerEl) {
+        if (!this._lookup && !containerEl.querySelector('[data-lookup-suggest]')) {
+            return;
+        }
+        if (!this._lookup) {
+            this._lookup = new LookupAutocomplete({
+                getSearch: (field) => buscaDoCampo(field, this.options),
+                onPick: (field, item, campoDesc) => {
+                    const valor = item ? item.code : '';
+                    if (this.options.data) {
+                        this.options.data[field] = valor;
+                        if (campoDesc) {
+                            this.options.data[campoDesc] = item ? item.description : '';
+                        }
+                    }
+                    if (typeof this.options.onFieldChange === 'function') {
+                        this.options.onFieldChange(field, valor);
+                    }
+                },
+                onOpenLookup: (field, term) => {
+                    if (typeof this.options.onLookupOpen === 'function') {
+                        this.options.onLookupOpen(field, {term});
+                    }
+                },
+                onError: (m) => {
+                    if (typeof this.options.onLookupError === 'function') {
+                        this.options.onLookupError(m);
+                    }
+                },
+                resolveCode: () => this.options.resolveCode !== false,
+                suggestOptions: () => this.options.suggestOptions
+            });
+        }
+        this._lookup.refresh(containerEl);
     }
 
     /**
@@ -479,6 +561,12 @@ export class DynamicFields {
         this._onChange = (ev) => {
             const el = ev.target.closest('[data-field]');
             if (!el || el.readOnly || el.disabled) {
+                return;
+            }
+            // Lookup com autocomplete: a descricao digitada nao e valor, e o
+            // codigo digitado e resolvido (e gravado) pelo LookupAutocomplete.
+            if (el.hasAttribute('data-lookup-suggest')
+                    || (el.hasAttribute('data-lookup-code') && this.options.resolveCode !== false)) {
                 return;
             }
             const nome = el.getAttribute('data-field');
@@ -497,7 +585,7 @@ export class DynamicFields {
                 return;
             }
             if (typeof this.options.onLookupOpen === 'function') {
-                this.options.onLookupOpen(lupa.getAttribute('data-lookup'));
+                this.options.onLookupOpen(lupa.getAttribute('data-lookup'), {});
             }
         };
 
@@ -540,7 +628,9 @@ export class DynamicFields {
             return valores;
         }
         this._container.querySelectorAll('[data-field]').forEach((el) => {
-            valores[el.getAttribute('data-field')] = valorDoElemento(el);
+            // Descricao com autocomplete: vale a gravada, nao o texto em digitacao.
+            valores[el.getAttribute('data-field')] = el.hasAttribute('data-lookup-suggest')
+                ? el.defaultValue : valorDoElemento(el);
         });
         return valores;
     }
@@ -557,6 +647,10 @@ export class DynamicFields {
     /** Solta listeners e o date picker. */
     destroy() {
         this._soltarListeners();
+        if (this._lookup) {
+            this._lookup.destroy();
+            this._lookup = null;
+        }
         if (this._datePicker) {
             this._datePicker.destroy();
             this._datePicker = null;
