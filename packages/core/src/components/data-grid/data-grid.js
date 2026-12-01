@@ -572,6 +572,7 @@ export class DataGrid {
                 && String(this.options.selectedRowKey) === String(chave);
 
             return '<tr class="dk-data-grid-tr' + (selecionada ? ' dk-data-grid-tr--selected' : '') + '" '
+                + 'aria-selected="' + (selecionada ? 'true' : 'false') + '" '
                 + 'data-row="' + chaveAttr + '">'
                 + (temSelecao
                     ? '<td class="dk-data-grid-td dk-data-grid-td--select">'
@@ -920,10 +921,26 @@ export class DataGrid {
         const linha = jaSelecionada ? null : this._linhaPorChave(chave);
 
         this.options.selectedRowKey = linha ? chave : null;
+        // Atualiza so a classe das linhas, sem redesenhar a tabela: o
+        // redesenho trocava o <tr> sob o cursor entre o 1o e o 2o clique, e o
+        // navegador so dispara `dblclick` quando os dois cliques caem no MESMO
+        // elemento - o onRowOpen nunca chegava.
+        this._marcarSelecao();
         if (typeof this.options.onRowSelect === 'function') {
             this.options.onRowSelect(linha || null);
         }
-        this.mount(this._containerEl);
+    }
+
+    _marcarSelecao() {
+        if (!this._containerEl) {
+            return;
+        }
+        const sel = this.options.selectedRowKey;
+        this._containerEl.querySelectorAll('tr[data-row]').forEach((tr) => {
+            const ativa = sel != null && String(sel) === tr.getAttribute('data-row');
+            tr.classList.toggle('dk-data-grid-tr--selected', ativa);
+            tr.setAttribute('aria-selected', ativa ? 'true' : 'false');
+        });
     }
 
     _executarAcaoLinha(indice, chave) {

@@ -145,7 +145,58 @@ export function CustomSelect(container, options) {
     const escopo = container || document;
     const selects = escopo.querySelectorAll('select.dk-form-input, select.form-input');
 
-    selects.forEach((select) => {
+    selects.forEach((select) => aplicar(select, disabledTitle));
+}
+
+/**
+ * Re-sincroniza o widget quando o `<select>` muda por fora do componente.
+ *
+ * Frameworks (AngularJS `ng-options`, React, Vue) costumam preencher as
+ * `<option>` ou escolher o valor DEPOIS que o host chamou `CustomSelect()`.
+ * Sem isto o gatilho ficava com o rotulo vazio (opcao "?" provisoria do
+ * Angular) ou desatualizado ate o proximo clique.
+ *
+ * - MutationObserver: opcoes adicionadas/removidas/renomeadas, `disabled`;
+ * - evento `change` disparado pelo host: atualiza rotulo e marcacao;
+ * - ao abrir: confere o rotulo (cobre `select.value = x` sem evento).
+ */
+function observar(select, disabledTitle) {
+    if (select._dkObserver) {
+        select._dkObserver.disconnect();
+    }
+    if (typeof MutationObserver !== 'function') {
+        return;
+    }
+    let agendado = false;
+    const obs = new MutationObserver(() => {
+        if (agendado) {
+            return;
+        }
+        agendado = true;
+        Promise.resolve().then(() => {
+            agendado = false;
+            if (select.isConnected) {
+                aplicar(select, disabledTitle);
+            }
+        });
+    });
+    obs.observe(select, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ['disabled', 'label', 'value']
+    });
+    select._dkObserver = obs;
+}
+
+function rotuloAtual(select) {
+    const op = select.options[select.selectedIndex];
+    return op ? op.text : '';
+}
+
+function aplicar(select, disabledTitle) {
+    {
         // Remonta do zero: tira o wrapper anterior e qualquer dropdown orfao
         // que tenha ficado no body (re-sync com o dropdown aberto).
         if (select.nextElementSibling
@@ -239,6 +290,17 @@ export function CustomSelect(container, options) {
                 trigger.setAttribute('aria-expanded', 'false');
                 return;
             }
+            // Valor trocado por fora sem evento (select.value = x): refaz o
+            // widget e abre o novo, ja com a opcao certa marcada.
+            if (trigger.querySelector('.dk-custom-select-value').textContent !== rotuloAtual(select)) {
+                aplicar(select, disabledTitle);
+                const novo = select.nextElementSibling;
+                const novoTrigger = novo && novo.querySelector('.dk-custom-select-trigger');
+                if (novoTrigger) {
+                    novoTrigger.click();
+                }
+                return;
+            }
             abrirDropdown(trigger, dropdown, wrapper);
             trigger.setAttribute('aria-expanded', 'true');
         });
@@ -285,7 +347,19 @@ export function CustomSelect(container, options) {
         wrapper.appendChild(trigger);
         wrapper.appendChild(dropdown);
         select.parentNode.insertBefore(wrapper, select.nextSibling);
-    });
+
+        if (!select._dkOnChange) {
+            select._dkOnChange = () => {
+                const w = select.nextElementSibling;
+                const valor = w && w.querySelector('.dk-custom-select-value');
+                if (valor && valor.textContent !== rotuloAtual(select)) {
+                    aplicar(select, disabledTitle);
+                }
+            };
+            select.addEventListener('change', select._dkOnChange);
+        }
+        observar(select, disabledTitle);
+    }
 }
 
 if (temDom()) {

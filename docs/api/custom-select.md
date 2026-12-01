@@ -106,6 +106,8 @@ Não há callbacks. Ao escolher uma opção (clique ou teclado), o componente gr
 - Teclado no gatilho: `Enter`/`Espaço` abre/fecha; `Escape` fecha; `ArrowUp`/`ArrowDown`/`Home`/`End` **escolhem** a opção vizinha/primeira/última na hora (gravam e disparam `change`), como num `<select>` nativo fechado.
 
 ## Armadilhas
+
+- **O widget se ressincroniza sozinho** (desde 0.1.1) quando o `<select>` muda por fora: opções adicionadas/removidas/renomeadas e `disabled` (MutationObserver), evento `change` disparado pelo host, e `select.value = x` sem evento (corrigido ao abrir). É o que faz funcionar com AngularJS `ng-options`, que preenche as opções depois do `CustomSelect()`. Trocar só o valor por código sem disparar `change` deixa o rótulo desatualizado até o próximo clique.
 - **Nada observa o `<select>`**: mudou opções, valor ou `disabled` via JS (ou o digest do Angular), chame `CustomSelect(container)` de novo.
 - A lista é movida para `document.body` ao abrir (`position: fixed`), para não ser cortada por `overflow`; CSS escopado no container não alcança a lista aberta.
 - Qualquer clique no documento, `resize` ou scroll (inclusive de painel interno) fecha todos os dropdowns — os listeners são globais e ligados ao importar o módulo.

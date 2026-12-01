@@ -370,3 +370,46 @@ describe('closeAll', () => {
         expect(CustomSelect.closeAll).toBe(closeAll);
     });
 });
+
+describe('ressincroniza quando o <select> muda por fora', () => {
+    const rotulo = (wrap) => wrap.querySelector('.dk-custom-select-value').textContent;
+
+    test('opções preenchidas depois (ng-options do AngularJS) atualizam o rótulo', async () => {
+        const host = montar('<div><select class="dk-form-input"><option value="?"></option></select></div>');
+        const select = host.querySelector('select');
+        CustomSelect(host);
+        expect(rotulo(host)).toBe('');
+
+        select.innerHTML = '<option value="6">6 dias</option><option value="13">13 dias</option>';
+        select.value = '6';
+        await Promise.resolve();
+        await Promise.resolve();
+
+        expect(host.querySelectorAll('.dk-custom-select-wrapper').length).toBe(1);
+        expect(rotulo(host)).toBe('6 dias');
+    });
+
+    test('change disparado pelo host atualiza o rótulo', () => {
+        const host = montar('<div><select class="dk-form-input"><option value="a">A</option><option value="b">B</option></select></div>');
+        const select = host.querySelector('select');
+        CustomSelect(host);
+
+        select.value = 'b';
+        select.dispatchEvent(new Event('change', {bubbles: true}));
+
+        expect(rotulo(host)).toBe('B');
+    });
+
+    test('select.value sem evento: abrir o dropdown corrige o rótulo', () => {
+        const host = montar('<div><select class="dk-form-input"><option value="a">A</option><option value="b">B</option></select></div>');
+        const select = host.querySelector('select');
+        CustomSelect(host);
+
+        select.value = 'b';
+        host.querySelector('.dk-custom-select-trigger').click();
+
+        expect(rotulo(host)).toBe('B');
+        expect(host.querySelectorAll('.dk-custom-select-wrapper').length).toBe(1);
+        closeAll();
+    });
+});

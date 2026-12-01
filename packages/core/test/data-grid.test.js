@@ -995,3 +995,33 @@ describe('DataGrid', () => {
         });
     });
 });
+
+describe('seleção sem redesenhar (regressão do duplo clique)', () => {
+    it('o clique mantém o mesmo <tr> e só troca a classe', () => {
+        montar({onRowSelect: () => {}});
+        const antes = trs()[1];
+
+        antes.click();
+
+        expect(trs()[1]).toBe(antes);
+        expect(antes.classList.contains('dk-data-grid-tr--selected')).toBe(true);
+        expect(antes.getAttribute('aria-selected')).toBe('true');
+        expect(trs()[0].getAttribute('aria-selected')).toBe('false');
+    });
+
+    it('clique + clique + dblclick no MESMO elemento chama onRowOpen', () => {
+        const onRowOpen = vi.fn();
+        const onRowSelect = vi.fn();
+        montar({onRowOpen, onRowSelect});
+        const tr = trs()[2];
+
+        tr.click();
+        tr.click();
+        tr.dispatchEvent(new MouseEvent('dblclick', {bubbles: true}));
+
+        expect(onRowSelect).toHaveBeenNthCalledWith(1, LINHAS[2]);
+        expect(onRowSelect).toHaveBeenNthCalledWith(2, null);
+        expect(onRowOpen).toHaveBeenCalledWith(LINHAS[2]);
+        expect(trs()[2]).toBe(tr);
+    });
+});

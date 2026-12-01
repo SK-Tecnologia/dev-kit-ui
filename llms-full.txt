@@ -275,6 +275,7 @@ Três detalhes do ambiente, resolvidos em `test/setup.js` de cada pacote (vale l
 
 ## Documentação
 
+- [`docs/MELHORIAS.md`](docs/MELHORIAS.md) — melhorias propostas a partir da migração do addon.
 - [`docs/api/`](docs/api/) — **referência de cada componente**: opções, métodos, eventos, React, CSS, acessibilidade e armadilhas.
 - [`AGENTS.md`](AGENTS.md) — como usar e contribuir, escrito para assistentes de IA (Claude, Copilot, Cursor). [`llms.txt`](llms.txt) é o índice e [`llms-full.txt`](llms-full.txt) a documentação inteira num arquivo, para colar no contexto.
 - [Site de exemplos](https://sk-tecnologia.github.io/dev-kit-ui/) — **referência visual** com demo ao vivo de cada componente (local: `npm run dev:examples`).
@@ -1111,6 +1112,8 @@ Não há callbacks. Ao escolher uma opção (clique ou teclado), o componente gr
 - Teclado no gatilho: `Enter`/`Espaço` abre/fecha; `Escape` fecha; `ArrowUp`/`ArrowDown`/`Home`/`End` **escolhem** a opção vizinha/primeira/última na hora (gravam e disparam `change`), como num `<select>` nativo fechado.
 
 ## Armadilhas
+
+- **O widget se ressincroniza sozinho** (desde 0.1.1) quando o `<select>` muda por fora: opções adicionadas/removidas/renomeadas e `disabled` (MutationObserver), evento `change` disparado pelo host, e `select.value = x` sem evento (corrigido ao abrir). É o que faz funcionar com AngularJS `ng-options`, que preenche as opções depois do `CustomSelect()`. Trocar só o valor por código sem disparar `change` deixa o rótulo desatualizado até o próximo clique.
 - **Nada observa o `<select>`**: mudou opções, valor ou `disabled` via JS (ou o digest do Angular), chame `CustomSelect(container)` de novo.
 - A lista é movida para `document.body` ao abrir (`position: fixed`), para não ser cortada por `overflow`; CSS escopado no container não alcança a lista aberta.
 - Qualquer clique no documento, `resize` ou scroll (inclusive de painel interno) fecha todos os dropdowns — os listeners são globais e ligados ao importar o módulo.
@@ -1289,6 +1292,8 @@ Ordenação e seleção de valores do funil usam o valor **bruto** (`row.STATUS`
 - Tooltips usam `data-dk-tooltip`: chame `Tooltip.init()` (ou `useTooltip()`) uma vez no app.
 
 ## Armadilhas
+
+- **Selecionar não redesenha a tabela** (desde 0.1.1): o clique só troca a classe `dk-data-grid-tr--selected`/`aria-selected` das linhas, então o `<tr>` continua o mesmo e o `dblclick` (`onRowOpen`) funciona mesmo depois de o primeiro clique selecionar. Se o `onRowSelect` do host redesenhar a grade (ex.: chamando `mount()`), o duplo clique volta a se perder — evite redesenhar na seleção.
 - **Sem binding reativo**: alterar `options.rows` não redesenha; chame `mount()` de novo.
 - A grade **muta `options.selectedRowKey`** ao clicar numa linha (guarda a chave lida do DOM, como string). Em React, se você não controlar `selectedRowKey`, a seleção some no próximo re-render com outras props — controle-a.
 - `multiSelect` é **controlado**: a grade não guarda as marcações; ela chama `onSelectionChange` e redesenha com o `selectedRowKeys` atual. Sem atualizar `selectedRowKeys`, o checkbox volta ao estado anterior.
