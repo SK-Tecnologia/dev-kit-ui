@@ -33,7 +33,7 @@
  * @property {boolean=} autocomplete false: descrição só leitura, sem sugestões
  * @property {Object[]=} searchFields campos da pesquisa em cartões (ver SearchModal `fields`)
  * @property {() => *=} loadSearchFields alternativa a `searchFields`
- * @property {string=} searchStoreKey chave da escolha de campos (default `'search:<field>'`)
+ * @property {string=} searchStoreKey chave da escolha de campos (default `'search.<field>'`)
  * @property {number=} maxSearchFields default 8
  */
 /**
@@ -211,7 +211,7 @@ export type FilterPanelField = {
      */
     loadSearchFields?: (() => any) | undefined;
     /**
-     * chave da escolha de campos (default `'search:<field>'`)
+     * chave da escolha de campos (default `'search.<field>'`)
      */
     searchStoreKey?: string | undefined;
     /**

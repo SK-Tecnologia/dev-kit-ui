@@ -60,7 +60,7 @@ export class SearchModal {
     _carregarCampos(): Promise<SearchModalField[]>;
     _prepararCampos(abertura: any): Promise<void>;
     /** Padrao: os primeiros `maxDisplayFields` campos sem `visible: false`. */
-    _exibidosPadrao(): string[];
+    _exibidosPadrao(): any;
     _max(): number;
     /**
      * Campos exibidos agora, na ordem (escolha salva, `displayFields` ou o padrao).
@@ -249,6 +249,11 @@ export type SearchModalOptions = {
      */
     storeKey?: string | undefined;
     onDisplayFieldsChange?: ((fields: string[]) => void) | undefined;
+    /**
+     * falha ao gravar a escolha de
+     * campos no store (o seletor continua aberto para tentar de novo)
+     */
+    onError?: ((message: string) => void) | undefined;
     /**
      * 'button' busca so no Enter/botao
      * (default no layout 'cards'); 'typing' a cada tecla

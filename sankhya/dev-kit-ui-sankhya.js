@@ -720,7 +720,7 @@ function ot(e) {
       const l = i || {}, a = { tabela: t.table, campo: t.field, termo: n == null ? "" : String(n) };
       return Array.isArray(l.fields) && (a.campos = l.fields), l.limit > 0 && (a.limite = l.limit), Promise.resolve(t.call.request(r.search, a)).then(y);
     },
-    searchStoreKey: "pesquisa:" + (t.targetTable || t.table + "." + t.field)
+    searchStoreKey: t.targetTable || t.table + "." + t.field
   };
   if (t.title && (o.title = t.title), t.cards !== !1) {
     let n = null;
@@ -812,7 +812,7 @@ function nt(e, t, r) {
     }
   };
 }
-const it = "0.3.2";
+const it = "0.3.3";
 export {
   re as FIELD_TYPES,
   K as GRID_WIDTHS_PREFIX,
