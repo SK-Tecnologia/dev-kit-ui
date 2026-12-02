@@ -1,6 +1,6 @@
 {
   "name": "@sk-tecnologia/dev-kit-ui-sankhya",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Adaptadores entre a plataforma Sankhya (dicionario, esquema de tela, ServiceProxy) e os componentes do @sk-tecnologia/dev-kit-ui. ESM e IIFE (window.DevKitUISankhya), sem dependencias de runtime.",
   "license": "MIT",
   "type": "module",
@@ -35,7 +35,7 @@
     "prepack": "rm -rf docs && mkdir -p docs && cp ../../docs/api/sankhya-adapters.md docs/ && cp ../../LICENSE ."
   },
   "dependencies": {
-    "@sk-tecnologia/dev-kit-ui": "0.3.1"
+    "@sk-tecnologia/dev-kit-ui": "0.3.2"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^2.1.9",

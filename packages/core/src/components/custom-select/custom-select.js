@@ -367,7 +367,15 @@ if (temDom()) {
     // Scroll/resize fecham (mais previsivel que reposicionar a cada scroll de
     // painel aninhado).
     window.addEventListener('resize', closeAll);
-    document.addEventListener('scroll', closeAll, true);
+    // Captura (true) pega o scroll de qualquer elemento, inclusive o da
+    // propria lista: sem este filtro, rolar as opcoes fechava o dropdown.
+    document.addEventListener('scroll', (e) => {
+        const alvo = e.target;
+        if (alvo && alvo.nodeType === 1 && alvo.closest('.dk-custom-select-dropdown')) {
+            return;
+        }
+        closeAll();
+    }, true);
 }
 
 CustomSelect.closeAll = closeAll;

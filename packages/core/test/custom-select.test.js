@@ -184,6 +184,17 @@ describe('abrir e fechar', () => {
         expect(dropdownAberto()).toBe(null);
     });
 
+    test('rolar a própria lista não fecha', () => {
+        const {trigger} = montarSelect();
+        medir(trigger, {top: 100, left: 50, width: 200, height: 40});
+        trigger.click();
+
+        const aberto = dropdownAberto();
+        aberto.dispatchEvent(new Event('scroll'));
+
+        expect(dropdownAberto()).toBe(aberto);
+    });
+
     test('abrir um fecha o outro', () => {
         const a = montarSelect();
         const b = montarSelect();
