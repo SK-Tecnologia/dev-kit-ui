@@ -94,4 +94,4 @@ export {iconSvg, ICONS, registerIcon, renderIcons} from './icons/index.js';
 export {escapeHtml, escapeAttr} from './internal/dom.js';
 
 /** Versao da biblioteca, util para log/diagnostico no console do addon. */
-export const VERSION = '0.3.2';
+export const VERSION = '0.3.3';

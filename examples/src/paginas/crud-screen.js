@@ -102,7 +102,7 @@ export default {
                 search: (term) => atraso(CLIENTES.filter((c) => String(c.code) === term
                     || c.description.toLowerCase().includes(term.toLowerCase())), 150),
                 searchFields: CAMPOS_CLIENTE,
-                searchStoreKey: 'pesquisa:CLIENTE'
+                searchStoreKey: 'pesquisa.CLIENTE'
             }},
             recordTitle: (r, {isNew}) => (isNew ? 'Novo pedido' : 'Pedido ' + r.id + ' · ' + (r.clienteNome || '')),
             linkedTabs: {

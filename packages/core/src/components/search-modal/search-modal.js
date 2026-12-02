@@ -76,7 +76,7 @@
  *   modal.open({
  *       title: 'Empresa',
  *       loadFields: () => api.camposPesquisa('TSIEMP'),   // [{field, label, type?, options?}]
- *       storeKey: 'pesquisa:TSIEMP',
+ *       storeKey: 'pesquisa.TSIEMP',
  *       searchOnOpen: true,
  *       onSearch: (term, {fields}) => api.pesquisar(term, fields), // itens com `values`
  *       onSelect: ({code, description, values}) => { ... }
@@ -178,6 +178,8 @@ const TEXTOS_SELETOR = {
  * @property {string=} storeKey chave da escolha no store; sem ela, a escolha
  *   vale so ate fechar
  * @property {(fields: string[]) => void=} onDisplayFieldsChange
+ * @property {(message: string) => void=} onError falha ao gravar a escolha de
+ *   campos no store (o seletor continua aberto para tentar de novo)
  * @property {'typing'|'button'=} searchMode 'button' busca so no Enter/botao
  *   (default no layout 'cards'); 'typing' a cada tecla
  * @property {number=} searchDebounceMs espera no modo 'typing' (default 0)
@@ -199,6 +201,16 @@ function normalizarCampos(lista) {
     return (Array.isArray(lista) ? lista : [])
         .filter((f) => f && f.field != null && f.field !== '')
         .map((f) => ({...f, field: String(f.field)}));
+}
+
+/**
+ * Campos exibidos por padrao: os sem `visible: false`; se TODOS vierem
+ * `visible: false` (tabela sem campo de apresentacao no dicionario), os
+ * primeiros `max` - cartao vazio nao ajuda ninguem.
+ */
+function padraoDeCampos(campos, max) {
+    const visiveis = campos.filter((f) => f.visible !== false);
+    return (visiveis.length ? visiveis : campos).slice(0, max).map((f) => f.field);
 }
 
 export class SearchModal {
@@ -604,7 +616,7 @@ export class SearchModal {
     _exibidosPadrao() {
         const max = this._max();
         if (this._campos && this._campos.length) {
-            return this._campos.filter((f) => f.visible !== false).slice(0, max).map((f) => f.field);
+            return padraoDeCampos(this._campos, max);
         }
         const amostra = this._dadosVisiveis.find((it) => it && it.values);
         return amostra ? Object.keys(amostra.values).slice(0, max) : [];
@@ -677,7 +689,7 @@ export class SearchModal {
                         visible: lista.indexOf(f.field) !== -1,
                         order: lista.indexOf(f.field) + 1
                     });
-                    const padrao = campos.filter((f) => f.visible !== false).slice(0, max).map((f) => f.field);
+                    const padrao = padraoDeCampos(campos, max);
                     done({
                         columns: campos.map((f) => coluna(f, sel)),
                         defaultColumns: campos.map((f) => coluna(f, padrao))
@@ -688,6 +700,11 @@ export class SearchModal {
                 const sel = (data.columns || []).filter((c) => c.visible !== false)
                     .sort((a, b) => (a.order || 0) - (b.order || 0)).map((c) => c.field);
                 this.setDisplayFields(sel).then(ok, (e) => falhar((e && e.message) || undefined));
+            },
+            onError: (m) => {
+                if (typeof o.onError === 'function') {
+                    o.onError(m || 'Falha ao salvar os campos da pesquisa.');
+                }
             },
             onClose: () => {
                 if (this.isOpen() && this.inputEl) {

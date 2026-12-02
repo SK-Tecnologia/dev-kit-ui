@@ -41,10 +41,10 @@ beforeEach(() => {
 describe('searchCardsOf / itensDe', () => {
     it('só liga cartões com searchFields ou loadSearchFields; def vence o campo', () => {
         expect(searchCardsOf({field: 'X'}, {})).toBeNull();
-        expect(searchCardsOf({field: 'X'}, {searchFields: CAMPOS})).toMatchObject({fields: CAMPOS, storeKey: 'search:X'});
+        expect(searchCardsOf({field: 'X'}, {searchFields: CAMPOS})).toMatchObject({fields: CAMPOS, storeKey: 'search.X'});
         const load = () => CAMPOS;
-        expect(searchCardsOf({field: 'X', loadSearchFields: load, searchStoreKey: 'pesquisa:T'}, {}))
-            .toMatchObject({loadFields: load, storeKey: 'pesquisa:T'});
+        expect(searchCardsOf({field: 'X', loadSearchFields: load, searchStoreKey: 'pesquisa.T'}, {}))
+            .toMatchObject({loadFields: load, storeKey: 'pesquisa.T'});
         expect(searchCardsOf({field: 'X', searchStoreKey: 'a'}, {searchFields: CAMPOS, searchStoreKey: 'b'}).storeKey).toBe('b');
     });
 
@@ -60,9 +60,9 @@ describe('openLookup em cartões', () => {
         const search = vi.fn(() => Promise.resolve({items: ITENS}));
         const data = {};
         const onDone = vi.fn();
-        const store = memStore({'pesquisa:TSIEMP': ['UF']});
+        const store = memStore({'pesquisa.TSIEMP': ['UF']});
         openLookup(modal, {field: 'CODEMP', label: 'Empresa'},
-            {search, searchFields: CAMPOS, searchStoreKey: 'pesquisa:TSIEMP'},
+            {search, searchFields: CAMPOS, searchStoreKey: 'pesquisa.TSIEMP'},
             data, {tela: 'x'}, onDone, vi.fn(), {term: '', store});
         await flush();
 
@@ -126,9 +126,9 @@ describe('componentes', () => {
         await flush();
 
         expect(cartoes()).toHaveLength(2);
-        expect(store.get).toHaveBeenCalledWith('search:CODEMP');
+        expect(store.get).toHaveBeenCalledWith('search.CODEMP');
         await p._modal().setDisplayFields(['CGC']);
-        expect(store.dados['search:CODEMP']).toEqual(['CGC']);
+        expect(store.dados['search.CODEMP']).toEqual(['CGC']);
         cartoes()[0].click();
         expect(data.CODEMP).toBe(1);
         p.destroy();
@@ -156,14 +156,14 @@ describe('componentes', () => {
     it('CrudScreen: lookups[field].searchFields usa o store da tela', async () => {
         const host = document.createElement('div');
         document.body.appendChild(host);
-        const store = memStore({'pesquisa:TSIEMP': ['CGC']});
+        const store = memStore({'pesquisa.TSIEMP': ['CGC']});
         const search = vi.fn(() => ITENS);
         const tela = new CrudScreen({
             title: 'Pedidos',
             columns: [{field: 'id', label: 'Número'}],
             loadList: () => ({rows: [{id: 1, empresa: ''}], total: 1}),
             schema: {fields: [{field: 'empresa', label: 'Empresa', type: 'lookup'}]},
-            lookups: {empresa: {search, searchFields: CAMPOS, searchStoreKey: 'pesquisa:TSIEMP'}},
+            lookups: {empresa: {search, searchFields: CAMPOS, searchStoreKey: 'pesquisa.TSIEMP'}},
             store
         });
         tela.mount(host);
@@ -173,7 +173,7 @@ describe('componentes', () => {
         host.querySelector('[data-slot="panel"] [data-lookup="empresa"]').click();
         await flush();
 
-        expect(store.get).toHaveBeenCalledWith('pesquisa:TSIEMP');
+        expect(store.get).toHaveBeenCalledWith('pesquisa.TSIEMP');
         expect(search).toHaveBeenLastCalledWith('', expect.objectContaining({fields: ['CGC']}));
         expect(rotulos(cartoes()[0])).toEqual(['CNPJ:']);
         cartoes()[0].click();

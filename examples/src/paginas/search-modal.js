@@ -96,7 +96,7 @@ export default {
                     log.log('loadFields() → ' + CAMPOS_EMPRESA.length + ' campos da tabela');
                     return Promise.resolve(CAMPOS_EMPRESA);
                 },
-                storeKey: 'pesquisa:TSIEMP',
+                storeKey: 'pesquisa.TSIEMP',
                 searchOnOpen: true,
                 onSearch: (termo, {fields}) => {
                     log.log('onSearch("' + termo + '", {fields: [' + fields.join(', ') + ']})');
@@ -151,7 +151,7 @@ export default {
 modal.open({
     title: 'Empresa',
     loadFields: () => api.camposPesquisa(tabela, 'CODEMP'),   // [{field, label, type?, options?}]
-    storeKey: 'pesquisa:TSIEMP',                              // + store: {get, set} (padrão: localStorage)
+    storeKey: 'pesquisa.TSIEMP',                              // + store: {get, set} (padrão: localStorage)
     searchOnOpen: true,
     onSearch: (term, {fields}) => api.pesquisar(tabela, 'CODEMP', term, fields), // itens com values
     onSelect: ({code, description, values}) => preencher(code, description)

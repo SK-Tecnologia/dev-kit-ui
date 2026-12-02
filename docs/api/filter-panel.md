@@ -93,7 +93,7 @@ Seção: `title` (`string`) e `fields` (`FilterPanelField[]`).
 | `required` | `boolean` | `false` | Só marca o rótulo com `*`; **não valida**. |
 | `search` | `(term, ctx?) => Item[] \| {items: Item[]} \| Promise` | — | Obrigatório em `lookup`. `Item = {code, description, hiddenId?}`. Também alimenta o autocomplete da descrição (aí `ctx = {limit, isCurrent}`). |
 | `autocomplete` | `boolean` | `true` | `false` mantém a descrição só leitura (sem sugestões). |
-| `searchFields` / `loadSearchFields` / `searchStoreKey` / `maxSearchFields` | | — | Lupa em cartões ([SearchModal](search-modal.md)): campos da tabela vinculada, chave da escolha (padrão `'search:<field>'`) e limite (8). A `search` recebe `{fields}` como 2º argumento. |
+| `searchFields` / `loadSearchFields` / `searchStoreKey` / `maxSearchFields` | | — | Lupa em cartões ([SearchModal](search-modal.md)): campos da tabela vinculada, chave da escolha (padrão `'search.<field>'`) e limite (8). A `search` recebe `{fields}` como 2º argumento. |
 
 `FilterPanelTexts` (padrões): `apply` 'Aplicar', `all` 'Todos', `periodStart` 'Dt. Inicial', `periodEnd` 'Dt. Final', `search` 'Pesquisar', `searchTitle` 'Pesquisa' (título do modal vira "Pesquisa: <label>"), `codePlaceholder` 'Cód.', `descriptionPlaceholder` '(todos)', `typeToSearch` 'Digite para pesquisar...', `clear` 'Limpar', `datePlaceholder` 'dd/mm/aaaa', `openCalendar` 'Abrir calendário'.
 

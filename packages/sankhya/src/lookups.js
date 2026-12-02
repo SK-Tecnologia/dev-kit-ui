@@ -61,8 +61,10 @@ export function toSearchFields(corpoOuLista) {
  * @property {string} table tabela da tela (a que tem o campo)
  * @property {string} field campo lookup (ex.: 'CODEMP')
  * @property {string=} targetTable tabela vinculada, se ja conhecida: a escolha
- *   de campos fica em `'pesquisa:<targetTable>'` (igual em todas as telas).
- *   Sem ela: `'pesquisa:<table>.<field>'`
+ *   de campos fica sob a chave `'<targetTable>'` (igual para todo campo que
+ *   pesquisa essa tabela). Sem ela: `'<table>.<field>'`. Sem `:` e curta de
+ *   proposito: a chave da MTL_TELACONFIG aceita so `[A-Za-z0-9_.-]`, ate 40;
+ *   use com um store proprio das pesquisas (ex.: `screen: 'DK_PESQUISA'`)
  * @property {boolean=} cards false: sem lupa em cartoes (so autocomplete e tabela)
  * @property {string=} title titulo da pesquisa
  * @property {{search?: string, fields?: string}=} methods nomes dos metodos
@@ -100,7 +102,7 @@ export function createLookupSource(opts) {
             }
             return Promise.resolve(o.call.request(m.search, req)).then(toSearchItems);
         },
-        searchStoreKey: 'pesquisa:' + (o.targetTable || (o.table + '.' + o.field))
+        searchStoreKey: o.targetTable || (o.table + '.' + o.field)
     };
     if (o.title) {
         def.title = o.title;

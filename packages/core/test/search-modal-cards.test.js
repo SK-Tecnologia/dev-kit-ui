@@ -89,6 +89,13 @@ describe('SearchModal - layout cards', () => {
         expect(modal.listEl.querySelector('b')).toBeNull();
     });
 
+    it('sem nenhum campo de apresentação (todos visible: false), usa os primeiros', async () => {
+        modal.open({items: ITENS, fields: CAMPOS.map((f) => ({...f, visible: false}))});
+        await tick();
+        expect(modal.getDisplayFields()).toHaveLength(8);
+        expect(rotulos(cartoes(modal)[0])[0]).toBe('Razão Social:');
+    });
+
     it('displayFields define campos e ordem; format por campo', async () => {
         const fields = CAMPOS.map((f) => (f.field === 'CGC' ? {...f, format: (v) => 'doc ' + v} : f));
         modal.open({items: ITENS, fields, displayFields: ['CGC', 'TIPO']});
@@ -155,17 +162,17 @@ describe('SearchModal - layout cards', () => {
     });
 
     it('loadFields + store: lê a escolha salva e faz a busca inicial com ela (searchOnOpen)', async () => {
-        const store = memoria({'pesquisa:TSIEMP': ['CGC', 'TELEFONE']});
+        const store = memoria({'pesquisa.TSIEMP': ['CGC', 'TELEFONE']});
         const onSearch = vi.fn(() => ITENS);
         modal.open({
-            loadFields: () => Promise.resolve(CAMPOS), store, storeKey: 'pesquisa:TSIEMP',
+            loadFields: () => Promise.resolve(CAMPOS), store, storeKey: 'pesquisa.TSIEMP',
             searchOnOpen: true, onSearch
         });
         expect(modal.countEl.textContent).toBe('Pesquisando...');
         await tick();
         await tick();
 
-        expect(store.get).toHaveBeenCalledWith('pesquisa:TSIEMP');
+        expect(store.get).toHaveBeenCalledWith('pesquisa.TSIEMP');
         expect(onSearch).toHaveBeenCalledTimes(1);
         expect(onSearch).toHaveBeenCalledWith('', expect.objectContaining({fields: ['CGC', 'TELEFONE']}));
         expect(rotulos(cartoes(modal)[0])).toEqual(['CNPJ/CPF:', 'Telefone:']);
@@ -212,6 +219,20 @@ describe('SearchModal - layout cards', () => {
         expect(store.dados.k).not.toContain('CGC');
         expect(store.dados.k).toHaveLength(7);
         expect(rotulos(cartoes(modal)[0])).not.toContain('CNPJ/CPF:');
+    });
+
+    it('falha ao gravar a escolha vai para onError e o seletor continua aberto', async () => {
+        const onError = vi.fn();
+        const store = {get: () => null, set: () => Promise.reject(new Error('Chave inválida: pesquisa:X'))};
+        modal.open({items: ITENS, fields: CAMPOS, store, storeKey: 'k', onError});
+        await tick();
+        modal.openFieldConfig();
+        await tick();
+        document.querySelector('.dk-grid-column-config-overlay [data-action="save"]').click();
+        await tick();
+        await tick();
+        expect(onError).toHaveBeenCalledWith('Chave inválida: pesquisa:X');
+        expect(document.querySelector('.dk-grid-column-config-overlay')).toBeTruthy();
     });
 
     it('fechar o modal fecha o seletor junto', async () => {

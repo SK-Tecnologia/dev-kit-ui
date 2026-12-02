@@ -1,6 +1,6 @@
 {
   "name": "@sk-tecnologia/dev-kit-ui-react",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Wrappers React finos sobre @sk-tecnologia/dev-kit-ui.",
   "license": "MIT",
   "type": "module",
@@ -30,7 +30,7 @@
     "prepack": "cp ../../LICENSE ."
   },
   "dependencies": {
-    "@sk-tecnologia/dev-kit-ui": "0.3.2"
+    "@sk-tecnologia/dev-kit-ui": "0.3.3"
   },
   "peerDependencies": {
     "react": ">=18",

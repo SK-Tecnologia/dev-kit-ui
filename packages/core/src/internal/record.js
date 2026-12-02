@@ -132,7 +132,7 @@ export function searchCardsOf(field, def) {
     return {
         fields: Array.isArray(fields) ? fields : undefined,
         loadFields: Array.isArray(fields) ? undefined : load,
-        storeKey: pega('searchStoreKey') || ('search:' + field.field),
+        storeKey: pega('searchStoreKey') || ('search.' + field.field),
         maxDisplayFields: pega('maxSearchFields')
     };
 }
@@ -147,7 +147,7 @@ export function searchCardsOf(field, def) {
  * abre em CARTOES: busca no botao/Enter, `ctx.fields` com os campos exibidos
  * (o servidor devolve `values` so deles), engrenagem para escolher ate 8 e a
  * escolha salva em `extra.store` sob `searchStoreKey` (default
- * `'search:<campo>'`).
+ * `'search.<campo>'`; chave so com `[A-Za-z0-9_.-]`, que serve tambem a store no servidor).
  *
  * @param {{open: Function, renderData: Function, isOpen: Function}} searchModal
  * @param {Object} field campo do layout
@@ -192,6 +192,7 @@ export function openLookup(searchModal, field, def, data, ctx, onDone, onError, 
             storeKey: cards.storeKey,
             store: x.store,
             searchOnOpen: true,
+            onError: (m) => onError(m),
             onSearch: (termo, busca) => chamar(termo, {...ctx, fields: busca.fields})
                 .then((r) => itensDe(r), (e) => {
                     onError(errorMessage(e, 'Falha na pesquisa.'));

@@ -117,7 +117,7 @@ Campo `{type: 'lookup', search: (termo) => items | Promise<items>, descriptionFi
 
 O mesmo campo ganha **autocomplete** na descrição ([LookupSuggest](lookup-suggest.md)): digitar sugere com a mesma `search`, Enter/Tab/clique gravam código e descrição; código digitado sem registro único abre a lupa já filtrada pelo código. `autocomplete: false` (no painel ou no campo) volta à descrição só leitura.
 
-**Pesquisa em cartões:** com `searchFields` (ou `loadSearchFields: () => Promise<campos>`) no lookup, a lupa abre a [SearchModal](search-modal.md) em cartões com até 8 campos da tabela vinculada (`maxSearchFields`), engrenagem para escolher e a escolha salva sob `searchStoreKey` (padrão `'search:<campo>'`; use uma chave por tabela, ex. `'pesquisa:TSIEMP'`). A `search` recebe `ctx.fields` (campos exibidos) e devolve itens com `values`.
+**Pesquisa em cartões:** com `searchFields` (ou `loadSearchFields: () => Promise<campos>`) no lookup, a lupa abre a [SearchModal](search-modal.md) em cartões com até 8 campos da tabela vinculada (`maxSearchFields`), engrenagem para escolher e a escolha salva sob `searchStoreKey` (padrão `'search.<campo>'`; use uma chave por tabela, ex. `'pesquisa.TSIEMP'`). A `search` recebe `ctx.fields` (campos exibidos) e devolve itens com `values`.
 
 ```js
 new DynamicPanel({mode: 'sections', data: registro, layout: {tabs: [{id: 'a', fields: [

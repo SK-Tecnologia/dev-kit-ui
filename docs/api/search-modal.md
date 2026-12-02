@@ -50,7 +50,7 @@ modal.open({
 modal.open({
     title: 'Empresa',
     loadFields: () => api.camposPesquisa(tabela, 'CODEMP'), // [{field, label, type?, options?}]
-    storeKey: 'pesquisa:TSIEMP',      // escolha dos campos salva (store padrão: localStorage)
+    storeKey: 'pesquisa.TSIEMP',      // escolha dos campos salva (store padrão: localStorage)
     searchOnOpen: true,               // primeira busca já com os campos certos
     onSearch: (term, {fields}) => api.pesquisar(tabela, 'CODEMP', term, fields), // itens com `values`
     onSelect: ({code, description, values}) => preencher(code, description)
@@ -107,11 +107,12 @@ Passadas em `open(options)` (o construtor não recebe nada).
 | `layout` | `'table' \| 'cards'` | `'cards'` com `fields`/`loadFields`, senão `'table'` | Tabela código/descrição ou cartões. |
 | `fields` | `SearchModalField[]` | — | Campos que os cartões podem mostrar (e que a engrenagem lista). |
 | `loadFields` | `() => SearchModalField[] \| Promise` | — | Alternativa a `fields`, chamada a cada `open()`. Falha vira lista vazia (erro no console). |
-| `displayFields` | `string[]` | escolha salva, senão os primeiros `maxDisplayFields` sem `visible: false` | Campos exibidos, na ordem. Vence o store. Sem campos conhecidos, usa as chaves de `values` do primeiro item. |
+| `displayFields` | `string[]` | escolha salva, senão os primeiros `maxDisplayFields` sem `visible: false` (se todos forem `visible: false`, os primeiros) | Campos exibidos, na ordem. Vence o store. Sem campos conhecidos, usa as chaves de `values` do primeiro item. |
 | `maxDisplayFields` | `number` | `8` | Limite de campos por cartão (e do seletor). |
 | `configurable` | `boolean` | `true` | `false` esconde a engrenagem. |
 | `store` / `storeKey` | `{get, set}` / `string` | localStorage (`createLocalStore('search-modal')`) quando há `storeKey` | Onde a escolha de campos fica (mesmo contrato do CrudScreen; use `createServerStore` do pacote Sankhya para gravar por usuário). Sem `storeKey`, a escolha vale até fechar. |
 | `onDisplayFieldsChange` | `(fields: string[]) => void` | — | Escolha salva na engrenagem ou por `setDisplayFields`. |
+| `onError` | `(message: string) => void` | — | Falha ao gravar a escolha de campos no store; o seletor continua aberto. A lupa dos componentes (CrudScreen, LinkedTabs, DynamicPanel) liga isto ao erro da tela. |
 | `searchMode` | `'typing' \| 'button'` | `'button'` nos cartões, `'typing'` na tabela | `'button'`: busca só no Enter ou no botão "Pesquisar". |
 | `searchDebounceMs` | `number` | `0` | Espera entre teclas no modo `'typing'` com `onSearch`. |
 | `searchOnOpen` | `boolean` | `false` | Faz a primeira busca sozinho (com `onSearch`), depois de carregar campos e escolha salva. |
@@ -188,7 +189,7 @@ Propriedades públicas: `options`, `allItems` (lista do `open()`), `overlay`, `i
 - Com `onSearch`, o filtro interno é desligado: a lista só muda se `onSearch` devolver a lista/Promise ou se você chamar `renderData()`. Respostas fora de ordem são descartadas quando `onSearch` **devolve** a Promise; o padrão antigo `async (t) => modal.renderData(await api(t))` não devolve lista e, portanto, **não** é protegido — confira `isCurrent()` antes do `renderData()`. Debounce só com `searchDebounceMs` (modo `'typing'`).
 - Cartões: o modal **não** busca os `values` sozinho — o host devolve, em cada item, os campos de `fields` (recebidos em `onSearch`). Trocar os campos na engrenagem refaz a última busca para isso.
 - `loadFields` roda a cada `open()`; guarde o resultado no host se a chamada for cara.
-- A escolha salva vale por `storeKey`: use uma chave por tabela vinculada (ex.: `'pesquisa:TSIEMP'`) para a pesquisa ficar igual em todas as telas.
+- A escolha salva vale por `storeKey`: use uma chave por tabela vinculada (ex.: `'pesquisa.TSIEMP'`; só `[A-Za-z0-9_.-]` se o store gravar na `MTL_TELACONFIG`) para a pesquisa ficar igual em todas as telas.
 - O seletor de campos é outro modal por cima; fechar a pesquisa fecha o seletor junto.
 - O índice clicado é resolvido na lista **visível** (a última passada a `renderData`), não em `items`.
 - `code`/`description` passam por `String()`: `description` ausente aparece como `"undefined"`.

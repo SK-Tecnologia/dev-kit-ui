@@ -97,8 +97,8 @@ O pacote leva junto a referência (`docs/`), o `llms.txt`/`llms-full.txt` e os t
 A cada release, o workflow grava o `dist/` na tag `cdn-X.Y.Z` deste repositório, que o jsDelivr serve sem configuração:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.3.2/core/dev-kit-ui.global.css">
-<script src="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.3.2/core/dev-kit-ui.global.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.3.3/core/dev-kit-ui.global.css">
+<script src="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.3.3/core/dev-kit-ui.global.js"></script>
 <script>
     Toast.success('Pronto', 'dev-kit-ui ' + DevKitUI.VERSION + ' carregada.');
 </script>
@@ -110,7 +110,7 @@ A cada release, o workflow grava o `dist/` na tag `cdn-X.Y.Z` deste repositório
 | `core/dev-kit-ui.js` + `core/dev-kit-ui.css` | `<script type="module">` / import direto do navegador |
 | `sankhya/dev-kit-ui-sankhya.global.js` | adaptadores do Sankhya: publica `window.DevKitUISankhya` (carregar depois do core) |
 
-Fixe sempre a versão (`@cdn-0.3.2`) em produção. Os mesmos arquivos também vão anexados à [GitHub Release](https://github.com/SK-Tecnologia/dev-kit-ui/releases) de cada versão, para quem prefere copiar para dentro do projeto (é o caso do addon, abaixo).
+Fixe sempre a versão (`@cdn-0.3.3`) em produção. Os mesmos arquivos também vão anexados à [GitHub Release](https://github.com/SK-Tecnologia/dev-kit-ui/releases) de cada versão, para quem prefere copiar para dentro do projeto (é o caso do addon, abaixo).
 
 ### Publicar uma versão nova
 
@@ -132,9 +132,9 @@ git commit -am "Release 0.3.0" && git tag v0.3.0 && git push origin main v0.3.0
 | `@sk-tecnologia/dev-kit-ui-react` | Wrappers React de **todos** os componentes do core — componentes (`<DataGrid/>`, `<DynamicPanel/>`…) e hooks (`useToast`, `useFieldLayoutEditor`…). |
 | `@sk-tecnologia/dev-kit-ui-sankhya` | Adaptadores do formato Sankhya (tipos do dicionário, esquema de tela, abas de vínculo, pesquisa, chamadas serializadas ao `ServiceProxy`) para alimentar `CrudScreen`/`LinkedTabs`/`DynamicPanel`. Ver o [README dele](packages/sankhya/README.md). |
 
-## Estado atual (v0.3.2)
+## Estado atual (v0.3.3)
 
-**25 componentes genéricos no core**, todos com wrapper React e página no site de exemplos. A 0.3.2 corrige o scroll da lista do `CustomSelect` (rolar as opções fechava o dropdown). A 0.3.1 devolveu aos **ícones de nível da árvore** o SVG sólido original (`level-*`, classe `dk-icon--solid`, `mapLevelIcon` no pacote Sankhya). A 0.3.0 trouxe a **pesquisa nova**: autocomplete nos campos de pesquisa (`LookupSuggest`) e a `SearchModal` em cartões com até 8 campos da tabela vinculada, escolhidos numa engrenagem (`createLookupSource` no pacote Sankhya). A 0.2.0 trouxe as **telas prontas** (`CrudScreen` e `LinkedTabs`), o carregamento dinâmico de campos e o pacote `@sk-tecnologia/dev-kit-ui-sankhya`. Antes disso, as ondas 0 a 4 portaram os 18 previstos no levantamento; depois deles vieram **5 componentes novos**, generalizados a partir de código que o levantamento tinha marcado como "produto Sankhya" ou "código morto" (ver [`docs/CATALOGO.md`](docs/CATALOGO.md)):
+**25 componentes genéricos no core**, todos com wrapper React e página no site de exemplos. A 0.3.3 ajusta a **pesquisa em cartões** para gravar na `MTL_TELACONFIG`: a chave da escolha de campos ficou sem `:` (`search.<campo>` e, no Sankhya, `<tabela alvo>` ou `<tabela>.<campo>`), a falha ao gravar aparece no `onError` e, sem campo de apresentação no dicionário, os cartões mostram os 8 primeiros campos. A 0.3.2 corrige o scroll da lista do `CustomSelect` (rolar as opções fechava o dropdown). A 0.3.1 devolveu aos **ícones de nível da árvore** o SVG sólido original (`level-*`, classe `dk-icon--solid`, `mapLevelIcon` no pacote Sankhya). A 0.3.0 trouxe a **pesquisa nova**: autocomplete nos campos de pesquisa (`LookupSuggest`) e a `SearchModal` em cartões com até 8 campos da tabela vinculada, escolhidos numa engrenagem (`createLookupSource` no pacote Sankhya). A 0.2.0 trouxe as **telas prontas** (`CrudScreen` e `LinkedTabs`), o carregamento dinâmico de campos e o pacote `@sk-tecnologia/dev-kit-ui-sankhya`. Antes disso, as ondas 0 a 4 portaram os 18 previstos no levantamento; depois deles vieram **5 componentes novos**, generalizados a partir de código que o levantamento tinha marcado como "produto Sankhya" ou "código morto" (ver [`docs/CATALOGO.md`](docs/CATALOGO.md)):
 
 | | |
 | --- | --- |
@@ -236,7 +236,7 @@ A API imperativa do core é reexportada para quem precisar dela direto (`Toast`,
 
 ## Uso em addon Sankhya
 
-Copie os bundles para `vc/src/main/webapp/components/dev-kit-ui/` (no addon de manutenção: `tools/sync-dev-kit-ui.sh --cdn 0.3.2` ou `--local <lib>`) e use, no launcher da tela (sempre dentro de `<ignored>…</ignored>`):
+Copie os bundles para `vc/src/main/webapp/components/dev-kit-ui/` (no addon de manutenção: `tools/sync-dev-kit-ui.sh --cdn 0.3.3` ou `--local <lib>`) e use, no launcher da tela (sempre dentro de `<ignored>…</ignored>`):
 
 ```html
 <!-- launcher/MinhaTela.include -->
@@ -1946,7 +1946,7 @@ function Pedidos() {
 | `saveRecord` | `(data, ctx) => Object \| void \| Promise` | — | Sem ela, não há Adicionar. O objeto devolvido vira o registro aberto. `ctx.isNew` diz se é inclusão. |
 | `deleteRecords` | `(rows, ctx) => void \| Promise` | — | Sem ela, não há Excluir. Sempre pede confirmação. |
 | `validate` | `(data, ctx) => string \| null` | — | Mensagem = inválido (depois da checagem de obrigatórios). |
-| `lookups` | `{[field]: {search(term, ctx), descriptionField?, title?, debounceMs?, autocomplete?, searchFields?, loadSearchFields?, searchStoreKey?, maxSearchFields?}}` | — | Pesquisa dos campos `lookup` (formulário e abas). `search` devolve `{code, description}[]` (ou `{value, label}`). O campo do esquema também pode trazer `search` próprio. A mesma `search` alimenta o **autocomplete** da descrição ([LookupSuggest](lookup-suggest.md)), chamada com o contexto da tela + `{limit, isCurrent}`; `autocomplete: false` no lookup ou no campo desliga. **Pesquisa em cartões:** com `searchFields` (ou `loadSearchFields: () => Promise<campos>`) no lookup, a lupa abre a [SearchModal](search-modal.md) em cartões com até 8 campos da tabela vinculada (`maxSearchFields`), engrenagem para escolher e a escolha salva sob `searchStoreKey` (padrão `'search:<campo>'`; use uma chave por tabela, ex. `'pesquisa:TSIEMP'`). A `search` recebe `ctx.fields` (campos exibidos) e devolve itens com `values`. A escolha vai para o `store` da tela. |
+| `lookups` | `{[field]: {search(term, ctx), descriptionField?, title?, debounceMs?, autocomplete?, searchFields?, loadSearchFields?, searchStoreKey?, maxSearchFields?}}` | — | Pesquisa dos campos `lookup` (formulário e abas). `search` devolve `{code, description}[]` (ou `{value, label}`). O campo do esquema também pode trazer `search` próprio. A mesma `search` alimenta o **autocomplete** da descrição ([LookupSuggest](lookup-suggest.md)), chamada com o contexto da tela + `{limit, isCurrent}`; `autocomplete: false` no lookup ou no campo desliga. **Pesquisa em cartões:** com `searchFields` (ou `loadSearchFields: () => Promise<campos>`) no lookup, a lupa abre a [SearchModal](search-modal.md) em cartões com até 8 campos da tabela vinculada (`maxSearchFields`), engrenagem para escolher e a escolha salva sob `searchStoreKey` (padrão `'search.<campo>'`; use uma chave por tabela, ex. `'pesquisa.TSIEMP'`). A `search` recebe `ctx.fields` (campos exibidos) e devolve itens com `values`. A escolha vai para o `store` da tela. |
 | `autocomplete` | `boolean` | `true` | `false` desliga o autocomplete dos lookups no formulário e nas abas (a lupa continua). |
 | `searchStore` | `{get, set}` | o `store` da tela | Onde a lupa em cartões guarda os campos escolhidos. Para a escolha valer em **todas as telas** (por tabela vinculada), passe um store compartilhado, ex.: `createServerStore({call, screen: 'DK_PESQUISA'})` do pacote Sankhya. |
 | `onFieldChange` | `(field, value, ctx) => boolean \| void` | — | Devolver `true` redesenha o formulário (campo dependente). |
@@ -2968,7 +2968,7 @@ Campo `{type: 'lookup', search: (termo) => items | Promise<items>, descriptionFi
 
 O mesmo campo ganha **autocomplete** na descrição ([LookupSuggest](lookup-suggest.md)): digitar sugere com a mesma `search`, Enter/Tab/clique gravam código e descrição; código digitado sem registro único abre a lupa já filtrada pelo código. `autocomplete: false` (no painel ou no campo) volta à descrição só leitura.
 
-**Pesquisa em cartões:** com `searchFields` (ou `loadSearchFields: () => Promise<campos>`) no lookup, a lupa abre a [SearchModal](search-modal.md) em cartões com até 8 campos da tabela vinculada (`maxSearchFields`), engrenagem para escolher e a escolha salva sob `searchStoreKey` (padrão `'search:<campo>'`; use uma chave por tabela, ex. `'pesquisa:TSIEMP'`). A `search` recebe `ctx.fields` (campos exibidos) e devolve itens com `values`.
+**Pesquisa em cartões:** com `searchFields` (ou `loadSearchFields: () => Promise<campos>`) no lookup, a lupa abre a [SearchModal](search-modal.md) em cartões com até 8 campos da tabela vinculada (`maxSearchFields`), engrenagem para escolher e a escolha salva sob `searchStoreKey` (padrão `'search.<campo>'`; use uma chave por tabela, ex. `'pesquisa.TSIEMP'`). A `search` recebe `ctx.fields` (campos exibidos) e devolve itens com `values`.
 
 ```js
 new DynamicPanel({mode: 'sections', data: registro, layout: {tabs: [{id: 'a', fields: [
@@ -3511,7 +3511,7 @@ Seção: `title` (`string`) e `fields` (`FilterPanelField[]`).
 | `required` | `boolean` | `false` | Só marca o rótulo com `*`; **não valida**. |
 | `search` | `(term, ctx?) => Item[] \| {items: Item[]} \| Promise` | — | Obrigatório em `lookup`. `Item = {code, description, hiddenId?}`. Também alimenta o autocomplete da descrição (aí `ctx = {limit, isCurrent}`). |
 | `autocomplete` | `boolean` | `true` | `false` mantém a descrição só leitura (sem sugestões). |
-| `searchFields` / `loadSearchFields` / `searchStoreKey` / `maxSearchFields` | | — | Lupa em cartões ([SearchModal](search-modal.md)): campos da tabela vinculada, chave da escolha (padrão `'search:<field>'`) e limite (8). A `search` recebe `{fields}` como 2º argumento. |
+| `searchFields` / `loadSearchFields` / `searchStoreKey` / `maxSearchFields` | | — | Lupa em cartões ([SearchModal](search-modal.md)): campos da tabela vinculada, chave da escolha (padrão `'search.<field>'`) e limite (8). A `search` recebe `{fields}` como 2º argumento. |
 
 `FilterPanelTexts` (padrões): `apply` 'Aplicar', `all` 'Todos', `periodStart` 'Dt. Inicial', `periodEnd` 'Dt. Final', `search` 'Pesquisar', `searchTitle` 'Pesquisa' (título do modal vira "Pesquisa: <label>"), `codePlaceholder` 'Cód.', `descriptionPlaceholder` '(todos)', `typeToSearch` 'Digite para pesquisar...', `clear` 'Limpar', `datePlaceholder` 'dd/mm/aaaa', `openCalendar` 'Abrir calendário'.
 
@@ -4503,7 +4503,7 @@ import {LinkedTabs} from '@sk-tecnologia/dev-kit-ui-react';
 | `display` | `'tabs' \| 'cards'` | `'tabs'` | Barra de abas (uma aberta) ou cards recolhíveis (várias abertas). |
 | `card` | `{title, subtitle?, icon?, collapsed?}` | — | Só no modo `tabs`: envolve a barra de abas num cartão com o mesmo cabeçalho recolhível dos cards (ícone ao lado do título, subtítulo embaixo, chevron). Ex.: "Recursos do Ativo" no fim do formulário. Recolhido, nenhuma aba carrega. `icon` padrão `layers`. |
 | `activeTab` | `string` | primeira | Aba ativa inicial. |
-| `lookups` | `{[field]: {search, descriptionField?, title?, debounceMs?, autocomplete?, searchFields?, loadSearchFields?, searchStoreKey?, maxSearchFields?}}` | — | Pesquisa dos campos `lookup` no formulário. A mesma `search` alimenta o autocomplete da descrição ([LookupSuggest](lookup-suggest.md)). **Pesquisa em cartões:** com `searchFields` (ou `loadSearchFields: () => Promise<campos>`) no lookup, a lupa abre a [SearchModal](search-modal.md) em cartões com até 8 campos da tabela vinculada (`maxSearchFields`), engrenagem para escolher e a escolha salva sob `searchStoreKey` (padrão `'search:<campo>'`; use uma chave por tabela, ex. `'pesquisa:TSIEMP'`). A `search` recebe `ctx.fields` (campos exibidos) e devolve itens com `values`. |
+| `lookups` | `{[field]: {search, descriptionField?, title?, debounceMs?, autocomplete?, searchFields?, loadSearchFields?, searchStoreKey?, maxSearchFields?}}` | — | Pesquisa dos campos `lookup` no formulário. A mesma `search` alimenta o autocomplete da descrição ([LookupSuggest](lookup-suggest.md)). **Pesquisa em cartões:** com `searchFields` (ou `loadSearchFields: () => Promise<campos>`) no lookup, a lupa abre a [SearchModal](search-modal.md) em cartões com até 8 campos da tabela vinculada (`maxSearchFields`), engrenagem para escolher e a escolha salva sob `searchStoreKey` (padrão `'search.<campo>'`; use uma chave por tabela, ex. `'pesquisa.TSIEMP'`). A `search` recebe `ctx.fields` (campos exibidos) e devolve itens com `values`. |
 | `searchStore` | `{get, set}` | localStorage | Onde a pesquisa em cartões guarda os campos escolhidos (o CrudScreen passa o `store` dele). |
 | `autocomplete` | `boolean` | `true` | `false` desliga o autocomplete dos lookups (a lupa continua). |
 | `readOnly` | `boolean` | `false` | Todas somente leitura. |
@@ -5410,7 +5410,7 @@ O formato `abas`/`campos` (`nomeCampo`, `ABA_<número>`) é o mesmo das antigas 
 | --- | --- |
 | `toSearchItems(corpoOuLista)` / `fromSearchItem(s)` | `{itens}` / `{cod, desc, id_oculto}` / `{codigo, descricao}` ↔ `{code, description, hiddenId}`. `valores` (campos extras do registro) vira `values` (pesquisa em cartões). |
 | `toSearchFields(corpoOuLista)` | Resposta de `camposPesquisa` (`{tabelaAlvo, campos: [{nome, descricao, tipo, opcoes?, apresentacao?}]}`) → `SearchModalField[]` (`{field, label, type, options?, visible?}`). Campo com opções vira `list`; `apresentacao` vira `visible` (só os de apresentação entram no padrão inicial). |
-| `createLookupSource({call, table, field, targetTable?, cards?, title?, methods?})` | Definição pronta para `lookups[field]`: `search` (lupa e autocomplete; manda `campos`/`limite`), `loadSearchFields` (cartões; uma chamada, em cache) e `searchStoreKey` (`'pesquisa:<targetTable>'` ou `'pesquisa:<table>.<field>'`). Ver "Pesquisa com campos da tabela vinculada". |
+| `createLookupSource({call, table, field, targetTable?, cards?, title?, methods?})` | Definição pronta para `lookups[field]`: `search` (lupa e autocomplete; manda `campos`/`limite`), `loadSearchFields` (cartões; uma chamada, em cache) e `searchStoreKey` (`'<targetTable>'` ou `'<table>.<field>'`: chave curta e sem `:`, como a `MTL_TELACONFIG` exige). Ver "Pesquisa com campos da tabela vinculada". |
 | `toSearchModalOptions(o)` | `{itens, onSelect(cod, desc, idOculto, ctx), onSearch}` → `SearchModal.open`. |
 | `toListOptions` / `fromListOptions` / `mapToListOptions` | `{valor, descricao}` ↔ `{value, label}`; `{valor: descricao}` → opções. |
 | `toMenuItems(botoes)` | `[{id, descricao}]` → `menuItems` (preserva o original). |
@@ -5567,7 +5567,7 @@ modal.open({
 modal.open({
     title: 'Empresa',
     loadFields: () => api.camposPesquisa(tabela, 'CODEMP'), // [{field, label, type?, options?}]
-    storeKey: 'pesquisa:TSIEMP',      // escolha dos campos salva (store padrão: localStorage)
+    storeKey: 'pesquisa.TSIEMP',      // escolha dos campos salva (store padrão: localStorage)
     searchOnOpen: true,               // primeira busca já com os campos certos
     onSearch: (term, {fields}) => api.pesquisar(tabela, 'CODEMP', term, fields), // itens com `values`
     onSelect: ({code, description, values}) => preencher(code, description)
@@ -5624,11 +5624,12 @@ Passadas em `open(options)` (o construtor não recebe nada).
 | `layout` | `'table' \| 'cards'` | `'cards'` com `fields`/`loadFields`, senão `'table'` | Tabela código/descrição ou cartões. |
 | `fields` | `SearchModalField[]` | — | Campos que os cartões podem mostrar (e que a engrenagem lista). |
 | `loadFields` | `() => SearchModalField[] \| Promise` | — | Alternativa a `fields`, chamada a cada `open()`. Falha vira lista vazia (erro no console). |
-| `displayFields` | `string[]` | escolha salva, senão os primeiros `maxDisplayFields` sem `visible: false` | Campos exibidos, na ordem. Vence o store. Sem campos conhecidos, usa as chaves de `values` do primeiro item. |
+| `displayFields` | `string[]` | escolha salva, senão os primeiros `maxDisplayFields` sem `visible: false` (se todos forem `visible: false`, os primeiros) | Campos exibidos, na ordem. Vence o store. Sem campos conhecidos, usa as chaves de `values` do primeiro item. |
 | `maxDisplayFields` | `number` | `8` | Limite de campos por cartão (e do seletor). |
 | `configurable` | `boolean` | `true` | `false` esconde a engrenagem. |
 | `store` / `storeKey` | `{get, set}` / `string` | localStorage (`createLocalStore('search-modal')`) quando há `storeKey` | Onde a escolha de campos fica (mesmo contrato do CrudScreen; use `createServerStore` do pacote Sankhya para gravar por usuário). Sem `storeKey`, a escolha vale até fechar. |
 | `onDisplayFieldsChange` | `(fields: string[]) => void` | — | Escolha salva na engrenagem ou por `setDisplayFields`. |
+| `onError` | `(message: string) => void` | — | Falha ao gravar a escolha de campos no store; o seletor continua aberto. A lupa dos componentes (CrudScreen, LinkedTabs, DynamicPanel) liga isto ao erro da tela. |
 | `searchMode` | `'typing' \| 'button'` | `'button'` nos cartões, `'typing'` na tabela | `'button'`: busca só no Enter ou no botão "Pesquisar". |
 | `searchDebounceMs` | `number` | `0` | Espera entre teclas no modo `'typing'` com `onSearch`. |
 | `searchOnOpen` | `boolean` | `false` | Faz a primeira busca sozinho (com `onSearch`), depois de carregar campos e escolha salva. |
@@ -5705,7 +5706,7 @@ Propriedades públicas: `options`, `allItems` (lista do `open()`), `overlay`, `i
 - Com `onSearch`, o filtro interno é desligado: a lista só muda se `onSearch` devolver a lista/Promise ou se você chamar `renderData()`. Respostas fora de ordem são descartadas quando `onSearch` **devolve** a Promise; o padrão antigo `async (t) => modal.renderData(await api(t))` não devolve lista e, portanto, **não** é protegido — confira `isCurrent()` antes do `renderData()`. Debounce só com `searchDebounceMs` (modo `'typing'`).
 - Cartões: o modal **não** busca os `values` sozinho — o host devolve, em cada item, os campos de `fields` (recebidos em `onSearch`). Trocar os campos na engrenagem refaz a última busca para isso.
 - `loadFields` roda a cada `open()`; guarde o resultado no host se a chamada for cara.
-- A escolha salva vale por `storeKey`: use uma chave por tabela vinculada (ex.: `'pesquisa:TSIEMP'`) para a pesquisa ficar igual em todas as telas.
+- A escolha salva vale por `storeKey`: use uma chave por tabela vinculada (ex.: `'pesquisa.TSIEMP'`; só `[A-Za-z0-9_.-]` se o store gravar na `MTL_TELACONFIG`) para a pesquisa ficar igual em todas as telas.
 - O seletor de campos é outro modal por cima; fechar a pesquisa fecha o seletor junto.
 - O índice clicado é resolvido na lista **visível** (a última passada a `renderData`), não em `items`.
 - `code`/`description` passam por `String()`: `description` ausente aparece como `"undefined"`.

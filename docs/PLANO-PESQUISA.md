@@ -122,6 +122,6 @@ Opções novas em `open()`:
 
 ## Decisões em aberto
 
-1. **Escopo da escolha dos 8 campos:** por tabela alvo (a pesquisa de Empresa fica igual em todas as telas) ou por tela + campo. Recomendado: **por tabela alvo**, chave `pesquisa:<TABELA>`.
+1. **Escopo da escolha dos 8 campos:** por tabela alvo (a pesquisa de Empresa fica igual em todas as telas) ou por tela + campo. Recomendado: **por tabela alvo**, chave `pesquisa.<TABELA>`.
 2. **Padrão global:** supervisor pode gravar a escolha como padrão (escopo G), como nas demais preferências? Recomendado: sim, reaproveitando o `createServerStore`.
 3. **Primeiro uso sem escolha salva:** mostrar os 8 primeiros campos do dicionário ou só código/descrição? Recomendado: os campos marcados como "apresentação" no dicionário, senão os 8 primeiros.

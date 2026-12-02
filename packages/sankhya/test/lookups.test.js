@@ -49,7 +49,7 @@ describe('createLookupSource', () => {
         expect(call.request).toHaveBeenCalledWith('pesquisar',
             {tabela: 'TGFCAB', campo: 'CODEMP', termo: 'em', campos: ['UF'], limite: 10});
         expect(itens).toEqual([{code: 1, description: 'A', values: {UF: 'MG'}}]);
-        expect(src.searchStoreKey).toBe('pesquisa:TSIEMP');
+        expect(src.searchStoreKey).toBe('TSIEMP');
 
         await src.search(null);
         expect(call.request).toHaveBeenLastCalledWith('pesquisar', {tabela: 'TGFCAB', campo: 'CODEMP', termo: ''});
@@ -62,7 +62,7 @@ describe('createLookupSource', () => {
         await src.loadSearchFields();
         expect(call.request).toHaveBeenCalledTimes(1);
         expect(call.request).toHaveBeenCalledWith('camposPesquisa', {tabela: 'TGFCAB', campo: 'CODEMP'});
-        expect(src.searchStoreKey).toBe('pesquisa:TGFCAB.CODEMP');
+        expect(src.searchStoreKey).toBe('TGFCAB.CODEMP');
     });
 
     test('falha em camposPesquisa não fica em cache', async () => {

@@ -127,7 +127,7 @@ O formato `abas`/`campos` (`nomeCampo`, `ABA_<número>`) é o mesmo das antigas 
 | --- | --- |
 | `toSearchItems(corpoOuLista)` / `fromSearchItem(s)` | `{itens}` / `{cod, desc, id_oculto}` / `{codigo, descricao}` ↔ `{code, description, hiddenId}`. `valores` (campos extras do registro) vira `values` (pesquisa em cartões). |
 | `toSearchFields(corpoOuLista)` | Resposta de `camposPesquisa` (`{tabelaAlvo, campos: [{nome, descricao, tipo, opcoes?, apresentacao?}]}`) → `SearchModalField[]` (`{field, label, type, options?, visible?}`). Campo com opções vira `list`; `apresentacao` vira `visible` (só os de apresentação entram no padrão inicial). |
-| `createLookupSource({call, table, field, targetTable?, cards?, title?, methods?})` | Definição pronta para `lookups[field]`: `search` (lupa e autocomplete; manda `campos`/`limite`), `loadSearchFields` (cartões; uma chamada, em cache) e `searchStoreKey` (`'pesquisa:<targetTable>'` ou `'pesquisa:<table>.<field>'`). Ver "Pesquisa com campos da tabela vinculada". |
+| `createLookupSource({call, table, field, targetTable?, cards?, title?, methods?})` | Definição pronta para `lookups[field]`: `search` (lupa e autocomplete; manda `campos`/`limite`), `loadSearchFields` (cartões; uma chamada, em cache) e `searchStoreKey` (`'<targetTable>'` ou `'<table>.<field>'`: chave curta e sem `:`, como a `MTL_TELACONFIG` exige). Ver "Pesquisa com campos da tabela vinculada". |
 | `toSearchModalOptions(o)` | `{itens, onSelect(cod, desc, idOculto, ctx), onSearch}` → `SearchModal.open`. |
 | `toListOptions` / `fromListOptions` / `mapToListOptions` | `{valor, descricao}` ↔ `{value, label}`; `{valor: descricao}` → opções. |
 | `toMenuItems(botoes)` | `[{id, descricao}]` → `menuItems` (preserva o original). |
