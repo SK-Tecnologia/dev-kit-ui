@@ -27,7 +27,8 @@ export function mapIonIcon(nome: string | null | undefined): any;
 export function toIonIcon(nome: string | null | undefined): any;
 /**
  * Codigo gravado do nivel (atual ou legado) -> nome do icone no registro da
- * lib, pronto para `TreeNode.icon`. Vazio ou desconhecido cai em 'factory'.
+ * lib (`level-*`), pronto para `TreeNode.icon`. Vazio ou desconhecido cai em
+ * 'level-factory'.
  *
  *   nodes.map((n) => ({...n, icon: mapLevelIcon(n.ICONE)}));
  *
@@ -101,28 +102,30 @@ export const ICON_GLYPHS: Readonly<{
 /**
  * Catalogo de icones de nivel da arvore (valor gravado em `MMS_TRDNIV.ICONE`,
  * ate 15 caracteres - limite de `TDDOPC.VALOR`). Substitui o antigo
- * `NivelIcones.js` do addon: o glifo agora e do registro da lib.
+ * `NivelIcones.js` do addon: o mesmo SVG solido (Font Awesome solid, viewBox
+ * proprio), agora no registro da lib como `level-<code>` (classe
+ * `dk-icon--solid`).
  *
  * `code` e o que se grava no banco; `icon` e o nome no registro da lib.
  */
 export const LEVEL_ICONS: readonly (Readonly<{
     code: "factory";
     label: "Fábrica / indústria";
-    icon: "factory";
+    icon: "level-factory";
 }> | Readonly<{
     code: "list";
     label: "Área / lista";
-    icon: "align-left";
+    icon: "level-list";
 }> | Readonly<{
     code: "cube";
     label: "Cubo / centro";
-    icon: "box";
+    icon: "level-cube";
 }> | Readonly<{
     code: "construct";
     label: "Chave / sistema";
-    icon: "wrench";
+    icon: "level-construct";
 }> | Readonly<{
     code: "settings";
     label: "Engrenagem / equipamento";
-    icon: "settings";
+    icon: "level-settings";
 }>)[];

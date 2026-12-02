@@ -44,7 +44,7 @@ function J(e) {
 function Me(e) {
   return (e || []).map(J);
 }
-function xe(e) {
+function De(e) {
   const t = { ...e };
   return delete t.itens, delete t.onSelect, delete t.onSearch, t.items = y(e.items || e.itens || []), e.onSelect && (t.onSelect = (r) => {
     e.onSelect(r.code, r.description, r.hiddenId, r.context);
@@ -56,10 +56,10 @@ function xe(e) {
 function w(e) {
   return (e || []).map((t) => ({ value: f(t, "value", "valor"), label: f(t, "label", "descricao") }));
 }
-function De(e) {
+function Le(e) {
   return (e || []).map((t) => ({ valor: t.value, descricao: t.label }));
 }
-function Le(e) {
+function Re(e) {
   return Object.keys(e || {}).map((t) => ({ value: t, label: e[t] }));
 }
 function Z(e) {
@@ -79,7 +79,7 @@ const $ = Object.freeze({
   configurarAbas: "config",
   alternarMenuBotoes: "toggleMenu"
 });
-function Re(e) {
+function xe(e) {
   const t = {};
   return Object.keys(e || {}).forEach((r) => {
     typeof e[r] == "function" && (t[$[r] || r] = e[r]);
@@ -165,7 +165,7 @@ const Q = Object.freeze([
   "checkmark-done-outline",
   "speedometer-outline",
   "pricetag-outline"
-].map((e) => S[e])), x = Object.freeze({
+].map((e) => S[e])), D = Object.freeze({
   box: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
   "shopping-cart": '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
   hammer: '<path d="m15 12-8.37 8.37a2.12 2.12 0 0 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/>',
@@ -191,8 +191,8 @@ function ze(e) {
   if (!t || typeof t.registerIcon != "function" || typeof t.iconSvg != "function")
     return [];
   const r = [];
-  return Object.keys(x).forEach((o) => {
-    t.iconSvg(o) || (t.registerIcon(o, x[o]), r.push(o));
+  return Object.keys(D).forEach((o) => {
+    t.iconSvg(o) || (t.registerIcon(o, D[o]), r.push(o));
   }), r;
 }
 function v(e) {
@@ -205,11 +205,11 @@ function z(e) {
   return e && (E[e] || e);
 }
 const ee = Object.freeze([
-  Object.freeze({ code: "factory", label: "Fábrica / indústria", icon: "factory" }),
-  Object.freeze({ code: "list", label: "Área / lista", icon: "align-left" }),
-  Object.freeze({ code: "cube", label: "Cubo / centro", icon: "box" }),
-  Object.freeze({ code: "construct", label: "Chave / sistema", icon: "wrench" }),
-  Object.freeze({ code: "settings", label: "Engrenagem / equipamento", icon: "settings" })
+  Object.freeze({ code: "factory", label: "Fábrica / indústria", icon: "level-factory" }),
+  Object.freeze({ code: "list", label: "Área / lista", icon: "level-list" }),
+  Object.freeze({ code: "cube", label: "Cubo / centro", icon: "level-cube" }),
+  Object.freeze({ code: "construct", label: "Chave / sistema", icon: "level-construct" }),
+  Object.freeze({ code: "settings", label: "Engrenagem / equipamento", icon: "level-settings" })
 ]), te = Object.freeze({
   business: "factory",
   storefront: "factory",
@@ -243,22 +243,22 @@ ee.forEach((e) => {
 });
 function Ne(e) {
   const t = e == null ? "" : String(e).trim(), r = I[t] || I[te[t]];
-  return r ? r.icon : "factory";
+  return r ? r.icon : "level-factory";
 }
-const D = {
+const L = {
   DATA: "date",
   DATA_HORA: "datetime",
   HORA: "time",
   date: "date",
   datetime: "datetime",
   time: "time"
-}, L = { date: "DATA", datetime: "DATA_HORA", time: "HORA" };
+}, R = { date: "DATA", datetime: "DATA_HORA", time: "HORA" };
 function oe(e) {
-  const t = D[e] || D[String(e || "").toUpperCase()];
+  const t = L[e] || L[String(e || "").toUpperCase()];
   return t || (k("tipo de data desconhecido:", e), "date");
 }
 function Ve(e) {
-  return L[e] || L[oe(e)];
+  return R[e] || R[oe(e)];
 }
 const re = Object.freeze({
   PESQUISA: "lookup",
@@ -377,12 +377,12 @@ function He(e, t) {
     o === "colunas" || o === "columns" ? r.columns = le(e[o], t) : o === "chaveLinha" ? r.getRowKey = typeof e[o] == "string" ? ie(e[o]) : e[o] : r[ae[o] || o] = e[o];
   }), r;
 }
-function R(e) {
+function x(e) {
   return (e || []).map((t) => ({ field: t.codCampo, label: t.label, order: t.ordem, visible: t.visivel !== !1 }));
 }
 function Ke(e) {
-  const t = { columns: R(e && e.colunas), showOnlySelected: !!(e && e.mostrarSomenteSelecionadas) };
-  return e && e.colunasPadrao && (t.defaultColumns = R(e.colunasPadrao)), t;
+  const t = { columns: x(e && e.colunas), showOnlySelected: !!(e && e.mostrarSomenteSelecionadas) };
+  return e && e.colunasPadrao && (t.defaultColumns = x(e.colunasPadrao)), t;
 }
 function Xe(e) {
   return {
@@ -812,11 +812,11 @@ function nt(e, t, r) {
     }
   };
 }
-const it = "0.3.0";
+const it = "0.3.1";
 export {
   re as FIELD_TYPES,
   K as GRID_WIDTHS_PREFIX,
-  x as ICON_GLYPHS,
+  D as ICON_GLYPHS,
   S as ION_TO_DK,
   ee as LEVEL_ICONS,
   Q as TAB_ICONS,
@@ -833,7 +833,7 @@ export {
   me as fromFilterValues,
   Ge as fromGridColumns,
   be as fromLayoutTabs,
-  De as fromListOptions,
+  Le as fromListOptions,
   J as fromSearchItem,
   Me as fromSearchItems,
   Be as fromTelaLayout,
@@ -844,7 +844,7 @@ export {
   ce as mapFilterType,
   v as mapIonIcon,
   Ne as mapLevelIcon,
-  Le as mapToListOptions,
+  Re as mapToListOptions,
   Pe as migrateGridWidths,
   rt as migrateLegacyStorage,
   X as migrateStorageKey,
@@ -859,7 +859,7 @@ export {
   Ue as toFilterPanelOptions,
   ue as toFilterSections,
   pe as toFilterValues,
-  Re as toFormToolbarActions,
+  xe as toFormToolbarActions,
   ke as toFormToolbarState,
   le as toGridColumns,
   He as toGridOptions,
@@ -873,7 +873,7 @@ export {
   qe as toPaginationOptions,
   Fe as toSearchFields,
   y as toSearchItems,
-  xe as toSearchModalOptions,
+  De as toSearchModalOptions,
   O as toServiceError,
   ve as toSourceField,
   ge as toSourceItem,

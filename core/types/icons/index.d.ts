@@ -2,10 +2,17 @@
  * Registra (ou substitui) um iconSvg - deixa o consumidor acrescentar o glifo
  * dele sem fork da biblioteca.
  *
+ * Com `opts.viewBox` o glifo e SOLIDO (preenchido, sem traco, classe
+ * `dk-icon--solid`) e desenhado no viewBox dado - para SVG que nao e do traco
+ * Lucide 24x24 (ex.: Font Awesome `0 0 512 512`).
+ *
  * @param {string} nome
  * @param {string} conteudoSvg conteudo interno do <svg> (paths, circles, ...)
+ * @param {{viewBox?: string}=} opts
  */
-export function registerIcon(nome: string, conteudoSvg: string): void;
+export function registerIcon(nome: string, conteudoSvg: string, opts?: {
+    viewBox?: string;
+} | undefined): void;
 /**
  * Devolve o SVG do iconSvg como string, pronto pra concatenar em innerHTML.
  * Icone desconhecido devolve '' (nunca quebra o render de quem chamou).
