@@ -126,16 +126,18 @@ export function toIonIcon(nome) {
 /**
  * Catalogo de icones de nivel da arvore (valor gravado em `MMS_TRDNIV.ICONE`,
  * ate 15 caracteres - limite de `TDDOPC.VALOR`). Substitui o antigo
- * `NivelIcones.js` do addon: o glifo agora e do registro da lib.
+ * `NivelIcones.js` do addon: o mesmo SVG solido (Font Awesome solid, viewBox
+ * proprio), agora no registro da lib como `level-<code>` (classe
+ * `dk-icon--solid`).
  *
  * `code` e o que se grava no banco; `icon` e o nome no registro da lib.
  */
 export const LEVEL_ICONS = Object.freeze([
-    Object.freeze({code: 'factory', label: 'Fábrica / indústria', icon: 'factory'}),
-    Object.freeze({code: 'list', label: 'Área / lista', icon: 'align-left'}),
-    Object.freeze({code: 'cube', label: 'Cubo / centro', icon: 'box'}),
-    Object.freeze({code: 'construct', label: 'Chave / sistema', icon: 'wrench'}),
-    Object.freeze({code: 'settings', label: 'Engrenagem / equipamento', icon: 'settings'})
+    Object.freeze({code: 'factory', label: 'Fábrica / indústria', icon: 'level-factory'}),
+    Object.freeze({code: 'list', label: 'Área / lista', icon: 'level-list'}),
+    Object.freeze({code: 'cube', label: 'Cubo / centro', icon: 'level-cube'}),
+    Object.freeze({code: 'construct', label: 'Chave / sistema', icon: 'level-construct'}),
+    Object.freeze({code: 'settings', label: 'Engrenagem / equipamento', icon: 'level-settings'})
 ]);
 
 /** Codigos de seeds antigos (Ionicons / Font Awesome) -> codigo do catalogo. */
@@ -159,7 +161,8 @@ LEVEL_ICONS.forEach((item) => {
 
 /**
  * Codigo gravado do nivel (atual ou legado) -> nome do icone no registro da
- * lib, pronto para `TreeNode.icon`. Vazio ou desconhecido cai em 'factory'.
+ * lib (`level-*`), pronto para `TreeNode.icon`. Vazio ou desconhecido cai em
+ * 'level-factory'.
  *
  *   nodes.map((n) => ({...n, icon: mapLevelIcon(n.ICONE)}));
  *
@@ -169,5 +172,5 @@ LEVEL_ICONS.forEach((item) => {
 export function mapLevelIcon(code) {
     const bruto = code == null ? '' : String(code).trim();
     const item = LEVEL_POR_CODIGO[bruto] || LEVEL_POR_CODIGO[LEVEL_LEGACY[bruto]];
-    return item ? item.icon : 'factory';
+    return item ? item.icon : 'level-factory';
 }

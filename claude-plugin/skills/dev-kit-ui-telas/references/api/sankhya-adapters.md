@@ -145,7 +145,7 @@ O formato `abas`/`campos` (`nomeCampo`, `ABA_<número>`) é o mesmo das antigas 
 | `mapIonIcon(nome)` / `toIonIcon(nome)` | Ionicons (`'cube-outline'`) ↔ nome da lib (`'box'`). Desconhecido passa igual (com `window.DevKitUI` carregado, avisa quando a lib não desenha). |
 | `ION_TO_DK` | O mapa completo. |
 | `TAB_ICONS` | Galeria de ícones de aba (20) já no nome da lib — `linkedTabs.editor.tabIcons`. |
-| `LEVEL_ICONS` / `mapLevelIcon(code)` | Catálogo de ícones de nível da árvore (`{code, label, icon}`: `factory`, `list`, `cube`, `construct`, `settings`) e a tradução do código gravado (`MMS_TRDNIV.ICONE`, inclusive os legados Ionicons/Font Awesome) para o nome da lib, pronto para `TreeNode.icon`. Desconhecido ou vazio → `'factory'`. Substitui o `NivelIcones.js` do addon. |
+| `LEVEL_ICONS` / `mapLevelIcon(code)` | Catálogo de ícones de nível da árvore (`{code, label, icon}`: `factory`, `list`, `cube`, `construct`, `settings`) e a tradução do código gravado (`MMS_TRDNIV.ICONE`, inclusive os legados Ionicons/Font Awesome) para o nome da lib (`level-<code>`, o SVG sólido original), pronto para `TreeNode.icon`. Desconhecido ou vazio → `'level-factory'`. Substitui o `NivelIcones.js` do addon. |
 | `ICON_GLYPHS` / `registerIcons(registry?)` | Glifos que faltam na lib; registra sem sobrescrever (`registerIcons(icons)` do core ou, sem argumento, `window.DevKitUI.icons`). Devolve os nomes registrados. |
 
 ### localStorage

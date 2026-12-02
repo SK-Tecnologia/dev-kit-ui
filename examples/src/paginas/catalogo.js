@@ -50,7 +50,7 @@ const ONDAS = [
         feita: true,
         itens: ['Adaptadores Sankhya', 'Ícones'],
         porque: 'O catálogo de ícones de nível (<code>NivelIcones</code>, chave <code>MMS_TRDNIV.ICONE</code>) virou glifos do registro '
-            + '(<code>factory</code>, <code>box</code>, <code>align-left</code>) + <code>LEVEL_ICONS</code>/<code>mapLevelIcon</code>; e os <strong>adaptadores</strong> que traduzem '
+            + 'sólidos (<code>level-*</code>, o SVG original) + <code>LEVEL_ICONS</code>/<code>mapLevelIcon</code>; e os <strong>adaptadores</strong> que traduzem '
             + 'o formato do ERP (<code>codMap</code>/<code>codMapPai</code>, tipos <code>PESQUISA</code>/<code>INTEIRO</code>, '
             + 'item <code>{cod, desc}</code>, <code>SEQUENCIA</code> como chave) para as opções do core.'
     }

@@ -5,24 +5,24 @@ import {
 } from '../ui.js';
 
 /**
- * Ícones de nível: nomes do registro da lib (`factory`, `align-left`, `box`,
- * `wrench`, `settings`). No Sankhya, o código gravado em `MMS_TRDNIV.ICONE`
+ * Ícones de nível: os SVGs sólidos do registro (`level-factory`, `level-list`,
+ * `level-cube`, `level-construct`, `level-settings`). No Sankhya, o código gravado em `MMS_TRDNIV.ICONE`
  * vira esse nome com `mapLevelIcon` do @sk-tecnologia/dev-kit-ui-sankhya.
  */
 /** Status do domínio → modificador visual do core (danger | warning | muted). */
 const STATUS_CLASS = {INATIVO: 'danger', REFORMA: 'warning', DESATIVADO: 'muted'};
 
 const NOS = () => [
-    {id: 1, parentId: null, order: 1, code: 'A', label: 'Fábrica Norte', icon: 'factory'},
-    {id: 2, parentId: 1, order: 1, code: 'A1', label: 'Linha de montagem', icon: 'align-left'},
+    {id: 1, parentId: null, order: 1, code: 'A', label: 'Fábrica Norte', icon: 'level-factory'},
+    {id: 2, parentId: 1, order: 1, code: 'A1', label: 'Linha de montagem', icon: 'level-list'},
     {id: 3, parentId: 2, order: 1, code: 'A1.1', label: 'Prensa hidráulica',
-        leaf: true, icon: 'settings', badge: {text: 'A', variant: 'danger', tooltip: 'Criticidade A'}},
+        leaf: true, icon: 'level-settings', badge: {text: 'A', variant: 'danger', tooltip: 'Criticidade A'}},
     {id: 4, parentId: 2, order: 2, code: 'A1.2', label: 'Esteira de saída',
-        leaf: true, icon: 'settings', status: 'REFORMA', badge: {text: 'B', variant: 'warning', tooltip: 'Criticidade B'}},
-    {id: 5, parentId: 1, order: 2, code: 'A2', label: 'Linha de envase', icon: 'align-left'},
+        leaf: true, icon: 'level-settings', status: 'REFORMA', badge: {text: 'B', variant: 'warning', tooltip: 'Criticidade B'}},
+    {id: 5, parentId: 1, order: 2, code: 'A2', label: 'Linha de envase', icon: 'level-list'},
     {id: 6, parentId: 5, order: 1, code: 'A2.1', label: 'Envasadora',
-        leaf: true, icon: 'settings', status: 'INATIVO', badge: {text: 'C', tooltip: 'Criticidade C'}},
-    {id: 7, parentId: null, order: 2, code: 'B', label: 'Fábrica Sul', icon: 'factory'}
+        leaf: true, icon: 'level-settings', status: 'INATIVO', badge: {text: 'C', tooltip: 'Criticidade C'}},
+    {id: 7, parentId: null, order: 2, code: 'B', label: 'Fábrica Sul', icon: 'level-factory'}
 ];
 
 export default {
@@ -145,7 +145,7 @@ import {Tree, TreeDragDrop, TreeStructure} from '@sk-tecnologia/dev-kit-ui';
 
 const structure = new TreeStructure();
 
-// node.icon = nome do registro de ícones ('factory', 'align-left', 'settings'...).
+// node.icon = nome do registro de ícones ('level-factory', 'level-list', 'level-settings'...).
 // No Sankhya: icon: mapLevelIcon(row.ICONE)  (@sk-tecnologia/dev-kit-ui-sankhya)
 const arvore = new Tree({
     statusClass: {INATIVO: 'danger', REFORMA: 'warning'},
@@ -193,8 +193,8 @@ arvore.render(roots, {
                     + 'exato — e <strong>só um</strong>, então duas árvores na mesma tela era impossível.'),
                 nota('O catálogo de ícones de nível também era consultado direto em '
                     + '<code>window.MmsArvoreAtivos.NivelIcones</code>. Os glifos entraram no '
-                    + '<a href="#/icones">registro de ícones</a> (<code>factory</code>, <code>align-left</code>, <code>box</code>, '
-                    + '<code>wrench</code>, <code>settings</code>) e o nó usa <code>node.icon</code>. O código gravado no ERP '
+                    + '<a href="#/icones">registro de ícones</a> (SVG sólido original: <code>level-factory</code>, <code>level-list</code>, '
+                    + '<code>level-cube</code>, <code>level-construct</code>, <code>level-settings</code>) e o nó usa <code>node.icon</code>. O código gravado no ERP '
                     + '(<code>MMS_TRDNIV.ICONE</code>, inclusive os legados) vira nome da lib com <code>mapLevelIcon</code> do '
                     + '<a href="#/sankhya-adapters">@sk-tecnologia/dev-kit-ui-sankhya</a>.')
             ),
@@ -260,7 +260,7 @@ arvore.render(roots, {
     label: 'Prensa',            // rótulo principal
     leaf: true,                 // folha (item); ausente/false = agrupador
     status: 'REFORMA',          // chave de options.statusClass
-    icon: 'settings',            // nome de ícone, ou chave para options.getIcon
+    icon: 'level-settings',            // nome de ícone, ou chave para options.getIcon
     badge: {text: 'A', variant: 'danger', tooltip: 'Criticidade A'}
 }
 `),

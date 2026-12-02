@@ -191,6 +191,17 @@ input.checkbox-custom[type="checkbox"]:disabled {
     stroke-linejoin: round;
 }
 
+/**
+ * Icone SOLIDO (SVG preenchido, viewBox proprio - ex.: os icones de nivel
+ * `level-*`, Font Awesome solid). iconSvg poe a classe sozinho para glifo
+ * registrado com viewBox; use direto em SVG proprio do host:
+ *   <svg class="dk-icon dk-icon--solid" viewBox="0 0 512 512"><path d="..."/></svg>
+ */
+.dk-icon.dk-icon--solid {
+    fill: currentColor;
+    stroke: none;
+}
+
 .dk-hidden {
     display: none !important;
 }

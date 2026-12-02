@@ -45,7 +45,7 @@ O componente é genérico; o que o prende é o handler inline (`onclick=`, `ondr
 | **PlanningTimelineDragDrop** | 99 | callbacks | Arrastar barra para outra célula/linha preservando a duração | core | ✅ portado |
 | **ResourceSchedule** | 152 + 244 | `window.ResourceScheduleCtrl` | Grid "linhas × colunas" com N cartões empilháveis por célula (vs. uma barra por intervalo no PlanningTimeline); não conhece domínio | core | ✅ portado como `ResourceSchedule` |
 | **ResourceScheduleDragDrop** | 70 | callbacks | "Cartão X foi solto na linha Y, coluna Z" | core | ✅ portado como `ResourceScheduleDragDrop` |
-| **Tree/NivelIcones** | 142 | — | Catálogo de SVGs de ícone de nível (indústria, lista, cubo, chave inglesa, engrenagem); a chave vem de `MMS_TRDNIV.ICONE` | sankhya | ✅ portado: glifos `factory`, `box` e `align-left` no registro de ícones do core; catálogo e legado em `LEVEL_ICONS`/`mapLevelIcon` do `@sk-tecnologia/dev-kit-ui-sankhya` |
+| **Tree/NivelIcones** | 142 | — | Catálogo de SVGs de ícone de nível (indústria, lista, cubo, chave inglesa, engrenagem); a chave vem de `MMS_TRDNIV.ICONE` | sankhya | ✅ portado: o mesmo SVG sólido no registro do core (`level-factory`, `level-list`, `level-cube`, `level-construct`, `level-settings`, classe `dk-icon--solid`); catálogo e legado em `LEVEL_ICONS`/`mapLevelIcon` do `@sk-tecnologia/dev-kit-ui-sankhya` |
 
 ## 3. Eram "produto Sankhya" — viraram genéricos no core
 

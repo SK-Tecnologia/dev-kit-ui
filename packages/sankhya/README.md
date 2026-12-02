@@ -28,7 +28,7 @@ Referência completa: [`docs/api/sankhya-adapters.md`](../../docs/api/sankhya-ad
 | item de pesquisa `{cod, desc, id_oculto}` | `{code, description, hiddenId}` |
 | opção `{valor, descricao}` | `{value, label}` |
 | ícone Ionicons (`cube-outline`) | ícone da lib (`box`) |
-| ícone de nível `MMS_TRDNIV.ICONE` (`factory`, `fa-gear`…) | ícone da lib (`mapLevelIcon`) |
+| ícone de nível `MMS_TRDNIV.ICONE` (`factory`, `fa-gear`…) | ícone sólido da lib `level-*` (`mapLevelIcon`) |
 
 ## Instalação
 

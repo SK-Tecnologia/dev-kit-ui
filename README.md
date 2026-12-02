@@ -41,8 +41,8 @@ O pacote leva junto a referência (`docs/`), o `llms.txt`/`llms-full.txt` e os t
 A cada release, o workflow grava o `dist/` na tag `cdn-X.Y.Z` deste repositório, que o jsDelivr serve sem configuração:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.3.0/core/dev-kit-ui.global.css">
-<script src="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.3.0/core/dev-kit-ui.global.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.3.1/core/dev-kit-ui.global.css">
+<script src="https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-0.3.1/core/dev-kit-ui.global.js"></script>
 <script>
     Toast.success('Pronto', 'dev-kit-ui ' + DevKitUI.VERSION + ' carregada.');
 </script>
@@ -54,7 +54,7 @@ A cada release, o workflow grava o `dist/` na tag `cdn-X.Y.Z` deste repositório
 | `core/dev-kit-ui.js` + `core/dev-kit-ui.css` | `<script type="module">` / import direto do navegador |
 | `sankhya/dev-kit-ui-sankhya.global.js` | adaptadores do Sankhya: publica `window.DevKitUISankhya` (carregar depois do core) |
 
-Fixe sempre a versão (`@cdn-0.3.0`) em produção. Os mesmos arquivos também vão anexados à [GitHub Release](https://github.com/SK-Tecnologia/dev-kit-ui/releases) de cada versão, para quem prefere copiar para dentro do projeto (é o caso do addon, abaixo).
+Fixe sempre a versão (`@cdn-0.3.1`) em produção. Os mesmos arquivos também vão anexados à [GitHub Release](https://github.com/SK-Tecnologia/dev-kit-ui/releases) de cada versão, para quem prefere copiar para dentro do projeto (é o caso do addon, abaixo).
 
 ### Publicar uma versão nova
 
@@ -76,9 +76,9 @@ git commit -am "Release 0.3.0" && git tag v0.3.0 && git push origin main v0.3.0
 | `@sk-tecnologia/dev-kit-ui-react` | Wrappers React de **todos** os componentes do core — componentes (`<DataGrid/>`, `<DynamicPanel/>`…) e hooks (`useToast`, `useFieldLayoutEditor`…). |
 | `@sk-tecnologia/dev-kit-ui-sankhya` | Adaptadores do formato Sankhya (tipos do dicionário, esquema de tela, abas de vínculo, pesquisa, chamadas serializadas ao `ServiceProxy`) para alimentar `CrudScreen`/`LinkedTabs`/`DynamicPanel`. Ver o [README dele](packages/sankhya/README.md). |
 
-## Estado atual (v0.3.0)
+## Estado atual (v0.3.1)
 
-**25 componentes genéricos no core**, todos com wrapper React e página no site de exemplos. A 0.3.0 trouxe a **pesquisa nova**: autocomplete nos campos de pesquisa (`LookupSuggest`) e a `SearchModal` em cartões com até 8 campos da tabela vinculada, escolhidos numa engrenagem (`createLookupSource` no pacote Sankhya). A 0.2.0 trouxe as **telas prontas** (`CrudScreen` e `LinkedTabs`), o carregamento dinâmico de campos e o pacote `@sk-tecnologia/dev-kit-ui-sankhya`. Antes disso, as ondas 0 a 4 portaram os 18 previstos no levantamento; depois deles vieram **5 componentes novos**, generalizados a partir de código que o levantamento tinha marcado como "produto Sankhya" ou "código morto" (ver [`docs/CATALOGO.md`](docs/CATALOGO.md)):
+**25 componentes genéricos no core**, todos com wrapper React e página no site de exemplos. A 0.3.1 devolve aos **ícones de nível da árvore** o SVG sólido original (`level-*`, classe `dk-icon--solid`, `mapLevelIcon` no pacote Sankhya). A 0.3.0 trouxe a **pesquisa nova**: autocomplete nos campos de pesquisa (`LookupSuggest`) e a `SearchModal` em cartões com até 8 campos da tabela vinculada, escolhidos numa engrenagem (`createLookupSource` no pacote Sankhya). A 0.2.0 trouxe as **telas prontas** (`CrudScreen` e `LinkedTabs`), o carregamento dinâmico de campos e o pacote `@sk-tecnologia/dev-kit-ui-sankhya`. Antes disso, as ondas 0 a 4 portaram os 18 previstos no levantamento; depois deles vieram **5 componentes novos**, generalizados a partir de código que o levantamento tinha marcado como "produto Sankhya" ou "código morto" (ver [`docs/CATALOGO.md`](docs/CATALOGO.md)):
 
 | | |
 | --- | --- |
@@ -180,7 +180,7 @@ A API imperativa do core é reexportada para quem precisar dela direto (`Toast`,
 
 ## Uso em addon Sankhya
 
-Copie os bundles para `vc/src/main/webapp/components/dev-kit-ui/` (no addon de manutenção: `tools/sync-dev-kit-ui.sh --cdn 0.3.0` ou `--local <lib>`) e use, no launcher da tela (sempre dentro de `<ignored>…</ignored>`):
+Copie os bundles para `vc/src/main/webapp/components/dev-kit-ui/` (no addon de manutenção: `tools/sync-dev-kit-ui.sh --cdn 0.3.1` ou `--local <lib>`) e use, no launcher da tela (sempre dentro de `<ignored>…</ignored>`):
 
 ```html
 <!-- launcher/MinhaTela.include -->

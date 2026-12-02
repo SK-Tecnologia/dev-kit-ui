@@ -22,6 +22,8 @@ titulo.innerHTML = iconSvg('alert-triangle', {className: 'meu-alerta', size: '20
 link.innerHTML = '<a title="' + escapeAttr(nome) + '">' + escapeHtml(nome) + '</a>';
 
 registerIcon('meu-glifo', '<path d="M4 4h16v16H4z"/>');
+// SVG sólido com viewBox próprio (ex.: Font Awesome): sai com a classe dk-icon--solid
+registerIcon('meu-solido', '<path d="M0 0h512v512H0z"/>', {viewBox: '0 0 512 512'});
 
 // markup legado / template do consumidor:
 container.innerHTML = '<span data-dk-icon="search"></span> <i data-lucide="x"></i>';
@@ -57,14 +59,14 @@ Sem `size`, o ícone mede `1em` (acompanha o `font-size`) e tem a cor de `curren
 ## Métodos
 | Função | Retorno | Descrição |
 | --- | --- | --- |
-| `iconSvg(name, opts?)` | `string` | `<svg class="dk-icon …" viewBox="0 0 24 24" aria-hidden="true">…</svg>`. Aceita nome canônico ou alias. **Nome desconhecido devolve `''`** (nunca lança). |
+| `iconSvg(name, opts?)` | `string` | `<svg class="dk-icon …" viewBox="0 0 24 24" aria-hidden="true">…</svg>` (glifo sólido: `class="dk-icon dk-icon--solid …"` e o viewBox dele). Aceita nome canônico ou alias. **Nome desconhecido devolve `''`** (nunca lança). |
 | `ICONS` | `Record<string, string>` | Mapa nome → conteúdo interno do `<svg>` (paths, circles…). Mutável. |
-| `registerIcon(name, svgInner)` | `void` | Adiciona ou **substitui** um ícone. `svgInner` é só o miolo (sem a tag `<svg>`), pensado para viewBox 24×24 de traço. |
+| `registerIcon(name, svgInner, opts?)` | `void` | Adiciona ou **substitui** um ícone. `svgInner` é só o miolo (sem a tag `<svg>`). Sem `opts`: viewBox 24×24 de traço. Com `opts.viewBox`: ícone **sólido** (preenchido, classe `dk-icon--solid`) naquele viewBox. |
 | `renderIcons(root?)` | `void` | Em `root` (padrão `document`), troca todo `[data-dk-icon="nome"]`, `[data-lucide="nome"]` e `ion-icon[name="nome"]` pelo SVG, preservando o `class` do elemento. Nome desconhecido fica intacto. |
 | `escapeHtml(text)` | `string` | Escapa `&`, `<`, `>` para **posição de texto** em `innerHTML`. `null`/`undefined` → `''`. Usa o DOM (precisa de `document`). |
 | `escapeAttr(value)` | `string` | Escapa `&`, `<`, `>`, `"`, `'` — use em **todo** `atributo="…"` montado por concatenação. Não depende do DOM. |
 
-### Ícones disponíveis (57)
+### Ícones disponíveis
 | Grupo | Nomes |
 | --- | --- |
 | Status | `check`, `check-circle`, `x`, `alert-circle`, `alert-triangle`, `info`, `help-circle` |
@@ -72,6 +74,8 @@ Sem `size`, o ícone mede `1em` (acompanha o `font-size`) e tem a cor de `curren
 | Ações | `plus`, `trash-2`, `copy`, `save`, `download`, `upload`, `refresh-cw`, `rotate-ccw`, `search`, `filter`, `settings`, `more-vertical`, `printer`, `pipette`, `eye`, `eye-off` |
 | Objetos | `calendar`, `clock`, `clipboard-list`, `file-text`, `file-plus`, `table`, `code`, `image`, `layers`, `grid`, `id-card`, `wrench`, `banknote`, `message-square`, `message-square-more` |
 | Pessoas e marcação | `users`, `locate`, `star`, `star-filled` (preenchido com `currentColor`) |
+| Hierarquia (traço) | `factory`, `box`, `align-left` |
+| Nível da árvore (**sólidos**, SVG original do antigo `NivelIcones`, Font Awesome Free solid, CC BY 4.0) | `level-factory`, `level-list`, `level-cube`, `level-construct`, `level-settings` — no Sankhya, `mapLevelIcon(MMS_TRDNIV.ICONE)` devolve esses nomes |
 
 ### Aliases (nomes Ionicons/legados aceitos)
 | Alias | Vira |
@@ -117,6 +121,7 @@ Não há componente `<Icon/>`: `iconSvg` devolve string. Use `dangerouslySetInne
 
 ## CSS
 - `.dk-icon` (em `styles/base.css`): `width/height: 1em`, `vertical-align: -0.125em`, `fill: none`, `stroke: currentColor`, `stroke-width: 2`, cantos arredondados. Mude cor com `color` e tamanho com `font-size` (ou `width/height`).
+- `.dk-icon--solid`: `fill: currentColor`, `stroke: none`. Vem sozinha nos glifos registrados com `viewBox` (os `level-*`); use direto num SVG sólido do host: `<svg class="dk-icon dk-icon--solid" viewBox="0 0 512 512">…</svg>`.
 - Sem variáveis CSS próprias.
 
 ## Acessibilidade e teclado

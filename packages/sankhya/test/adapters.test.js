@@ -387,11 +387,14 @@ describe('icones', () => {
             expect(A.mapLevelIcon(item.code)).toBe(item.icon);
             expect(iconSvg(item.icon), item.icon).not.toBe('');
         }
-        expect(A.mapLevelIcon('fa-gear')).toBe('settings');
-        expect(A.mapLevelIcon('cube-outline')).toBe('box');
-        expect(A.mapLevelIcon(' map ')).toBe('align-left');
-        expect(A.mapLevelIcon(null)).toBe('factory');
-        expect(A.mapLevelIcon('inexistente')).toBe('factory');
+        expect(A.mapLevelIcon('fa-gear')).toBe('level-settings');
+        expect(A.mapLevelIcon('cube-outline')).toBe('level-cube');
+        expect(A.mapLevelIcon(' map ')).toBe('level-list');
+        expect(A.mapLevelIcon(null)).toBe('level-factory');
+        expect(A.mapLevelIcon('inexistente')).toBe('level-factory');
+        // O SVG original (solido, viewBox do Font Awesome).
+        expect(iconSvg('level-factory')).toContain('viewBox="0 0 576 512"');
+        expect(iconSvg('level-factory')).toContain('dk-icon--solid');
     });
 
     test('Ionicons -> lib -> Ionicons e deterministico', () => {

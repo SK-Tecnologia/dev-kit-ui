@@ -204,3 +204,21 @@ describe('renderIcons()', () => {
         expect(raiz.querySelectorAll('svg').length).toBe(3);
     });
 });
+
+describe('ícones sólidos (viewBox próprio)', () => {
+    test('level-* saem com o viewBox original e a classe dk-icon--solid', () => {
+        const svg = iconSvg('level-settings', {className: 'dk-tree-icon'});
+        expect(svg).toMatch(/^<svg class="dk-icon dk-icon--solid dk-tree-icon" viewBox="0 0 512 512"/);
+        expect(iconSvg('level-list')).toContain('viewBox="0 0 448 512"');
+        for (const n of ['level-factory', 'level-list', 'level-cube', 'level-construct', 'level-settings']) {
+            expect(ICONS[n], n).toBeTruthy();
+        }
+    });
+
+    test('registerIcon com viewBox registra sólido; sem viewBox volta ao traço', () => {
+        registerIcon('meu-solido', '<path d="M0 0h10v10z"/>', {viewBox: '0 0 10 10'});
+        expect(iconSvg('meu-solido')).toContain('class="dk-icon dk-icon--solid" viewBox="0 0 10 10"');
+        registerIcon('meu-solido', '<path d="M0 0h10v10z"/>');
+        expect(iconSvg('meu-solido')).toContain('class="dk-icon" viewBox="0 0 24 24"');
+    });
+});

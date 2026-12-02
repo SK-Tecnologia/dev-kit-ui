@@ -130,7 +130,7 @@
 
 /* Icone do registro da lib (traco): o fill acima e para SVG solido vindo do
    host via getIcon; no traco ele viraria um borrao. */
-.dk-tree-icon.dk-icon {
+.dk-tree-icon.dk-icon:not(.dk-icon--solid) {
     fill: none;
 }
 

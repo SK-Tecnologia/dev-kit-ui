@@ -85,15 +85,38 @@ export const ICONS = {
     'banknote': '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
     // Grade 2x2 (Lucide `layout-grid`), o equivalente visual do `grid-outline` do Ionicons.
     'grid': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
-    // Glifos de nivel de hierarquia (arvore): vieram do catalogo de icones de
-    // nivel do addon (NivelIcones, Font Awesome solid) redesenhados no traco
-    // Lucide para combinar com o resto do registro.
+    // Fabrica, caixa e alinhamento no traco Lucide. Os glifos de nivel da
+    // arvore (SVG solido original) ficam em SOLID_ICONS / 'level-*'.
     'factory': '<path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/>',
     'box': '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
     'align-left': '<path d="M15 12H3"/><path d="M17 18H3"/><path d="M21 6H3"/>'
 };
 
 /** Nomes Ionicons/legados que os componentes do addon ainda passam. */
+/**
+ * Glifos SOLIDOS, com viewBox proprio: preenchidos com currentColor, sem traco
+ * (classe `dk-icon--solid`). Sao os icones de nivel da arvore de ativos, iguais
+ * ao antigo catalogo NivelIcones do addon: Font Awesome Free 6 solid (industry,
+ * align-left, cube, wrench, gear) - licenca CC BY 4.0, https://fontawesome.com/license/free.
+ * O nome e `level-<codigo>`, com o codigo gravado em MMS_TRDNIV.ICONE.
+ *
+ * @type {Record<string, {viewBox: string, svg: string}>}
+ */
+const SOLID_ICONS = {
+    'level-factory': {viewBox: '0 0 576 512', svg: '<path d="M64 32C46.3 32 32 46.3 32 64l0 240 0 48 0 80c0 26.5 21.5 48 48 48l416 0c26.5 0 48-21.5 48-48l0-128 0-151.8c0-18.2-19.4-29.7-35.4-21.1L352 215.4l0-63.2c0-18.2-19.4-29.7-35.4-21.1L160 215.4 160 64c0-17.7-14.3-32-32-32L64 32z"/>'},
+    'level-list': {viewBox: '0 0 448 512', svg: '<path d="M288 64c0 17.7-14.3 32-32 32L32 96C14.3 96 0 81.7 0 64S14.3 32 32 32l224 0c17.7 0 32 14.3 32 32zm0 256c0 17.7-14.3 32-32 32L32 352c-17.7 0-32-14.3-32-32s14.3-32 32-32l224 0c17.7 0 32 14.3 32 32zM0 192c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 224c-17.7 0-32-14.3-32-32zM448 448c0 17.7-14.3 32-32 32L32 480c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/>'},
+    'level-cube': {viewBox: '0 0 512 512', svg: '<path d="M234.5 5.7c13.9-5 29.1-5 43.1 0l192 68.6C495 83.4 512 107.5 512 134.6l0 242.9c0 27-17 51.2-42.5 60.3l-192 68.6c-13.9 5-29.1 5-43.1 0l-192-68.6C17 428.6 0 404.5 0 377.4L0 134.6c0-27 17-51.2 42.5-60.3l192-68.6zM256 66L82.3 128 256 190l173.7-62L256 66zm32 368.6l160-57.1 0-188L288 246.6l0 188z"/>'},
+    'level-construct': {viewBox: '0 0 512 512', svg: '<path d="M352 320c88.4 0 160-71.6 160-160c0-15.3-2.2-30.1-6.2-44.2c-3.1-10.8-16.4-13.2-24.3-5.3l-76.8 76.8c-3 3-7.1 4.7-11.3 4.7L336 192c-8.8 0-16-7.2-16-16l0-57.4c0-4.2 1.7-8.3 4.7-11.3l76.8-76.8c7.9-7.9 5.4-21.2-5.3-24.3C382.1 2.2 367.3 0 352 0C263.6 0 192 71.6 192 160c0 19.1 3.4 37.5 9.5 54.5L19.9 396.1C7.2 408.8 0 426.1 0 444.1C0 481.6 30.4 512 67.9 512c18 0 35.3-7.2 48-19.9L297.5 310.5c17 6.2 35.4 9.5 54.5 9.5zM80 408a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/>'},
+    'level-settings': {viewBox: '0 0 512 512', svg: '<path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/>'}
+};
+
+/** viewBox dos icones solidos (nome -> viewBox); o resto usa 0 0 24 24. */
+const SOLID_VIEWBOX = {};
+Object.keys(SOLID_ICONS).forEach((nome) => {
+    ICONS[nome] = SOLID_ICONS[nome].svg;
+    SOLID_VIEWBOX[nome] = SOLID_ICONS[nome].viewBox;
+});
+
 const ALIAS = {
     'chevron-back': 'chevron-left',
     'chevron-forward': 'chevron-right',
@@ -144,11 +167,21 @@ const ALIAS = {
  * Registra (ou substitui) um iconSvg - deixa o consumidor acrescentar o glifo
  * dele sem fork da biblioteca.
  *
+ * Com `opts.viewBox` o glifo e SOLIDO (preenchido, sem traco, classe
+ * `dk-icon--solid`) e desenhado no viewBox dado - para SVG que nao e do traco
+ * Lucide 24x24 (ex.: Font Awesome `0 0 512 512`).
+ *
  * @param {string} nome
  * @param {string} conteudoSvg conteudo interno do <svg> (paths, circles, ...)
+ * @param {{viewBox?: string}=} opts
  */
-export function registerIcon(nome, conteudoSvg) {
+export function registerIcon(nome, conteudoSvg, opts) {
     ICONS[nome] = conteudoSvg;
+    if (opts && opts.viewBox) {
+        SOLID_VIEWBOX[nome] = String(opts.viewBox);
+    } else {
+        delete SOLID_VIEWBOX[nome];
+    }
 }
 
 /**
@@ -187,7 +220,9 @@ export function iconSvg(nome, opts) {
     const o = opts || {};
     const extra = o.className != null ? o.className : o.classe;
     const bruto = o.size != null ? o.size : o.tamanho;
-    const classe = extra ? 'dk-icon ' + escapeAttr(extra) : 'dk-icon';
+    const solido = SOLID_VIEWBOX[canonico];
+    const base = solido ? 'dk-icon dk-icon--solid' : 'dk-icon';
+    const classe = extra ? base + ' ' + escapeAttr(extra) : base;
 
     let estilo = '';
     if (bruto != null && bruto !== '') {
@@ -196,7 +231,7 @@ export function iconSvg(nome, opts) {
             estilo = ' style="width:' + escapeAttr(medida) + ';height:' + escapeAttr(medida) + '"';
         }
     }
-    return '<svg class="' + classe + '" viewBox="0 0 24 24" aria-hidden="true"' + estilo + '>'
+    return '<svg class="' + classe + '" viewBox="' + escapeAttr(solido || '0 0 24 24') + '" aria-hidden="true"' + estilo + '>'
         + ICONS[canonico]
         + '</svg>';
 }

@@ -93,8 +93,10 @@ Object.keys(ICONS);   // os nomes disponíveis
             ),
 
             secao('Ícones de nível (árvore)',
-                p('Os glifos do antigo catálogo <code>NivelIcones</code> do addon (ícone por nível da árvore de ativos) '
-                    + 'entraram no registro, no mesmo traço dos demais. A tradução do código gravado no ERP fica no pacote Sankhya.'),
+                p('Os SVGs do antigo catálogo <code>NivelIcones</code> do addon (ícone por nível da árvore de ativos) '
+                    + 'entraram no registro <strong>exatamente como eram</strong>: sólidos (Font Awesome Free solid, CC BY 4.0), '
+                    + 'cada um no seu viewBox, com a classe <code>dk-icon--solid</code> (<code>fill: currentColor</code>, sem traço). '
+                    + 'A tradução do código gravado no ERP fica no pacote Sankhya.'),
                 h('div.doc-tabela-wrap',
                     h('table.doc-tabela',
                         h('thead', h('tr',
@@ -104,11 +106,11 @@ Object.keys(ICONS);   // os nomes disponíveis
                             h('th', {texto: 'uso'})
                         )),
                         h('tbody', ...[
-                            ['factory', 'factory', 'Fábrica / indústria'],
-                            ['align-left', 'list', 'Área / lista'],
-                            ['box', 'cube', 'Cubo / centro'],
-                            ['wrench', 'construct', 'Chave / sistema'],
-                            ['settings', 'settings', 'Engrenagem / equipamento']
+                            ['level-factory', 'factory', 'Fábrica / indústria'],
+                            ['level-list', 'list', 'Área / lista'],
+                            ['level-cube', 'cube', 'Cubo / centro'],
+                            ['level-construct', 'construct', 'Chave / sistema'],
+                            ['level-settings', 'settings', 'Engrenagem / equipamento']
                         ].map(([nome, codigo, uso]) => h('tr',
                             h('td', {html: iconSvg(nome, {size: 20})}),
                             h('td.doc-tabela-nome', {texto: nome}),
@@ -120,9 +122,12 @@ Object.keys(ICONS);   // os nomes disponíveis
                 codigo(`
 import {mapLevelIcon} from '@sk-tecnologia/dev-kit-ui-sankhya';
 
-// Código gravado (atual ou legado: 'fa-gear', 'cube-outline'...) -> nome da lib.
+// Código gravado (atual ou legado: 'fa-gear', 'cube-outline'...) -> 'level-*'.
 const nodes = linhas.map((l) => ({...l, icon: mapLevelIcon(l.ICONE)}));
 tree.render(structure.buildTree(nodes));
+
+// A classe para SVG sólido do host (mesmo visual dos level-*):
+// <svg class="dk-icon dk-icon--solid" viewBox="0 0 512 512"><path d="..."/></svg>
 `)
             ),
 
@@ -158,7 +163,7 @@ iconSvg('turbina');   // já disponível em qualquer componente que use o regist
                 tabelaMetodos([
                     {nome: "iconSvg(nome, opts?)", retorno: 'string', desc: 'SVG como string. <code>opts.className</code> acrescenta classes (a <code>.dk-icon</code> vem sempre); <code>opts.size</code> fixa largura e altura inline.'},
                     {nome: 'ICONS', retorno: 'Record&lt;string, string&gt;', desc: 'Mapa nome → conteúdo interno do <code>&lt;svg&gt;</code>.'},
-                    {nome: 'registerIcon(nome, conteudoSvg)', desc: 'Registra ou substitui um glifo.'},
+                    {nome: 'registerIcon(nome, conteudoSvg, opts?)', desc: 'Registra ou substitui um glifo. Com <code>{viewBox}</code> ele é sólido (classe <code>dk-icon--solid</code>).'},
                     {nome: 'renderIcons(raiz?)', desc: 'Troca, dentro da raiz, todo elemento marcado com <code>data-dk-icon="nome"</code> pelo SVG. Também converte markup legado (<code>data-lucide</code>, <code>&lt;ion-icon&gt;</code>).'}
                 ]),
                 nota('<code>renderIcons()</code> existe <strong>para a migração</strong>, não para código novo: ela é o equivalente ao '
