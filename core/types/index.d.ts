@@ -23,7 +23,7 @@ export { TreeStructure } from "./components/tree/tree-structure.js";
 export { TreeResizer } from "./components/tree/tree-resizer.js";
 export { ColorPicker } from "./components/color-picker/color-picker.js";
 /** Versao da biblioteca, util para log/diagnostico no console do addon. */
-export const VERSION: "0.3.1";
+export const VERSION: "0.3.2";
 export { Toast, show as toastShow, dismiss as toastDismiss } from "./components/toast/toast.js";
 export { renderBadge, BADGE_VARIANTS } from "./components/badge/badge.js";
 export { CustomSelect, closeAll as closeAllSelects } from "./components/custom-select/custom-select.js";

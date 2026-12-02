@@ -550,7 +550,10 @@ function wt(a, t) {
     }, a.addEventListener("change", a._dkOnChange)), Ni(a, t);
   }
 }
-T() && (document.addEventListener("click", N), window.addEventListener("resize", N), document.addEventListener("scroll", N, !0));
+T() && (document.addEventListener("click", N), window.addEventListener("resize", N), document.addEventListener("scroll", (a) => {
+  const t = a.target;
+  t && t.nodeType === 1 && t.closest(".dk-custom-select-dropdown") || N();
+}, !0));
 Lt.closeAll = N;
 const It = 280, nt = 4, Rt = /* @__PURE__ */ new Set();
 function _e(a) {
@@ -8188,7 +8191,7 @@ class Fo {
     n + s > i - z && t.top - zt - s >= z && (n = t.top - zt - s), n = Math.max(z, n), this._el.style.width = jt + "px", this._el.style.left = o + "px", this._el.style.top = n + "px";
   }
 }
-const Io = "0.3.1";
+const Io = "0.3.2";
 export {
   Pi as BADGE_VARIANTS,
   Fo as ColorPicker,
