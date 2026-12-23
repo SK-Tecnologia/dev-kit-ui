@@ -37,7 +37,7 @@ import {DataGrid, useToast} from '@sk-tecnologia/dev-kit-ui-react';
 <script>new window.DataGrid({columns, rows}).mount(document.getElementById('grade'));</script>
 ```
 
-O GitHub Packages exige token **até para instalar**: o projeto consumidor precisa de um `.npmrc` (modelo em `.npmrc.example`) e de `GITHUB_TOKEN` com `read:packages`.
+Os pacotes são públicos no npmjs: o projeto consumidor instala sem token e sem `.npmrc`.
 
 ## Tela de cadastro: comece pelo CrudScreen
 

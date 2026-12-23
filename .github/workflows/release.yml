@@ -5,7 +5,7 @@ name: Release
 #
 # Faz tres coisas:
 #   1. publica @sk-tecnologia/dev-kit-ui, @sk-tecnologia/dev-kit-ui-react e
-#      @sk-tecnologia/dev-kit-ui-sankhya no GitHub Packages (npm.pkg.github.com);
+#      @sk-tecnologia/dev-kit-ui-sankhya no npmjs (com provenance) e no GitHub Packages;
 #   2. grava o dist/ dos tres pacotes num commit da branch `cdn` e cria a tag
 #      `cdn-X.Y.Z`, que o jsDelivr serve como CDN:
 #      https://cdn.jsdelivr.net/gh/SK-Tecnologia/dev-kit-ui@cdn-X.Y.Z/core/dev-kit-ui.global.js
@@ -18,6 +18,10 @@ on:
 permissions:
   contents: write
   packages: write
+  id-token: write
+
+env:
+  PACKAGES: packages/core packages/react packages/sankhya
 
 jobs:
   release:
@@ -29,16 +33,15 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
-          registry-url: https://npm.pkg.github.com
-          scope: "@sk-tecnologia"
+          registry-url: https://registry.npmjs.org
 
       - name: Conferir versao da tag
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          for p in packages/core packages/react packages/sankhya; do
+          for p in $PACKAGES; do
             PKG=$(node -p "require('./$p/package.json').version")
             if [ "$PKG" != "$VERSION" ]; then
               echo "::error::$p/package.json esta em $PKG, a tag e $VERSION"; exit 1
@@ -48,11 +51,33 @@ jobs:
       - run: npm ci
       - run: npm run check
 
+      - name: Publicar no npmjs
+        run: |
+          for p in $PACKAGES; do
+            NAME=$(node -p "require('./$p/package.json').name")
+            if npm view "$NAME@$VERSION" version --registry https://registry.npmjs.org >/dev/null 2>&1; then
+              echo "$NAME@$VERSION ja esta no npmjs"; continue
+            fi
+            npm publish -w "$p" --registry https://registry.npmjs.org --access public --provenance
+          done
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: "@sk-tecnologia"
+
       - name: Publicar no GitHub Packages
         run: |
-          npm publish -w packages/core
-          npm publish -w packages/react
-          npm publish -w packages/sankhya
+          for p in $PACKAGES; do
+            NAME=$(node -p "require('./$p/package.json').name")
+            if npm view "$NAME@$VERSION" version --registry https://npm.pkg.github.com >/dev/null 2>&1; then
+              echo "$NAME@$VERSION ja esta no GitHub Packages"; continue
+            fi
+            npm publish -w "$p" --registry https://npm.pkg.github.com
+          done
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -64,6 +89,9 @@ jobs:
           cp -r packages/sankhya/dist /tmp/cdn/sankhya
           cp LICENSE /tmp/cdn/
           printf '# dev-kit-ui %s (CDN)\n\nGerado pelo workflow Release a partir de `v%s`. Nao edite.\n' "$VERSION" "$VERSION" > /tmp/cdn/README.md
+          if git ls-remote --exit-code --tags origin "cdn-$VERSION" >/dev/null; then
+            echo "cdn-$VERSION ja existe"; exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git ls-remote --exit-code --heads origin cdn >/dev/null; then
@@ -82,6 +110,9 @@ jobs:
 
       - name: Criar GitHub Release
         run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME ja existe"; exit 0
+          fi
           gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes \
             /tmp/cdn/core/dev-kit-ui.global.js \
             /tmp/cdn/core/dev-kit-ui.global.css \
