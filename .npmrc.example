@@ -1,8 +1,0 @@
-# Os pacotes @sk-tecnologia/* sao publicados no GitHub Packages.
-# O GitHub Packages exige autenticacao ate para INSTALAR pacote publico:
-# crie um token classico com o escopo `read:packages` em
-# https://github.com/settings/tokens e exporte GITHUB_TOKEN antes do npm install.
-#
-# Copie este arquivo para .npmrc no SEU projeto (nao commite o token).
-@sk-tecnologia:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}

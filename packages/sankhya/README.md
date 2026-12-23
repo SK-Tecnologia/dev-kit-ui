@@ -36,7 +36,7 @@ Referência completa: [`docs/api/sankhya-adapters.md`](../../docs/api/sankhya-ad
 npm install @sk-tecnologia/dev-kit-ui @sk-tecnologia/dev-kit-ui-sankhya
 ```
 
-Os pacotes estão no GitHub Packages: o projeto precisa de um `.npmrc` (modelo em [`.npmrc.example`](../../.npmrc.example)) e de `GITHUB_TOKEN` com `read:packages`.
+Os pacotes são públicos no npmjs: instale sem token e sem `.npmrc`.
 
 ## Uso (ESM)
 

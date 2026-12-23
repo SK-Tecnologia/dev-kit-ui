@@ -1,6 +1,6 @@
 {
   "name": "@sk-tecnologia/dev-kit-ui-react",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Wrappers React finos sobre @sk-tecnologia/dev-kit-ui.",
   "license": "MIT",
   "type": "module",
@@ -30,7 +30,7 @@
     "prepack": "cp ../../LICENSE ."
   },
   "dependencies": {
-    "@sk-tecnologia/dev-kit-ui": "0.3.3"
+    "@sk-tecnologia/dev-kit-ui": "0.3.4"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -49,7 +49,6 @@
     "vitest": "^2.1.9"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
     "access": "public"
   },
   "repository": {
